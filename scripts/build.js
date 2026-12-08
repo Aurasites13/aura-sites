@@ -430,13 +430,58 @@ function buildSitemap() {
   return outPath;
 }
 
+// --- publish folder: only what's listed here reaches the live site ---
+// Netlify serves dist/ and nothing else (see netlify.toml), so notes,
+// scripts, templates and other working files in the repo can't be fetched.
+// A new kind of site file has to be added here to go live.
+const DIST = path.join(ROOT, 'dist');
+const PUBLIC_FILES = [
+  '404.html', 'robots.txt', 'llms.txt', 'sitemap.xml',
+  'assets/favicon.svg', 'assets/favicon-180.png', 'assets/og-image.jpg'
+];
+const PUBLIC_FOLDERS = [
+  { dir: 'css', types: ['.css'] },
+  { dir: 'js', types: ['.js'] },
+  { dir: 'assets/logo', types: ['.svg'] },
+  { dir: 'assets/work', types: ['.jpg', '.webp'] }
+];
+function publish(pagePaths) {
+  const files = pagePaths.map(p => path.relative(ROOT, p)).concat(PUBLIC_FILES);
+  for (const { dir, types } of PUBLIC_FOLDERS) {
+    for (const name of fs.readdirSync(path.join(ROOT, dir))) {
+      if (types.includes(path.extname(name))) files.push(`${dir}/${name}`);
+    }
+  }
+  fs.rmSync(DIST, { recursive: true, force: true });
+  for (const file of new Set(files)) {
+    fs.mkdirSync(path.dirname(path.join(DIST, file)), { recursive: true });
+    fs.copyFileSync(path.join(ROOT, file), path.join(DIST, file));
+  }
+
+  // Fail the build (the previous deploy stays live) rather than publish a
+  // page pointing at a stylesheet, script or image that was left out.
+  const missing = [];
+  for (const page of pagePaths) {
+    const html = fs.readFileSync(page, 'utf8');
+    const refs = html.matchAll(/(?:src|href|srcset)="\/([^"?#\s]+\.(?:css|js|svg|png|jpe?g|webp|txt|xml))"/g);
+    for (const [, ref] of refs) {
+      if (!fs.existsSync(path.join(DIST, ref))) missing.push(`${path.relative(ROOT, page)} -> /${ref}`);
+    }
+  }
+  if (missing.length) throw new Error('Referenced but not published:\n  ' + missing.join('\n  '));
+  return new Set(files).size;
+}
+
 function main() {
   const written = [];
   for (const page of PAGES) {
     written.push(buildPage(page, 'ja'));
     written.push(buildPage(page, 'en'));
   }
+  const pages = written.slice();
   written.push(buildSitemap());
+  const published = publish(pages);
+  console.log(`Published ${published} files to dist/`);
   console.log(`Built ${written.length} files:`);
   written.forEach(p => console.log('  ' + path.relative(ROOT, p)));
 }

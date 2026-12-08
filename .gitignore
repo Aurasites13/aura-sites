@@ -3,6 +3,9 @@
 .netlify/
 node_modules/
 
+# built by scripts/build.js; this is what Netlify serves
+dist/
+
 # rendered brand-video exports (large MP4s + render/capture scripts)
 assets/video-1-exports/
 assets/video-2-exports/

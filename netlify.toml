@@ -6,11 +6,13 @@
 # on which Node version Netlify's build image happens to run, and no
 # npm-install step to go wrong.
 #
-# publish/base deliberately left unset: already configured in the Netlify
-# dashboard (repo root), kept out of this file so a mismatch here can't
-# fight the dashboard's working config.
+# publish = "dist": the build copies only the public site files there (the
+# list is in scripts/build.js). Everything else in the repo, including
+# templates/, scripts/, notes and working images, is never uploaded to the
+# site, so it needs no blocking rules.
 [build]
   command = "node scripts/build.js"
+  publish = "dist"
 
 # This file also exists to make the functions directory explicit rather
 # than relying on Netlify auto-detecting netlify/functions/, as a hedge
@@ -21,25 +23,6 @@
   directory = "netlify/functions"
 
 # --- Redirects ---
-
-# templates/ and scripts/ are build-time source files, not pages meant to
-# be browsed, but they have to live inside the published folder (the
-# repo root) for the build step above to find them. robots.txt only asks
-# well-behaved bots to stay out; it does nothing to stop a human or a
-# scraper from requesting the file directly, so block both paths at the
-# server level instead. force = true is required because files actually
-# exist at these paths -- without it Netlify would just serve them.
-[[redirects]]
-  from = "/templates/*"
-  to = "/404.html"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "/scripts/*"
-  to = "/404.html"
-  status = 404
-  force = true
 
 # Safety net only: English pages live under /en/, but Japanese lives at
 # the root rather than under a matching /ja/ -- anyone guessing the
