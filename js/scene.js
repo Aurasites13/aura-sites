@@ -1,30 +1,30 @@
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Coarse low-end-device heuristic (narrow viewport, the usual mobile signal
-// already used elsewhere in this codebase, plus a low logical core count
-// where the browser reports one) so the smooth-glass geometry below can
-// scale itself down rather than spend vertices a small/weak GPU doesn't
-// need. Doesn't affect the wireframe overlay, which stays at its current
-// density everywhere since that's a deliberate brand element, not a
-// quality knob.
+// Coarse low-end-device heuristic (narrow viewport or a low logical core
+// count). The low tier gets fewer segments, no refraction pass (the water is
+// simply see-through instead), one inner-light layer and a lower pixel ratio.
 const isLowEndDevice = window.innerWidth < 760
   || (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4);
-// 64x48 was the lowest tested resolution with no visible faceting at the
-// silhouette (32x24 showed a faint kink, 48x36 was clean); the low-end step
-// below that still held up clean in testing while cutting the vertex count
-// further for a weak GPU.
+// 48x36 is the lowest resolution with a clean silhouette. Surface normals are
+// computed per pixel, so segment count only affects that outline.
 const SMOOTH_SHELL_SEGMENTS = isLowEndDevice ? [48, 36] : [64, 48];
+const USE_REFRACTION = !isLowEndDevice;
 
 // --- Aura 3D object ---
 const canvas = document.getElementById('aura-canvas');
 let width = window.innerWidth, height = window.innerHeight;
 
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+let pixelRatio = Math.min(window.devicePixelRatio, isLowEndDevice ? 1.5 : 2);
+renderer.setPixelRatio(pixelRatio);
 renderer.setSize(width, height);
+renderer.autoClear = false;
 
+// bgScene holds whatever sits behind the water (grid, bubbles) so it can be
+// rendered on its own into a texture for the orb to refract.
+const bgScene = new THREE.Scene();
+bgScene.fog = new THREE.Fog(0x000000, 4, 16);
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x000000, 4, 16);
 const camera = new THREE.PerspectiveCamera(45, width / height, 0.05, 100);
 
 // The orb's world size and camera distance are fixed, so it always subtends
@@ -51,284 +51,473 @@ renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
 
-const ambient = new THREE.AmbientLight(0x060a0c, 0.22);
-scene.add(ambient);
-const keyLight = new THREE.PointLight(0x4DE8FF, 3.2, 22, 2);
-keyLight.position.set(3.2, 2.4, 4);
-scene.add(keyLight);
-const fillLight = new THREE.PointLight(0x1F8FE8, 0.7, 22, 2);
-fillLight.position.set(-3.4, -2.2, -3);
-scene.add(fillLight);
-
 const grid = new THREE.GridHelper(80, 64, 0x1F8FE8, 0x0c2733);
 grid.position.y = -2.0;
 grid.material.transparent = true;
 grid.material.opacity = 0.45;
-scene.add(grid);
+bgScene.add(grid);
 camera.lookAt(0, -0.9, 0);
 
+// --- bubbles / suspended particles ---
 const particleCount = 340;
 const particlePos = new Float32Array(particleCount * 3);
+const particleSeed = new Float32Array(particleCount * 3);
 for (let i = 0; i < particleCount; i++) {
-  const r = 4 + Math.random() * 10;
+  const r = 3 + Math.random() * 10;
   const theta = Math.random() * Math.PI * 2;
   const phi = Math.acos((Math.random() * 2) - 1);
   particlePos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
   particlePos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.6;
   particlePos[i * 3 + 2] = r * Math.cos(phi);
+  particleSeed[i * 3] = Math.random();                    // rise speed
+  particleSeed[i * 3 + 1] = Math.random();                // sway phase
+  particleSeed[i * 3 + 2] = Math.pow(Math.random(), 3);   // size, mostly small
 }
 const particleGeo = new THREE.BufferGeometry();
 particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePos, 3));
-
-// A plain PointsMaterial with no map renders each point as a flat filled
-// square (the raw gl_PointCoord quad), which is what made these read as
-// small squares. A tiny generated radial-gradient sprite, used as the
-// point's map, gives every particle a soft round falloff instead --
-// one 32x32 canvas texture shared by all 340 points, created once up front.
-const particleCanvas = document.createElement('canvas');
-particleCanvas.width = particleCanvas.height = 32;
-const particleCtx = particleCanvas.getContext('2d');
-const particleGradient = particleCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
-particleGradient.addColorStop(0, 'rgba(255,255,255,1)');
-particleGradient.addColorStop(0.4, 'rgba(255,255,255,0.6)');
-particleGradient.addColorStop(1, 'rgba(255,255,255,0)');
-particleCtx.fillStyle = particleGradient;
-particleCtx.fillRect(0, 0, 32, 32);
-const particleSprite = new THREE.CanvasTexture(particleCanvas);
-
-const particleMat = new THREE.PointsMaterial({
-  color: 0x4DE8FF,
-  size: 0.03,
-  map: particleSprite,
-  transparent: true,
-  opacity: 0.18,
-  sizeAttenuation: true,
-  depthWrite: false
-});
-const particles = new THREE.Points(particleGeo, particleMat);
-scene.add(particles);
-
-const geometry = new THREE.IcosahedronGeometry(2.05, 5);
-const basePositions = geometry.attributes.position.array.slice();
-
-const colors = [];
-const colorA = new THREE.Color(0x4DE8FF);
-const colorB = new THREE.Color(0x1F8FE8);
-const colorC = new THREE.Color(0xB8FBFF);
-const posAttr = geometry.attributes.position;
-for (let i = 0; i < posAttr.count; i++) {
-  const y = posAttr.getY(i);
-  const x = posAttr.getX(i);
-  const t = (y + 2.05) / 4.10;
-  const mix = (x + 2.05) / 4.10;
-  const c = colorA.clone().lerp(colorB, t).lerp(colorC, Math.max(0, Math.min(1, mix * 0.6)));
-  colors.push(c.r, c.g, c.b);
-}
-geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-
-const material = new THREE.MeshBasicMaterial({
-  vertexColors: true,
-  wireframe: true,
-  transparent: true,
-  opacity: 0.5,
-  side: THREE.DoubleSide
-});
-const mesh = new THREE.Mesh(geometry, material);
-scene.add(mesh);
-
-const solidMaterial = new THREE.MeshPhysicalMaterial({
-  color: 0x0e2630,
-  transparent: true,
-  opacity: 0.6,
-  metalness: 0.5,
-  // Tightened from 0.22/0.24: the wider of the two was spreading the point
-  // lights' reflection into a soft, blobby highlight rather than a clean
-  // specular point. Lower values narrow that same highlight without
-  // changing its color/position, which come from the lights themselves.
-  roughness: 0.1,
-  clearcoat: 0.8,
-  clearcoatRoughness: 0.06,
-  emissive: 0x0f4a5c,
-  emissiveIntensity: 0.85,
-  side: THREE.DoubleSide,
-  // Breaks up 8-bit banding in the smooth cyan/blue gradient across the
-  // glass surface. Negligible cost: one dither op per fragment.
-  dithering: true
-});
-// smooth sphere with shared vertex normals. The low-poly icosahedron above
-// is kept only for the wireframe linework; the lit surface needs a geometry
-// where adjacent faces share vertices, or normals can't blend and every
-// facet shades as a hard flat plane (the "gem" look)
-const sphereGeometry = new THREE.SphereGeometry(2.02, 96, 72);
-const sphereBasePositions = sphereGeometry.attributes.position.array.slice();
-const solidMesh = new THREE.Mesh(sphereGeometry, solidMaterial);
-scene.add(solidMesh);
-
-// Smooth static spheres, not the low-poly icosahedron the wireframe `mesh`
-// uses. These two shells never get the per-frame noise/ripple displacement
-// solidMesh and mesh do (they only rotate), so the extra vertices are a
-// one-time GPU cost, not a per-frame CPU one -- the subdivision bump below
-// is effectively free. Was IcosahedronGeometry(2.02, 4), ~500 facets: coarse
-// enough that its own facet edges read as visible straight segments right
-// at the orb's silhouette, since that's exactly where this glow is
-// brightest.
-const glowGeo = new THREE.SphereGeometry(2.02, ...SMOOTH_SHELL_SEGMENTS);
-const glowMat = new THREE.MeshBasicMaterial({ color: 0x1F8FE8, transparent: true, opacity: 0.05, side: THREE.BackSide });
-const glowMesh = new THREE.Mesh(glowGeo, glowMat);
-
-// fresnel rim: the edge-brightening that reads as "real" translucent/energy
-// material. Same smooth-shell reasoning as glowGeo above (was
-// IcosahedronGeometry(2.06, 4)).
-const rimGeo = new THREE.SphereGeometry(2.06, ...SMOOTH_SHELL_SEGMENTS);
-const rimMaterial = new THREE.ShaderMaterial({
-  uniforms: {
-    glowColor: { value: new THREE.Color(0x8FF3FF) },
-    power: { value: 2.6 }
-  },
+particleGeo.setAttribute('aSeed', new THREE.BufferAttribute(particleSeed, 3));
+const particleMat = new THREE.ShaderMaterial({
+  uniforms: { uTime: { value: 0 }, uScale: { value: 1 } },
   vertexShader: `
-    varying vec3 vNormal;
-    varying vec3 vViewDir;
+    attribute vec3 aSeed;
+    uniform float uTime;
+    uniform float uScale;
+    varying float vFade;
     void main() {
-      vNormal = normalize(normalMatrix * normal);
-      vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-      vViewDir = normalize(-mvPosition.xyz);
-      gl_Position = projectionMatrix * mvPosition;
+      vec3 p = position;
+      p.y = mod(p.y + uTime * (0.06 + 0.14 * aSeed.x) + 8.0, 16.0) - 8.0;
+      p.x += sin(uTime * 0.35 + aSeed.y * 6.283) * 0.14;
+      p.z += cos(uTime * 0.28 + aSeed.y * 11.0) * 0.14;
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      vFade = 1.0 - smoothstep(6.0, 8.0, abs(p.y));
+      gl_PointSize = min((0.016 + 0.028 * aSeed.z) * uScale / -mv.z, 0.006 * uScale);
+      gl_Position = projectionMatrix * mv;
     }
   `,
   fragmentShader: `
-    varying vec3 vNormal;
-    varying vec3 vViewDir;
-    uniform vec3 glowColor;
-    uniform float power;
+    varying float vFade;
     void main() {
-      float fresnel = pow(1.0 - max(dot(normalize(vNormal), normalize(vViewDir)), 0.0), power);
-      gl_FragColor = vec4(glowColor, fresnel * 0.9);
+      float r = length(gl_PointCoord - 0.5) * 2.0;
+      float mote = 1.0 - smoothstep(0.1, 1.0, r);
+      gl_FragColor = vec4(0.62, 0.85, 0.90, mote * 0.2 * vFade);
     }
   `,
   transparent: true,
+  depthWrite: false
+});
+const particles = new THREE.Points(particleGeo, particleMat);
+particles.frustumCulled = false;
+bgScene.add(particles);
+
+// --- the water orb ---
+const ORB_RADIUS = 2.02;
+const MAX_RIPPLES = isLowEndDevice ? 3 : 4;
+const RIPPLE_LIFETIME = 1.5; // seconds
+// Gentle: well under what hovering over the orb used to produce (0.55).
+const RIPPLE_STRENGTH = 0.35;
+const RIPPLE_PEAK = 0.023 * RIPPLE_STRENGTH; // height, as a fraction of radius
+
+const bufferSize = new THREE.Vector2();
+const refractionTarget = USE_REFRACTION
+  ? new THREE.WebGLRenderTarget(width, height, { depthBuffer: true, stencilBuffer: false })
+  : null;
+// Same output encoding as the screen, so the refracted grid matches the real one.
+if (refractionTarget) refractionTarget.texture.encoding = THREE.sRGBEncoding;
+
+const waterUniforms = {
+  uTime: { value: 0 },
+  uRippleTime: { value: 0 },
+  uRipples: { value: Array.from({ length: MAX_RIPPLES }, () => new THREE.Vector4(0, 0, 1, -100)) },
+  uBackground: { value: refractionTarget ? refractionTarget.texture : null },
+  uResolution: { value: new THREE.Vector2(1, 1) },
+  uLens: { value: new THREE.Vector2(0, 0) },
+  uImmersion: { value: 0 },
+  uDim: { value: prefersReducedMotion ? 0.5 : 1 }
+};
+
+// Shared height field: a few long, slow waves plus any pointer ripples, with
+// the exact gradient so normals never need finite differences or textures.
+const surfaceGLSL = `
+  uniform float uTime;
+  uniform float uRippleTime;
+  uniform vec4 uRipples[${MAX_RIPPLES}];
+
+  float wave(vec3 n, vec3 k, float speed, float amp, inout vec3 grad) {
+    float p = dot(n, k) + uTime * speed;
+    grad += amp * cos(p) * k;
+    return amp * sin(p);
+  }
+
+  float rippleHeight; // click ripples alone, for the light on their crests
+  float surfaceHeight(vec3 n, out vec3 grad) {
+    grad = vec3(0.0);
+    rippleHeight = 0.0;
+    float h = 0.0;
+    h += wave(n, vec3(2.1, 1.3, 0.4), 0.70, 0.0065, grad);
+    h += wave(n, vec3(-0.7, 2.4, 1.6), -0.55, 0.0050, grad);
+    h += wave(n, vec3(1.2, -0.9, 2.9), 0.86, 0.0040, grad);
+    float envSum = 0.0;
+    vec3 rippleGrad = vec3(0.0);
+    for (int i = 0; i < ${MAX_RIPPLES}; i++) {
+      float age = uRippleTime - uRipples[i].w;
+      if (age >= 0.0 && age < ${RIPPLE_LIFETIME.toFixed(1)}) {
+        vec3 d = n - uRipples[i].xyz;
+        float r = length(d) + 0.0001;
+        float x = r - age * 1.5;
+        float fade = 1.0 - age / ${RIPPLE_LIFETIME.toFixed(1)};
+        // eases in over the first instants so nothing pops into place
+        float env = exp(-x * x * 9.0) * fade * fade * smoothstep(0.0, 0.18, age) * ${RIPPLE_PEAK.toFixed(5)};
+        envSum += env;
+        rippleHeight += env * cos(x * 14.0);
+        rippleGrad -= env * sin(x * 14.0) * 14.0 * (d / r);
+      }
+    }
+    // where ripples overlap, together they stay as gentle as one
+    float overlap = max(1.0, envSum / ${RIPPLE_PEAK.toFixed(5)});
+    rippleHeight /= overlap;
+    h += rippleHeight;
+    grad += rippleGrad / overlap;
+    return h;
+  }
+`;
+
+const waterVertexShader = `
+  ${surfaceGLSL}
+  varying vec3 vDir;
+  varying vec3 vWorld;
+  varying mat3 vRotation;
+  void main() {
+    vec3 n = normalize(position);
+    vec3 grad;
+    float h = surfaceHeight(n, grad);
+    vec4 world = modelMatrix * vec4(position * (1.0 + h), 1.0);
+    vDir = n;
+    vWorld = world.xyz;
+    vRotation = mat3(modelMatrix);
+    gl_Position = projectionMatrix * viewMatrix * world;
+  }
+`;
+
+const waterCommonGLSL = `
+  #include <common>
+  #include <dithering_pars_fragment>
+  ${surfaceGLSL}
+  uniform float uImmersion;
+  uniform float uDim;
+  uniform vec2 uResolution;
+  varying vec3 vDir;
+  varying vec3 vWorld;
+  varying mat3 vRotation;
+
+  const vec3 VOID_COLOR = vec3(0.020, 0.024, 0.039);
+  const vec3 ICE = vec3(0.620, 0.847, 0.902);
+  const vec3 ICE_DEEP = vec3(0.435, 0.749, 0.847);
+
+  // slow swirl about the view axis, wound tighter toward the middle
+  vec3 twist(vec3 p, float t) {
+    float a = t * 0.09 + (2.0 - min(length(p.xy), 2.0)) * 0.95;
+    p.xy = mat2(cos(a), sin(a), -sin(a), cos(a)) * p.xy;
+    return p;
+  }
+
+  // folding web of light, like the pattern on the floor of a pool
+  float caustic(vec3 p, float t) {
+    vec3 q = p * 2.5;
+    q += 0.8 * sin(q.yzx * 0.9 + t * 0.29);
+    q += 0.4 * sin(q.zxy * 1.9 - t * 0.21);
+    float web = sin(q.x) + sin(q.y) + sin(q.z);
+    return pow(max(0.0, 1.0 - abs(web) * 0.66), 4.0);
+  }
+`;
+
+const waterFrontShader = `
+  ${USE_REFRACTION ? '#define REFRACTION' : ''}
+  ${waterCommonGLSL}
+  #ifdef REFRACTION
+  uniform sampler2D uBackground;
+  uniform vec2 uLens;
+  #endif
+
+  // soft rounded shape on the reflected sky, like a window in a dark room
+  float windowShape(vec3 r, vec3 c, vec2 halfSize, float corner, float soft) {
+    vec3 u = normalize(cross(vec3(0.0, 1.0, 0.0), c));
+    vec3 v = cross(c, u);
+    vec2 d = abs(vec2(dot(r, u), dot(r, v))) - halfSize + corner;
+    float sd = length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - corner;
+    return (1.0 - smoothstep(-soft, soft, sd)) * step(0.0, dot(r, c));
+  }
+
+  void main() {
+    vec3 n = normalize(vDir);
+    vec3 grad;
+    surfaceHeight(n, grad);
+    // finer capillary detail, normals only
+    wave(n, vec3(5.3, -3.1, 4.2), 1.10, 0.0016, grad);
+    wave(n, vec3(-4.4, 5.8, -2.6), -0.90, 0.0013, grad);
+    #ifdef REFRACTION
+    wave(n, vec3(3.0, 4.1, -7.2), 1.35, 0.0008, grad);
+    #endif
+    vec3 nObj = normalize(n - (grad - n * dot(grad, n)));
+    vec3 N = normalize(vRotation * nObj);
+    vec3 V = normalize(cameraPosition - vWorld);
+    vec3 Nv = mat3(viewMatrix) * N;
+    float ndv = clamp(dot(N, V), 0.0, 1.0);
+    float edge = 1.0 - ndv;
+    float fresnel = 0.02 + 0.98 * pow(edge, 4.0);
+    float outside = 1.0 - uImmersion;
+
+    // inner depth: swirling light sampled at two depths along the bent ray
+    vec3 R = refract(-V, N, 0.75);
+    float chord = max(0.0, -2.0 * dot(vWorld, R));
+    vec3 shallow = twist(vWorld + R * chord * 0.30, uTime);
+    float inner = caustic(shallow, uTime) * 0.8;
+    #ifdef REFRACTION
+    inner += caustic(twist(vWorld + R * chord * 0.72, -uTime * 0.7) + 3.1, uTime * 0.8) * 0.5;
+    #endif
+    vec3 mid = twist(vWorld + R * chord * 0.5, uTime * 0.8);
+    float swirl = 0.5 + 0.5 * sin(mid.x * 1.5 + mid.y * 1.1 + 1.8 * sin(mid.y * 1.3 + uTime * 0.2) + uTime * 0.16);
+
+    // reflection of a procedural room: dark gradient, a window, two strips
+    vec3 rv = mat3(viewMatrix) * reflect(-V, N);
+    float a = sin(uTime * 0.13) * 0.26;
+    float b = sin(uTime * 0.091 + 1.7) * 0.13;
+    rv.xz = mat2(cos(a), sin(a), -sin(a), cos(a)) * rv.xz;
+    rv.yz = mat2(cos(b), sin(b), -sin(b), cos(b)) * rv.yz;
+    vec3 room = mix(VOID_COLOR, vec3(0.13, 0.27, 0.34), smoothstep(-0.5, 0.95, rv.y));
+    room += ICE_DEEP * 0.28 * exp(-pow((rv.y + 0.55) * 9.0, 2.0));
+
+    vec3 winDir = normalize(vec3(-0.62, 0.60, 0.52));
+    float windowLight = windowShape(rv, winDir, vec2(0.21, 0.17), 0.125, 0.082);
+    // brighter at the top, as daylight through a window is
+    windowLight *= 0.6 + 0.4 * smoothstep(-0.2, 0.2, dot(rv, cross(winDir, normalize(cross(vec3(0.0, 1.0, 0.0), winDir)))));
+    float dotAlign = max(dot(rv, normalize(vec3(-0.34, 0.30, 0.89))), 0.0);
+    float dotLight = smoothstep(0.99935, 0.99975, dotAlign) + 0.18 * pow(dotAlign, 1400.0);
+    float strip = windowShape(rv, normalize(vec3(0.86, 0.10, 0.50)), vec2(0.030, 0.40), 0.030, 0.075);
+    float glow = pow(max(dot(rv, winDir), 0.0), 24.0);
+
+    // transmitted light
+    #ifdef REFRACTION
+    // sampling outward from the centre wraps the grid around the drop
+    vec2 uv = gl_FragCoord.xy / uResolution;
+    vec2 bend = Nv.xy * uLens * (0.30 + 0.62 * edge * edge) * outside;
+    // a second, slightly wider sample gives a cool-toned fringe at the edge.
+    // Both weights stay in the ice-blue family, so no stray reds or greens.
+    float split = 0.008 + 0.075 * edge * edge;
+    vec3 behind = (texture2D(uBackground, uv + bend).rgb * vec3(0.66, 0.58, 0.42)
+      + texture2D(uBackground, uv + bend * (1.0 + split)).rgb * vec3(0.34, 0.42, 0.58)) * 0.35;
+    #else
+    vec3 behind = vec3(0.0);
+    #endif
+
+    // clear in the middle, tinted toward the edge
+    vec3 body = mix(VOID_COLOR, vec3(0.030, 0.105, 0.140), 0.25 + 0.75 * smoothstep(0.05, 0.85, edge));
+    // soft gradient that shifts with the bent ray, so it reads as a volume
+    body += vec3(0.014, 0.052, 0.068) * smoothstep(0.35, -0.9, R.y + Nv.y * 0.4) * swirl;
+
+    vec3 col = body + behind * (1.0 - fresnel);
+    float depthMask = 1.0 - 0.55 * smoothstep(0.5, 0.95, edge);
+    col += (ICE_DEEP * inner * 0.34 + ICE_DEEP * swirl * swirl * 0.06) * depthMask * (1.0 - 0.5 * uImmersion);
+    // a drop focuses the window's light into a crescent on the opposite side
+    float crescent = pow(max(dot(normalize(Nv.xy + 0.0001), normalize(vec2(0.55, -0.83))), 0.0), 5.0)
+      * smoothstep(0.18, 0.55, edge) * (1.0 - smoothstep(0.62, 0.95, edge));
+    col += ICE * crescent * 0.30 * outside;
+    col += room * fresnel * 0.9;
+    vec3 daylight = mix(ICE, vec3(0.92, 0.97, 1.0), 0.75);
+    col += daylight * (windowLight * 0.56 + dotLight * 0.9) * outside;
+    col += ICE * (glow * 0.07 + strip * 0.20) * outside;
+
+    // bright rim, split very slightly into cool tones
+    vec3 rim = vec3(pow(edge, 3.7), pow(edge, 3.2), pow(edge, 2.8));
+    col += rim * ICE * 0.92 * outside;
+
+    col += ICE * max(rippleHeight, 0.0) * 5.0 * outside;
+
+    col = mix(col, VOID_COLOR + (col - VOID_COLOR) * 0.45, uImmersion);
+    col *= uDim;
+
+    #ifdef REFRACTION
+    gl_FragColor = vec4(col, 1.0);
+    #else
+    // no refraction pass: premultiplied see-through, so the real grid shows
+    // through the clear middle while highlights stay bright
+    float alpha = clamp(0.28 + 0.34 * edge + 0.6 * fresnel, 0.0, 0.96) * mix(1.0, 0.8, uImmersion);
+    gl_FragColor = vec4(col, alpha);
+    #endif
+    #include <dithering_fragment>
+  }
+`;
+
+// Inside the drop, once the camera has flown through the surface. Kept dark
+// in the middle: this is what sits behind the headline and buttons.
+const waterInnerShader = `
+  ${waterCommonGLSL}
+  void main() {
+    vec2 screen = gl_FragCoord.xy / uResolution - 0.5;
+    screen.x *= uResolution.x / uResolution.y;
+    float rim = smoothstep(0.12, 0.95, length(screen));
+    float c = caustic(twist(normalize(vDir) * 1.35, uTime * 0.5), uTime * 0.7);
+    float up = smoothstep(0.0, 0.55, screen.y);
+    vec3 col = mix(VOID_COLOR, vec3(0.030, 0.100, 0.135), rim);
+    col += ICE_DEEP * c * (0.025 + 0.15 * rim);
+    col += vec3(0.020, 0.060, 0.078) * up * (0.6 + 0.4 * sin(screen.x * 11.0 + uTime * 0.3 + screen.y * 3.0));
+    gl_FragColor = vec4(col * uDim, 1.0);
+    #include <dithering_fragment>
+  }
+`;
+
+const waterGeometry = new THREE.SphereGeometry(ORB_RADIUS, ...SMOOTH_SHELL_SEGMENTS);
+const waterMaterial = new THREE.ShaderMaterial({
+  uniforms: waterUniforms,
+  vertexShader: waterVertexShader,
+  fragmentShader: waterFrontShader,
   side: THREE.FrontSide,
+  dithering: true
+});
+if (!USE_REFRACTION) {
+  waterMaterial.transparent = true;
+  waterMaterial.depthWrite = false;
+  waterMaterial.blending = THREE.CustomBlending;
+  waterMaterial.blendSrc = THREE.OneFactor;
+  waterMaterial.blendDst = THREE.OneMinusSrcAlphaFactor;
+}
+const water = new THREE.Mesh(waterGeometry, waterMaterial);
+water.renderOrder = 1;
+water.frustumCulled = false;
+scene.add(water);
+
+const innerMaterial = new THREE.ShaderMaterial({
+  uniforms: waterUniforms,
+  vertexShader: waterVertexShader,
+  fragmentShader: waterInnerShader,
+  side: THREE.BackSide,
+  dithering: true
+});
+const innerWater = new THREE.Mesh(waterGeometry, innerMaterial);
+innerWater.frustumCulled = false;
+innerWater.visible = false;
+scene.add(innerWater);
+
+// The wireframe stays as a faint trace of the brand signature, riding the
+// same height field as the water so the two never separate.
+const WIREFRAME_OPACITY = 0.016;
+const wireGeometry = new THREE.IcosahedronGeometry(2.05, 5);
+const wireMaterial = new THREE.ShaderMaterial({
+  uniforms: Object.assign({ uOpacity: { value: WIREFRAME_OPACITY } }, waterUniforms),
+  vertexShader: waterVertexShader,
+  fragmentShader: `
+    uniform float uOpacity;
+    varying vec3 vDir;
+    varying vec3 vWorld;
+    varying mat3 vRotation;
+    void main() {
+      if (dot(vRotation * vDir, cameraPosition - vWorld) < 0.0) discard;
+      gl_FragColor = vec4(0.620, 0.847, 0.902, uOpacity);
+    }
+  `,
+  wireframe: true,
+  transparent: true,
+  depthWrite: false
+});
+const wire = new THREE.Mesh(wireGeometry, wireMaterial);
+wire.renderOrder = 2;
+wire.frustumCulled = false;
+scene.add(wire);
+
+// soft halo just outside the silhouette
+const HALO_RADIUS = ORB_RADIUS * 1.16;
+const haloMaterial = new THREE.ShaderMaterial({
+  uniforms: { uImmersion: waterUniforms.uImmersion, uDim: waterUniforms.uDim },
+  vertexShader: `
+    varying vec3 vWorld;
+    void main() {
+      vec4 world = modelMatrix * vec4(position, 1.0);
+      vWorld = world.xyz;
+      gl_Position = projectionMatrix * viewMatrix * world;
+    }
+  `,
+  fragmentShader: `
+    #include <common>
+    #include <dithering_pars_fragment>
+    uniform float uImmersion;
+    uniform float uDim;
+    varying vec3 vWorld;
+    void main() {
+      // distance from the orb's centre to this pixel's view ray
+      float d = length(cross(cameraPosition, normalize(vWorld - cameraPosition)));
+      float falloff = 1.0 - smoothstep(${ORB_RADIUS.toFixed(2)}, ${HALO_RADIUS.toFixed(3)}, d);
+      float a = pow(falloff, 2.4) * smoothstep(${(ORB_RADIUS - 0.04).toFixed(2)}, ${ORB_RADIUS.toFixed(2)}, d);
+      gl_FragColor = vec4(0.435, 0.749, 0.847, a * 0.30 * (1.0 - uImmersion) * uDim);
+      #include <dithering_fragment>
+    }
+  `,
+  side: THREE.BackSide,
+  transparent: true,
   blending: THREE.AdditiveBlending,
   depthWrite: false,
-  // This is the actual fix for the dark patches on the surface: rimMesh's
-  // own radius is fixed, but solidMesh right beneath it gets displaced by
-  // noise/ripples every frame and can locally bulge out past rimMesh's
-  // radius. With depth testing on (the default), solidMesh would then win
-  // the depth test in exactly those spots and rimMesh's fragments there
-  // get silently discarded, so the additive glow just never lands there --
-  // producing irregular dark islands that track the noise animation.
-  // Confirmed by isolating rimMesh alone against solidMesh under flat
-  // lighting: the islands appeared and disappeared with rimMesh's
-  // visibility, independent of its geometry's facet density. depthTest:
-  // false makes rimMesh a pure view-angle-driven overlay, as intended --
-  // always drawn regardless of what's in the depth buffer beneath it.
-  depthTest: false
+  dithering: true
 });
-const rimMesh = new THREE.Mesh(rimGeo, rimMaterial);
-scene.add(rimMesh);
-glowMesh.scale.setScalar(1.08);
-scene.add(glowMesh);
+const halo = new THREE.Mesh(new THREE.SphereGeometry(HALO_RADIUS, ...SMOOTH_SHELL_SEGMENTS), haloMaterial);
+halo.renderOrder = 3;
+scene.add(halo);
 
-let mouseX = 0, mouseY = 0;
-let targetRotX = 0, targetRotY = 0;
-window.addEventListener('mousemove', (e) => {
-  mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-  mouseY = (e.clientY / window.innerHeight) * 2 - 1;
-});
+function syncBufferSizes() {
+  renderer.getDrawingBufferSize(bufferSize);
+  waterUniforms.uResolution.value.copy(bufferSize);
+  particleMat.uniforms.uScale.value = bufferSize.y / 2;
+  if (refractionTarget) refractionTarget.setSize(width, height);
+}
+syncBufferSizes();
 
-// --- click/tap ripple ---
-// Each ripple stores its origin as a unit direction in the mesh's local
-// (object) space -- the same space basePositions/sphereBasePositions live
-// in, and the same space the per-frame displacement loop below works in.
-// Storing it there (rather than in world space) is what makes the ripple
-// stay attached to the correct spot on the surface as the orb keeps
-// rotating after the click, instead of drifting.
+// --- click / tap ripple ---
+// The only way the orb responds to the visitor. Hover does nothing. Origins
+// are stored as unit directions in the orb's local space, so a ripple stays
+// on the spot it started from while the orb keeps turning.
 const raycaster = new THREE.Raycaster();
 const pointerNDC = new THREE.Vector2();
-const activeRipples = [];
-const RIPPLE_WAVE_SPEED = 3.2;      // how fast the wavefront travels outward
-// Measured empirically: the wireframe mesh (mesh/geometry) is only an
-// IcosahedronGeometry(2.05, 5) -- detail subdivides each face into
-// (detail+1)^2 triangles, not 4^detail, so this is just 720 faces total,
-// with an average edge length of ~0.42 world units (verified by sampling
-// hit.face vertices live). At the previous frequency of 9, the ripple's
-// wavelength (2*PI/9 =~ 0.70) was *shorter* than that edge length: fewer
-// than 2 samples per wavelength on that mesh, i.e. genuine undersampling/
-// aliasing of the wave pattern, not a bug tied to viewing angle. It was
-// most visible near the silhouette because that's where the same amount of
-// (aliased) radial displacement projects to the largest apparent on-screen
-// change -- grazing-angle surfaces amplify radial motion far more than
-// front-facing ones do, so an artifact present everywhere reads as
-// silhouette-only. 5 keeps wavelength (~1.26) at roughly 3x that edge
-// length, comfortably above the Nyquist rate for this mesh.
-const RIPPLE_FREQUENCY = 5;         // how many rings within the ripple
-const RIPPLE_DISTANCE_DECAY = 2.2;  // higher = more localized around the click
-const RIPPLE_TIME_DECAY = 2.8;      // higher = fades faster
-const RIPPLE_AMPLITUDE = 0.15;
-// Hard ceiling on the *summed* contribution from every overlapping ripple at
-// a single vertex, regardless of how many are stacked there. Set just above
-// one ripple's own peak so two overlapping ripples still read as slightly
-// stronger than one, but rapid clicking can never compound past this.
-const RIPPLE_MAX_TOTAL = 0.22;
-const RIPPLE_MAX_LIFETIME = 2.0;    // hard cutoff (seconds), well past the point it's visually gone
-const RIPPLE_MAX_COUNT = 8;         // bounds worst-case cost if clicked rapidly
-
 let currentT = 0;
 
-// Shared by every ripple source (direct clicks below, and the data-spark's
-// through-orb entry/exit points) so they all stay visually consistent.
-function addRippleAtWorldPoint(worldPoint) {
-  const local = solidMesh.worldToLocal(worldPoint.clone()).normalize();
-  if (activeRipples.length >= RIPPLE_MAX_COUNT) activeRipples.shift();
-  activeRipples.push({ x: local.x, y: local.y, z: local.z, startTime: currentT });
-}
-
-function spawnRippleAt(clientX, clientY) {
+// Where on the orb a screen point lands, or null if it misses the orb's
+// on-screen outline (or the camera has already flown inside).
+function orbPointAt(clientX, clientY) {
   const rect = canvas.getBoundingClientRect();
   pointerNDC.x = ((clientX - rect.left) / rect.width) * 2 - 1;
   pointerNDC.y = -((clientY - rect.top) / rect.height) * 2 + 1;
   raycaster.setFromCamera(pointerNDC, camera);
-  const hits = raycaster.intersectObjects([solidMesh, mesh], false);
-  if (!hits.length) return;
-  addRippleAtWorldPoint(hits[0].point);
+  const { origin, direction } = raycaster.ray;
+  if (origin.length() <= ORB_RADIUS) return null;
+  const along = -origin.dot(direction);
+  if (along <= 0) return null;
+  const miss = origin.clone().addScaledVector(direction, along).length();
+  if (miss > ORB_RADIUS) return null;
+  return origin.clone().addScaledVector(direction, along - Math.sqrt(ORB_RADIUS * ORB_RADIUS - miss * miss));
 }
 
-// pointerdown covers both mouse clicks and touch taps with a single listener.
-// An attempted click/tap on the spark makes it flee rather than ripple the
-// orb underneath it (relevant mainly for touch, which has no hover event to
-// have already triggered the proximity-based evade in pointermove above).
-canvas.addEventListener('pointerdown', (e) => {
-  if (trySparkEvadeClick(e.clientX, e.clientY)) return;
-  spawnRippleAt(e.clientX, e.clientY);
+function addRippleAt(worldPoint) {
+  // Only a finished ripple's slot is reused. Cutting a live one short would
+  // make the surface jump, so a burst of clicks beyond the limit is ignored.
+  const ripples = waterUniforms.uRipples.value;
+  const slot = ripples.findIndex(r => currentT - r.w >= RIPPLE_LIFETIME);
+  if (slot === -1) return;
+  water.updateMatrixWorld();
+  const local = water.worldToLocal(worldPoint.clone()).normalize();
+  ripples[slot].set(local.x, local.y, local.z, currentT);
+}
+
+// `click`, not `pointerdown`: a finger that starts a scroll on the orb is not
+// a tap. No cursor or hover styling is added anywhere.
+canvas.addEventListener('click', (e) => {
+  if (prefersReducedMotion) return;
+  const point = orbPointAt(e.clientX, e.clientY);
+  if (point) addRippleAt(point);
 });
-
-// Summed displacement from every active ripple at a given point on the unit
-// sphere (dx,dy,dz), added into the same radial `scale` factor the ambient
-// noise below already uses. The phase (distance - elapsed*speed) is what
-// makes the wave crests travel outward over time rather than sit still;
-// the two exp() terms decay the effect with distance from the click and
-// with time since the click, so it spreads and fades rather than pulsing
-// the whole sphere uniformly.
-function rippleDisplacement(dx, dy, dz) {
-  let sum = 0;
-  for (let r = 0; r < activeRipples.length; r++) {
-    const ripple = activeRipples[r];
-    const ddx = dx - ripple.x, ddy = dy - ripple.y, ddz = dz - ripple.z;
-    const distance = Math.sqrt(ddx * ddx + ddy * ddy + ddz * ddz);
-    if (distance > 1.8) continue; // negligible contribution this far out, skip the transcendental calls
-    const elapsed = currentT - ripple.startTime;
-    const distanceDecay = Math.exp(-distance * RIPPLE_DISTANCE_DECAY);
-    const timeDecay = Math.exp(-elapsed * RIPPLE_TIME_DECAY);
-    const phase = distance - elapsed * RIPPLE_WAVE_SPEED;
-    sum += RIPPLE_AMPLITUDE * distanceDecay * timeDecay * Math.cos(phase * RIPPLE_FREQUENCY);
-  }
-  // Clamp the total regardless of how many ripples overlap here, so rapid
-  // clicking can't compound into an extreme spike.
-  return Math.max(-RIPPLE_MAX_TOTAL, Math.min(RIPPLE_MAX_TOTAL, sum));
-}
+// a quick second click shouldn't highlight the text around the orb
+canvas.addEventListener('mousedown', (e) => {
+  if (e.detail > 1) e.preventDefault();
+});
 
 // --- data spark: a firefly-like light present only during the hero's
 // pre-arrival scroll approach. Wanders freely around the orb, occasionally
-// darting straight through its volume, and flees if the cursor gets close. ---
+// darting straight through its volume. ---
 const SPARK_COLOR = 0x8FF3FF;
 const SPARK_TRAIL_MAX = 14;
 const SPARK_WANDER_TRAIL = 7;       // shorter trail while just drifting
@@ -372,13 +561,6 @@ const SPARK_BURST_LEG_RANGE = [0.28, 0.55];
 // fire in time -- guarantees at least one, likely two, actually happen.
 const SPARK_THROUGH_SCROLL_THRESHOLDS = [0.14, 0.34];
 
-// Evade: cursor proximity (or an attempted click/tap, for touch where
-// there's no hover) makes it dart away quickly rather than brightening.
-const SPARK_EVADE_RADIUS_PX = 90;
-const SPARK_EVADE_COOLDOWN = 0.7;
-const SPARK_EVADE_DURATION_RANGE = [0.2, 0.35];
-const SPARK_EVADE_DISTANCE_RANGE = [1.6, 2.6];
-
 const sparkTrailPositions = new Float32Array(SPARK_TRAIL_MAX * 3);
 const sparkTrailAlphas = new Float32Array(SPARK_TRAIL_MAX);
 const sparkGeometry = new THREE.BufferGeometry();
@@ -388,16 +570,18 @@ sparkGeometry.setDrawRange(0, 0);
 
 const sparkMaterial = new THREE.ShaderMaterial({
   uniforms: {
-    color: { value: new THREE.Color(SPARK_COLOR) }
+    color: { value: new THREE.Color(SPARK_COLOR) },
+    uScale: particleMat.uniforms.uScale
   },
   vertexShader: `
     attribute float aAlpha;
+    uniform float uScale;
     varying float vAlpha;
     void main() {
       vAlpha = aAlpha;
       vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
       gl_Position = projectionMatrix * mvPosition;
-      gl_PointSize = 11.0 + 34.0 * aAlpha;
+      gl_PointSize = (0.005 + 0.011 * aAlpha) * uScale;
     }
   `,
   fragmentShader: `
@@ -407,7 +591,7 @@ const sparkMaterial = new THREE.ShaderMaterial({
       vec2 c = gl_PointCoord - vec2(0.5);
       float glow = smoothstep(0.5, 0.0, length(c));
       if (glow <= 0.001) discard;
-      gl_FragColor = vec4(color, glow * vAlpha);
+      gl_FragColor = vec4(color, glow * vAlpha * 0.45);
     }
   `,
   transparent: true,
@@ -446,7 +630,7 @@ function pickLegDuration() {
 }
 
 const spark = {
-  state: 'wander',          // 'wander' | 'through' | 'evade'
+  state: 'wander',          // 'wander' | 'through'
   wanderFrom: randomPointOnShell(),
   wanderTo: randomPointOnShell(),
   wanderProgress: 0,
@@ -456,20 +640,9 @@ const spark = {
   throughTo: new THREE.Vector3(),
   throughProgress: 0,
   throughDuration: 1,
-  throughEntryTt: 0,
-  throughExitTt: 1,
-  throughEntryFired: false,
-  throughExitFired: false,
   nextThroughIndex: 0,
-  evadeFrom: new THREE.Vector3(),
-  evadeTo: new THREE.Vector3(),
-  evadeProgress: 0,
-  evadeDuration: 0.25,
-  lastEvadeTime: -999,
   cycleStartT: null,        // reference point the 30s-on/2min-off cycle counts from
   retired: false,           // permanent once true -- never re-shown, even if scroll reverses
-  lastScreenX: null,
-  lastScreenY: null,
   trailHistory: []
 };
 
@@ -483,34 +656,6 @@ function beginThroughPass(fromPos) {
   spark.throughProgress = 0;
   spark.throughDuration = 1.7 + Math.random() * 0.5;
   spark.state = 'through';
-  spark.throughEntryFired = false;
-  spark.throughExitFired = false;
-  // entry/exit are antipodal at the same shell radius R, so the straight
-  // line's distance from the origin at progress tt is R*|1-2*tt| -- solving
-  // that for the orb's own surface radius gives exactly where along this
-  // pass it crosses the surface, once on the way in and once on the way out.
-  const ratio = Math.min(1, SPARK_ORB_SURFACE_RADIUS / entry.length());
-  spark.throughEntryTt = (1 - ratio) / 2;
-  spark.throughExitTt = (1 + ratio) / 2;
-}
-
-function triggerSparkEvade() {
-  if (!sparkPoints.visible || spark.state === 'through') return;
-  if (currentT - spark.lastEvadeTime < SPARK_EVADE_COOLDOWN) return;
-  spark.lastEvadeTime = currentT;
-  const from = _sparkHead.clone();
-  const dir = new THREE.Vector3(Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 2 - 1).normalize();
-  const [dMin, dMax] = SPARK_EVADE_DISTANCE_RANGE;
-  const to = from.clone().addScaledVector(dir, dMin + Math.random() * (dMax - dMin));
-  const dist = to.length();
-  if (dist < SPARK_MIN_RADIUS) to.setLength(SPARK_MIN_RADIUS);
-  else if (dist > SPARK_MAX_RADIUS) to.setLength(SPARK_MAX_RADIUS);
-  spark.evadeFrom.copy(from);
-  spark.evadeTo.copy(to);
-  spark.evadeProgress = 0;
-  const [durMin, durMax] = SPARK_EVADE_DURATION_RANGE;
-  spark.evadeDuration = durMin + Math.random() * (durMax - durMin);
-  spark.state = 'evade';
 }
 
 const _sparkHead = new THREE.Vector3();
@@ -538,12 +683,11 @@ function updateSpark(dt) {
   // Stop doing any per-frame work when there's nothing to show -- either
   // permanently retired, or just in an "off" window of the presence cycle
   // -- *unless* a through-pass is still in flight, which needs to keep
-  // running so it can actually finish (state transition back to 'wander',
-  // exit ripple still firing) instead of freezing mid-pass. Found via
-  // testing: an earlier version returned unconditionally once retired,
-  // and retiring mid-pass left throughProgress permanently stuck and the
-  // exit ripple never fired; the same trap would apply to the off-cycle
-  // window if it weren't guarded the same way.
+  // running so it can actually finish (state transition back to 'wander')
+  // instead of freezing mid-pass. Found via testing: an earlier version
+  // returned unconditionally once retired, and retiring mid-pass left
+  // throughProgress permanently stuck; the same trap would apply to the
+  // off-cycle window if it weren't guarded the same way.
   if ((spark.retired || cycleAlpha <= 0.001) && spark.state !== 'through') {
     sparkPoints.visible = false;
     return;
@@ -595,33 +739,8 @@ function updateSpark(dt) {
     const tt = Math.min(1, spark.throughProgress);
     headPos = _sparkHead.copy(spark.throughFrom).lerp(spark.throughTo, tt);
     if (headPos.length() < SPARK_ORB_SURFACE_RADIUS) dimFactor = SPARK_THROUGH_DIM;
-    // Ripple exactly where the pass crosses the orb's real surface, using
-    // the same effect the orb's own click interaction already uses.
-    if (!spark.throughEntryFired && tt >= spark.throughEntryTt) {
-      spark.throughEntryFired = true;
-      const entryPoint = spark.throughFrom.clone().lerp(spark.throughTo, spark.throughEntryTt);
-      addRippleAtWorldPoint(entryPoint);
-    }
-    if (!spark.throughExitFired && tt >= spark.throughExitTt) {
-      spark.throughExitFired = true;
-      const exitPoint = spark.throughFrom.clone().lerp(spark.throughTo, spark.throughExitTt);
-      addRippleAtWorldPoint(exitPoint);
-    }
     if (spark.throughProgress >= 1) {
       spark.wanderFrom.copy(spark.throughTo);
-      spark.wanderTo.copy(randomPointOnShell());
-      spark.wanderProgress = 0;
-      spark.wanderDuration = pickLegDuration();
-      spark.state = 'wander';
-    }
-  }
-
-  if (spark.state === 'evade') {
-    spark.evadeProgress += dt / spark.evadeDuration;
-    const tt = Math.min(1, spark.evadeProgress);
-    headPos = _sparkHead.copy(spark.evadeFrom).lerp(spark.evadeTo, tt);
-    if (spark.evadeProgress >= 1) {
-      spark.wanderFrom.copy(spark.evadeTo);
       spark.wanderTo.copy(randomPointOnShell());
       spark.wanderProgress = 0;
       spark.wanderDuration = pickLegDuration();
@@ -652,31 +771,6 @@ function updateSpark(dt) {
   sparkGeometry.setDrawRange(0, drawCount);
   sparkGeometry.attributes.position.needsUpdate = true;
   sparkGeometry.attributes.aAlpha.needsUpdate = true;
-
-  // Cache the on-screen position for the evade proximity checks below,
-  // which run off mouse/pointer events rather than every render frame.
-  const projected = headPos.clone().project(camera);
-  const rect = canvas.getBoundingClientRect();
-  spark.lastScreenX = rect.left + (projected.x + 1) / 2 * rect.width;
-  spark.lastScreenY = rect.top + (1 - projected.y) / 2 * rect.height;
-}
-
-// --- evade on cursor proximity or an attempted click/tap ---
-window.addEventListener('pointermove', (e) => {
-  if (!sparkPoints.visible || spark.lastScreenX === null) return;
-  const dx = e.clientX - spark.lastScreenX, dy = e.clientY - spark.lastScreenY;
-  if (Math.sqrt(dx * dx + dy * dy) < SPARK_EVADE_RADIUS_PX) triggerSparkEvade();
-});
-
-// Returns true if this click/tap was close enough to the spark to count as
-// "attempting to click it" (relevant for touch, which has no hover event
-// to have already triggered the proximity check above).
-function trySparkEvadeClick(clientX, clientY) {
-  if (!sparkPoints.visible || spark.lastScreenX === null) return false;
-  const dx = clientX - spark.lastScreenX, dy = clientY - spark.lastScreenY;
-  if (Math.sqrt(dx * dx + dy * dy) >= SPARK_EVADE_RADIUS_PX) return false;
-  triggerSparkEvade();
-  return true;
 }
 
 // --- scroll progress: how far we've flown into the aura ---
@@ -720,95 +814,53 @@ function updateScrollProgress() {
 window.addEventListener('scroll', updateScrollProgress, { passive: true });
 updateScrollProgress();
 
-const clock = new THREE.Clock();
+// --- render ---
+let visualT = 0;
 let firstFrameSignaled = false;
-let lastT = 0;
-function animate() {
-  const t = clock.getElapsedTime();
-  // Derived independently of clock.getDelta() (calling both would double-
-  // consume the clock's internal delta tracking). Clamped so a long pause
-  // (e.g. a backgrounded tab resuming) can't hand the spark one giant jump.
-  const dt = Math.min(0.1, t - lastT);
-  lastT = t;
-  currentT = t;
 
-  // drop ripples once they're old enough to be visually gone, so this array
-  // (and the per-vertex work below) doesn't grow across a long session
-  if (activeRipples.length) {
-    for (let r = activeRipples.length - 1; r >= 0; r--) {
-      if (currentT - activeRipples[r].startTime > RIPPLE_MAX_LIFETIME) activeRipples.splice(r, 1);
-    }
-  }
+function renderFrame(dt) {
+  currentT += dt;
+  // reduced motion: the water barely moves
+  visualT += dt * (prefersReducedMotion ? 0.06 : 1);
 
-  // Independent of the orb's own geometry/rotation now, so this can run
-  // anywhere in the frame.
-  updateSpark(dt);
+  if (!prefersReducedMotion) updateSpark(dt);
 
-  const noiseAmp = 0.5 + flyProgress * 0.9;
-  const pos = geometry.attributes.position;
-  for (let i = 0; i < pos.count; i++) {
-    const ix = basePositions[i * 3];
-    const iy = basePositions[i * 3 + 1];
-    const iz = basePositions[i * 3 + 2];
-    const len = Math.sqrt(ix * ix + iy * iy + iz * iz);
-    const dx = ix / len, dy = iy / len, dz = iz / len;
-    const noise = Math.sin(ix * 1.6 + t * 0.6) * Math.cos(iy * 1.6 + t * 0.5) * 0.14
-                + Math.sin(iz * 2.1 + t * 0.4) * 0.08;
-    const ripple = activeRipples.length ? rippleDisplacement(dx, dy, dz) : 0;
-    const scale = 1 + noise * noiseAmp + ripple;
-    pos.setXYZ(i, dx * len * scale, dy * len * scale, dz * len * scale);
-  }
-  pos.needsUpdate = true;
-  // No computeVertexNormals() here: `material` is a MeshBasicMaterial
-  // (unlit, wireframe), which never reads vertex normals, so recomputing
-  // them for ~60k vertices every frame was pure wasted CPU work -- likely
-  // the main cause of the animation lag, especially on mobile.
+  waterUniforms.uTime.value = visualT;
+  waterUniforms.uRippleTime.value = currentT;
+  particleMat.uniforms.uTime.value = visualT;
 
-  const spherePos = sphereGeometry.attributes.position;
-  const sphereNormal = sphereGeometry.attributes.normal;
-  for (let i = 0; i < spherePos.count; i++) {
-    const ix = sphereBasePositions[i * 3];
-    const iy = sphereBasePositions[i * 3 + 1];
-    const iz = sphereBasePositions[i * 3 + 2];
-    const len = Math.sqrt(ix * ix + iy * iy + iz * iz);
-    const dx = ix / len, dy = iy / len, dz = iz / len;
-    const noise = Math.sin(ix * 1.6 + t * 0.6) * Math.cos(iy * 1.6 + t * 0.5) * 0.14
-                + Math.sin(iz * 2.1 + t * 0.4) * 0.08;
-    const ripple = activeRipples.length ? rippleDisplacement(dx, dy, dz) : 0;
-    const scale = 1 + noise * noiseAmp + ripple;
-    spherePos.setXYZ(i, dx * len * scale, dy * len * scale, dz * len * scale);
-    // analytic radial normal instead of computeVertexNormals(): a UV sphere's pole
-    // vertices share a position but not a buffer index, so face-normal averaging
-    // can't blend them and the pole shows up as a faceted pinwheel. The radial
-    // direction is smooth and seamless everywhere, poles included.
-    sphereNormal.setXYZ(i, dx, dy, dz);
-  }
-  spherePos.needsUpdate = true;
-  sphereNormal.needsUpdate = true;
+  water.rotation.y = visualT * 0.07;
+  water.rotation.x = visualT * 0.035;
+  wire.rotation.copy(water.rotation);
+  innerWater.rotation.copy(water.rotation);
 
-  targetRotX += (mouseY * 0.4 - targetRotX) * 0.04;
-  targetRotY += (mouseX * 0.4 - targetRotY) * 0.04;
-
-  mesh.rotation.y = t * 0.12 + targetRotY;
-  mesh.rotation.x = t * 0.06 + targetRotX;
-  solidMesh.rotation.copy(mesh.rotation);
-  rimMesh.rotation.copy(mesh.rotation);
-  glowMesh.rotation.y = t * 0.05;
-
-  // sweep the lights slowly so the shading on the surface visibly shifts.
-  // A static light makes a 3D object read as flat
-  keyLight.position.x = Math.sin(t * 0.25) * 4;
-  keyLight.position.z = Math.cos(t * 0.25) * 4 + 1.5;
-  fillLight.position.x = Math.sin(t * 0.2 + Math.PI) * 4;
-  fillLight.position.z = Math.cos(t * 0.2 + Math.PI) * 4 - 1.5;
-
-  particles.rotation.y = t * 0.015;
   grid.material.opacity = 0.45 * Math.max(0, 1 - flyProgress * 0.85);
 
   // fly the camera through the aura as the user scrolls
   const targetZ = BASE_DIST - flyProgress * 9;
   camera.position.z += (targetZ - camera.position.z) * 0.18;
 
+  const distance = camera.position.length();
+  const immersion = 1 - THREE.MathUtils.smoothstep(distance, 2.2, 4.6);
+  waterUniforms.uImmersion.value = immersion;
+  wireMaterial.uniforms.uOpacity.value = WIREFRAME_OPACITY * (1 - 0.8 * immersion);
+  innerWater.visible = distance < ORB_RADIUS * 1.3;
+
+  // on-screen radius of the orb, as a fraction of the viewport
+  const lensY = Math.min(0.6, ORB_RADIUS / (2 * distance * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2)));
+  waterUniforms.uLens.value.set(lensY / camera.aspect, lensY);
+
+  if (refractionTarget && distance > ORB_RADIUS) {
+    renderer.setRenderTarget(refractionTarget);
+    renderer.clear();
+    // motes stay outside the drop: magnified through it they read as bubbles
+    particles.visible = false;
+    renderer.render(bgScene, camera);
+    particles.visible = true;
+    renderer.setRenderTarget(null);
+  }
+  renderer.clear();
+  renderer.render(bgScene, camera);
   renderer.render(scene, camera);
 
   // Signal that a real, fully set-up frame has actually been drawn (not
@@ -818,14 +870,69 @@ function animate() {
     firstFrameSignaled = true;
     if (window.__auraSceneReady) window.__auraSceneReady();
   }
-
-  requestAnimationFrame(animate);
 }
-animate();
+
+// If frames stay slow for a while, trade resolution for smoothness.
+let slowSum = 0, slowCount = 0;
+function adaptResolution(ms) {
+  if (pixelRatio <= 1 || ms > 200) return;
+  slowSum += ms;
+  if (++slowCount < 120) return;
+  if (slowSum / slowCount > 22) {
+    pixelRatio = Math.max(1, pixelRatio - 0.25);
+    renderer.setPixelRatio(pixelRatio);
+    renderer.setSize(width, height);
+    syncBufferSizes();
+  }
+  slowSum = 0;
+  slowCount = 0;
+}
+
+// The loop only runs while the hero is on screen and the tab is visible.
+let loopId = null;
+let lastFrameTime = 0;
+let heroOnScreen = true;
+// reduced motion needs very few frames
+const MIN_FRAME_MS = prefersReducedMotion ? 66 : 0;
+
+function animate(now) {
+  loopId = requestAnimationFrame(animate);
+  const elapsed = now - lastFrameTime;
+  if (elapsed < MIN_FRAME_MS) return;
+  lastFrameTime = now;
+  if (!MIN_FRAME_MS) adaptResolution(elapsed);
+  // Clamped so a long pause can't hand the spark one giant jump.
+  renderFrame(Math.max(0, Math.min(0.1, elapsed / 1000)));
+}
+
+function syncLoop() {
+  const shouldRun = heroOnScreen && !document.hidden;
+  if (shouldRun && loopId === null) {
+    lastFrameTime = performance.now();
+    loopId = requestAnimationFrame(animate);
+  } else if (!shouldRun && loopId !== null) {
+    cancelAnimationFrame(loopId);
+    loopId = null;
+  }
+}
+
+// Drawn once up front, even if the page opens already scrolled past the hero,
+// so the loader never mistakes a paused scene for a failed one.
+renderFrame(0);
+document.addEventListener('visibilitychange', syncLoop);
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver((entries) => {
+    heroOnScreen = entries[entries.length - 1].isIntersecting;
+    syncLoop();
+  }).observe(heroSection);
+}
+syncLoop();
 
 window.addEventListener('resize', () => {
   width = window.innerWidth;
   height = window.innerHeight;
   applyResponsiveCamera();
   renderer.setSize(width, height);
+  syncBufferSizes();
+  renderFrame(0);
 });
