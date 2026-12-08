@@ -3,7 +3,8 @@
 Aura Sites is an AI-assisted web design studio. The brand promise: "Websites that feel handcrafted, at a pace that isn't." Fast and beautifully designed, deliberately not positioned as an "AI website builder" — AI is the tool behind the scenes, never the sales pitch. Avoid AI-website-builder cliches (templated look, generic layouts).
 
 ## Visual language
-- Palette: near-black background (#000000/#05060A), electric cyan (#4DE8FF), deep blue (#1F8FE8), warm white text (#EAF6FF), muted gray-blue for secondary text (#6E8291). TRON Legacy-inspired: black void, glowing cyan lines, minimal competing colors.
+- Page background: a very dark teal-navy field with one soft, slightly curving band of light left of center (about #1D323E at its brightest), fading to near-black (#06090D) on the right, like light falling down a dark curtain. It is one fixed CSS layer (`body::before` in css/style.css) that matches the view from inside the hero orb. Keep sections transparent so it shows through; cards use a translucent dark fill (`--surface`).
+- Palette: electric cyan (#4DE8FF), deep blue (#1F8FE8), warm white text (#EAF6FF), muted gray-blue for secondary text (#93A8B7, light enough to pass WCAG AA on the brightest part of the band). TRON Legacy-inspired: dark void, glowing cyan lines, minimal competing colors.
 - Typography: Space Grotesk for headings/display, Inter for body text.
 - Motion: smooth, Apple-level polish. Eased transitions, no jank. Restraint over spectacle — quick and quiet animations, not showy.
 - Portfolio case-study mockups each get their own distinct palette (to show design range) while the site chrome around them stays in the core brand palette.

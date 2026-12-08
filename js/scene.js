@@ -55,6 +55,12 @@ const grid = new THREE.GridHelper(80, 64, 0x1F8FE8, 0x0c2733);
 grid.position.y = -2.0;
 grid.material.transparent = true;
 grid.material.opacity = 0.45;
+// Distant lines fade to transparent. Fading them to the fog's black, as fog
+// does by default, would draw dark lines across the page background.
+grid.material.onBeforeCompile = (shader) => {
+  shader.fragmentShader = shader.fragmentShader.replace('#include <fog_fragment>',
+    'gl_FragColor.a *= 1.0 - smoothstep(fogNear, fogFar, fogDepth);');
+};
 bgScene.add(grid);
 camera.lookAt(0, -0.9, 0);
 
@@ -236,6 +242,15 @@ const waterFrontShader = `
   #ifdef REFRACTION
   uniform sampler2D uBackground;
   uniform vec2 uLens;
+
+  // The page background is CSS, so it is not in the refraction texture. This
+  // is a close match of it (see body::before), for the drop to bend.
+  vec3 pageColor(vec2 uv) {
+    float x = clamp(uv.x, 0.0, 1.0);
+    vec3 c = mix(vec3(0.058, 0.115, 0.147), vec3(0.020, 0.032, 0.048), smoothstep(0.2, 0.9, x));
+    float d = (x - mix(0.26, 0.15, clamp(uv.y, 0.0, 1.0))) / 0.13;
+    return c + vec3(0.045, 0.080, 0.095) * exp(-d * d);
+  }
   #endif
 
   // soft rounded shape on the reflected sky, like a window in a dark room
@@ -305,6 +320,7 @@ const waterFrontShader = `
     float split = 0.008 + 0.075 * edge * edge;
     vec3 behind = (texture2D(uBackground, uv + bend).rgb * vec3(0.66, 0.58, 0.42)
       + texture2D(uBackground, uv + bend * (1.0 + split)).rgb * vec3(0.34, 0.42, 0.58)) * 0.35;
+    behind += max(pageColor(uv + bend) - VOID_COLOR, 0.0) * 0.85;
     #else
     vec3 behind = vec3(0.0);
     #endif
@@ -335,20 +351,25 @@ const waterFrontShader = `
     col = mix(col, VOID_COLOR + (col - VOID_COLOR) * 0.45, uImmersion);
     col *= uDim;
 
+    // Colour is premultiplied. As the camera reaches the surface the water
+    // dissolves, leaving its light over the page background.
     #ifdef REFRACTION
-    gl_FragColor = vec4(col, 1.0);
+    float alpha = 1.0;
     #else
-    // no refraction pass: premultiplied see-through, so the real grid shows
-    // through the clear middle while highlights stay bright
-    float alpha = clamp(0.28 + 0.34 * edge + 0.6 * fresnel, 0.0, 0.96) * mix(1.0, 0.8, uImmersion);
-    gl_FragColor = vec4(col, alpha);
+    // no refraction pass: see-through, so the real grid and page show through
+    // the clear middle while highlights stay bright
+    float alpha = clamp(0.28 + 0.34 * edge + 0.6 * fresnel, 0.0, 0.96);
     #endif
+    float dissolve = smoothstep(0.35, 1.0, uImmersion);
+    col = mix(col, max(col - VOID_COLOR, 0.0), dissolve);
+    gl_FragColor = vec4(col, mix(alpha, max(col.r, max(col.g, col.b)), dissolve));
     #include <dithering_fragment>
   }
 `;
 
-// Inside the drop, once the camera has flown through the surface. Kept dark
-// in the middle: this is what sits behind the headline and buttons.
+// Inside the drop, once the camera has flown through the surface. Only the
+// moving light is drawn: the dark teal field and soft band behind it are the
+// page background itself, so this view and the rest of the page are one.
 const waterInnerShader = `
   ${waterCommonGLSL}
   void main() {
@@ -357,10 +378,10 @@ const waterInnerShader = `
     float rim = smoothstep(0.12, 0.95, length(screen));
     float c = caustic(twist(normalize(vDir) * 1.35, uTime * 0.5), uTime * 0.7);
     float up = smoothstep(0.0, 0.55, screen.y);
-    vec3 col = mix(VOID_COLOR, vec3(0.030, 0.100, 0.135), rim);
-    col += ICE_DEEP * c * (0.025 + 0.15 * rim);
-    col += vec3(0.020, 0.060, 0.078) * up * (0.6 + 0.4 * sin(screen.x * 11.0 + uTime * 0.3 + screen.y * 3.0));
-    gl_FragColor = vec4(col * uDim, 1.0);
+    vec3 col = ICE_DEEP * c * (0.025 + 0.15 * rim);
+    col += vec3(0.020, 0.060, 0.078) * up * (0.6 + 0.4 * sin(screen.x * 11.0 + uTime * 0.3 + screen.y * 3.0)) * 0.5;
+    col *= uDim;
+    gl_FragColor = vec4(col, max(col.r, max(col.g, col.b)));
     #include <dithering_fragment>
   }
 `;
@@ -373,13 +394,15 @@ const waterMaterial = new THREE.ShaderMaterial({
   side: THREE.FrontSide,
   dithering: true
 });
-if (!USE_REFRACTION) {
-  waterMaterial.transparent = true;
-  waterMaterial.depthWrite = false;
-  waterMaterial.blending = THREE.CustomBlending;
-  waterMaterial.blendSrc = THREE.OneFactor;
-  waterMaterial.blendDst = THREE.OneMinusSrcAlphaFactor;
+// premultiplied alpha, so the page background can show through
+function blendOverPage(material) {
+  material.transparent = true;
+  material.blending = THREE.CustomBlending;
+  material.blendSrc = THREE.OneFactor;
+  material.blendDst = THREE.OneMinusSrcAlphaFactor;
 }
+blendOverPage(waterMaterial);
+if (!USE_REFRACTION) waterMaterial.depthWrite = false;
 const water = new THREE.Mesh(waterGeometry, waterMaterial);
 water.renderOrder = 1;
 water.frustumCulled = false;
@@ -392,6 +415,8 @@ const innerMaterial = new THREE.ShaderMaterial({
   side: THREE.BackSide,
   dithering: true
 });
+blendOverPage(innerMaterial);
+innerMaterial.depthWrite = false;
 const innerWater = new THREE.Mesh(waterGeometry, innerMaterial);
 innerWater.frustumCulled = false;
 innerWater.visible = false;

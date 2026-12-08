@@ -2,12 +2,13 @@
   --bg: #000000;
   --bg-2: #030303;
   --ink: #EAF6FF;
-  --ink-dim: #6E8291;
+  --ink-dim: #93A8B7; /* was #6E8291, too faint on the light band */
   --cyan: #4DE8FF;
   --blue: #1F8FE8;
   --amber: #FF9F45;
   --line: rgba(77,232,255,0.14);
   --ink-dim-hero: #B7CCD9;
+  --surface: rgba(4,8,11,0.6); /* cards: dark, lets the page light through */
 }
 
 /* ---- Aura Sites brand tokens (logo kit, tokens.css) ---- */
@@ -91,8 +92,42 @@ button:focus-visible,
   outline-offset: 3px;
   border-radius: 4px;
 }
+/* ---- page background: light falling down a dark curtain ----
+   Recreates the view from inside the hero orb as one fixed layer behind
+   everything. A fixed pseudo-element, not background-attachment: fixed,
+   which iOS ignores. Back to front: a teal to near-black wash, three
+   overlapping soft ellipses that make one gently curving band, and very
+   fine noise so the dark gradient does not band. Sections stay transparent
+   so it shows through. */
+html{ background: #070A0E; }
+body::before{
+  --band-rgb: 45,76,92;
+  --band-width: 17%;
+  content:'';
+  position:fixed;
+  z-index:-1;
+  top:0; left:0;
+  width:100%;
+  height:100vh;
+  height:100lvh; /* does not resize as a phone's address bar slides away */
+  pointer-events:none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .045 0 0 0 -.016'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse var(--band-width) 52% at 15% 6%, rgba(var(--band-rgb), 0.42) 0%, rgba(var(--band-rgb), 0.403) 12.5%, rgba(var(--band-rgb), 0.353) 25%, rgba(var(--band-rgb), 0.286) 37.5%, rgba(var(--band-rgb), 0.21) 50%, rgba(var(--band-rgb), 0.134) 62.5%, rgba(var(--band-rgb), 0.076) 75%, rgba(var(--band-rgb), 0.025) 87.5%, rgba(var(--band-rgb), 0) 100%),
+    radial-gradient(ellipse var(--band-width) 52% at 19.5% 50%, rgba(var(--band-rgb), 0.36) 0%, rgba(var(--band-rgb), 0.346) 12.5%, rgba(var(--band-rgb), 0.302) 25%, rgba(var(--band-rgb), 0.245) 37.5%, rgba(var(--band-rgb), 0.18) 50%, rgba(var(--band-rgb), 0.115) 62.5%, rgba(var(--band-rgb), 0.065) 75%, rgba(var(--band-rgb), 0.022) 87.5%, rgba(var(--band-rgb), 0) 100%),
+    radial-gradient(ellipse var(--band-width) 52% at 27% 94%, rgba(var(--band-rgb), 0.42) 0%, rgba(var(--band-rgb), 0.403) 12.5%, rgba(var(--band-rgb), 0.353) 25%, rgba(var(--band-rgb), 0.286) 37.5%, rgba(var(--band-rgb), 0.21) 50%, rgba(var(--band-rgb), 0.134) 62.5%, rgba(var(--band-rgb), 0.076) 75%, rgba(var(--band-rgb), 0.025) 87.5%, rgba(var(--band-rgb), 0) 100%),
+    linear-gradient(90deg, #0E1C24 0%, #12212A 20%, #101D25 40%, #0C151C 56%, #080D12 76%, #05080C 100%);
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+}
+/* narrow screens: a wider, gentler band, since text runs right across it */
+@media (max-width: 760px){
+  body::before{
+    --band-rgb: 38,65,79;
+    --band-width: 32%;
+  }
+}
+
 body{
-  background: var(--bg);
   color: var(--ink);
   font-family: 'Inter', sans-serif;
   overflow-x:hidden;
@@ -126,7 +161,7 @@ body{
   position:absolute; inset:0 0 -16px 0;
   z-index:-1;
   pointer-events:none;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.62) 55%, rgba(0,0,0,0) 100%);
+  background: linear-gradient(to bottom, rgba(5,8,12,0.78) 0%, rgba(5,8,12,0.62) 55%, rgba(5,8,12,0) 100%);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   -webkit-mask-image: linear-gradient(to bottom, #000 64%, transparent 97%);
@@ -201,7 +236,7 @@ body{
     align-items:flex-start;
     gap:22px;
     padding: 28px 24px 32px;
-    background: rgba(3,3,3,0.97);
+    background: rgba(6,10,14,0.97);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
@@ -247,6 +282,12 @@ body{
   /* tapping the orb: no grey flash, no double-tap zoom, scrolling unchanged */
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
+}
+/* the 3D layers dissolve into the page at the bottom, so the hero leaves no
+   edge behind as it scrolls away */
+#aura-canvas, .light-wash{
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
 }
 .light-wash{
   position:absolute; inset:0;
@@ -409,7 +450,6 @@ h1 em{
   align-items:center;
   position:relative;
   z-index:3;
-  background: var(--bg);
 }
 .assembly-head{
   text-align:center;
@@ -438,7 +478,7 @@ h1 em{
   border:1px solid var(--line);
   border-radius:100px;
   margin-bottom:22px;
-  background: var(--bg-2);
+  background: var(--surface);
 }
 .tier-tab{
   font-family:'Inter', sans-serif;
@@ -472,7 +512,7 @@ h1 em{
   padding:22px 20px;
   border:1px solid var(--line);
   border-radius:12px;
-  background: var(--bg-2);
+  background: var(--surface);
   text-align:left;
 }
 .timeline-step .step-num{
@@ -523,7 +563,6 @@ h1 em{
 .work{
   position:relative;
   z-index:3;
-  background: var(--bg);
   padding: 40px 24px 160px;
   display:flex;
   flex-direction:column;
@@ -565,7 +604,7 @@ h1 em{
   border-radius:14px;
   overflow:hidden;
   border:1px solid var(--line);
-  background: var(--bg-2);
+  background: var(--surface);
   transition: translate 0.4s cubic-bezier(0.19,1,0.22,1), border-color 0.4s ease, box-shadow 0.4s ease;
 }
 .work-card:hover{
@@ -617,7 +656,6 @@ h1 em{
 .pricing{
   position:relative;
   z-index:3;
-  background: var(--bg);
   padding: 20px 24px 160px;
   display:flex;
   flex-direction:column;
@@ -662,7 +700,7 @@ h1 em{
   padding:32px 28px;
   border-radius:14px;
   border:1px solid var(--line);
-  background: var(--bg-2);
+  background: var(--surface);
   transition: translate 0.4s cubic-bezier(0.19,1,0.22,1), border-color 0.4s ease;
 }
 .price-card:hover{ translate: 0 -4px; border-color: rgba(77,232,255,0.3); }
@@ -766,7 +804,7 @@ h1 em{
   padding:26px 32px;
   border:1px solid var(--line);
   border-radius:14px;
-  background: var(--bg-2);
+  background: var(--surface);
   flex-wrap:wrap;
 }
 .hosting-addon-title{
@@ -949,7 +987,7 @@ h1 em{
   position:absolute;
   z-index:60;
   max-width:220px;
-  background: var(--bg-2);
+  background: #080D12;
   border:1px solid var(--line);
   border-radius:10px;
   padding:12px 14px;
@@ -975,7 +1013,6 @@ h1 em{
 .ai-search-feature{
   position:relative;
   z-index:3;
-  background: var(--bg);
   padding: 100px 24px 20px;
   text-align:center;
   max-width:700px;
@@ -1012,7 +1049,6 @@ h1 em{
 .global-reach{
   position:relative;
   z-index:3;
-  background: var(--bg);
   padding: 20px 24px 100px;
   text-align:center;
   max-width:700px;
@@ -1040,7 +1076,6 @@ h1 em{
 .why-not-template{
   position:relative;
   z-index:3;
-  background: var(--bg);
   padding: 20px 24px 100px;
   text-align:center;
   max-width:700px;
@@ -1064,7 +1099,6 @@ h1 em{
 .social-proof{
   position:relative;
   z-index:3;
-  background: var(--bg);
   padding: 20px 24px 160px;
   display:flex;
   flex-direction:column;
@@ -1102,7 +1136,6 @@ h1 em{
 .founding-clients{
   position:relative;
   z-index:3;
-  background: var(--bg);
   padding: 20px 24px 160px;
   display:flex;
   flex-direction:column;
@@ -1135,7 +1168,7 @@ h1 em{
 .founding-point{
   border:1px solid var(--line);
   border-radius:14px;
-  background: var(--bg-2);
+  background: var(--surface);
   padding:24px 22px;
   text-align:left;
 }
@@ -1186,7 +1219,7 @@ h1 em{
 .founding-quote-card{
   border:1px solid var(--line);
   border-radius:14px;
-  background: var(--bg-2);
+  background: var(--surface);
   padding:28px 26px;
 }
 .founding-quote-text{
@@ -1204,7 +1237,6 @@ h1 em{
 .faq{
   position:relative;
   z-index:3;
-  background: var(--bg);
   padding: 20px 24px 160px;
   display:flex;
   flex-direction:column;
@@ -1229,7 +1261,7 @@ h1 em{
 .faq-item{
   border:1px solid var(--line);
   border-radius:12px;
-  background: var(--bg-2);
+  background: var(--surface);
   overflow:hidden;
   transition: border-color 0.3s ease;
 }
@@ -1276,7 +1308,6 @@ h1 em{
 footer{
   position:relative;
   z-index:3;
-  background: var(--bg);
   padding: 64px 48px 40px;
   border-top: 1px solid rgba(77,232,255,0.4);
   box-shadow: 0 -1px 24px rgba(77,232,255,0.08);
@@ -1366,7 +1397,7 @@ footer{
   max-width:560px;
   max-height:86vh;
   overflow-y:auto;
-  background: var(--bg-2);
+  background: #080D12;
   border:1px solid var(--line);
   border-radius:18px;
   padding:44px 40px 36px;
@@ -1665,7 +1696,6 @@ textarea.quiz-input{ resize:vertical; min-height:88px; line-height:1.5; }
 
 /* ---- standalone legal page (privacy policy) ---- */
 .legal-body{
-  background: var(--bg);
   color: var(--ink);
 }
 .legal-header{
@@ -1737,6 +1767,7 @@ textarea.quiz-input{ resize:vertical; min-height:88px; line-height:1.5; }
   margin:0 auto;
   padding:32px 24px 64px;
   border-top:1px solid var(--line);
+  box-shadow:none; /* the home footer's glow would outline this narrow one */
   color: var(--ink-dim);
   font-size:13px;
   text-align:center;
