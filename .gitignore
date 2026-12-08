@@ -2,3 +2,7 @@
 .claude/
 .netlify/
 node_modules/
+
+# rendered brand-video exports (large MP4s + render/capture scripts)
+assets/video-1-exports/
+assets/video-2-exports/
