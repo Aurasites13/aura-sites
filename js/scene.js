@@ -64,6 +64,45 @@ grid.material.onBeforeCompile = (shader) => {
 bgScene.add(grid);
 camera.lookAt(0, -0.9, 0);
 
+// --- the orb's size and the stretch field ---
+const ORB_RADIUS = 2.02;
+// xyz = direction of the pull (world space), w = how far, in world units.
+// Negative is the squash side of the wobble. Zero leaves everything as it was.
+const stretchUniform = { value: new THREE.Vector4(1, 0, 0, 0) };
+// How much the drop narrows as it lengthens. 0.6 keeps its volume steady.
+const STRETCH_SQUEEZE = 0.6;
+// One deformation of space, shared by every layer of the orb (water, wire,
+// glow, motes) so none of them is left behind as a round shape. The side facing
+// the pull moves the full distance and the far side stays put. It cannot fold:
+// at the 30% limit the mapping stays well away from collapsing anywhere.
+const stretchGLSL = `
+  uniform vec4 uStretch;
+
+  vec3 stretchPoint(vec3 x) {
+    float a = uStretch.w;
+    if (abs(a) < 0.00001) return x;
+    vec3 e = uStretch.xyz;
+    float r = length(x) + 0.00001;
+    float along = dot(x, e);
+    // fades out beyond the glow, and toward the centre
+    float near = 1.0 - smoothstep(${(ORB_RADIUS * 1.3).toFixed(3)}, ${(ORB_RADIUS * 2.6).toFixed(3)}, r);
+    float w = pow(smoothstep(-0.4, 1.0, along / r), 1.6) * near
+      * smoothstep(${(ORB_RADIUS * 0.3).toFixed(3)}, ${(ORB_RADIUS * 0.95).toFixed(3)}, r);
+    float squeeze = mix(1.0, inversesqrt(1.0 + ${STRETCH_SQUEEZE.toFixed(2)} * a / ${ORB_RADIUS.toFixed(3)}), near);
+    return e * along + (x - e * along) * squeeze + e * (a * w);
+  }
+
+  // normal of a surface after stretching: the cofactor matrix of the mapping
+  vec3 stretchNormal(vec3 x, vec3 n) {
+    if (abs(uStretch.w) < 0.00001) return n;
+    vec3 f = stretchPoint(x);
+    vec3 cx = stretchPoint(x + vec3(0.01, 0.0, 0.0)) - f;
+    vec3 cy = stretchPoint(x + vec3(0.0, 0.01, 0.0)) - f;
+    vec3 cz = stretchPoint(x + vec3(0.0, 0.0, 0.01)) - f;
+    return normalize(n.x * cross(cy, cz) + n.y * cross(cz, cx) + n.z * cross(cx, cy));
+  }
+`;
+
 // --- bubbles / suspended particles ---
 const particleCount = 340;
 const particlePos = new Float32Array(particleCount * 3);
@@ -83,17 +122,19 @@ const particleGeo = new THREE.BufferGeometry();
 particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePos, 3));
 particleGeo.setAttribute('aSeed', new THREE.BufferAttribute(particleSeed, 3));
 const particleMat = new THREE.ShaderMaterial({
-  uniforms: { uTime: { value: 0 }, uScale: { value: 1 } },
+  uniforms: { uTime: { value: 0 }, uScale: { value: 1 }, uStretch: stretchUniform },
   vertexShader: `
     attribute vec3 aSeed;
     uniform float uTime;
     uniform float uScale;
     varying float vFade;
+    ${stretchGLSL}
     void main() {
       vec3 p = position;
       p.y = mod(p.y + uTime * (0.06 + 0.14 * aSeed.x) + 8.0, 16.0) - 8.0;
       p.x += sin(uTime * 0.35 + aSeed.y * 6.283) * 0.14;
       p.z += cos(uTime * 0.28 + aSeed.y * 11.0) * 0.14;
+      p = stretchPoint(p);
       vec4 mv = modelViewMatrix * vec4(p, 1.0);
       vFade = 1.0 - smoothstep(6.0, 8.0, abs(p.y));
       gl_PointSize = min((0.016 + 0.028 * aSeed.z) * uScale / -mv.z, 0.006 * uScale);
@@ -116,7 +157,6 @@ particles.frustumCulled = false;
 bgScene.add(particles);
 
 // --- the water orb ---
-const ORB_RADIUS = 2.02;
 const MAX_RIPPLES = isLowEndDevice ? 3 : 4;
 const RIPPLE_LIFETIME = 1.5; // seconds
 // Gentle: well under what hovering over the orb used to produce (0.55).
@@ -138,7 +178,8 @@ const waterUniforms = {
   uResolution: { value: new THREE.Vector2(1, 1) },
   uLens: { value: new THREE.Vector2(0, 0) },
   uImmersion: { value: 0 },
-  uDim: { value: prefersReducedMotion ? 0.5 : 1 }
+  uDim: { value: prefersReducedMotion ? 0.5 : 1 },
+  uStretch: stretchUniform
 };
 
 // Shared height field: a few long, slow waves plus any pointer ripples, with
@@ -189,14 +230,18 @@ const surfaceGLSL = `
 
 const waterVertexShader = `
   ${surfaceGLSL}
+  ${stretchGLSL}
   varying vec3 vDir;
   varying vec3 vWorld;
+  varying vec3 vWorld0;
   varying mat3 vRotation;
   void main() {
     vec3 n = normalize(position);
     vec3 grad;
     float h = surfaceHeight(n, grad);
     vec4 world = modelMatrix * vec4(position * (1.0 + h), 1.0);
+    vWorld0 = world.xyz; // before stretching: where the water's own pattern lives
+    world.xyz = stretchPoint(world.xyz);
     vDir = n;
     vWorld = world.xyz;
     vRotation = mat3(modelMatrix);
@@ -208,11 +253,12 @@ const waterCommonGLSL = `
   #include <common>
   #include <dithering_pars_fragment>
   ${surfaceGLSL}
+  ${stretchGLSL}
   uniform float uImmersion;
   uniform float uDim;
   uniform vec2 uResolution;
   varying vec3 vDir;
-  varying vec3 vWorld;
+  varying vec3 vWorld0;
   varying mat3 vRotation;
 
   const vec3 VOID_COLOR = vec3(0.020, 0.024, 0.039);
@@ -273,8 +319,8 @@ const waterFrontShader = `
     wave(n, vec3(3.0, 4.1, -7.2), 1.35, 0.0008, grad);
     #endif
     vec3 nObj = normalize(n - (grad - n * dot(grad, n)));
-    vec3 N = normalize(vRotation * nObj);
-    vec3 V = normalize(cameraPosition - vWorld);
+    vec3 N = stretchNormal(vWorld0, normalize(vRotation * nObj));
+    vec3 V = normalize(cameraPosition - stretchPoint(vWorld0));
     vec3 Nv = mat3(viewMatrix) * N;
     float ndv = clamp(dot(N, V), 0.0, 1.0);
     float edge = 1.0 - ndv;
@@ -283,13 +329,13 @@ const waterFrontShader = `
 
     // inner depth: swirling light sampled at two depths along the bent ray
     vec3 R = refract(-V, N, 0.75);
-    float chord = max(0.0, -2.0 * dot(vWorld, R));
-    vec3 shallow = twist(vWorld + R * chord * 0.30, uTime);
+    float chord = max(0.0, -2.0 * dot(vWorld0, R));
+    vec3 shallow = twist(vWorld0 + R * chord * 0.30, uTime);
     float inner = caustic(shallow, uTime) * 0.8;
     #ifdef REFRACTION
-    inner += caustic(twist(vWorld + R * chord * 0.72, -uTime * 0.7) + 3.1, uTime * 0.8) * 0.5;
+    inner += caustic(twist(vWorld0 + R * chord * 0.72, -uTime * 0.7) + 3.1, uTime * 0.8) * 0.5;
     #endif
-    vec3 mid = twist(vWorld + R * chord * 0.5, uTime * 0.8);
+    vec3 mid = twist(vWorld0 + R * chord * 0.5, uTime * 0.8);
     float swirl = 0.5 + 0.5 * sin(mid.x * 1.5 + mid.y * 1.1 + 1.8 * sin(mid.y * 1.3 + uTime * 0.2) + uTime * 0.16);
 
     // reflection of a procedural room: dark gradient, a window, two strips
@@ -451,11 +497,13 @@ scene.add(wire);
 // soft halo just outside the silhouette
 const HALO_RADIUS = ORB_RADIUS * 1.16;
 const haloMaterial = new THREE.ShaderMaterial({
-  uniforms: { uImmersion: waterUniforms.uImmersion, uDim: waterUniforms.uDim },
+  uniforms: { uImmersion: waterUniforms.uImmersion, uDim: waterUniforms.uDim, uStretch: stretchUniform },
   vertexShader: `
+    ${stretchGLSL}
     varying vec3 vWorld;
     void main() {
       vec4 world = modelMatrix * vec4(position, 1.0);
+      world.xyz = stretchPoint(world.xyz);
       vWorld = world.xyz;
       gl_Position = projectionMatrix * viewMatrix * world;
     }
@@ -465,12 +513,22 @@ const haloMaterial = new THREE.ShaderMaterial({
     #include <dithering_pars_fragment>
     uniform float uImmersion;
     uniform float uDim;
+    ${stretchGLSL}
     varying vec3 vWorld;
     void main() {
       // distance from the orb's centre to this pixel's view ray
-      float d = length(cross(cameraPosition, normalize(vWorld - cameraPosition)));
+      vec3 view = normalize(vWorld - cameraPosition);
+      vec3 closest = cameraPosition - view * dot(cameraPosition, view);
+      // While stretched, undo the stretch for that point first, so the glow
+      // hugs the stretched outline. A few rounds are enough to converge.
+      vec3 q = closest;
+      for (int i = 0; i < 4; i++) q -= stretchPoint(q) - closest;
+      float d = length(q);
       float falloff = 1.0 - smoothstep(${ORB_RADIUS.toFixed(2)}, ${HALO_RADIUS.toFixed(3)}, d);
-      float a = pow(falloff, 2.4) * smoothstep(${(ORB_RADIUS - 0.04).toFixed(2)}, ${ORB_RADIUS.toFixed(2)}, d);
+      // while stretched the glow tucks a little under the edge, so the wobble
+      // can't open a dark line between the two (the water hides the overlap)
+      float tuck = 0.1 * smoothstep(0.0, 0.03, abs(uStretch.w));
+      float a = pow(falloff, 2.4) * smoothstep(${(ORB_RADIUS - 0.04).toFixed(2)} - tuck, ${ORB_RADIUS.toFixed(2)} - tuck, d);
       gl_FragColor = vec4(0.435, 0.749, 0.847, a * 0.30 * (1.0 - uImmersion) * uDim);
       #include <dithering_fragment>
     }
@@ -494,9 +552,9 @@ function syncBufferSizes() {
 syncBufferSizes();
 
 // --- click / tap ripple ---
-// The only way the orb responds to the visitor. Hover does nothing. Origins
-// are stored as unit directions in the orb's local space, so a ripple stays
-// on the spot it started from while the orb keeps turning.
+// A click or tap makes one soft ripple (press and hold is further down).
+// Hover does nothing. Origins are stored as unit directions in the orb's local
+// space, so a ripple stays on the spot it started from while the orb turns.
 const raycaster = new THREE.Raycaster();
 const pointerNDC = new THREE.Vector2();
 let currentT = 0;
@@ -532,13 +590,183 @@ function addRippleAt(worldPoint) {
 // a tap. No cursor or hover styling is added anywhere.
 canvas.addEventListener('click', (e) => {
   if (prefersReducedMotion) return;
+  // the click that ends a press and hold has already had its ripple
+  if (stretch.swallowClick) { stretch.swallowClick = false; return; }
   const point = orbPointAt(e.clientX, e.clientY);
   if (point) addRippleAt(point);
 });
-// a quick second click shouldn't highlight the text around the orb
+// a quick second click, or a drag while holding, shouldn't highlight page text
 canvas.addEventListener('mousedown', (e) => {
-  if (e.detail > 1) e.preventDefault();
+  if (e.detail > 1 || (stretchEnabled && e.button === 0 && orbPointAt(e.clientX, e.clientY))) e.preventDefault();
 });
+
+// --- press and hold: stretch the drop (mouse and trackpad only) ---
+const STRETCH_HOLD_MS = 180;
+const STRETCH_MAX = 0.30 * ORB_RADIUS;   // never further than this
+const STRETCH_KNEE = 0.18 * ORB_RADIUS;  // resistance builds from here
+const STRETCH_GAIN = 0.65;               // below 1, so the water feels weighty
+const STRETCH_FOLLOW = 0.06;             // seconds of smoothing while held
+const SPRING_OMEGA = 12.5;               // with the damping below: settles in
+const SPRING_ZETA = 0.43;                // about 0.8s, two small overshoots
+
+const stretch = {
+  phase: 'idle',               // 'idle' | 'held' | 'spring'
+  pull: new THREE.Vector3(),   // smoothed pull while held
+  dir: new THREE.Vector3(1, 0, 0),
+  amount: 0,
+  velocity: 0,
+  grab: new THREE.Vector3(),   // where on the orb the press landed
+  pointer: { x: 0, y: 0 },
+  pointerId: null,
+  holdTimer: 0,
+  swallowClick: false
+};
+const stretchTarget = new THREE.Vector3();
+const viewDirection = new THREE.Vector3();
+const dragPlane = new THREE.Plane();
+
+// Resistance: follows the drag at first, then eases toward the limit.
+function resist(length) {
+  if (length <= STRETCH_KNEE) return length;
+  const room = STRETCH_MAX - STRETCH_KNEE;
+  return STRETCH_KNEE + room * (1 - Math.exp(-(length - STRETCH_KNEE) / room));
+}
+
+// The point on the orb nearest the pointer, even when the pointer is off it.
+function nearestOrbPoint(clientX, clientY) {
+  const hit = orbPointAt(clientX, clientY);
+  if (hit) return hit;
+  const { origin, direction } = raycaster.ray;
+  if (origin.length() <= ORB_RADIUS) return null;
+  const closest = origin.clone().addScaledVector(direction, Math.max(0, -origin.dot(direction)));
+  return closest.setLength(ORB_RADIUS);
+}
+
+function updateStretch(dt) {
+  if (stretch.phase === 'idle') return;
+  if (stretch.phase === 'held') {
+    // drag distance, measured in the plane facing the camera
+    const rect = canvas.getBoundingClientRect();
+    pointerNDC.x = ((stretch.pointer.x - rect.left) / rect.width) * 2 - 1;
+    pointerNDC.y = -((stretch.pointer.y - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointerNDC, camera);
+    camera.getWorldDirection(viewDirection);
+    dragPlane.setFromNormalAndCoplanarPoint(viewDirection, stretch.grab);
+    if (raycaster.ray.intersectPlane(dragPlane, stretchTarget)) {
+      stretchTarget.sub(stretch.grab);
+      stretchTarget.setLength(resist(stretchTarget.length() * STRETCH_GAIN));
+      stretch.pull.lerp(stretchTarget, 1 - Math.exp(-dt / STRETCH_FOLLOW));
+    }
+    const before = stretch.amount;
+    stretch.amount = stretch.pull.length();
+    if (stretch.amount > 1e-5) stretch.dir.copy(stretch.pull).divideScalar(stretch.amount);
+    stretch.velocity = dt > 0 ? (stretch.amount - before) / dt : 0;
+  } else {
+    // damped spring back to round, in small steps so a slow frame stays stable
+    for (let left = dt; left > 0; left -= 1 / 240) {
+      const h = Math.min(left, 1 / 240);
+      stretch.velocity -= (SPRING_OMEGA * SPRING_OMEGA * stretch.amount
+        + 2 * SPRING_ZETA * SPRING_OMEGA * stretch.velocity) * h;
+      stretch.amount += stretch.velocity * h;
+    }
+    stretch.amount = THREE.MathUtils.clamp(stretch.amount, -STRETCH_MAX, STRETCH_MAX);
+    if (Math.abs(stretch.amount) < 0.002 && Math.abs(stretch.velocity) < 0.02) {
+      stretch.amount = 0;
+      stretch.velocity = 0;
+      stretch.phase = 'idle';
+    }
+  }
+  stretchUniform.value.set(stretch.dir.x, stretch.dir.y, stretch.dir.z, stretch.amount);
+}
+
+function beginStretch() {
+  stretch.holdTimer = 0;
+  stretch.phase = 'held';
+  // carries on from any wobble still running, so nothing jumps
+  stretch.pull.copy(stretch.dir).multiplyScalar(stretch.amount);
+  stretch.swallowClick = true;
+}
+
+// Ends the press. Before the hold time this is just a click, and the click
+// handler above ripples. After it, the drop springs back and ripples from the
+// point it was let go at.
+function releaseStretch() {
+  if (stretch.pointerId === null) return;
+  const id = stretch.pointerId;
+  stretch.pointerId = null;
+  clearTimeout(stretch.holdTimer);
+  STRETCH_EVENTS.forEach(([type, handler]) => canvas.removeEventListener(type, handler));
+  if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+  if (stretch.phase === 'held') {
+    stretch.phase = 'spring';
+    const point = nearestOrbPoint(stretch.pointer.x, stretch.pointer.y);
+    if (point) addRippleAt(point);
+    // if no click follows this release, don't swallow a later one
+    setTimeout(() => { stretch.swallowClick = false; }, 0);
+  }
+}
+
+function resetStretch() {
+  releaseStretch();
+  stretch.phase = 'idle';
+  stretch.amount = 0;
+  stretch.velocity = 0;
+  stretchUniform.value.w = 0;
+}
+
+function onStretchMove(e) {
+  if (e.pointerId !== stretch.pointerId) return;
+  // leaving the window lets go (the last position inside is kept)
+  if (e.clientX < 0 || e.clientY < 0 || e.clientX > window.innerWidth || e.clientY > window.innerHeight) {
+    releaseStretch();
+    return;
+  }
+  stretch.pointer.x = e.clientX;
+  stretch.pointer.y = e.clientY;
+}
+function onStretchEnd(e) {
+  if (e.pointerId === stretch.pointerId) releaseStretch();
+}
+const STRETCH_EVENTS = [
+  ['pointermove', onStretchMove],
+  ['pointerup', onStretchEnd],
+  ['pointercancel', onStretchEnd],
+  ['lostpointercapture', onStretchEnd]
+];
+
+// Only presses on the orb itself count. Move and release are listened for
+// only while the button is down, so hovering still does nothing.
+function onStretchDown(e) {
+  stretch.swallowClick = false;
+  if (e.pointerType !== 'mouse' || e.button !== 0) return;
+  const point = orbPointAt(e.clientX, e.clientY);
+  if (!point) return;
+  releaseStretch();
+  stretch.grab.copy(point);
+  stretch.pointer.x = e.clientX;
+  stretch.pointer.y = e.clientY;
+  stretch.pointerId = e.pointerId;
+  canvas.setPointerCapture(e.pointerId);
+  STRETCH_EVENTS.forEach(([type, handler]) => canvas.addEventListener(type, handler));
+  stretch.holdTimer = setTimeout(beginStretch, STRETCH_HOLD_MS);
+}
+
+// Phones and tablets get none of this, so scrolling is never touched.
+const stretchQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+let stretchEnabled = false;
+function syncStretchSupport() {
+  stretchEnabled = stretchQuery.matches && !prefersReducedMotion;
+  if (stretchEnabled) {
+    canvas.addEventListener('pointerdown', onStretchDown);
+  } else {
+    canvas.removeEventListener('pointerdown', onStretchDown);
+    resetStretch();
+  }
+}
+if (stretchQuery.addEventListener) stretchQuery.addEventListener('change', syncStretchSupport);
+syncStretchSupport();
+window.addEventListener('blur', releaseStretch);
+document.addEventListener('visibilitychange', () => { if (document.hidden) releaseStretch(); });
 
 // --- data spark: a firefly-like light present only during the hero's
 // pre-arrival scroll approach. Wanders freely around the orb, occasionally
@@ -860,12 +1088,17 @@ function renderFrame(dt) {
   innerWater.rotation.copy(water.rotation);
 
   grid.material.opacity = 0.45 * Math.max(0, 1 - flyProgress * 0.85);
+  // a drop pulled downward dips below the floor: don't let grid lines cut it
+  grid.material.depthWrite = stretchUniform.value.w === 0;
 
   // fly the camera through the aura as the user scrolls
   const targetZ = BASE_DIST - flyProgress * 9;
   camera.position.z += (targetZ - camera.position.z) * 0.18;
 
   const distance = camera.position.length();
+  // scrolled into the drop: nothing left to hold on to
+  if (distance < ORB_RADIUS * 1.5) resetStretch();
+  else updateStretch(dt);
   const immersion = 1 - THREE.MathUtils.smoothstep(distance, 2.2, 4.6);
   waterUniforms.uImmersion.value = immersion;
   wireMaterial.uniforms.uOpacity.value = WIREFRAME_OPACITY * (1 - 0.8 * immersion);
