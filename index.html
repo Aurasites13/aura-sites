@@ -150,6 +150,7 @@
     <a href="#work" data-i18n="nav.work">実績</a>
     <a href="#process" data-i18n="nav.process">制作の流れ</a>
     <a href="/restaurant-websites-tokyo" data-i18n="nav.forRestaurants">飲食店の方へ</a>
+    <a href="/3d" data-i18n="nav.visuals">3D制作</a>
     <a href="#pricing" data-i18n="nav.pricing">料金</a>
     <a href="#" class="js-open-quiz" data-i18n="nav.contact">はじめる</a>
     <div class="lang-toggle" role="group" aria-label="言語" data-i18n-aria-label="nav.langToggleAriaLabel">
@@ -214,6 +215,32 @@
     <div class="scroll-cue" id="scroll-cue">
       <span data-i18n="hero.scrollCue">スクロールして進む</span>
       <div class="line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3D product visuals: the short version. Everything else is on /3d. -->
+<section class="v3-teaser" aria-labelledby="v3-teaser-title">
+  <div class="v3-teaser__inner">
+    <div class="v3-video v3-video--orb">
+      <video muted loop playsinline preload="none" width="720" height="720" data-poster="/assets/3d/mug-turntable-poster.jpg" aria-label="制作サンプルの回転動画：陶器のマグカップが360度回ります" data-i18n-aria-label="v3dHome.videoLabel">
+        <source data-src="/assets/3d/mug-turntable.mp4" type="video/mp4">
+        <source data-src="/assets/3d/mug-turntable.webm" type="video/webm">
+      </video>
+      <noscript><img src="/assets/3d/mug-turntable-poster.jpg" width="720" height="720" alt="制作サンプルの回転動画：陶器のマグカップが360度回ります" data-i18n-alt="v3dHome.videoLabel"></noscript>
+      <button type="button" class="v3-video__toggle" aria-label="動画を再生" data-i18n-aria-label="video.play"></button>
+    </div>
+    <div class="v3-teaser__text">
+      <div class="eyebrow" data-i18n="v3dHome.label">新サービス：商品の3Dビジュアル</div>
+      <h2 class="display" id="v3-teaser-title" data-i18n="v3dHome.heading">どの角度からも、<br>商品の魅力を。</h2>
+      <p data-i18n="v3dHome.body">商品の写真を数枚お送りいただくだけで、3Dモデル、スタジオ画像、回転する商品動画をお作りします。ホームページやSNSで、そのままお使いいただけます。</p>
+      <ul class="v3-prices" aria-label="1商品あたりの料金の目安" data-i18n-aria-label="v3dHome.pricesLabel">
+        <li><span class="v3-prices__name" data-i18n="v3d.basicName">Basic</span><span class="v3-prices__price"><small data-i18n="v3dHome.fromPre"></small><span data-i18n="pricing.v3dBasicMin">¥15,000</span><small data-i18n="v3dHome.fromPost">〜</small></span></li>
+        <li><span class="v3-prices__name" data-i18n="v3d.standardName">Standard</span><span class="v3-prices__price"><small data-i18n="v3dHome.fromPre"></small><span data-i18n="pricing.v3dStandardMin">¥35,000</span><small data-i18n="v3dHome.fromPost">〜</small></span></li>
+        <li><span class="v3-prices__name" data-i18n="v3d.premiumName">Premium</span><span class="v3-prices__price"><small data-i18n="v3dHome.fromPre"></small><span data-i18n="pricing.v3dPremiumMin">¥70,000</span><small data-i18n="v3dHome.fromPost">〜</small></span></li>
+      </ul>
+      <div class="v3-prices__unit" data-i18n="v3dHome.perProduct">1商品あたり</div>
+      <a class="btn primary" href="/3d" data-i18n="v3dHome.button">詳しく見る</a>
     </div>
   </div>
 </section>
@@ -840,6 +867,8 @@
     <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
     <a class="footer-bottom-link" href="/about" data-i18n="footer.aboutLink">Aura Sitesについて</a>
     <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/3d" data-i18n="footer.visualsLink">商品の3Dビジュアル制作</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
     <a class="footer-bottom-link" href="/restaurant-websites-tokyo" data-i18n="footer.restaurantPageLink">東京の飲食店向け英語ホームページ制作</a>
     <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
     <a class="footer-bottom-link" href="/case-study-asiatis" data-i18n="footer.caseStudyLink">制作事例：Asiatis</a>
@@ -948,6 +977,7 @@
       <div class="quiz-step" data-step="post-submit">
         <div class="quiz-question" data-i18n="quiz.postSubmit.question">受付が完了しました</div>
 
+        <div class="quiz-web-only">
         <div class="quiz-subtext" data-i18n="quiz.hasLogo.question">すでにロゴをお持ちですか？</div>
         <div class="quiz-options" data-field="hasLogo" id="post-submit-logo-options">
           <button class="option-card" data-value="yes" data-i18n="quiz.common.yes">はい</button>
@@ -968,7 +998,9 @@
           </div>
         </div>
 
-        <p class="quiz-subtext" style="margin-top:24px;" data-i18n="quiz.postSubmit.subtext">写真の準備はできていますか？今アップロードしていただくとスムーズです。まだの場合はスキップしていただいても、後ほどご相談の際に整理できます。</p>
+        </div>
+
+        <p class="quiz-subtext" id="quiz-photos-subtext" style="margin-top:24px;" data-i18n="quiz.postSubmit.subtext">写真の準備はできていますか？今アップロードしていただくとスムーズです。まだの場合はスキップしていただいても、後ほどご相談の際に整理できます。</p>
 
         <div class="dropzone" id="quiz-dropzone" tabindex="0" role="button">
           <input type="file" id="quiz-file-input" multiple hidden>
@@ -976,6 +1008,7 @@
           <div class="dropzone-files" id="dropzone-files"></div>
         </div>
 
+        <div class="quiz-web-only">
         <div id="quiz-no-photos">
           <div class="quiz-subtext" style="margin-top:20px;" data-i18n="quiz.postSubmit.noPhotosLabel">まだ写真がない場合は？</div>
           <div class="quiz-options" data-field="photoChoice">
@@ -991,6 +1024,8 @@
           <button class="option-card" data-value="yes" data-i18n="quiz.common.yes">はい</button>
           <button class="option-card" data-value="no" data-i18n="quiz.common.no">いいえ</button>
           <button class="option-card" data-value="notsure" data-i18n="quiz.common.notSure">未定</button>
+        </div>
+
         </div>
 
         <div class="quiz-nav"><button class="btn" id="quiz-skip-extras" data-i18n="quiz.postSubmit.skipBtn">今はスキップ</button><button class="btn primary" id="quiz-finish-extras" data-i18n="quiz.postSubmit.finishBtn">完了</button></div>
@@ -1023,6 +1058,7 @@
 <script src="/js/i18n-strings.js"></script>
 <script src="/js/i18n.js"></script>
 <script src="/js/main.js"></script>
+<script src="/js/visuals.js"></script>
 <script src="/js/reveal.js"></script>
 
 <!-- Cal.com embed loader (official @calcom/embed-core snippet). This just

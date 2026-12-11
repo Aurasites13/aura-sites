@@ -225,6 +225,12 @@ body{
   .site-nav{ padding-left:28px; padding-right:28px; }
   .nav-links{ gap:21px; }
 }
+/* six links: tighten further just above the menu-button breakpoint */
+@media (min-width: 761px) and (max-width: 810px){
+  .nav-links{ gap:16px; }
+  .nav-links a{ white-space:nowrap; }
+  .nav-links .lang-toggle{ margin-left:0; padding-left:14px; }
+}
 
 @media (max-width: 760px){
   .site-nav{ padding: 20px 24px; }
@@ -1365,6 +1371,7 @@ footer{
   border-bottom:1px solid transparent;
   transition: color 0.3s ease, border-color 0.3s ease;
 }
+.footer-bottom-link{ white-space:nowrap; } /* Japanese link names wrap as a whole */
 .footer-bottom-link:hover{ color: var(--cyan); border-color: rgba(77,232,255,0.4); }
 
 @media (max-width: 640px){
@@ -1818,3 +1825,286 @@ textarea.quiz-input{ resize:vertical; min-height:88px; line-height:1.5; }
   .legal-header{ padding:20px 24px; }
   .legal-doc{ padding:48px 20px 96px; }
 }
+
+/* ---- 3D product visuals -------------------------------------------------
+   The homepage teaser (.v3-teaser) and the /3d page (.v3-*). Plans, FAQ,
+   steps and add-ons reuse the pricing, faq, timeline and hosting styles. */
+.v3-teaser a.btn, .v3-hero a.btn{ display:inline-block; text-decoration:none; }
+
+/* silent loop video with its own quiet play/pause control */
+.v3-video{ position:relative; }
+.v3-video video, .v3-video img{ display:block; width:100%; height:auto; }
+.v3-video__toggle{
+  position:absolute;
+  right:10px; bottom:10px;
+  width:34px; height:34px;
+  border-radius:50%;
+  border:1px solid rgba(234,246,255,0.28);
+  background: rgba(6,10,14,0.66);
+  color: var(--ink);
+  cursor:pointer;
+}
+.v3-video__toggle::before{ /* play triangle */
+  content:'';
+  position:absolute;
+  left:13px; top:10px;
+  border-style:solid;
+  border-width:6px 0 6px 10px;
+  border-color: transparent transparent transparent currentColor;
+}
+.v3-video__toggle.is-playing::before{ /* pause bars */
+  box-sizing:border-box;
+  left:11px; top:11px;
+  width:10px; height:11px;
+  border-width:0 3px;
+  border-color: currentColor;
+}
+.v3-video__toggle:focus-visible{ border-radius:50%; }
+
+/* the turntable seen through a small round window, like a second orb */
+.v3-video--orb{ width:100%; max-width:340px; margin:0 auto; }
+.v3-video--orb video, .v3-video--orb img{
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:50%;
+  background:#c9c8c6;
+}
+.v3-video--orb::after{ /* cyan rim and soft inner shade of the glass */
+  content:'';
+  position:absolute; inset:0;
+  aspect-ratio:1;
+  border-radius:50%;
+  pointer-events:none;
+  box-shadow:
+    inset 0 0 0 1px rgba(77,232,255,0.6),
+    inset 0 0 3px 2px rgba(77,232,255,0.35),
+    inset 0 0 44px 12px rgba(12,52,72,0.55),
+    0 0 36px rgba(77,232,255,0.18);
+}
+.v3-video--orb .v3-video__toggle{ z-index:1; right:6%; bottom:6%; }
+
+/* homepage teaser: stacked first, side by side from 600px */
+.v3-teaser{
+  position:relative;
+  z-index:3;
+  padding: 40px 24px 0;
+}
+.v3-teaser__inner{
+  max-width:860px;
+  margin:0 auto;
+  display:grid;
+  gap:36px;
+  align-items:center;
+  text-align:center;
+}
+.v3-teaser__inner > *{ min-width:0; }
+.v3-teaser .v3-video--orb{ max-width:260px; }
+.v3-teaser h2{
+  font-size: clamp(28px, 3.6vw, 38px);
+  font-weight:500;
+  letter-spacing:-0.01em;
+  line-height:1.2;
+  margin-bottom:14px;
+}
+.v3-teaser__text > p{
+  color: var(--ink-dim);
+  font-size:16px;
+  line-height:1.6;
+  margin-bottom:24px;
+}
+.v3-prices{
+  list-style:none;
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.v3-prices li{ padding:12px 4px; }
+.v3-prices li + li{ border-left:1px solid var(--line); }
+.v3-prices__name{ display:block; font-size:12px; color: var(--ink-dim); margin-bottom:4px; }
+.v3-prices__price{
+  display:block;
+  font-family:'Space Grotesk', sans-serif;
+  font-size:17px;
+  font-weight:600;
+  color: var(--cyan);
+  white-space:nowrap;
+}
+.v3-prices__price small{ font-family:'Inter', sans-serif; font-size:11px; font-weight:400; color: var(--ink-dim); }
+.v3-prices__unit{ font-size:12px; color: var(--ink-dim); margin:8px 0 22px; }
+@media (max-width: 359px){
+  .v3-teaser{ padding-left:16px; padding-right:16px; }
+  .v3-prices li{ padding-left:0; padding-right:0; }
+  .v3-prices__price{ font-size:14px; }
+  .v3-prices__price small{ font-size:10px; }
+}
+@media (min-width: 600px){
+  .v3-teaser__inner{ grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap:40px; text-align:left; }
+  .v3-teaser .v3-video--orb{ max-width:340px; }
+}
+
+.v3-teaser h2, .v3-hero h1, .v3-section h2, .v3-compare figcaption{ text-wrap:balance; }
+.v3-teaser, .v3-page main{ line-break:strict; } /* no Japanese line starting with ー etc. */
+html[lang="ja"] .v3-hero h1{ font-size: clamp(34px, 4.4vw, 52px); line-height:1.25; }
+
+/* /3d page */
+.v3-hero{
+  position:relative;
+  z-index:3;
+  max-width:1080px;
+  margin:0 auto;
+  padding: 120px 24px 40px;
+}
+.v3-breadcrumb{ margin-bottom:28px; }
+.v3-breadcrumb a{ text-decoration:none; }
+.v3-hero__grid{ display:grid; gap:36px; align-items:center; }
+.v3-hero__grid > *{ min-width:0; }
+.v3-hero h1{ font-size: clamp(38px, 5.4vw, 64px); margin-bottom:20px; }
+.v3-hero .sub{ margin-bottom:30px; }
+.v3-hero .cta-row{ flex-wrap:wrap; }
+@media (min-width: 860px){
+  .v3-hero{ padding-top:140px; }
+  .v3-hero__grid{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:56px; }
+}
+.v3-viewer{ width:100%; max-width:520px; margin:0 auto; }
+.v3-viewer model-viewer{
+  display:block;
+  width:100%;
+  height:auto; /* the component's own default is 150px */
+  aspect-ratio:1;
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid rgba(77,232,255,0.35);
+  box-shadow: 0 0 46px rgba(77,232,255,0.12);
+  /* the same studio backdrop as the renders, so the poster hands over cleanly */
+  background: linear-gradient(to bottom, #9b9a98 0%, #cfcecc 13%, #dcdbd9 32%, #dbdad8 100%);
+  --poster-color: transparent;
+}
+.v3-viewer model-viewer:focus-within{ outline:2px solid var(--cyan); outline-offset:3px; }
+.v3-viewer picture, .v3-viewer picture img{ display:block; width:100%; height:100%; object-fit:cover; }
+.v3-viewer model-viewer:not(:defined) > button{ display:none; }
+.v3-viewer__ar{
+  position:absolute;
+  left:50%; bottom:14px;
+  transform:translateX(-50%);
+  white-space:nowrap;
+}
+.v3-viewer__ar.btn:hover{ transform:translateX(-50%); }
+.v3-viewer figcaption{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:4px 16px;
+  margin-top:12px;
+  font-size:13px;
+  color: var(--ink-dim);
+}
+
+.v3-section{
+  position:relative;
+  z-index:3;
+  max-width:920px;
+  margin:0 auto;
+  padding: 80px 24px 0;
+  text-align:center;
+}
+.v3-section h2{
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight:500;
+  letter-spacing:-0.01em;
+  margin-bottom:36px;
+}
+
+.v3-compare__figure .v3-video{
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+  background:#c9c8c6;
+}
+.v3-compare__figure video{ aspect-ratio:2; }
+.v3-compare figcaption{
+  max-width:560px;
+  margin:18px auto 0;
+  color: var(--ink-dim);
+  font-size:16px;
+  line-height:1.6;
+}
+
+.v3-gallery__grid{
+  list-style:none;
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:20px;
+}
+.v3-gallery__grid li{
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+  background:#c9c8c6;
+}
+.v3-gallery__grid picture, .v3-gallery__grid img{ display:block; width:100%; height:auto; }
+@media (max-width: 600px){
+  .v3-gallery__grid{
+    display:flex;
+    gap:14px;
+    margin:0 -24px;
+    padding:4px 24px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scroll-padding-inline:24px;
+    scrollbar-width:none;
+  }
+  .v3-gallery__grid::-webkit-scrollbar{ display:none; }
+  .v3-gallery__grid li{ flex:0 0 82%; scroll-snap-align:start; }
+}
+
+.v3-steps{
+  list-style:none;
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:16px;
+}
+.v3-steps h3.step-label{ margin-bottom:8px; }
+.v3-steps p{ font-size:14px; line-height:1.6; color: var(--ink-dim); }
+@media (min-width: 600px){ .v3-steps{ grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px){ .v3-steps{ grid-template-columns: repeat(4, 1fr); } }
+
+.v3-plans{ padding-top:100px; padding-bottom:0; scroll-margin-top:20px; }
+.v3-plans .pricing-head{ margin-bottom:48px; }
+.v3-plans .price-name{ margin-bottom:18px; }
+.v3-amount{ font-size:26px; column-gap:8px; }
+.v3-amount__sep{ font-size:14px; font-weight:400; color: var(--ink-dim); }
+.v3-addons .hosting-addon-title{ margin-bottom:12px; }
+.v3-addons ul{ list-style:none; display:flex; flex-direction:column; gap:8px; }
+.v3-addons li{ font-size:14px; line-height:1.6; color: var(--ink-dim); }
+
+.v3-who__grid{
+  list-style:none;
+  display:grid;
+  gap:16px;
+  text-align:left;
+}
+.v3-who__grid li{
+  border:1px solid var(--line);
+  border-radius:14px;
+  background: var(--surface);
+  padding:20px 22px 20px 46px;
+  position:relative;
+  font-size:15px;
+  line-height:1.55;
+}
+.v3-who__grid li::before{
+  content:'';
+  position:absolute;
+  left:20px; top:26px;
+  width:12px; height:12px;
+  border-radius:50%;
+  background: rgba(77,232,255,0.12);
+  box-shadow: inset 0 0 0 1px rgba(77,232,255,0.4);
+}
+@media (min-width: 600px){ .v3-who__grid{ grid-template-columns: repeat(2, 1fr); } }
+
+.v3-page .faq{ padding-top:100px; padding-bottom:0; }
+.v3-cta{ padding-top:110px; padding-bottom:120px; }
+.v3-cta h2{ margin-bottom:28px; }
+.v3-updated{ margin-top:36px; font-size:12px; color: var(--ink-dim); }

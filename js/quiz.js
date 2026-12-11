@@ -60,6 +60,12 @@ function buildFormFields() {
   };
 }
 
+// Opened from the 3D product visuals page (<body data-service="3d">), the
+// questionnaire is shorter: the website questions (size, features, style,
+// logo, domain, hosting) are skipped and the recap shows the 3D price.
+const is3d = (a) => a.service === '3d';
+const PLAN_KEYS = { basic: 'Basic', standard: 'Standard', premium: 'Premium' };
+
 // When quiz.answers.preselectedTier is set (entered via a specific pricing
 // card's button rather than a generic "get started" entry point), the tier
 // is already known, so the whole Scope phase (page count, complexity) is
@@ -68,11 +74,11 @@ const STEP_DEFS = [
   { id: 'business-name', phaseKey: 'quiz.phaseBasics' },
   { id: 'description', phaseKey: 'quiz.phaseBasics' },
   { id: 'email', phaseKey: 'quiz.phaseBasics' },
-  { id: 'size', phaseKey: 'quiz.phaseScope', when: a => !a.preselectedTier },
-  { id: 'pages-checklist', phaseKey: 'quiz.phaseScope', when: a => !a.preselectedTier && a.size === 'notsure' },
-  { id: 'complexity', phaseKey: 'quiz.phaseScope', when: a => !a.preselectedTier },
-  { id: 'complexity-detail', phaseKey: 'quiz.phaseScope', when: a => !a.preselectedTier && a.complexity === 'yes' },
-  { id: 'vibe', phaseKey: 'quiz.phaseStyleTimeline' },
+  { id: 'size', phaseKey: 'quiz.phaseScope', when: a => !a.preselectedTier && !is3d(a) },
+  { id: 'pages-checklist', phaseKey: 'quiz.phaseScope', when: a => !a.preselectedTier && !is3d(a) && a.size === 'notsure' },
+  { id: 'complexity', phaseKey: 'quiz.phaseScope', when: a => !a.preselectedTier && !is3d(a) },
+  { id: 'complexity-detail', phaseKey: 'quiz.phaseScope', when: a => !a.preselectedTier && !is3d(a) && a.complexity === 'yes' },
+  { id: 'vibe', phaseKey: 'quiz.phaseStyleTimeline', when: a => !is3d(a) },
   { id: 'recommendation', phaseKey: 'quiz.phaseRecommendation' }
 ];
 
@@ -113,6 +119,14 @@ function renderStep(id) {
   const active = getActiveSteps();
   const idx = active.findIndex(s => s.id === id);
   if (def) phaseLabel.textContent = t(def.phaseKey);
+  if (id === 'description') {
+    const forProduct = is3d(quiz.answers);
+    const node = document.querySelector('.quiz-step[data-step="description"]');
+    node.querySelector('.quiz-question').textContent =
+      t(forProduct ? 'quiz.visuals.descriptionQuestion' : 'quiz.description.question');
+    node.querySelector('.quiz-input').placeholder =
+      t(forProduct ? 'quiz.visuals.descriptionPlaceholder' : 'quiz.description.placeholder');
+  }
   if (idx >= 0) progressFill.style.width = `${((idx + 1) / active.length) * 100}%`;
   const first = active[0];
   const stepEl = document.querySelector(`.quiz-step[data-step="${id}"] .quiz-input`);
@@ -172,13 +186,22 @@ function trapFocus(e) {
 // (currently only "founding", from the founding-clients button) so the
 // inquiry email can show who applied through it; every other entry point
 // leaves it unset.
-function openQuiz(tier, program) {
+function openQuiz(tier, program, plan) {
   lastFocusedBeforeOpen = document.activeElement;
   setBackgroundInert(true);
   document.addEventListener('keydown', trapFocus);
   quiz.answers = {};
   if (tier) quiz.answers.preselectedTier = tier;
   if (program) quiz.answers.program = program;
+  if (document.body.dataset.service === '3d') {
+    quiz.answers.service = '3d';
+    quiz.answers.program = '3d-visuals';
+    if (PLAN_KEYS[plan]) quiz.answers.plan = plan;
+  }
+  const forProduct = is3d(quiz.answers);
+  document.querySelectorAll('.quiz-web-only').forEach(el => { el.hidden = forProduct; });
+  document.getElementById('quiz-photos-subtext').textContent =
+    t(forProduct ? 'quiz.visuals.photosSubtext' : 'quiz.postSubmit.subtext');
   quiz.currentStepId = STEP_DEFS[0].id;
   document.querySelectorAll('.quiz-input').forEach(el => { el.value = ''; el.style.borderColor = ''; });
   document.querySelectorAll('.option-card.selected').forEach(el => el.classList.remove('selected'));
@@ -221,7 +244,7 @@ function closeQuiz() {
 document.querySelectorAll('.js-open-quiz').forEach(el => {
   el.addEventListener('click', (e) => {
     e.preventDefault();
-    openQuiz(el.dataset.tier, el.dataset.program);
+    openQuiz(el.dataset.tier, el.dataset.program, el.dataset.plan);
   });
 });
 
@@ -355,7 +378,22 @@ function computeRecommendation() {
 // The recommendation step doubles as a confirmation screen when the tier was
 // already chosen (a specific pricing card's button), rather than computed
 // from Scope-phase answers that were never asked in that path.
+function renderVisualsRecap() {
+  const plan = PLAN_KEYS[quiz.answers.plan];
+  quiz.answers.recommendedTier = plan ? `3d-${quiz.answers.plan}` : '3d-visuals';
+  document.getElementById('quiz-recommend-question').textContent = t('quiz.visuals.recQuestion');
+  document.getElementById('recommend-tier').textContent =
+    plan ? `${t('quiz.visuals.tierName')} · ${plan}` : t('quiz.visuals.tierName');
+  document.getElementById('recommend-price').textContent = plan
+    ? `${t(`pricing.v3d${plan}Min`)} ${t('v3d.rangeSep')} ${t(`pricing.v3d${plan}Max`)}`
+    : `${t('v3dHome.fromPre')}${t('pricing.v3dBasicMin')}${t('v3dHome.fromPost')}`;
+  document.getElementById('recommend-founding-label').hidden = true;
+  document.getElementById('recommend-turnaround').textContent = t('quiz.visuals.turnaround');
+  document.getElementById('recommend-blurb').textContent = t('quiz.visuals.blurb');
+}
+
 function renderRecommendation() {
+  if (is3d(quiz.answers)) { renderVisualsRecap(); return; }
   const preselected = quiz.answers.preselectedTier;
   const { tier, blurb } = preselected
     ? { tier: preselected, blurb: t(blurbKeyForTier(preselected)) }

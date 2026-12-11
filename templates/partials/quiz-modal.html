@@ -1,0 +1,175 @@
+<div class="modal-overlay" id="quiz-overlay">
+  <div class="modal" id="quiz-modal" role="dialog" aria-modal="true" aria-label="Start a project" data-i18n-aria-label="quiz.modalAriaLabel">
+    <button class="modal-close" id="quiz-close" type="button" aria-label="Close" data-i18n-aria-label="quiz.closeAriaLabel">&times;</button>
+
+    <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quiz-progress-fill"></div></div>
+    <div class="quiz-phase" id="quiz-phase">Basics</div>
+
+    <div class="quiz-body" id="quiz-body">
+
+      <div class="quiz-step" data-step="business-name">
+        <div class="quiz-question" data-i18n="quiz.businessName.question">What's your business called?</div>
+        <input type="text" class="quiz-input" data-field="businessName" placeholder="e.g. Aura Sites" data-i18n-placeholder="quiz.businessName.placeholder" autocomplete="off">
+        <div class="quiz-nav"><span></span><button class="btn primary quiz-next" data-i18n="quiz.common.next">Next</button></div>
+        <button type="button" class="quiz-skip-to-booking" id="quiz-skip-to-booking" data-i18n="quiz.businessName.skipToBooking">Already know what you need? Skip straight to booking a call</button>
+      </div>
+
+      <div class="quiz-step" data-step="description">
+        <div class="quiz-question" data-i18n="quiz.description.question">Describe it in one line</div>
+        <input type="text" class="quiz-input" data-field="description" placeholder="e.g. A cozy neighborhood bakery specializing in sourdough" data-i18n-placeholder="quiz.description.placeholder" autocomplete="off">
+        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary quiz-next" data-i18n="quiz.common.next">Next</button></div>
+      </div>
+
+      <div class="quiz-step" data-step="email">
+        <div class="quiz-question" data-i18n="quiz.email.question">What's the best email to reach you at?</div>
+        <input type="email" class="quiz-input" id="quiz-email" data-field="email" placeholder="you@example.com" data-i18n-placeholder="quiz.email.placeholder" autocomplete="email">
+        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary quiz-next" data-i18n="quiz.common.next">Next</button></div>
+      </div>
+
+      <div class="quiz-step" data-step="size">
+        <div class="quiz-question" data-i18n="quiz.size.question">Roughly how big is this?</div>
+        <div class="quiz-options quiz-options-stack" data-field="size">
+          <button class="option-card" data-value="one" data-i18n="quiz.size.one">One page</button>
+          <button class="option-card" data-value="few" data-i18n="quiz.size.few">A few pages (3 to 5)</button>
+          <button class="option-card" data-value="full" data-i18n="quiz.size.full">A full site (6+, maybe a blog)</button>
+          <button class="option-card" data-value="notsure" data-i18n="quiz.common.notSure">Not sure</button>
+        </div>
+        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><span></span></div>
+      </div>
+
+      <div class="quiz-step" data-step="pages-checklist">
+        <div class="quiz-question" data-i18n="quiz.pagesChecklist.question">Which pages do you think you'll need?</div>
+        <div class="quiz-checklist" id="quiz-pages-checklist">
+          <label class="check-card"><input type="checkbox" value="Home"><span data-i18n="quiz.pagesChecklist.home">Home</span></label>
+          <label class="check-card"><input type="checkbox" value="About"><span data-i18n="quiz.pagesChecklist.about">About</span></label>
+          <label class="check-card"><input type="checkbox" value="Services"><span data-i18n="quiz.pagesChecklist.services">Services</span></label>
+          <label class="check-card"><input type="checkbox" value="Pricing"><span data-i18n="quiz.pagesChecklist.pricing">Pricing</span></label>
+          <label class="check-card"><input type="checkbox" value="Testimonials"><span data-i18n="quiz.pagesChecklist.testimonials">Testimonials</span></label>
+          <label class="check-card"><input type="checkbox" value="Contact"><span data-i18n="quiz.pagesChecklist.contact">Contact</span></label>
+          <label class="check-card"><input type="checkbox" value="Blog"><span data-i18n="quiz.pagesChecklist.blog">Blog</span></label>
+          <label class="check-card"><input type="checkbox" value="FAQ"><span data-i18n="quiz.pagesChecklist.faq">FAQ</span></label>
+        </div>
+        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary quiz-next" data-i18n="quiz.common.next">Next</button></div>
+      </div>
+
+      <div class="quiz-step" data-step="complexity">
+        <div class="quiz-question" data-i18n="quiz.complexity.question">Do you need online payments, bookings, or user logins?</div>
+        <div class="quiz-options" data-field="complexity">
+          <button class="option-card" data-value="yes" data-i18n="quiz.common.yes">Yes</button>
+          <button class="option-card" data-value="no" data-i18n="quiz.common.no">No</button>
+        </div>
+        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><span></span></div>
+      </div>
+
+      <div class="quiz-step" data-step="complexity-detail">
+        <div class="quiz-question" data-i18n="quiz.complexityDetail.question">Tell us a bit about that</div>
+        <textarea class="quiz-input" data-field="complexityDetail" rows="3" placeholder="e.g. Stripe checkout for 3 products, or a booking calendar" data-i18n-placeholder="quiz.complexityDetail.placeholder"></textarea>
+        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary quiz-next" data-i18n="quiz.common.next">Next</button></div>
+      </div>
+
+      <div class="quiz-step" data-step="vibe">
+        <div class="quiz-question" data-i18n="quiz.vibe.question">Pick the vibe you're going for (choose as many as fit)</div>
+        <div class="quiz-options quiz-options-grid" data-field="vibes" data-multi="true">
+          <button class="option-card" data-value="clean" data-i18n="quiz.vibe.clean" aria-pressed="false">Clean &amp; minimal</button>
+          <button class="option-card" data-value="warm" data-i18n="quiz.vibe.warm" aria-pressed="false">Warm &amp; friendly</button>
+          <button class="option-card" data-value="bold" data-i18n="quiz.vibe.bold" aria-pressed="false">Bold &amp; modern</button>
+          <button class="option-card" data-value="corporate" data-i18n="quiz.vibe.corporate" aria-pressed="false">Professional &amp; corporate</button>
+          <button class="option-card" data-value="other" data-i18n="quiz.vibe.other" aria-pressed="false">Something else</button>
+        </div>
+        <input type="text" class="quiz-input" id="quiz-vibe-other-input" data-field="vibeOther" hidden style="margin-top:16px;" placeholder="e.g. Minimal but playful, with a hand-drawn feel" data-i18n-placeholder="quiz.vibe.otherPlaceholder" autocomplete="off">
+        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary quiz-next" data-i18n="quiz.common.next">Next</button></div>
+      </div>
+
+      <div class="quiz-step" data-step="recommendation">
+        <div class="quiz-question" id="quiz-recommend-question" data-i18n="quiz.recommendation.question">Here's what we'd suggest</div>
+        <div class="recommend-card" id="recommend-card">
+          <div class="recommend-tier" id="recommend-tier">Grow</div>
+          <div class="recommend-price" id="recommend-price">¥480,000〜</div>
+          <div class="price-founding-label" id="recommend-founding-label" hidden>Founding rate, first five projects</div>
+          <p class="recommend-tax-note" id="recommend-tax-note" data-i18n="pricing.taxNote">All prices shown are the total you pay. No additional consumption tax.</p>
+          <div class="recommend-turnaround" id="recommend-turnaround">~1–2 week turnaround</div>
+          <p class="recommend-blurb" id="recommend-blurb">A multi-page site with room to grow fits the Grow tier well.</p>
+        </div>
+        <input type="text" class="quiz-input" id="quiz-name" placeholder="Your name" data-i18n-placeholder="quiz.recommendation.namePlaceholder" autocomplete="name" style="margin-top:24px;">
+        <p class="quiz-consent" data-i18n="quiz.recommendation.consent">By submitting, you agree to our <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
+        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary" id="quiz-submit" data-i18n="quiz.recommendation.submit">Submit</button></div>
+      </div>
+
+      <div class="quiz-step" data-step="post-submit">
+        <div class="quiz-question" data-i18n="quiz.postSubmit.question">You're in</div>
+
+        <div class="quiz-web-only">
+        <div class="quiz-subtext" data-i18n="quiz.hasLogo.question">Do you have a logo already?</div>
+        <div class="quiz-options" data-field="hasLogo" id="post-submit-logo-options">
+          <button class="option-card" data-value="yes" data-i18n="quiz.common.yes">Yes</button>
+          <button class="option-card" data-value="no" data-i18n="quiz.common.no">No</button>
+        </div>
+
+        <div class="dropzone" id="quiz-logo-dropzone" tabindex="0" role="button" hidden style="margin-top:16px;">
+          <input type="file" id="quiz-logo-file-input" multiple hidden>
+          <span class="dropzone-label" data-i18n="quiz.postSubmit.dropzoneLabel">Drag &amp; drop files here, or click to choose</span>
+          <div class="dropzone-files" id="logo-dropzone-files"></div>
+        </div>
+
+        <div id="quiz-logo-design-block" hidden style="margin-top:16px;">
+          <div class="quiz-subtext" data-i18n="quiz.postSubmit.logoDesignQuestion">Would you like us to design one for you?</div>
+          <div class="quiz-options" data-field="logoDesignRequest">
+            <button class="option-card" data-value="yes" data-i18n="quiz.common.yes">Yes</button>
+            <button class="option-card" data-value="no" data-i18n="quiz.common.no">No</button>
+          </div>
+        </div>
+
+        </div>
+
+        <p class="quiz-subtext" id="quiz-photos-subtext" style="margin-top:24px;" data-i18n="quiz.postSubmit.subtext">Got any photos handy? Drop them now to speed things up, or skip and we'll sort it when we talk.</p>
+
+        <div class="dropzone" id="quiz-dropzone" tabindex="0" role="button">
+          <input type="file" id="quiz-file-input" multiple hidden>
+          <span class="dropzone-label" data-i18n="quiz.postSubmit.dropzoneLabel">Drag &amp; drop files here, or click to choose</span>
+          <div class="dropzone-files" id="dropzone-files"></div>
+        </div>
+
+        <div class="quiz-web-only">
+        <div id="quiz-no-photos">
+          <div class="quiz-subtext" style="margin-top:20px;" data-i18n="quiz.postSubmit.noPhotosLabel">Don't have photos yet?</div>
+          <div class="quiz-options" data-field="photoChoice">
+            <button class="option-card" data-value="stock" data-i18n="quiz.postSubmit.stockOption">Use stock photos</button>
+            <button class="option-card" data-value="ai" data-i18n="quiz.postSubmit.aiOption">Use AI-generated</button>
+          </div>
+        </div>
+
+        <input type="text" class="quiz-input" id="quiz-domain" placeholder="Domain name, if you have one (optional)" data-i18n-placeholder="quiz.postSubmit.domainPlaceholder" autocomplete="off" style="margin-top:20px;">
+
+        <div class="quiz-subtext" style="margin-top:20px;" data-i18n="quiz.postSubmit.hostingQuestion">Interested in hosting?</div>
+        <div class="quiz-options" data-field="hostingInterest">
+          <button class="option-card" data-value="yes" data-i18n="quiz.common.yes">Yes</button>
+          <button class="option-card" data-value="no" data-i18n="quiz.common.no">No</button>
+          <button class="option-card" data-value="notsure" data-i18n="quiz.common.notSure">Not sure</button>
+        </div>
+
+        </div>
+
+        <div class="quiz-nav"><button class="btn" id="quiz-skip-extras" data-i18n="quiz.postSubmit.skipBtn">Skip for now</button><button class="btn primary" id="quiz-finish-extras" data-i18n="quiz.postSubmit.finishBtn">Finish</button></div>
+      </div>
+
+      <div class="quiz-step" data-step="thanks">
+        <div class="quiz-question" id="quiz-thanks-heading">Thanks! Let's find a time to talk.</div>
+        <div class="quiz-nav"><span></span><button class="btn primary" id="quiz-thanks-continue" data-i18n="quiz.thanks.continueBtn">Continue</button></div>
+      </div>
+
+      <div class="quiz-step" data-step="booking">
+        <div class="quiz-question" id="quiz-booking-heading" data-i18n="quiz.booking.heading">Let's talk it through</div>
+        <p class="quiz-subtext" id="quiz-booking-subtext" data-i18n="quiz.booking.subtext">Book a quick discovery call, no obligation.</p>
+        <div class="quiz-question" id="quiz-booking-confirmed-heading" data-i18n="quiz.booking.confirmedHeading" hidden>You're all set</div>
+        <p class="quiz-subtext" id="quiz-booking-confirmed-subtext" data-i18n="quiz.booking.confirmedSubtext" hidden>Check your email for the confirmation and calendar invite.</p>
+        <div class="quiz-cal-embed" id="quiz-cal-embed"></div>
+        <div class="quiz-nav">
+          <span></span>
+          <button class="btn" id="quiz-skip-booking" data-i18n="quiz.booking.skipBtn">Skip for now, I'll book later</button>
+          <button class="btn primary" id="quiz-booking-done" data-i18n="quiz.booking.doneBtn" hidden>Done</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

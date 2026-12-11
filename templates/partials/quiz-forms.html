@@ -1,0 +1,66 @@
+<!--
+  Static forms for Netlify Forms detection. Netlify's build step parses this
+  file's raw HTML (not the JS-driven modal below) to learn each form's name
+  and field list, so every field the questionnaire can ever submit must be
+  listed here even though neither form is ever shown or submitted directly.
+  The actual submissions are JS fetch() POSTs from quiz.js.
+
+  Split across two form names on purpose: "project-inquiry" only ever
+  receives the one submission that fires when the visitor hits Submit on a
+  completed questionnaire, so email notifications for it (configured in the
+  Netlify dashboard) mean one email per completed inquiry. The earlier
+  "partial" (sent right after the email step) and later "extras" (sent from
+  the optional post-submit step) submissions are an abandonment safety net,
+  not a new inquiry, so they go to "project-inquiry-lead" instead -- leave
+  notifications off for that form in the Netlify dashboard, and check its
+  submissions there directly if you want to see partial/abandoned leads.
+-->
+<form name="project-inquiry" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="project-inquiry">
+  <input type="hidden" name="submission-stage">
+  <p hidden><label>Don't fill this out if you're human: <input name="bot-field"></label></p>
+  <input type="text" name="business-name">
+  <input type="text" name="program">
+  <input type="text" name="description">
+  <input type="text" name="has-logo">
+  <input type="text" name="size">
+  <input type="text" name="pages">
+  <input type="text" name="complexity">
+  <input type="text" name="complexity-detail">
+  <input type="text" name="vibe">
+  <input type="text" name="vibe-other">
+  <input type="text" name="recommended-tier">
+  <input type="text" name="name">
+  <input type="email" name="email">
+  <input type="text" name="logo-design-request">
+  <input type="file" name="logo-files" multiple>
+  <input type="text" name="photo-choice">
+  <input type="file" name="files" multiple>
+  <input type="text" name="domain">
+  <input type="text" name="hosting-interest">
+</form>
+
+<form name="project-inquiry-lead" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="project-inquiry-lead">
+  <input type="hidden" name="submission-stage">
+  <p hidden><label>Don't fill this out if you're human: <input name="bot-field"></label></p>
+  <input type="text" name="business-name">
+  <input type="text" name="program">
+  <input type="text" name="description">
+  <input type="text" name="has-logo">
+  <input type="text" name="size">
+  <input type="text" name="pages">
+  <input type="text" name="complexity">
+  <input type="text" name="complexity-detail">
+  <input type="text" name="vibe">
+  <input type="text" name="vibe-other">
+  <input type="text" name="recommended-tier">
+  <input type="text" name="name">
+  <input type="email" name="email">
+  <input type="text" name="logo-design-request">
+  <input type="file" name="logo-files" multiple>
+  <input type="text" name="photo-choice">
+  <input type="file" name="files" multiple>
+  <input type="text" name="domain">
+  <input type="text" name="hosting-interest">
+</form>

@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="v3d.pageTitle">3D product visuals: studio images, 360° video and AR | Aura Sites</title>
+<meta name="description" content="From a few photos of your product, Aura Sites makes a 3D model, studio images and a rotating video for your website and social media. From ¥15,000 per product." data-i18n-content="v3d.metaDescription">
+<link rel="canonical" href="https://aurasites.studio/en/3d.html">
+<link rel="alternate" hreflang="ja" href="https://aurasites.studio/3d.html">
+<link rel="alternate" hreflang="en" href="https://aurasites.studio/en/3d.html">
+<link rel="alternate" hreflang="x-default" href="https://aurasites.studio/3d.html">
+
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-180.png" sizes="180x180" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+
+<meta property="og:title" content="3D product visuals: studio images, 360° video and AR | Aura Sites" data-i18n-content="v3d.pageTitle">
+<meta property="og:description" content="From a few photos of your product, Aura Sites makes a 3D model, studio images and a rotating video for your website and social media. From ¥15,000 per product." data-i18n-content="v3d.metaDescription">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aurasites.studio/assets/3d/og-mug.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Studio image of a speckled ceramic mug with a tan band and a navy base" data-i18n-content="v3d.posterAlt">
+<meta property="og:url" content="https://aurasites.studio/en/3d.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D product visuals: studio images, 360° video and AR | Aura Sites" data-i18n-content="v3d.pageTitle">
+<meta name="twitter:description" content="From a few photos of your product, Aura Sites makes a 3D model, studio images and a rotating video for your website and social media. From ¥15,000 per product." data-i18n-content="v3d.metaDescription">
+<meta name="twitter:image" content="https://aurasites.studio/assets/3d/og-mug.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+
+<!-- Google's <model-viewer>, used on this page only. The mug is compressed
+     with meshopt, so the viewer is told where its decoder lives first. -->
+<script>
+  self.ModelViewerElement = self.ModelViewerElement || {};
+  self.ModelViewerElement.meshoptDecoderLocation = '/js/meshopt_decoder.js';
+</script>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "inLanguage": "en",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://aurasites.studio/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "3D product visuals",
+      "item": "https://aurasites.studio/en/3d.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "3D product visuals",
+  "serviceType": "3D product visualization",
+  "url": "https://aurasites.studio/en/3d.html",
+  "image": "https://aurasites.studio/assets/3d/og-mug.jpg",
+  "description": "From a few photos of your product, Aura Sites makes a 3D model, studio images and a rotating video for your website and social media. From ¥15,000 per product.",
+  "provider": {
+    "@type": "ProfessionalService",
+    "name": "Aura Sites",
+    "url": "https://aurasites.studio/en/"
+  },
+  "areaServed": "JP",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": 15000,
+    "highPrice": 90000,
+    "priceCurrency": "JPY",
+    "offerCount": 3
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Plans",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "name": "Basic",
+        "description": "3D model, 4 studio images on a clean background",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 15000,
+          "maxPrice": 20000,
+          "priceCurrency": "JPY",
+          "valueAddedTaxIncluded": true
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Standard",
+        "description": "Everything in Basic, 360° product video, Interactive 3D view with AR on your website",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 35000,
+          "maxPrice": 45000,
+          "priceCurrency": "JPY",
+          "valueAddedTaxIncluded": true
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Premium",
+        "description": "Everything in Standard, 3 to 4 lifestyle scenes, Colour variants",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 70000,
+          "maxPrice": 90000,
+          "priceCurrency": "JPY",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    ]
+  }
+}
+</script>
+</head>
+<body class="v3-page" data-service="3d">
+
+<!--
+  Static forms for Netlify Forms detection. Netlify's build step parses this
+  file's raw HTML (not the JS-driven modal below) to learn each form's name
+  and field list, so every field the questionnaire can ever submit must be
+  listed here even though neither form is ever shown or submitted directly.
+  The actual submissions are JS fetch() POSTs from quiz.js.
+
+  Split across two form names on purpose: "project-inquiry" only ever
+  receives the one submission that fires when the visitor hits Submit on a
+  completed questionnaire, so email notifications for it (configured in the
+  Netlify dashboard) mean one email per completed inquiry. The earlier
+  "partial" (sent right after the email step) and later "extras" (sent from
+  the optional post-submit step) submissions are an abandonment safety net,
+  not a new inquiry, so they go to "project-inquiry-lead" instead -- leave
+  notifications off for that form in the Netlify dashboard, and check its
+  submissions there directly if you want to see partial/abandoned leads.
+-->
+<form name="project-inquiry" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="project-inquiry">
+  <input type="hidden" name="submission-stage">
+  <p hidden><label>Don't fill this out if you're human: <input name="bot-field"></label></p>
+  <input type="text" name="business-name">
+  <input type="text" name="program">
+  <input type="text" name="description">
+  <input type="text" name="has-logo">
+  <input type="text" name="size">
+  <input type="text" name="pages">
+  <input type="text" name="complexity">
+  <input type="text" name="complexity-detail">
+  <input type="text" name="vibe">
+  <input type="text" name="vibe-other">
+  <input type="text" name="recommended-tier">
+  <input type="text" name="name">
+  <input type="email" name="email">
+  <input type="text" name="logo-design-request">
+  <input type="file" name="logo-files" multiple>
+  <input type="text" name="photo-choice">
+  <input type="file" name="files" multiple>
+  <input type="text" name="domain">
+  <input type="text" name="hosting-interest">
+</form>
+
+<form name="project-inquiry-lead" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="project-inquiry-lead">
+  <input type="hidden" name="submission-stage">
+  <p hidden><label>Don't fill this out if you're human: <input name="bot-field"></label></p>
+  <input type="text" name="business-name">
+  <input type="text" name="program">
+  <input type="text" name="description">
+  <input type="text" name="has-logo">
+  <input type="text" name="size">
+  <input type="text" name="pages">
+  <input type="text" name="complexity">
+  <input type="text" name="complexity-detail">
+  <input type="text" name="vibe">
+  <input type="text" name="vibe-other">
+  <input type="text" name="recommended-tier">
+  <input type="text" name="name">
+  <input type="email" name="email">
+  <input type="text" name="logo-design-request">
+  <input type="file" name="logo-files" multiple>
+  <input type="text" name="photo-choice">
+  <input type="file" name="files" multiple>
+  <input type="text" name="domain">
+  <input type="text" name="hosting-interest">
+</form>
+
+<nav class="site-nav">
+  <a href="/en/" class="aura-logo aura-logo--horizontal" aria-label="Aura Sites, home">
+    <img src="/assets/logo/aura-sites-icon.svg" alt="" width="40" height="40" class="aura-logo__mark">
+    <span class="aura-logo__word aura-font-display">AURA <span class="aura-logo__word--dim">SITES</span></span>
+  </a>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="nav-links">
+    <a href="/en/#work" data-i18n="nav.work">Work</a>
+    <a href="/en/#process" data-i18n="nav.process">Process</a>
+    <a href="/en/restaurant-websites-tokyo" data-i18n="nav.forRestaurants">For restaurants</a>
+    <a href="/en/3d" aria-current="page" data-i18n="nav.visuals">3D visuals</a>
+    <a href="/en/#pricing" data-i18n="nav.pricing">Pricing</a>
+    <a href="#" class="js-open-quiz" data-i18n="nav.contact">Get started</a>
+    <div class="lang-toggle" role="group" aria-label="Language" data-i18n-aria-label="nav.langToggleAriaLabel">
+    <span class="lang-btn active" aria-current="page">EN</span>
+    <span class="lang-sep">/</span>
+    <a href="/3d" class="lang-btn">JP</a>
+  </div>
+  </div>
+</nav>
+
+<main>
+
+<section class="v3-hero">
+  <nav class="legal-breadcrumb v3-breadcrumb" aria-label="Breadcrumb">
+    <a href="/en/" data-i18n="v3d.breadcrumbHome">Home</a> / <span data-i18n="v3d.breadcrumbCurrent">3D product visuals</span>
+  </nav>
+  <div class="v3-hero__grid">
+    <div class="v3-hero__text">
+      <div class="eyebrow" data-i18n="v3d.eyebrow">3D product visuals</div>
+      <h1 class="display" data-i18n="v3d.h1">Your product, in 3D.</h1>
+      <p class="sub" data-i18n="v3d.sub">Studio-quality images, a 360° video and an interactive 3D view for your website, without a photo shoot.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary js-open-quiz" data-i18n="v3d.ctaPrimary">Start with one product</button>
+        <a class="btn" href="#plans" data-i18n="v3d.ctaSecondary">See plans</a>
+      </div>
+    </div>
+
+    <figure class="v3-viewer">
+      <model-viewer id="mug-viewer"
+        src="/assets/3d/mug.glb"
+        alt="Interactive 3D model of a speckled ceramic mug with a tan band and a navy base" data-i18n-alt="v3d.modelAlt"
+        camera-controls disable-zoom disable-pan disable-tap touch-action="pan-y"
+        camera-orbit="10deg 67deg 169%" max-camera-orbit="Infinity auto 169%" field-of-view="28deg"
+        camera-target="-0.0103m -0.0003m 0.0018m"
+        interaction-prompt="none"
+        environment-image="neutral" tone-mapping="agx" exposure="1.24"
+        shadow-intensity="0.9" shadow-softness="1"
+        ar ar-modes="webxr quick-look">
+        <picture slot="poster">
+          <source type="image/webp" srcset="/assets/3d/mug-front-600.webp 600w, /assets/3d/mug-front-1000.webp 1000w, /assets/3d/mug-front-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 520px">
+          <img src="/assets/3d/mug-front-1000.jpg" width="1000" height="1000" alt="Studio image of a speckled ceramic mug with a tan band and a navy base" data-i18n-alt="v3d.posterAlt" fetchpriority="high">
+        </picture>
+        <button type="button" slot="ar-button" class="btn primary v3-viewer__ar" data-i18n="v3d.arButton">View in your room</button>
+      </model-viewer>
+      <figcaption>
+        <span data-i18n="v3d.sample">Sample: a ceramic mug</span>
+        <span class="v3-viewer__hint" data-i18n="v3d.dragHint">Drag to rotate</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="v3-section v3-compare">
+  <h2 class="display" data-i18n="v3d.beforeHeading">Before and after</h2>
+  <figure class="v3-compare__figure">
+    <div class="v3-video v3-video--wide">
+      <video muted loop playsinline preload="none" width="1440" height="720" data-poster="/assets/3d/mug-before-after-poster.jpg" aria-label="Side by side comparison of the sample mug turning: the first version on the left, the finished version on the right" data-i18n-aria-label="v3d.beforeVideoLabel">
+        <source data-src="/assets/3d/mug-before-after.mp4" type="video/mp4">
+        <source data-src="/assets/3d/mug-before-after.webm" type="video/webm">
+      </video>
+      <noscript><img src="/assets/3d/mug-before-after-poster.jpg" width="1440" height="720" alt="Side by side comparison of the sample mug turning: the first version on the left, the finished version on the right" data-i18n-alt="v3d.beforeVideoLabel"></noscript>
+      <button type="button" class="v3-video__toggle" aria-label="Play video" data-i18n-aria-label="video.play"></button>
+    </div>
+    <figcaption data-i18n="v3d.beforeCaption">We start from your photos and refine every detail until the product looks right.</figcaption>
+  </figure>
+</section>
+
+<section class="v3-section v3-gallery">
+  <h2 class="display" data-i18n="v3d.galleryHeading">Studio images</h2>
+  <ul class="v3-gallery__grid" aria-label="Studio images of the sample mug" data-i18n-aria-label="v3d.galleryLabel">
+    <li>
+      <picture>
+        <source type="image/webp" srcset="/assets/3d/mug-front-600.webp 600w, /assets/3d/mug-front-1000.webp 1000w, /assets/3d/mug-front-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 440px">
+        <img src="/assets/3d/mug-front-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample mug seen from the front, handle to the right" data-i18n-alt="v3d.altFront">
+      </picture>
+    </li>
+    <li>
+      <picture>
+        <source type="image/webp" srcset="/assets/3d/mug-left-600.webp 600w, /assets/3d/mug-left-1000.webp 1000w, /assets/3d/mug-left-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 440px">
+        <img src="/assets/3d/mug-left-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample mug with its handle turned to the left" data-i18n-alt="v3d.altLeft">
+      </picture>
+    </li>
+    <li>
+      <picture>
+        <source type="image/webp" srcset="/assets/3d/mug-right-600.webp 600w, /assets/3d/mug-right-1000.webp 1000w, /assets/3d/mug-right-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 440px">
+        <img src="/assets/3d/mug-right-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample mug with its handle turned towards the camera" data-i18n-alt="v3d.altRight">
+      </picture>
+    </li>
+    <li>
+      <picture>
+        <source type="image/webp" srcset="/assets/3d/mug-top-600.webp 600w, /assets/3d/mug-top-1000.webp 1000w, /assets/3d/mug-top-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 440px">
+        <img src="/assets/3d/mug-top-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample mug seen from above, showing the inside" data-i18n-alt="v3d.altTop">
+      </picture>
+    </li>
+  </ul>
+</section>
+
+<section class="v3-section v3-how">
+  <h2 class="display" data-i18n="v3d.howHeading">How it works</h2>
+  <ol class="v3-steps">
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">1</span>
+      <h3 class="step-label" data-i18n="v3d.step1Title">Send photos</h3>
+      <p data-i18n="v3d.step1">Send us 4 to 5 photos of your product, or the product itself.</p>
+    </li>
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">2</span>
+      <h3 class="step-label" data-i18n="v3d.step2Title">Approve the shape</h3>
+      <p data-i18n="v3d.step2">We build the 3D model and you approve the shape.</p>
+    </li>
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">3</span>
+      <h3 class="step-label" data-i18n="v3d.step3Title">Refine</h3>
+      <p data-i18n="v3d.step3">We refine colours, materials and details.</p>
+    </li>
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">4</span>
+      <h3 class="step-label" data-i18n="v3d.step4Title">Receive your files</h3>
+      <p data-i18n="v3d.step4">You receive images, video and the 3D view, ready to use.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="pricing v3-plans" id="plans">
+  <div class="pricing-head">
+    <h2 class="display" data-i18n="v3d.plansHeading">Plans</h2>
+    <p data-i18n="v3d.plansBody">Priced per product.</p>
+  </div>
+  <div class="pricing-grid">
+
+    <div class="price-card">
+      <h3 class="price-name" data-i18n="v3d.basicName">Basic</h3>
+      <div class="price-amount v3-amount">
+        <span data-i18n="pricing.v3dBasicMin">¥15,000</span>
+        <span class="v3-amount__sep" data-i18n="v3d.rangeSep">to</span>
+        <span data-i18n="pricing.v3dBasicMax">¥20,000</span>
+      </div>
+      <div class="price-turnaround" data-i18n="v3d.perProduct">per product</div>
+      <ul class="price-features">
+        <li data-i18n="v3d.basicF1">3D model</li>
+        <li data-i18n="v3d.basicF2">4 studio images on a clean background</li>
+      </ul>
+      <button type="button" class="btn price-btn js-open-quiz" data-plan="basic" data-i18n="v3d.planCta">Get started</button>
+    </div>
+
+    <div class="price-card featured">
+      <div class="price-badge" data-i18n="v3d.recommended">Recommended</div>
+      <h3 class="price-name" data-i18n="v3d.standardName">Standard</h3>
+      <div class="price-amount v3-amount">
+        <span data-i18n="pricing.v3dStandardMin">¥35,000</span>
+        <span class="v3-amount__sep" data-i18n="v3d.rangeSep">to</span>
+        <span data-i18n="pricing.v3dStandardMax">¥45,000</span>
+      </div>
+      <div class="price-turnaround" data-i18n="v3d.perProduct">per product</div>
+      <ul class="price-features">
+        <li data-i18n="v3d.standardF1">Everything in Basic</li>
+        <li data-i18n="v3d.standardF2">360° product video</li>
+        <li><span data-i18n="v3d.standardF3">Interactive 3D view with AR on your website</span> <button class="info-tap" type="button" aria-label="What's AR?" data-i18n-aria-label="v3d.arAriaLabel" data-tooltip="AR (augmented reality) shows the product at its real size in your own room, through your phone camera." data-i18n-tooltip="v3d.arTooltip"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></li>
+      </ul>
+      <button type="button" class="btn primary price-btn js-open-quiz" data-plan="standard" data-i18n="v3d.planCta">Get started</button>
+    </div>
+
+    <div class="price-card">
+      <h3 class="price-name" data-i18n="v3d.premiumName">Premium</h3>
+      <div class="price-amount v3-amount">
+        <span data-i18n="pricing.v3dPremiumMin">¥70,000</span>
+        <span class="v3-amount__sep" data-i18n="v3d.rangeSep">to</span>
+        <span data-i18n="pricing.v3dPremiumMax">¥90,000</span>
+      </div>
+      <div class="price-turnaround" data-i18n="v3d.perProduct">per product</div>
+      <ul class="price-features">
+        <li data-i18n="v3d.premiumF1">Everything in Standard</li>
+        <li data-i18n="v3d.premiumF2">3 to 4 lifestyle scenes</li>
+        <li data-i18n="v3d.premiumF3">Colour variants</li>
+      </ul>
+      <button type="button" class="btn price-btn js-open-quiz" data-plan="premium" data-i18n="v3d.planCta">Get started</button>
+    </div>
+
+  </div>
+
+  <div class="hosting-addon v3-addons">
+    <div class="hosting-addon-text">
+      <h3 class="hosting-addon-title" data-i18n="v3d.addonsHeading">Add-ons</h3>
+      <ul>
+        <li><span data-i18n="v3d.addon1Pre">Extra colour or glaze variant: </span><span data-i18n="pricing.v3dVariant">¥5,000</span></li>
+        <li data-i18n="v3d.addon2">Shiny, glass or metal products and detailed labels: +50%</li>
+        <li><span data-i18n="v3d.addon3Pre">Monthly visual subscription: </span><span data-i18n="pricing.v3dSubMin">¥10,000</span><span data-i18n="v3d.addon3Mid"> to </span><span data-i18n="pricing.v3dSubMax">¥20,000</span><span data-i18n="v3d.addon3Post"> a month (new seasonal images every month from your existing 3D models)</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="pricing-payment-note" data-i18n="v3d.worksNote">Works best with ceramics, packaging, cosmetics, tea and food products, and other everyday objects.</p>
+  <p class="pricing-tax-note" data-i18n="pricing.taxNote">All prices shown are the total you pay. No additional consumption tax.</p>
+</section>
+
+<section class="v3-section v3-who">
+  <h2 class="display" data-i18n="v3d.whoHeading">Who it's for</h2>
+  <ul class="v3-who__grid">
+    <li data-i18n="v3d.who1">Craft and ceramic shops</li>
+    <li data-i18n="v3d.who2">Tea and souvenir brands selling to visitors or abroad</li>
+    <li data-i18n="v3d.who3">Online shops with many product variants</li>
+    <li data-i18n="v3d.who4">Crowdfunding projects that need visuals before production</li>
+  </ul>
+</section>
+
+<section class="faq" id="faq">
+  <div class="faq-head">
+    <h2 class="display" data-i18n="faq.heading">Questions, answered</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span data-i18n="v3d.faq.q1">Do I need to send the product?</span>
+        <span class="faq-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="faq-answer"><p data-i18n="v3d.faq.a1">No, 4 to 5 clear photos are often enough. For complex shapes we may ask for the product.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span data-i18n="v3d.faq.q2">How long does it take?</span>
+        <span class="faq-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="faq-answer"><p data-i18n="v3d.faq.a2">Usually 5 to 10 business days per product.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span data-i18n="v3d.faq.q3">Can I use the images anywhere?</span>
+        <span class="faq-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="faq-answer"><p data-i18n="v3d.faq.a3">Yes, on your website, online shops, social media and print.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span data-i18n="v3d.faq.q4">Can I add the 3D view to a website you didn't build?</span>
+        <span class="faq-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="faq-answer"><p data-i18n="v3d.faq.a4">Yes, we provide the files and the code snippet.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span data-i18n="v3d.faq.q5">What if the 3D shape isn't right?</span>
+        <span class="faq-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="faq-answer"><p data-i18n="v3d.faq.a5">You approve the shape before we create the final images.</p></div>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need to send the product?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, 4 to 5 clear photos are often enough. For complex shapes we may ask for the product."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually 5 to 10 business days per product."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the images anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, on your website, online shops, social media and print."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add the 3D view to a website you didn't build?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we provide the files and the code snippet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the 3D shape isn't right?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You approve the shape before we create the final images."
+      }
+    }
+  ]
+}
+</script>
+
+<section class="v3-section v3-cta">
+  <h2 class="display" data-i18n="v3d.ctaHeading">Start with one product</h2>
+  <button type="button" class="btn primary js-open-quiz" data-i18n="v3d.ctaButton">Get started</button>
+  <p class="v3-updated" data-i18n="v3d.lastUpdated">Last updated: December 11, 2026</p>
+</section>
+
+</main>
+
+<footer id="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="/en/" class="aura-logo aura-logo--horizontal footer-logo" aria-label="Aura Sites, home">
+        <img src="/assets/logo/aura-sites-icon.svg" alt="" width="32" height="32" class="aura-logo__mark">
+        <span class="aura-logo__word aura-font-display">AURA <span class="aura-logo__word--dim">SITES</span></span>
+      </a>
+      <p class="footer-tagline" data-i18n="footer.tagline">Websites that feel handcrafted. At a pace that isn't.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/en/#work" data-i18n="nav.work">Work</a>
+      <a href="/en/#process" data-i18n="nav.process">Process</a>
+      <a href="/en/#pricing" data-i18n="nav.pricing">Pricing</a>
+      <a href="#" class="js-open-quiz" data-i18n="nav.contact">Get started</a>
+    </div>
+    <a class="footer-email" href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer.copyright">© 2026 Aura Sites. All rights reserved.</span>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/en/about" data-i18n="footer.aboutLink">About</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/en/3d" aria-current="page" data-i18n="footer.visualsLink">3D product visuals</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/en/restaurant-websites-tokyo" data-i18n="footer.restaurantPageLink">Restaurant websites in Tokyo</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/en/case-study-asiatis" data-i18n="footer.caseStudyLink">Case study: Asiatis</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/en/privacy" data-i18n="footer.privacyLink">Privacy policy</a>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="quiz-overlay">
+  <div class="modal" id="quiz-modal" role="dialog" aria-modal="true" aria-label="Start a project" data-i18n-aria-label="quiz.modalAriaLabel">
+    <button class="modal-close" id="quiz-close" type="button" aria-label="Close" data-i18n-aria-label="quiz.closeAriaLabel">&times;</button>
+
+    <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quiz-progress-fill"></div></div>
+    <div class="quiz-phase" id="quiz-phase">Basics</div>
+
+    <div class="quiz-body" id="quiz-body">
+
+      <div class="quiz-step" data-step="business-name">
+        <div class="quiz-question" data-i18n="quiz.businessName.question">What's your business called?</div>
+        <input type="text" class="quiz-input" data-field="businessName" placeholder="e.g. Aura Sites" data-i18n-placeholder="quiz.businessName.placeholder" autocomplete="off">
+        <div class="quiz-nav"><span></span><button class="btn primary quiz-next" data-i18n="quiz.common.next">Next</button></div>
+        <button type="button" class="quiz-skip-to-booking" id="quiz-skip-to-booking" data-i18n="quiz.businessName.skipToBooking">Already know what you need? Skip straight to booking a call</button>
+      </div>
+
+      <div class="quiz-step" data-step="description">
+        <div class="quiz-question" data-i18n="quiz.description.question">Describe it in one line</div>
+        <input type="text" class="quiz-input" data-field="description" placeholder="e.g. A cozy neighborhood bakery specializing in sourdough" data-i18n-placeholder="quiz.description.placeholder" autocomplete="off">
+        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary quiz-next" data-i18n="quiz.common.next">Next</button></div>
+      </div>
+
+      <div class="quiz-step" data-step="email">
+        <div class="quiz-question" data-i18n="quiz.email.question">What's the best email to reach you at?</div>
+        <input type="email" class="quiz-input" id="quiz-email" data-field="email" placeholder="you@example.com" data-i18n-placeholder="quiz.email.placeholder" autocomplete="email">
+        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary quiz-next" data-i18n="quiz.common.next">Next</button></div>
+      </div>
+
+      <div class="quiz-step" data-step="size">
+        <div class="quiz-question" data-i18n="quiz.size.question">Roughly how big is this?</div>
+        <div class="quiz-options quiz-options-stack" data-field="size">
+          <button class="option-card" data-value="one" data-i18n="quiz.size.one">One page</button>
+          <button class="option-card" data-value="few" data-i18n="quiz.size.few">A few pages (3 to 5)</button>
+          <button class="option-card" data-value="full" data-i18n="quiz.size.full">A full site (6+, maybe a blog)</button>
+          <button class="option-card" data-value="notsure" data-i18n="quiz.common.notSure">Not sure</button>
+        </div>
+        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><span></span></div>
+      </div>
+
+      <div class="quiz-step" data-step="pages-checklist">
+        <div class="quiz-question" data-i18n="quiz.pagesChecklist.question">Which pages do you think you'll need?</div>
+        <div class="quiz-checklist" id="quiz-pages-checklist">
+          <label class="check-card"><input type="checkbox" value="Home"><span data-i18n="quiz.pagesChecklist.home">Home</span></label>
+          <label class="check-card"><input type="checkbox" value="About"><span data-i18n="quiz.pagesChecklist.about">About</span></label>
+          <label class="check-card"><input type="checkbox" value="Services"><span data-i18n="quiz.pagesChecklist.services">Services</span></label>
+          <label class="check-card"><input type="checkbox" value="Pricing"><span data-i18n="quiz.pagesChecklist.pricing">Pricing</span></label>
+          <label class="check-card"><input type="checkbox" value="Testimonials"><span data-i18n="quiz.pagesChecklist.testimonials">Testimonials</span></label>
+          <label class="check-card"><input type="checkbox" value="Contact"><span data-i18n="quiz.pagesChecklist.contact">Contact</span></label>
+          <label class="check-card"><input type="checkbox" value="Blog"><span data-i18n="quiz.pagesChecklist.blog">Blog</span></label>
+          <label class="check-card"><input type="checkbox" value="FAQ"><span data-i18n="quiz.pagesChecklist.faq">FAQ</span></label>
+        </div>
+        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary quiz-next" data-i18n="quiz.common.next">Next</button></div>
+      </div>
+
+      <div class="quiz-step" data-step="complexity">
+        <div class="quiz-question" data-i18n="quiz.complexity.question">Do you need online payments, bookings, or user logins?</div>
+        <div class="quiz-options" data-field="complexity">
+          <button class="option-card" data-value="yes" data-i18n="quiz.common.yes">Yes</button>
+          <button class="option-card" data-value="no" data-i18n="quiz.common.no">No</button>
+        </div>
+        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><span></span></div>
+      </div>
+
+      <div class="quiz-step" data-step="complexity-detail">
+        <div class="quiz-question" data-i18n="quiz.complexityDetail.question">Tell us a bit about that</div>
+        <textarea class="quiz-input" data-field="complexityDetail" rows="3" placeholder="e.g. Stripe checkout for 3 products, or a booking calendar" data-i18n-placeholder="quiz.complexityDetail.placeholder"></textarea>
+        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary quiz-next" data-i18n="quiz.common.next">Next</button></div>
+      </div>
+
+      <div class="quiz-step" data-step="vibe">
+        <div class="quiz-question" data-i18n="quiz.vibe.question">Pick the vibe you're going for (choose as many as fit)</div>
+        <div class="quiz-options quiz-options-grid" data-field="vibes" data-multi="true">
+          <button class="option-card" data-value="clean" data-i18n="quiz.vibe.clean" aria-pressed="false">Clean &amp; minimal</button>
+          <button class="option-card" data-value="warm" data-i18n="quiz.vibe.warm" aria-pressed="false">Warm &amp; friendly</button>
+          <button class="option-card" data-value="bold" data-i18n="quiz.vibe.bold" aria-pressed="false">Bold &amp; modern</button>
+          <button class="option-card" data-value="corporate" data-i18n="quiz.vibe.corporate" aria-pressed="false">Professional &amp; corporate</button>
+          <button class="option-card" data-value="other" data-i18n="quiz.vibe.other" aria-pressed="false">Something else</button>
+        </div>
+        <input type="text" class="quiz-input" id="quiz-vibe-other-input" data-field="vibeOther" hidden style="margin-top:16px;" placeholder="e.g. Minimal but playful, with a hand-drawn feel" data-i18n-placeholder="quiz.vibe.otherPlaceholder" autocomplete="off">
+        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary quiz-next" data-i18n="quiz.common.next">Next</button></div>
+      </div>
+
+      <div class="quiz-step" data-step="recommendation">
+        <div class="quiz-question" id="quiz-recommend-question" data-i18n="quiz.recommendation.question">Here's what we'd suggest</div>
+        <div class="recommend-card" id="recommend-card">
+          <div class="recommend-tier" id="recommend-tier">Grow</div>
+          <div class="recommend-price" id="recommend-price">¥480,000〜</div>
+          <div class="price-founding-label" id="recommend-founding-label" hidden>Founding rate, first five projects</div>
+          <p class="recommend-tax-note" id="recommend-tax-note" data-i18n="pricing.taxNote">All prices shown are the total you pay. No additional consumption tax.</p>
+          <div class="recommend-turnaround" id="recommend-turnaround">~1–2 week turnaround</div>
+          <p class="recommend-blurb" id="recommend-blurb">A multi-page site with room to grow fits the Grow tier well.</p>
+        </div>
+        <input type="text" class="quiz-input" id="quiz-name" placeholder="Your name" data-i18n-placeholder="quiz.recommendation.namePlaceholder" autocomplete="name" style="margin-top:24px;">
+        <p class="quiz-consent" data-i18n="quiz.recommendation.consent">By submitting, you agree to our <a href="/en/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
+        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary" id="quiz-submit" data-i18n="quiz.recommendation.submit">Submit</button></div>
+      </div>
+
+      <div class="quiz-step" data-step="post-submit">
+        <div class="quiz-question" data-i18n="quiz.postSubmit.question">You're in</div>
+
+        <div class="quiz-web-only">
+        <div class="quiz-subtext" data-i18n="quiz.hasLogo.question">Do you have a logo already?</div>
+        <div class="quiz-options" data-field="hasLogo" id="post-submit-logo-options">
+          <button class="option-card" data-value="yes" data-i18n="quiz.common.yes">Yes</button>
+          <button class="option-card" data-value="no" data-i18n="quiz.common.no">No</button>
+        </div>
+
+        <div class="dropzone" id="quiz-logo-dropzone" tabindex="0" role="button" hidden style="margin-top:16px;">
+          <input type="file" id="quiz-logo-file-input" multiple hidden>
+          <span class="dropzone-label" data-i18n="quiz.postSubmit.dropzoneLabel">Drag &amp; drop files here, or click to choose</span>
+          <div class="dropzone-files" id="logo-dropzone-files"></div>
+        </div>
+
+        <div id="quiz-logo-design-block" hidden style="margin-top:16px;">
+          <div class="quiz-subtext" data-i18n="quiz.postSubmit.logoDesignQuestion">Would you like us to design one for you?</div>
+          <div class="quiz-options" data-field="logoDesignRequest">
+            <button class="option-card" data-value="yes" data-i18n="quiz.common.yes">Yes</button>
+            <button class="option-card" data-value="no" data-i18n="quiz.common.no">No</button>
+          </div>
+        </div>
+
+        </div>
+
+        <p class="quiz-subtext" id="quiz-photos-subtext" style="margin-top:24px;" data-i18n="quiz.postSubmit.subtext">Got any photos handy? Drop them now to speed things up, or skip and we'll sort it when we talk.</p>
+
+        <div class="dropzone" id="quiz-dropzone" tabindex="0" role="button">
+          <input type="file" id="quiz-file-input" multiple hidden>
+          <span class="dropzone-label" data-i18n="quiz.postSubmit.dropzoneLabel">Drag &amp; drop files here, or click to choose</span>
+          <div class="dropzone-files" id="dropzone-files"></div>
+        </div>
+
+        <div class="quiz-web-only">
+        <div id="quiz-no-photos">
+          <div class="quiz-subtext" style="margin-top:20px;" data-i18n="quiz.postSubmit.noPhotosLabel">Don't have photos yet?</div>
+          <div class="quiz-options" data-field="photoChoice">
+            <button class="option-card" data-value="stock" data-i18n="quiz.postSubmit.stockOption">Use stock photos</button>
+            <button class="option-card" data-value="ai" data-i18n="quiz.postSubmit.aiOption">Use AI-generated</button>
+          </div>
+        </div>
+
+        <input type="text" class="quiz-input" id="quiz-domain" placeholder="Domain name, if you have one (optional)" data-i18n-placeholder="quiz.postSubmit.domainPlaceholder" autocomplete="off" style="margin-top:20px;">
+
+        <div class="quiz-subtext" style="margin-top:20px;" data-i18n="quiz.postSubmit.hostingQuestion">Interested in hosting?</div>
+        <div class="quiz-options" data-field="hostingInterest">
+          <button class="option-card" data-value="yes" data-i18n="quiz.common.yes">Yes</button>
+          <button class="option-card" data-value="no" data-i18n="quiz.common.no">No</button>
+          <button class="option-card" data-value="notsure" data-i18n="quiz.common.notSure">Not sure</button>
+        </div>
+
+        </div>
+
+        <div class="quiz-nav"><button class="btn" id="quiz-skip-extras" data-i18n="quiz.postSubmit.skipBtn">Skip for now</button><button class="btn primary" id="quiz-finish-extras" data-i18n="quiz.postSubmit.finishBtn">Finish</button></div>
+      </div>
+
+      <div class="quiz-step" data-step="thanks">
+        <div class="quiz-question" id="quiz-thanks-heading">Thanks! Let's find a time to talk.</div>
+        <div class="quiz-nav"><span></span><button class="btn primary" id="quiz-thanks-continue" data-i18n="quiz.thanks.continueBtn">Continue</button></div>
+      </div>
+
+      <div class="quiz-step" data-step="booking">
+        <div class="quiz-question" id="quiz-booking-heading" data-i18n="quiz.booking.heading">Let's talk it through</div>
+        <p class="quiz-subtext" id="quiz-booking-subtext" data-i18n="quiz.booking.subtext">Book a quick discovery call, no obligation.</p>
+        <div class="quiz-question" id="quiz-booking-confirmed-heading" data-i18n="quiz.booking.confirmedHeading" hidden>You're all set</div>
+        <p class="quiz-subtext" id="quiz-booking-confirmed-subtext" data-i18n="quiz.booking.confirmedSubtext" hidden>Check your email for the confirmation and calendar invite.</p>
+        <div class="quiz-cal-embed" id="quiz-cal-embed"></div>
+        <div class="quiz-nav">
+          <span></span>
+          <button class="btn" id="quiz-skip-booking" data-i18n="quiz.booking.skipBtn">Skip for now, I'll book later</button>
+          <button class="btn primary" id="quiz-booking-done" data-i18n="quiz.booking.doneBtn" hidden>Done</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="/js/i18n-strings.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/visuals.js"></script>
+<script src="/js/reveal.js"></script>
+
+<!-- Cal.com embed loader (official @calcom/embed-core snippet). This just
+     defines window.Cal and queues calls; the actual embed.js bundle isn't
+     fetched from Cal's CDN until Cal(...) is first invoked. -->
+<script type="text/javascript">
+  (function (C, A, L) {
+    let p = function (a, ar) { a.q.push(ar); };
+    let d = C.document;
+    C.Cal = C.Cal || function () {
+      let cal = C.Cal;
+      let ar = arguments;
+      if (!cal.loaded) {
+        cal.ns = {};
+        cal.q = cal.q || [];
+        d.head.appendChild(d.createElement("script")).src = A;
+        cal.loaded = true;
+      }
+      if (ar[0] === L) {
+        const api = function () { p(api, arguments); };
+        const namespace = ar[1];
+        api.q = api.q || [];
+        if (typeof namespace === "string") {
+          cal.ns[namespace] = cal.ns[namespace] || api;
+          p(cal.ns[namespace], ar);
+          p(cal, ["initNamespace", namespace]);
+        } else p(cal, ar);
+        return;
+      }
+      p(cal, ar);
+    };
+  })(window, "https://app.cal.com/embed/embed.js", "init");
+  Cal("init", "discovery-call", { origin: "https://cal.com" });
+</script>
+
+<script src="/js/quiz.js"></script>
+
+</body>
+</html>

@@ -119,7 +119,11 @@ const VALUE_LABELS = {
   studio: 'Studio',
   stock: 'Use stock photos',
   ai: 'Use AI-generated',
-  founding: 'Founding client'
+  founding: 'Founding client',
+  '3d-visuals': '3D product visuals',
+  '3d-basic': '3D product visuals: Basic',
+  '3d-standard': '3D product visuals: Standard',
+  '3d-premium': '3D product visuals: Premium'
 };
 
 function humanizeEnum(value) {

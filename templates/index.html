@@ -39,72 +39,7 @@
 </head>
 <body>
 
-<!--
-  Static forms for Netlify Forms detection. Netlify's build step parses this
-  file's raw HTML (not the JS-driven modal below) to learn each form's name
-  and field list, so every field the questionnaire can ever submit must be
-  listed here even though neither form is ever shown or submitted directly.
-  The actual submissions are JS fetch() POSTs from quiz.js.
-
-  Split across two form names on purpose: "project-inquiry" only ever
-  receives the one submission that fires when the visitor hits Submit on a
-  completed questionnaire, so email notifications for it (configured in the
-  Netlify dashboard) mean one email per completed inquiry. The earlier
-  "partial" (sent right after the email step) and later "extras" (sent from
-  the optional post-submit step) submissions are an abandonment safety net,
-  not a new inquiry, so they go to "project-inquiry-lead" instead -- leave
-  notifications off for that form in the Netlify dashboard, and check its
-  submissions there directly if you want to see partial/abandoned leads.
--->
-<form name="project-inquiry" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input type="hidden" name="form-name" value="project-inquiry">
-  <input type="hidden" name="submission-stage">
-  <p hidden><label>Don't fill this out if you're human: <input name="bot-field"></label></p>
-  <input type="text" name="business-name">
-  <input type="text" name="program">
-  <input type="text" name="description">
-  <input type="text" name="has-logo">
-  <input type="text" name="size">
-  <input type="text" name="pages">
-  <input type="text" name="complexity">
-  <input type="text" name="complexity-detail">
-  <input type="text" name="vibe">
-  <input type="text" name="vibe-other">
-  <input type="text" name="recommended-tier">
-  <input type="text" name="name">
-  <input type="email" name="email">
-  <input type="text" name="logo-design-request">
-  <input type="file" name="logo-files" multiple>
-  <input type="text" name="photo-choice">
-  <input type="file" name="files" multiple>
-  <input type="text" name="domain">
-  <input type="text" name="hosting-interest">
-</form>
-
-<form name="project-inquiry-lead" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input type="hidden" name="form-name" value="project-inquiry-lead">
-  <input type="hidden" name="submission-stage">
-  <p hidden><label>Don't fill this out if you're human: <input name="bot-field"></label></p>
-  <input type="text" name="business-name">
-  <input type="text" name="program">
-  <input type="text" name="description">
-  <input type="text" name="has-logo">
-  <input type="text" name="size">
-  <input type="text" name="pages">
-  <input type="text" name="complexity">
-  <input type="text" name="complexity-detail">
-  <input type="text" name="vibe">
-  <input type="text" name="vibe-other">
-  <input type="text" name="recommended-tier">
-  <input type="text" name="name">
-  <input type="email" name="email">
-  <input type="text" name="logo-design-request">
-  <input type="file" name="logo-files" multiple>
-  <input type="text" name="photo-choice">
-  <input type="file" name="files" multiple>
-  <input type="text" name="domain">
-  <input type="text" name="hosting-interest">
-</form>
+<!--__QUIZ_FORMS__-->
 
 <nav class="site-nav">
   <a href="#" class="aura-logo aura-logo--horizontal" aria-label="Aura Sites, home">
@@ -118,6 +53,7 @@
     <a href="#work" data-i18n="nav.work">Work</a>
     <a href="#process" data-i18n="nav.process">Process</a>
     <a href="/restaurant-websites-tokyo" data-i18n="nav.forRestaurants">For restaurants</a>
+    <a href="/3d" data-i18n="nav.visuals">3D visuals</a>
     <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
     <a href="#" class="js-open-quiz" data-i18n="nav.contact">Get started</a>
     <!--__LANG_TOGGLE__-->
@@ -178,6 +114,32 @@
     <div class="scroll-cue" id="scroll-cue">
       <span data-i18n="hero.scrollCue">scroll to enter</span>
       <div class="line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3D product visuals: the short version. Everything else is on /3d. -->
+<section class="v3-teaser" aria-labelledby="v3-teaser-title">
+  <div class="v3-teaser__inner">
+    <div class="v3-video v3-video--orb">
+      <video muted loop playsinline preload="none" width="720" height="720" data-poster="/assets/3d/mug-turntable-poster.jpg" aria-label="Sample turntable video of a ceramic mug" data-i18n-aria-label="v3dHome.videoLabel">
+        <source data-src="/assets/3d/mug-turntable.mp4" type="video/mp4">
+        <source data-src="/assets/3d/mug-turntable.webm" type="video/webm">
+      </video>
+      <noscript><img src="/assets/3d/mug-turntable-poster.jpg" width="720" height="720" alt="Sample ceramic mug" data-i18n-alt="v3dHome.videoLabel"></noscript>
+      <button type="button" class="v3-video__toggle" aria-label="Play video" data-i18n-aria-label="video.play"></button>
+    </div>
+    <div class="v3-teaser__text">
+      <div class="eyebrow" data-i18n="v3dHome.label">New: 3D product visuals</div>
+      <h2 class="display" id="v3-teaser-title" data-i18n="v3dHome.heading">Show your product from every angle.</h2>
+      <p data-i18n="v3dHome.body">From a few photos of your product, we create a 3D model, studio images and a rotating product video, ready for your website and social media.</p>
+      <ul class="v3-prices" aria-label="Starting prices, per product" data-i18n-aria-label="v3dHome.pricesLabel">
+        <li><span class="v3-prices__name" data-i18n="v3d.basicName">Basic</span><span class="v3-prices__price"><small data-i18n="v3dHome.fromPre">from </small><span data-i18n="pricing.v3dBasicMin">¥15,000</span><small data-i18n="v3dHome.fromPost"></small></span></li>
+        <li><span class="v3-prices__name" data-i18n="v3d.standardName">Standard</span><span class="v3-prices__price"><small data-i18n="v3dHome.fromPre">from </small><span data-i18n="pricing.v3dStandardMin">¥35,000</span><small data-i18n="v3dHome.fromPost"></small></span></li>
+        <li><span class="v3-prices__name" data-i18n="v3d.premiumName">Premium</span><span class="v3-prices__price"><small data-i18n="v3dHome.fromPre">from </small><span data-i18n="pricing.v3dPremiumMin">¥70,000</span><small data-i18n="v3dHome.fromPost"></small></span></li>
+      </ul>
+      <div class="v3-prices__unit" data-i18n="v3dHome.perProduct">per product</div>
+      <a class="btn primary" href="/3d" data-i18n="v3dHome.button">See how it works</a>
     </div>
   </div>
 </section>
@@ -616,6 +578,8 @@
     <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
     <a class="footer-bottom-link" href="/about" data-i18n="footer.aboutLink">About</a>
     <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/3d" data-i18n="footer.visualsLink">3D product visuals</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
     <a class="footer-bottom-link" href="/restaurant-websites-tokyo" data-i18n="footer.restaurantPageLink">Restaurant websites in Tokyo</a>
     <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
     <a class="footer-bottom-link" href="/case-study-asiatis" data-i18n="footer.caseStudyLink">Case study: Asiatis</a>
@@ -624,217 +588,17 @@
   </div>
 </footer>
 
-<div class="modal-overlay" id="quiz-overlay">
-  <div class="modal" id="quiz-modal" role="dialog" aria-modal="true" aria-label="Start a project" data-i18n-aria-label="quiz.modalAriaLabel">
-    <button class="modal-close" id="quiz-close" type="button" aria-label="Close" data-i18n-aria-label="quiz.closeAriaLabel">&times;</button>
-
-    <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quiz-progress-fill"></div></div>
-    <div class="quiz-phase" id="quiz-phase">Basics</div>
-
-    <div class="quiz-body" id="quiz-body">
-
-      <div class="quiz-step" data-step="business-name">
-        <div class="quiz-question" data-i18n="quiz.businessName.question">What's your business called?</div>
-        <input type="text" class="quiz-input" data-field="businessName" placeholder="e.g. Aura Sites" data-i18n-placeholder="quiz.businessName.placeholder" autocomplete="off">
-        <div class="quiz-nav"><span></span><button class="btn primary quiz-next" data-i18n="quiz.common.next">Next</button></div>
-        <button type="button" class="quiz-skip-to-booking" id="quiz-skip-to-booking" data-i18n="quiz.businessName.skipToBooking">Already know what you need? Skip straight to booking a call</button>
-      </div>
-
-      <div class="quiz-step" data-step="description">
-        <div class="quiz-question" data-i18n="quiz.description.question">Describe it in one line</div>
-        <input type="text" class="quiz-input" data-field="description" placeholder="e.g. A cozy neighborhood bakery specializing in sourdough" data-i18n-placeholder="quiz.description.placeholder" autocomplete="off">
-        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary quiz-next" data-i18n="quiz.common.next">Next</button></div>
-      </div>
-
-      <div class="quiz-step" data-step="email">
-        <div class="quiz-question" data-i18n="quiz.email.question">What's the best email to reach you at?</div>
-        <input type="email" class="quiz-input" id="quiz-email" data-field="email" placeholder="you@example.com" data-i18n-placeholder="quiz.email.placeholder" autocomplete="email">
-        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary quiz-next" data-i18n="quiz.common.next">Next</button></div>
-      </div>
-
-      <div class="quiz-step" data-step="size">
-        <div class="quiz-question" data-i18n="quiz.size.question">Roughly how big is this?</div>
-        <div class="quiz-options quiz-options-stack" data-field="size">
-          <button class="option-card" data-value="one" data-i18n="quiz.size.one">One page</button>
-          <button class="option-card" data-value="few" data-i18n="quiz.size.few">A few pages (3 to 5)</button>
-          <button class="option-card" data-value="full" data-i18n="quiz.size.full">A full site (6+, maybe a blog)</button>
-          <button class="option-card" data-value="notsure" data-i18n="quiz.common.notSure">Not sure</button>
-        </div>
-        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><span></span></div>
-      </div>
-
-      <div class="quiz-step" data-step="pages-checklist">
-        <div class="quiz-question" data-i18n="quiz.pagesChecklist.question">Which pages do you think you'll need?</div>
-        <div class="quiz-checklist" id="quiz-pages-checklist">
-          <label class="check-card"><input type="checkbox" value="Home"><span data-i18n="quiz.pagesChecklist.home">Home</span></label>
-          <label class="check-card"><input type="checkbox" value="About"><span data-i18n="quiz.pagesChecklist.about">About</span></label>
-          <label class="check-card"><input type="checkbox" value="Services"><span data-i18n="quiz.pagesChecklist.services">Services</span></label>
-          <label class="check-card"><input type="checkbox" value="Pricing"><span data-i18n="quiz.pagesChecklist.pricing">Pricing</span></label>
-          <label class="check-card"><input type="checkbox" value="Testimonials"><span data-i18n="quiz.pagesChecklist.testimonials">Testimonials</span></label>
-          <label class="check-card"><input type="checkbox" value="Contact"><span data-i18n="quiz.pagesChecklist.contact">Contact</span></label>
-          <label class="check-card"><input type="checkbox" value="Blog"><span data-i18n="quiz.pagesChecklist.blog">Blog</span></label>
-          <label class="check-card"><input type="checkbox" value="FAQ"><span data-i18n="quiz.pagesChecklist.faq">FAQ</span></label>
-        </div>
-        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary quiz-next" data-i18n="quiz.common.next">Next</button></div>
-      </div>
-
-      <div class="quiz-step" data-step="complexity">
-        <div class="quiz-question" data-i18n="quiz.complexity.question">Do you need online payments, bookings, or user logins?</div>
-        <div class="quiz-options" data-field="complexity">
-          <button class="option-card" data-value="yes" data-i18n="quiz.common.yes">Yes</button>
-          <button class="option-card" data-value="no" data-i18n="quiz.common.no">No</button>
-        </div>
-        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><span></span></div>
-      </div>
-
-      <div class="quiz-step" data-step="complexity-detail">
-        <div class="quiz-question" data-i18n="quiz.complexityDetail.question">Tell us a bit about that</div>
-        <textarea class="quiz-input" data-field="complexityDetail" rows="3" placeholder="e.g. Stripe checkout for 3 products, or a booking calendar" data-i18n-placeholder="quiz.complexityDetail.placeholder"></textarea>
-        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary quiz-next" data-i18n="quiz.common.next">Next</button></div>
-      </div>
-
-      <div class="quiz-step" data-step="vibe">
-        <div class="quiz-question" data-i18n="quiz.vibe.question">Pick the vibe you're going for (choose as many as fit)</div>
-        <div class="quiz-options quiz-options-grid" data-field="vibes" data-multi="true">
-          <button class="option-card" data-value="clean" data-i18n="quiz.vibe.clean" aria-pressed="false">Clean &amp; minimal</button>
-          <button class="option-card" data-value="warm" data-i18n="quiz.vibe.warm" aria-pressed="false">Warm &amp; friendly</button>
-          <button class="option-card" data-value="bold" data-i18n="quiz.vibe.bold" aria-pressed="false">Bold &amp; modern</button>
-          <button class="option-card" data-value="corporate" data-i18n="quiz.vibe.corporate" aria-pressed="false">Professional &amp; corporate</button>
-          <button class="option-card" data-value="other" data-i18n="quiz.vibe.other" aria-pressed="false">Something else</button>
-        </div>
-        <input type="text" class="quiz-input" id="quiz-vibe-other-input" data-field="vibeOther" hidden style="margin-top:16px;" placeholder="e.g. Minimal but playful, with a hand-drawn feel" data-i18n-placeholder="quiz.vibe.otherPlaceholder" autocomplete="off">
-        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary quiz-next" data-i18n="quiz.common.next">Next</button></div>
-      </div>
-
-      <div class="quiz-step" data-step="recommendation">
-        <div class="quiz-question" id="quiz-recommend-question" data-i18n="quiz.recommendation.question">Here's what we'd suggest</div>
-        <div class="recommend-card" id="recommend-card">
-          <div class="recommend-tier" id="recommend-tier">Grow</div>
-          <div class="recommend-price" id="recommend-price">¥480,000〜</div>
-          <div class="price-founding-label" id="recommend-founding-label" hidden>Founding rate, first five projects</div>
-          <p class="recommend-tax-note" id="recommend-tax-note" data-i18n="pricing.taxNote">All prices shown are the total you pay. No additional consumption tax.</p>
-          <div class="recommend-turnaround" id="recommend-turnaround">~1–2 week turnaround</div>
-          <p class="recommend-blurb" id="recommend-blurb">A multi-page site with room to grow fits the Grow tier well.</p>
-        </div>
-        <input type="text" class="quiz-input" id="quiz-name" placeholder="Your name" data-i18n-placeholder="quiz.recommendation.namePlaceholder" autocomplete="name" style="margin-top:24px;">
-        <p class="quiz-consent" data-i18n="quiz.recommendation.consent">By submitting, you agree to our <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
-        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary" id="quiz-submit" data-i18n="quiz.recommendation.submit">Submit</button></div>
-      </div>
-
-      <div class="quiz-step" data-step="post-submit">
-        <div class="quiz-question" data-i18n="quiz.postSubmit.question">You're in</div>
-
-        <div class="quiz-subtext" data-i18n="quiz.hasLogo.question">Do you have a logo already?</div>
-        <div class="quiz-options" data-field="hasLogo" id="post-submit-logo-options">
-          <button class="option-card" data-value="yes" data-i18n="quiz.common.yes">Yes</button>
-          <button class="option-card" data-value="no" data-i18n="quiz.common.no">No</button>
-        </div>
-
-        <div class="dropzone" id="quiz-logo-dropzone" tabindex="0" role="button" hidden style="margin-top:16px;">
-          <input type="file" id="quiz-logo-file-input" multiple hidden>
-          <span class="dropzone-label" data-i18n="quiz.postSubmit.dropzoneLabel">Drag &amp; drop files here, or click to choose</span>
-          <div class="dropzone-files" id="logo-dropzone-files"></div>
-        </div>
-
-        <div id="quiz-logo-design-block" hidden style="margin-top:16px;">
-          <div class="quiz-subtext" data-i18n="quiz.postSubmit.logoDesignQuestion">Would you like us to design one for you?</div>
-          <div class="quiz-options" data-field="logoDesignRequest">
-            <button class="option-card" data-value="yes" data-i18n="quiz.common.yes">Yes</button>
-            <button class="option-card" data-value="no" data-i18n="quiz.common.no">No</button>
-          </div>
-        </div>
-
-        <p class="quiz-subtext" style="margin-top:24px;" data-i18n="quiz.postSubmit.subtext">Got any photos handy? Drop them now to speed things up, or skip and we'll sort it when we talk.</p>
-
-        <div class="dropzone" id="quiz-dropzone" tabindex="0" role="button">
-          <input type="file" id="quiz-file-input" multiple hidden>
-          <span class="dropzone-label" data-i18n="quiz.postSubmit.dropzoneLabel">Drag &amp; drop files here, or click to choose</span>
-          <div class="dropzone-files" id="dropzone-files"></div>
-        </div>
-
-        <div id="quiz-no-photos">
-          <div class="quiz-subtext" style="margin-top:20px;" data-i18n="quiz.postSubmit.noPhotosLabel">Don't have photos yet?</div>
-          <div class="quiz-options" data-field="photoChoice">
-            <button class="option-card" data-value="stock" data-i18n="quiz.postSubmit.stockOption">Use stock photos</button>
-            <button class="option-card" data-value="ai" data-i18n="quiz.postSubmit.aiOption">Use AI-generated</button>
-          </div>
-        </div>
-
-        <input type="text" class="quiz-input" id="quiz-domain" placeholder="Domain name, if you have one (optional)" data-i18n-placeholder="quiz.postSubmit.domainPlaceholder" autocomplete="off" style="margin-top:20px;">
-
-        <div class="quiz-subtext" style="margin-top:20px;" data-i18n="quiz.postSubmit.hostingQuestion">Interested in hosting?</div>
-        <div class="quiz-options" data-field="hostingInterest">
-          <button class="option-card" data-value="yes" data-i18n="quiz.common.yes">Yes</button>
-          <button class="option-card" data-value="no" data-i18n="quiz.common.no">No</button>
-          <button class="option-card" data-value="notsure" data-i18n="quiz.common.notSure">Not sure</button>
-        </div>
-
-        <div class="quiz-nav"><button class="btn" id="quiz-skip-extras" data-i18n="quiz.postSubmit.skipBtn">Skip for now</button><button class="btn primary" id="quiz-finish-extras" data-i18n="quiz.postSubmit.finishBtn">Finish</button></div>
-      </div>
-
-      <div class="quiz-step" data-step="thanks">
-        <div class="quiz-question" id="quiz-thanks-heading">Thanks! Let's find a time to talk.</div>
-        <div class="quiz-nav"><span></span><button class="btn primary" id="quiz-thanks-continue" data-i18n="quiz.thanks.continueBtn">Continue</button></div>
-      </div>
-
-      <div class="quiz-step" data-step="booking">
-        <div class="quiz-question" id="quiz-booking-heading" data-i18n="quiz.booking.heading">Let's talk it through</div>
-        <p class="quiz-subtext" id="quiz-booking-subtext" data-i18n="quiz.booking.subtext">Book a quick discovery call, no obligation.</p>
-        <div class="quiz-question" id="quiz-booking-confirmed-heading" data-i18n="quiz.booking.confirmedHeading" hidden>You're all set</div>
-        <p class="quiz-subtext" id="quiz-booking-confirmed-subtext" data-i18n="quiz.booking.confirmedSubtext" hidden>Check your email for the confirmation and calendar invite.</p>
-        <div class="quiz-cal-embed" id="quiz-cal-embed"></div>
-        <div class="quiz-nav">
-          <span></span>
-          <button class="btn" id="quiz-skip-booking" data-i18n="quiz.booking.skipBtn">Skip for now, I'll book later</button>
-          <button class="btn primary" id="quiz-booking-done" data-i18n="quiz.booking.doneBtn" hidden>Done</button>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</div>
+<!--__QUIZ_MODAL__-->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="/js/scene.js"></script>
 <script src="/js/i18n-strings.js"></script>
 <script src="/js/i18n.js"></script>
 <script src="/js/main.js"></script>
+<script src="/js/visuals.js"></script>
 <script src="/js/reveal.js"></script>
 
-<!-- Cal.com embed loader (official @calcom/embed-core snippet). This just
-     defines window.Cal and queues calls; the actual embed.js bundle isn't
-     fetched from Cal's CDN until Cal(...) is first invoked. -->
-<script type="text/javascript">
-  (function (C, A, L) {
-    let p = function (a, ar) { a.q.push(ar); };
-    let d = C.document;
-    C.Cal = C.Cal || function () {
-      let cal = C.Cal;
-      let ar = arguments;
-      if (!cal.loaded) {
-        cal.ns = {};
-        cal.q = cal.q || [];
-        d.head.appendChild(d.createElement("script")).src = A;
-        cal.loaded = true;
-      }
-      if (ar[0] === L) {
-        const api = function () { p(api, arguments); };
-        const namespace = ar[1];
-        api.q = api.q || [];
-        if (typeof namespace === "string") {
-          cal.ns[namespace] = cal.ns[namespace] || api;
-          p(cal.ns[namespace], ar);
-          p(cal, ["initNamespace", namespace]);
-        } else p(cal, ar);
-        return;
-      }
-      p(cal, ar);
-    };
-  })(window, "https://app.cal.com/embed/embed.js", "init");
-  Cal("init", "discovery-call", { origin: "https://cal.com" });
-</script>
-
-<script src="/js/quiz.js"></script>
+<!--__QUIZ_SCRIPTS__-->
 
 </body>
 </html>

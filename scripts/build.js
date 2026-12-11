@@ -39,6 +39,7 @@ const PAGES = [
   { slug: '', templateFile: 'index.html', breadcrumbKey: null, changefreq: 'weekly', priority: '1.0' },
   { slug: 'privacy', templateFile: 'privacy.html', breadcrumbKey: null, changefreq: 'yearly', priority: '0.2' },
   { slug: 'about', templateFile: 'about.html', breadcrumbKey: 'aboutPage.breadcrumbCurrent', changefreq: 'monthly', priority: '0.7' },
+  { slug: '3d', templateFile: '3d.html', breadcrumbKey: 'v3d.breadcrumbCurrent', changefreq: 'monthly', priority: '0.9' },
   { slug: 'restaurant-websites-tokyo', templateFile: 'restaurant-websites-tokyo.html', breadcrumbKey: 'restaurantPage.breadcrumbCurrent', changefreq: 'monthly', priority: '0.9' },
   { slug: 'case-study-asiatis', templateFile: 'case-study-asiatis.html', breadcrumbKey: 'caseStudyAsiatis.breadcrumbCurrent', changefreq: 'monthly', priority: '0.6' }
 ];
@@ -203,9 +204,55 @@ function buildCardDesignJsonLd(lang) {
     }
   });
 }
-function buildFaqJsonLd(lang) {
-  const dict = AURA_I18N[lang] || AURA_I18N.en;
-  const faq = dict.faq || {};
+// 3D product visuals (/3d): one Service with its three plans, each a yen
+// price range per product, from the same numbers the page shows. Add-ons
+// modify an order, so they stay in the visible copy only (as with meishi).
+function buildVisualsJsonLd(lang) {
+  const yen = (key) => rawValue(lang, `pricing.${key}`);
+  const features = (...keys) => keys.map(k => translate(lang, `v3d.${k}`)).join(', ');
+  const plan = (name, key, description) => ({
+    '@type': 'Offer',
+    name: translate(lang, `v3d.${name}`),
+    description,
+    priceSpecification: {
+      '@type': 'PriceSpecification',
+      minPrice: yen(`v3d${key}Min`),
+      maxPrice: yen(`v3d${key}Max`),
+      priceCurrency: 'JPY',
+      valueAddedTaxIncluded: true
+    }
+  });
+  return wrapJsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: translate(lang, 'v3d.breadcrumbCurrent'),
+    serviceType: '3D product visualization',
+    url: absoluteUrl('3d', lang),
+    image: `${SITE_ORIGIN}/assets/3d/og-mug.jpg`,
+    description: translate(lang, 'v3d.metaDescription'),
+    provider: { '@type': 'ProfessionalService', name: 'Aura Sites', url: absoluteUrl('', lang) },
+    areaServed: 'JP',
+    inLanguage: lang,
+    offers: {
+      '@type': 'AggregateOffer',
+      lowPrice: yen('v3dBasicMin'),
+      highPrice: yen('v3dPremiumMax'),
+      priceCurrency: 'JPY',
+      offerCount: 3
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: translate(lang, 'v3d.plansHeading'),
+      itemListElement: [
+        plan('basicName', 'Basic', features('basicF1', 'basicF2')),
+        plan('standardName', 'Standard', features('standardF1', 'standardF2', 'standardF3')),
+        plan('premiumName', 'Premium', features('premiumF1', 'premiumF2', 'premiumF3'))
+      ]
+    }
+  });
+}
+function buildFaqJsonLd(lang, section) {
+  const faq = rawValue(lang, section || 'faq') || {};
   const mainEntity = [];
   for (let i = 1; faq['q' + i]; i++) {
     mainEntity.push({
@@ -327,6 +374,11 @@ function replaceAttrI18n(html, lang, i18nAttr, realAttr) {
 function buildPage(page, lang) {
   let html = fs.readFileSync(path.join(TEMPLATES_DIR, page.templateFile), 'utf8');
 
+  // 0. shared pieces (the questionnaire is on the home page and /3d), put in
+  // first so everything below treats them like the rest of the template
+  html = html.replace(/<!--__QUIZ_(FORMS|MODAL|SCRIPTS)__-->/g, (m, part) =>
+    fs.readFileSync(path.join(TEMPLATES_DIR, 'partials', `quiz-${part.toLowerCase()}.html`), 'utf8').replace(/\n$/, ''));
+
   // 1. lang attribute
   html = html.replace('__LANG__', lang);
 
@@ -353,6 +405,8 @@ function buildPage(page, lang) {
   html = html.replace('<!--__JSONLD_SERVICE__-->', () => buildServiceJsonLd(lang));
   html = html.replace('<!--__JSONLD_CARD_SERVICE__-->', () => buildCardDesignJsonLd(lang));
   html = html.replace('<!--__JSONLD_FAQ__-->', () => buildFaqJsonLd(lang));
+  html = html.replace('<!--__JSONLD_VISUALS_SERVICE__-->', () => buildVisualsJsonLd(lang));
+  html = html.replace('<!--__JSONLD_VISUALS_FAQ__-->', () => buildFaqJsonLd(lang, 'v3d.faq'));
   if (page.breadcrumbKey) {
     html = html.replace('<!--__JSONLD_BREADCRUMB__-->', () => buildBreadcrumbJsonLd(lang, page.slug, page.breadcrumbKey));
   }
@@ -443,7 +497,9 @@ const PUBLIC_FOLDERS = [
   { dir: 'css', types: ['.css'] },
   { dir: 'js', types: ['.js'] },
   { dir: 'assets/logo', types: ['.svg'] },
-  { dir: 'assets/work', types: ['.jpg', '.webp'] }
+  { dir: 'assets/work', types: ['.jpg', '.webp'] },
+  // not assets/3d/source/: the full-size originals are never uploaded
+  { dir: 'assets/3d', types: ['.jpg', '.webp', '.mp4', '.webm', '.glb'] }
 ];
 function publish(pagePaths) {
   const files = pagePaths.map(p => path.relative(ROOT, p)).concat(PUBLIC_FILES);
@@ -463,7 +519,9 @@ function publish(pagePaths) {
   const missing = [];
   for (const page of pagePaths) {
     const html = fs.readFileSync(page, 'utf8');
-    const refs = html.matchAll(/(?:src|href|srcset)="\/([^"?#\s]+\.(?:css|js|svg|png|jpe?g|webp|txt|xml))"/g);
+    // any root-relative file path after a quote, space or comma, so lists such
+    // as srcset and attributes such as data-src and data-poster count too
+    const refs = html.matchAll(/(?<=["\s,])\/((?:assets|css|js)\/[^"'\s,?#()<>]+\.(?:css|js|svg|png|jpe?g|webp|mp4|webm|glb))/g);
     for (const [, ref] of refs) {
       if (!fs.existsSync(path.join(DIST, ref))) missing.push(`${path.relative(ROOT, page)} -> /${ref}`);
     }
