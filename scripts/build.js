@@ -97,7 +97,7 @@ function outputPath(slug, lang) {
 // --- JSON-LD builders (generated fresh per language from the same i18n
 // data the visible page uses, rather than text-patching hardcoded JSON) ---
 function wrapJsonLd(obj) {
-  return `<script type="application/ld+json">\n${JSON.stringify(obj, null, 2)}\n</script>`;
+  return `<script type="application/ld+json">\n${JSON.stringify(obj, null, 2).replace(/<wbr>|\u2060/g, '')}\n</script>`;
 }
 function buildProfessionalServiceJsonLd(lang) {
   return wrapJsonLd({

@@ -106,6 +106,7 @@
 
 <section class="v3-section v3-compare">
   <h2 class="display" data-i18n="v3d.beforeHeading">Before and after</h2>
+  <p class="v3-intro" data-i18n="v3d.beforeIntro">Send us photos of your product. We turn them into a 3D model, then refine it until it matches the real thing.</p>
   <figure class="v3-compare__figure">
     <div class="v3-video v3-video--wide">
       <video muted loop playsinline preload="none" width="1440" height="720" data-poster="/assets/3d/mug-before-after-poster.jpg" aria-label="Before and after comparison video" data-i18n-aria-label="v3d.beforeVideoLabel">
@@ -115,7 +116,13 @@
       <noscript><img src="/assets/3d/mug-before-after-poster.jpg" width="1440" height="720" alt="Before and after comparison" data-i18n-alt="v3d.beforeVideoLabel"></noscript>
       <button type="button" class="v3-video__toggle" aria-label="Play video" data-i18n-aria-label="video.play"></button>
     </div>
-    <figcaption data-i18n="v3d.beforeCaption">We start from your photos and refine every detail until the product looks right.</figcaption>
+    <figcaption>
+      <div class="v3-compare__halves">
+        <p><span class="v3-compare__label" data-i18n="v3d.beforeLabel">Before</span> <span data-i18n="v3d.beforeHalf">The first 3D draft, built from your photos. The colour is slightly off, and small marks and shadows show.</span></p>
+        <p><span class="v3-compare__label" data-i18n="v3d.afterLabel">After</span> <span data-i18n="v3d.afterHalf">The finished model. True colour and clean material, ready for images, video and your website.</span></p>
+      </div>
+      <p class="v3-compare__note" data-i18n="v3d.beforeCaption">We start from your photos and refine every detail until the product looks right.</p>
+    </figcaption>
   </figure>
 </section>
 
@@ -187,8 +194,8 @@
       <div class="price-amount" data-i18n="pricing.v3dBasic">¥25,000</div>
       <div class="price-turnaround" data-i18n="v3d.perProduct">per product</div>
       <ul class="price-features">
-        <li data-i18n="v3d.basicF1">3D model</li>
-        <li data-i18n="v3d.basicF2">4 studio images on a clean background</li>
+        <li><a class="v3-term" href="#what-3d-model" data-i18n="v3d.basicF1">3D model</a></li>
+        <li><a class="v3-term" href="#what-studio-images" data-i18n="v3d.basicF2">4 studio images on a clean background</a></li>
       </ul>
       <button type="button" class="btn price-btn js-open-quiz" data-plan="basic" data-i18n="v3d.planCta">Get started</button>
     </div>
@@ -200,8 +207,8 @@
       <div class="price-turnaround" data-i18n="v3d.perProduct">per product</div>
       <ul class="price-features">
         <li data-i18n="v3d.standardF1">Everything in Basic</li>
-        <li data-i18n="v3d.standardF2">360° product video</li>
-        <li><span data-i18n="v3d.standardF3">Interactive 3D view with AR on your website</span> <button class="info-tap" type="button" aria-label="What's AR?" data-i18n-aria-label="v3d.arAriaLabel" data-tooltip="AR shows the product at its real size in your own room, through your phone camera." data-i18n-tooltip="v3d.arTooltip"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></li>
+        <li><a class="v3-term" href="#what-360-video" data-i18n="v3d.standardF2">360° product video</a></li>
+        <li><a class="v3-term" href="#what-3d-ar" data-i18n="v3d.standardF3">Interactive 3D view with AR on your website</a> <button class="info-tap" type="button" aria-label="What's AR?" data-i18n-aria-label="v3d.arAriaLabel" data-tooltip="AR shows the product at its real size in your own room, through your phone camera." data-i18n-tooltip="v3d.arTooltip"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></li>
       </ul>
       <button type="button" class="btn primary price-btn js-open-quiz" data-plan="standard" data-i18n="v3d.planCta">Get started</button>
     </div>
@@ -212,8 +219,8 @@
       <div class="price-turnaround" data-i18n="v3d.perProduct">per product</div>
       <ul class="price-features">
         <li data-i18n="v3d.premiumF1">Everything in Standard</li>
-        <li data-i18n="v3d.premiumF2">3 to 4 lifestyle scenes</li>
-        <li data-i18n="v3d.premiumF3">Colour variants</li>
+        <li><a class="v3-term" href="#what-lifestyle" data-i18n="v3d.premiumF2">3 to 4 lifestyle scenes</a></li>
+        <li><a class="v3-term" href="#what-colour-variants" data-i18n="v3d.premiumF3">Colour variants</a></li>
       </ul>
       <button type="button" class="btn price-btn js-open-quiz" data-plan="premium" data-i18n="v3d.planCta">Get started</button>
     </div>
@@ -233,6 +240,42 @@
 
   <p class="pricing-payment-note" data-i18n="v3d.worksNote">Works best with ceramics, packaging, cosmetics, tea and food products, and other everyday objects.</p>
   <p class="pricing-tax-note" data-i18n="pricing.taxNote">All prices shown are the total you pay. No additional consumption tax.</p>
+</section>
+
+<section class="v3-section v3-explain" aria-labelledby="v3-explain-title">
+  <h2 class="display" id="v3-explain-title" data-i18n="v3d.explain.heading">What you get, in plain words</h2>
+  <ul class="v3-explain__grid">
+    <li id="what-3d-model" tabindex="-1">
+      <h3 data-i18n="v3d.explain.model.title">3D model</h3>
+      <p data-i18n="v3d.explain.model.what">A digital copy of your product that can be turned, lit and photographed again and again. Everything else is made from it.</p>
+      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.model.why">Add new images later without a new photo shoot.</span></p>
+    </li>
+    <li id="what-studio-images" tabindex="-1">
+      <h3 data-i18n="v3d.explain.images.title">Studio images</h3>
+      <p data-i18n="v3d.explain.images.what">Clean pictures of your product on a plain background, the kind used on online shop pages and marketplaces.</p>
+      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.images.why">Ready for your online shop, menus, flyers and ads, all with the same look.</span></p>
+    </li>
+    <li id="what-360-video" tabindex="-1">
+      <h3 data-i18n="v3d.explain.video.title">360° product video</h3>
+      <p data-i18n="v3d.explain.video.what">A short video that turns your product all the way around.</p>
+      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.video.why">Customers can see every side before they buy.</span></p>
+    </li>
+    <li id="what-3d-ar" tabindex="-1">
+      <h3 data-i18n="v3d.explain.ar.title">Interactive 3D with AR</h3>
+      <p data-i18n="v3d.explain.ar.what">Visitors drag to turn the product on your website. On a phone, they can place it on their own table.</p>
+      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.ar.why">They can judge size and look before ordering.</span></p>
+    </li>
+    <li id="what-lifestyle" tabindex="-1">
+      <h3 data-i18n="v3d.explain.lifestyle.title">Lifestyle scenes</h3>
+      <p data-i18n="v3d.explain.lifestyle.what">Your product in a styled setting, such as on a table or in a room.</p>
+      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.lifestyle.why">Shows how it looks in real life, for social media and ads.</span></p>
+    </li>
+    <li id="what-colour-variants" tabindex="-1">
+      <h3 data-i18n="v3d.explain.colours.title">Colour variants</h3>
+      <p data-i18n="v3d.explain.colours.what">The same product shown in other colours or glazes.</p>
+      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.colours.why">Show every option without producing each one.</span></p>
+    </li>
+  </ul>
 </section>
 
 <section class="faq" id="faq">
