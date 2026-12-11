@@ -373,7 +373,7 @@ window.AURA_I18N = {
     },
     v3d: {
       pageTitle: "3D product visuals: studio images, 360° video and AR | Aura Sites",
-      metaDescription: "From a few photos of your product, Aura Sites makes a 3D model, studio images and a rotating video for your website and social media. From ¥25,000 per product.",
+      metaDescription: "From a few photos of your product, Aura Sites makes a 3D model, studio images and a rotating video for your website and social media. From ¥25,000 (tax included) per product.",
       breadcrumbHome: "Home",
       breadcrumbCurrent: "3D product visuals",
       eyebrow: "3D product visuals",
@@ -464,8 +464,11 @@ window.AURA_I18N = {
       addonsHeading: "Add-ons",
       addon1Pre: "Extra colour or glaze variant: ",
       addon2: "Shiny, glass or metal products and detailed labels: +50%",
+      addon2Tax: " (calculated on the tax-included price)",
+      taxIncluded: " (tax included)",
       addon3Pre: "Monthly visual subscription: ",
-      addon3Post: " a month (new seasonal images every month from your existing 3D models)",
+      addon3Post: " a month",
+      addon3Detail: "New seasonal images every month from your existing 3D models",
       worksNote: "Works best with ceramics, packaging, cosmetics, tea and food products, and other everyday objects.",
       faq: {
         q1: "Do I need to send the product?",
@@ -952,7 +955,7 @@ window.AURA_I18N = {
     },
     v3d: {
       pageTitle: "商品の3Dビジュアル制作｜スタジオ画像・360°動画・AR｜Aura Sites",
-      metaDescription: "商品の写真4〜5枚から、3Dモデル、スタジオ画像、回転する商品動画をお作りします。ホームページやネットショップ、SNSに。1商品¥25,000から。",
+      metaDescription: "商品の写真4〜5枚から、3Dモデル、スタジオ画像、回転する商品動画をお作りします。ホームページやネットショップ、SNSに。1商品¥25,000（税込）から。",
       breadcrumbHome: "ホーム",
       breadcrumbCurrent: "商品の3Dビジュアル",
       eyebrow: "3Dビジュアル制作",
@@ -1043,8 +1046,11 @@ window.AURA_I18N = {
       addonsHeading: "オプション",
       addon1Pre: "色・釉薬の<wbr>追加バリエーション：",
       addon2: "光沢・ガラス・<wbr>金属素材の<wbr>商品や、<wbr>細かな<wbr>ラベルのある<wbr>商品：+50%",
+      addon2Tax: "（税込価格に<wbr>対して<wbr>加算します）",
+      taxIncluded: "（税込）",
       addon3Pre: "月額ビジュアルプラン：月",
-      addon3Post: "（制作済みの<wbr>3Dモデルから、<wbr>季節に<wbr>合わせた<wbr>新しい<wbr>画像を<wbr>毎月<wbr>お届けします）",
+      addon3Post: "",
+      addon3Detail: "制作済みの<wbr>3Dモデルから、<wbr>季節に<wbr>合わせた<wbr>新しい<wbr>画像を<wbr>毎月<wbr>お届けします。",
       worksNote: "陶器、<wbr>パッケージ商品、<wbr>化粧品、<wbr>お茶や<wbr>食品、<wbr>そのほか<wbr>日用品との<wbr>相性が<wbr>特に<wbr>良い<wbr>サービスです。",
       faq: {
         q1: "商品を<wbr>送る<wbr>必要は<wbr>ありますか？",

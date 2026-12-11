@@ -239,7 +239,14 @@ function buildVisualsJsonLd(lang) {
       lowPrice: yen('v3dBasic'),
       highPrice: yen('v3dPremium'),
       priceCurrency: 'JPY',
-      offerCount: 3
+      offerCount: 3,
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        minPrice: yen('v3dBasic'),
+        maxPrice: yen('v3dPremium'),
+        priceCurrency: 'JPY',
+        valueAddedTaxIncluded: true
+      }
     },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',

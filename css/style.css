@@ -2096,6 +2096,13 @@ html[lang="ja"] .v3-page main{ word-break:keep-all; overflow-wrap:anywhere; }
 .v3-plans{ padding-top:100px; padding-bottom:0; scroll-margin-top:20px; }
 .v3-plans .pricing-head{ margin-bottom:48px; }
 .v3-plans .price-name{ margin-bottom:18px; }
+/* "tax included": small and quiet, the same style as "per product" */
+.tax-note{ font-family:'Inter', sans-serif; font-size:13px; font-weight:400; letter-spacing:0; color: var(--cyan); white-space:nowrap; }
+.tax-note--wraps{ white-space:normal; }
+.price-with-tax{ white-space:nowrap; }
+.v3-price, .recommend-price{ column-gap:6px; }
+html[lang="ja"] :is(.v3-price, .recommend-price){ column-gap:0; }
+.v3-addon-detail{ display:block; }
 .v3-addons .hosting-addon-title{ margin-bottom:12px; }
 .v3-addons ul{ list-style:none; display:flex; flex-direction:column; gap:8px; }
 .v3-addons li{ font-size:14px; line-height:1.6; color: var(--ink-dim); }
