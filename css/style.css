@@ -1861,11 +1861,13 @@ textarea.quiz-input{ resize:vertical; min-height:88px; line-height:1.5; }
 }
 .v3-video__toggle:focus-visible{ border-radius:50%; }
 
-/* homepage teaser: one small card near the end of the page */
+/* homepage teaser: one small card halfway down. The space around it (200px each
+   side, counting the neighbours' padding) is a little more than between other
+   sections, so it reads as its own moment. */
 .v3-teaser{
   position:relative;
   z-index:3;
-  padding: 0 24px 96px;
+  padding: 40px 24px 180px;
 }
 .v3-teaser__inner{
   max-width:660px;

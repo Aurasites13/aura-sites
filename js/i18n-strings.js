@@ -824,7 +824,7 @@ window.AURA_I18N = {
       note: "注記：英語表記はプロの翻訳者が確認します。"
     },
     footer: {
-      visualsLink: "商品の3Dビジュアル制作",
+      visualsLink: "3D商品ビジュアル",
       tagline: "手仕事のような丁寧さを、驚くほどの速さで届けるウェブサイト。",
       copyright: "© 2026 Aura Sites. 無断複写・転載を禁じます。",
       privacyLink: "プライバシーポリシー",
