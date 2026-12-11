@@ -1013,13 +1013,13 @@ h1 em{
 }
 
 /* ---- global reach / translation ---- */
-/* Same single-statement feature pattern as .global-reach just below it
-   (reused rather than duplicated as a new design), for the AI-search
-   feature callout. */
+/* Single-statement feature, same look as .global-reach below. It sits between
+   the stats and the 3D teaser: 180px under the stats like other sections, and
+   with the teaser's own padding 200px above that card. */
 .ai-search-feature{
   position:relative;
   z-index:3;
-  padding: 100px 24px 20px;
+  padding: 20px 24px 160px;
   text-align:center;
   max-width:700px;
   margin:0 auto;
@@ -1055,7 +1055,7 @@ h1 em{
 .global-reach{
   position:relative;
   z-index:3;
-  padding: 20px 24px 100px;
+  padding: 100px 24px;
   text-align:center;
   max-width:700px;
   margin:0 auto;
@@ -1158,6 +1158,7 @@ h1 em{
   letter-spacing:-0.01em;
   margin-bottom:16px;
 }
+html[lang="ja"] .founding-clients-head h2{ word-break:keep-all; overflow-wrap:anywhere; } /* breaks only at <wbr> */
 .founding-clients-head p{
   color: var(--ink-dim);
   font-size:16px;
