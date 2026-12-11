@@ -568,6 +568,16 @@ window.AURA_I18N = {
         blurbLaunch: "A focused one-page site is exactly what Launch is built for.",
         blurbGrow: "A multi-page site with room to grow fits the Grow tier well."
       },
+      followUp: "If you have not heard back within 2 business days, write to us at <a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a>.",
+      upload: {
+        hint: "Up to 5 photos. We make them smaller before sending.",
+        tooMany: "You chose {count} files. Please choose up to 5. None of them are attached yet.",
+        tooLarge: "These files are {size} MB together, and we can receive up to 7.5 MB. Please choose fewer photos, or email them to <a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a>.",
+        preparing: "Preparing photos…",
+        sending: "Sending…",
+        sendFailed: "Your inquiry did not send. Please try again, or write to us at <a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a>.",
+        extrasFailed: "Your files and details did not send, but your inquiry did arrive. Please try again, or email them to <a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a>."
+      },
       postSubmit: {
         question: "You're in",
         logoDesignQuestion: "Would you like us to design one for you?",
@@ -1136,6 +1146,16 @@ window.AURA_I18N = {
         blurbStudio: "このような本格的なサイトには、ページ数無制限で柔軟に対応できるStudioプランが向いています。",
         blurbLaunch: "1ページに絞ったサイトには、Launchプランがぴったりです。",
         blurbGrow: "成長の余地がある複数ページのサイトには、Growプランがよく合います。"
+      },
+      followUp: "2営業日以内に<wbr>返信がない場合は、<wbr><a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a> まで<wbr>ご連絡ください。",
+      upload: {
+        hint: "写真は<wbr>5枚まで。<wbr>送信前に<wbr>自動で<wbr>軽くします。",
+        tooMany: "{count}件が<wbr>選ばれています。<wbr>5件までに<wbr>してください。<wbr>まだ<wbr>添付されて<wbr>いません。",
+        tooLarge: "ファイルの<wbr>合計が<wbr>{size}MBです。<wbr>受け取れるのは<wbr>7.5MBまでです。<wbr>写真を<wbr>減らすか、<wbr><a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a> へ<wbr>メールで<wbr>お送りください。",
+        preparing: "写真を準備中…",
+        sending: "送信中…",
+        sendFailed: "お問い合わせを<wbr>送信<wbr>できませんでした。<wbr>もう一度<wbr>お試し<wbr>いただくか、<wbr><a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a> まで<wbr>ご連絡ください。",
+        extrasFailed: "ファイルと<wbr>追加情報を<wbr>送信<wbr>できませんでしたが、<wbr>お問い合わせは<wbr>届いています。<wbr>もう一度<wbr>お試し<wbr>いただくか、<wbr><a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a> へ<wbr>メールで<wbr>お送りください。"
       },
       postSubmit: {
         question: "受付が完了しました",

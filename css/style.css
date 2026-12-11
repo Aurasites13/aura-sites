@@ -1628,6 +1628,19 @@ textarea.quiz-input{ resize:vertical; min-height:88px; line-height:1.5; }
 }
 .quiz-consent a:hover{ border-color: rgba(77,232,255,0.6); }
 
+.quiz-followup, .quiz-hint, .quiz-error{
+  font-size:13px;
+  line-height:1.6;
+  color: var(--ink-dim);
+  overflow-wrap:anywhere;
+}
+.quiz-followup{ margin:-14px 0 22px; }
+.quiz-hint{ margin-top:8px; text-align:center; }
+.quiz-error{ margin-top:14px; color:#FFB4B4; }
+.quiz-followup a, .quiz-error a{ color: var(--cyan); text-decoration:none; border-bottom:1px solid rgba(77,232,255,0.3); }
+html[lang="ja"] :is(.quiz-followup, .quiz-hint, .quiz-error){ word-break:keep-all; } /* breaks at <wbr> */
+.quiz-nav .btn:disabled{ opacity:0.55; cursor:default; }
+
 .dropzone{
   border:1px dashed var(--line);
   border-radius:12px;

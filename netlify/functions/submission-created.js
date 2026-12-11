@@ -48,6 +48,7 @@ function postToResend(apiKey, body) {
       }
     );
     req.on('error', reject);
+    req.setTimeout(8000, () => req.destroy(new Error('Resend did not answer within 8 seconds')));
     req.write(payload);
     req.end();
   });
@@ -57,6 +58,10 @@ function postToResend(apiKey, body) {
 // light formatting (hyphens to spaces, capitalized) since their values are
 // fixed option-card choices like "few" or "notsure"; everything else is shown
 // exactly as submitted since it's free text the visitor typed themselves.
+// Netlify takes one file per field, so the questionnaire numbers them.
+const LOGO_KEYS = [1, 2, 3, 4, 5].map((n) => `logo-${n}`);
+const PHOTO_KEYS = [1, 2, 3, 4, 5].map((n) => `photo-${n}`);
+
 const FIELD_DEFS = [
   { key: 'business-name', label: 'Business name' },
   { key: 'program', label: 'Program', enum: true },
@@ -67,11 +72,12 @@ const FIELD_DEFS = [
   { key: 'complexity', label: 'Needs payments, bookings, or logins', enum: true },
   { key: 'complexity-detail', label: 'Complexity details' },
   { key: 'vibe', label: 'Vibe', enum: true },
+  { key: 'vibe-other', label: 'Vibe, in their own words' },
   { key: 'recommended-tier', label: 'Recommended tier', enum: true },
   { key: 'logo-design-request', label: 'Wants a logo designed', enum: true },
-  { key: 'logo-files', label: 'Logo files uploaded', file: true },
+  { key: 'logo-files', label: 'Logo files uploaded', fileKeys: LOGO_KEYS },
   { key: 'photo-choice', label: 'Photo choice', enum: true },
-  { key: 'files', label: 'Photo files uploaded', file: true },
+  { key: 'files', label: 'Photo files uploaded', fileKeys: PHOTO_KEYS },
   { key: 'domain', label: 'Domain' },
   { key: 'hosting-interest', label: 'Interested in hosting', enum: true }
 ];
@@ -89,6 +95,11 @@ function hasFileValue(value) {
   if (Array.isArray(value)) return value.length > 0;
   if (typeof value === 'string') return value.trim() !== '';
   return true;
+}
+
+// The files in this submission that actually reached Netlify.
+function filesIn(data, keys) {
+  return keys.map((k) => data[k]).filter(hasFileValue);
 }
 
 function escapeHtml(str) {
@@ -190,13 +201,24 @@ function buildEmailHtml(data, opts = {}) {
   // already sent in the initial email.
   const fieldDefs = isFollowUp ? FIELD_DEFS.filter((f) => POST_SUBMIT_KEYS.has(f.key)) : FIELD_DEFS;
 
-  const rows = fieldDefs
-    .filter((f) => data[f.key] && String(data[f.key]).trim() !== '')
+  let rows = fieldDefs
     .map((f) => {
-      if (f.file) return fieldRowHtml(f.label, fileLinksHtml(data[f.key]), { raw: true });
+      if (f.fileKeys) {
+        const files = filesIn(data, f.fileKeys);
+        return files.length ? fieldRowHtml(`${f.label} (${files.length})`, fileLinksHtml(files), { raw: true }) : '';
+      }
+      if (!data[f.key] || String(data[f.key]).trim() === '') return '';
       return fieldRowHtml(f.label, f.enum ? humanizeEnum(data[f.key]) : data[f.key]);
     })
     .join('');
+
+  // The browser says how many files it sent; say so if fewer arrived.
+  const attached = Number(data['file-count']) || 0;
+  const arrived = filesIn(data, [...LOGO_KEYS, ...PHOTO_KEYS]).length;
+  if (isFollowUp && arrived < attached) {
+    rows = fieldRowHtml('Check: files missing',
+      `The customer attached ${attached} but only ${arrived} arrived. Ask them to email the rest.`) + rows;
+  }
 
   return `<!DOCTYPE html>
 <html>
@@ -242,9 +264,22 @@ function buildEmailHtml(data, opts = {}) {
 </html>`;
 }
 
+// Only a plainly well-formed address becomes Reply-To: Resend rejects the whole
+// email if this field is malformed.
+const REPLY_TO_PATTERN = /^[A-Za-z0-9_%+'-]+(\.[A-Za-z0-9_%+'-]+)*@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}$/;
+
+// A failed email must show up in Netlify's function log: one searchable line
+// and an error status. The inquiry itself stays under Forms in Netlify.
+function notSent(statusCode, reason, payload) {
+  const ref = payload ? `form ${payload.form_name || '?'}, submission ${payload.id || '?'}` : 'unreadable submission';
+  console.error(`submission-created: EMAIL NOT SENT (${ref}): ${reason}`);
+  return { statusCode, body: `Email not sent: ${reason}` };
+}
+
 exports.handler = async (event) => {
+  let payload;
   try {
-    const { payload } = JSON.parse(event.body || '{}');
+    ({ payload } = JSON.parse(event.body || '{}'));
     const data = (payload && payload.data) || {};
 
     // Extra spam guard: Netlify's own honeypot check normally filters these
@@ -272,7 +307,7 @@ exports.handler = async (event) => {
       return { statusCode: 200, body: 'Skipped (stage: partial)' };
     }
     const isExtrasFollowUp = stage === 'extras';
-    if (isExtrasFollowUp && !hasFileValue(data['logo-files']) && !hasFileValue(data['files'])) {
+    if (isExtrasFollowUp && !Number(data['file-count']) && !filesIn(data, [...LOGO_KEYS, ...PHOTO_KEYS]).length) {
       return { statusCode: 200, body: 'Skipped (stage: extras, no files attached)' };
     }
 
@@ -281,30 +316,30 @@ exports.handler = async (event) => {
     const fromEmail = process.env.FROM_EMAIL || 'Aura Sites <onboarding@resend.dev>';
 
     if (!apiKey || !toEmail) {
-      console.error('submission-created: missing RESEND_API_KEY or TO_EMAIL environment variable');
-      return { statusCode: 200, body: 'Email not sent: missing configuration' };
+      return notSent(500, 'missing RESEND_API_KEY or TO_EMAIL environment variable', payload);
     }
 
     const subjectName = data.name || data.email || 'a new lead';
     const subjectPrefix = isExtrasFollowUp ? 'Files added to inquiry' : 'New project inquiry';
     // Questionnaires opened on the /3d page send program "3d-visuals".
     const subjectTag = data.program === '3d-visuals' ? '[3D] ' : '';
-    const res = await postToResend(apiKey, {
+    const message = {
       from: fromEmail,
       to: [toEmail],
       subject: `${subjectTag}${subjectPrefix}: ${subjectName}`,
       html: buildEmailHtml(data, { followUp: isExtrasFollowUp })
-    });
+    };
+    const replyTo = String(data.email || '').trim();
+    if (REPLY_TO_PATTERN.test(replyTo)) message.reply_to = replyTo;
+    const res = await postToResend(apiKey, message);
 
     if (res.status < 200 || res.status >= 300) {
-      console.error('submission-created: Resend API error', res.status, res.body);
-      return { statusCode: 200, body: `Email not sent: Resend API error (${res.status})` };
+      return notSent(502, `Resend API error ${res.status} ${res.body}`, payload);
     }
 
     console.log('submission-created: email sent', res.status, res.body);
     return { statusCode: 200, body: 'Email sent' };
   } catch (err) {
-    console.error('submission-created: unexpected error', err && err.stack ? err.stack : err);
-    return { statusCode: 200, body: `Email not sent: unexpected error (${err && err.message})` };
+    return notSent(500, (err && err.message) || String(err), payload);
   }
 };

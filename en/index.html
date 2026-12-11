@@ -106,9 +106,18 @@
   <input type="text" name="name">
   <input type="email" name="email">
   <input type="text" name="logo-design-request">
-  <input type="file" name="logo-files" multiple>
+  <input type="file" name="logo-1">
+  <input type="file" name="logo-2">
+  <input type="file" name="logo-3">
+  <input type="file" name="logo-4">
+  <input type="file" name="logo-5">
   <input type="text" name="photo-choice">
-  <input type="file" name="files" multiple>
+  <input type="file" name="photo-1">
+  <input type="file" name="photo-2">
+  <input type="file" name="photo-3">
+  <input type="file" name="photo-4">
+  <input type="file" name="photo-5">
+  <input type="text" name="file-count">
   <input type="text" name="domain">
   <input type="text" name="hosting-interest">
 </form>
@@ -131,9 +140,18 @@
   <input type="text" name="name">
   <input type="email" name="email">
   <input type="text" name="logo-design-request">
-  <input type="file" name="logo-files" multiple>
+  <input type="file" name="logo-1">
+  <input type="file" name="logo-2">
+  <input type="file" name="logo-3">
+  <input type="file" name="logo-4">
+  <input type="file" name="logo-5">
   <input type="text" name="photo-choice">
-  <input type="file" name="files" multiple>
+  <input type="file" name="photo-1">
+  <input type="file" name="photo-2">
+  <input type="file" name="photo-3">
+  <input type="file" name="photo-4">
+  <input type="file" name="photo-5">
+  <input type="text" name="file-count">
   <input type="text" name="domain">
   <input type="text" name="hosting-interest">
 </form>
@@ -965,11 +983,13 @@
         </div>
         <input type="text" class="quiz-input" id="quiz-name" placeholder="Your name" data-i18n-placeholder="quiz.recommendation.namePlaceholder" autocomplete="name" style="margin-top:24px;">
         <p class="quiz-consent" data-i18n="quiz.recommendation.consent">By submitting, you agree to our <a href="/en/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
+        <p class="quiz-error" id="quiz-submit-error" role="alert" hidden></p>
         <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary" id="quiz-submit" data-i18n="quiz.recommendation.submit">Submit</button></div>
       </div>
 
       <div class="quiz-step" data-step="post-submit">
         <div class="quiz-question" data-i18n="quiz.postSubmit.question">You're in</div>
+        <p class="quiz-followup" data-i18n="quiz.followUp">If you have not heard back within 2 business days, write to us at <a href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a>.</p>
 
         <div class="quiz-web-only">
         <div class="quiz-subtext" data-i18n="quiz.hasLogo.question">Do you have a logo already?</div>
@@ -1001,6 +1021,8 @@
           <span class="dropzone-label" data-i18n="quiz.postSubmit.dropzoneLabel">Drag &amp; drop files here, or click to choose</span>
           <div class="dropzone-files" id="dropzone-files"></div>
         </div>
+        <p class="quiz-hint" data-i18n="quiz.upload.hint">Up to 5 photos. We make them smaller before sending.</p>
+        <p class="quiz-error" id="quiz-upload-error" role="alert" hidden></p>
 
         <div class="quiz-web-only">
         <div id="quiz-no-photos">
@@ -1022,11 +1044,13 @@
 
         </div>
 
+        <p class="quiz-error" id="quiz-extras-error" role="alert" hidden></p>
         <div class="quiz-nav"><button class="btn" id="quiz-skip-extras" data-i18n="quiz.postSubmit.skipBtn">Skip for now</button><button class="btn primary" id="quiz-finish-extras" data-i18n="quiz.postSubmit.finishBtn">Finish</button></div>
       </div>
 
       <div class="quiz-step" data-step="thanks">
         <div class="quiz-question" id="quiz-thanks-heading">Thanks! Let's find a time to talk.</div>
+        <p class="quiz-followup" data-i18n="quiz.followUp">If you have not heard back within 2 business days, write to us at <a href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a>.</p>
         <div class="quiz-nav"><span></span><button class="btn primary" id="quiz-thanks-continue" data-i18n="quiz.thanks.continueBtn">Continue</button></div>
       </div>
 
