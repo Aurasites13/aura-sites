@@ -759,7 +759,7 @@ window.AURA_I18N = {
       }
     },
     aiSearch: {
-      heading: "観光客に、見つけてもらえるサイトに",
+      heading: "観光客に、<wbr>見つけてもらえる<wbr>サイトに",
       body: "Google検索はもちろん、ChatGPTなどのAI検索でも紹介されやすいサイトを制作します。",
       termLabel: "AI検索対策",
       restaurantLink: "飲食店向けの詳しい内容を見る"
