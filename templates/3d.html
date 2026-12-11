@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="__LANG__">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="v3d.pageTitle">3D product visuals: studio images, 360° video and AR | Aura Sites</title>
+<meta name="description" content="From a few photos of your product, Aura Sites makes a 3D model, studio images and a rotating video." data-i18n-content="v3d.metaDescription">
+<!--__SEO_HEAD__-->
+
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-180.png" sizes="180x180" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+
+<meta property="og:title" content="3D product visuals | Aura Sites" data-i18n-content="v3d.pageTitle">
+<meta property="og:description" content="From a few photos of your product, Aura Sites makes a 3D model, studio images and a rotating video." data-i18n-content="v3d.metaDescription">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aurasites.studio/assets/3d/og-mug.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Studio image of a ceramic mug" data-i18n-content="v3d.posterAlt">
+<meta property="og:url" content="__SELF_URL__">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D product visuals | Aura Sites" data-i18n-content="v3d.pageTitle">
+<meta name="twitter:description" content="From a few photos of your product, Aura Sites makes a 3D model, studio images and a rotating video." data-i18n-content="v3d.metaDescription">
+<meta name="twitter:image" content="https://aurasites.studio/assets/3d/og-mug.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+
+<!-- Google's <model-viewer>, used on this page only. The mug is compressed
+     with meshopt, so the viewer is told where its decoder lives first. -->
+<script>
+  self.ModelViewerElement = self.ModelViewerElement || {};
+  self.ModelViewerElement.meshoptDecoderLocation = '/js/meshopt_decoder.js';
+</script>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+
+<!--__JSONLD_BREADCRUMB__-->
+<!--__JSONLD_VISUALS_SERVICE__-->
+</head>
+<body class="v3-page" data-service="3d">
+
+<!--__QUIZ_FORMS__-->
+
+<nav class="site-nav">
+  <a href="/" class="aura-logo aura-logo--horizontal" aria-label="Aura Sites, home">
+    <img src="/assets/logo/aura-sites-icon.svg" alt="" width="40" height="40" class="aura-logo__mark">
+    <span class="aura-logo__word aura-font-display">AURA <span class="aura-logo__word--dim">SITES</span></span>
+  </a>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="nav-links">
+    <a href="/#work" data-i18n="nav.work">Work</a>
+    <a href="/#process" data-i18n="nav.process">Process</a>
+    <a href="/restaurant-websites-tokyo" data-i18n="nav.forRestaurants">For restaurants</a>
+    <a href="/3d" aria-current="page" data-i18n="nav.visuals">3D visuals</a>
+    <a href="/#pricing" data-i18n="nav.pricing">Pricing</a>
+    <a href="#" class="js-open-quiz" data-i18n="nav.contact">Get started</a>
+    <!--__LANG_TOGGLE__-->
+  </div>
+</nav>
+
+<main>
+
+<section class="v3-hero">
+  <nav class="legal-breadcrumb v3-breadcrumb" aria-label="Breadcrumb">
+    <a href="/" data-i18n="v3d.breadcrumbHome">Home</a> / <span data-i18n="v3d.breadcrumbCurrent">3D product visuals</span>
+  </nav>
+  <div class="v3-hero__grid">
+    <div class="v3-hero__text">
+      <div class="eyebrow" data-i18n="v3d.eyebrow">3D product visuals</div>
+      <h1 class="display" data-i18n="v3d.h1">Your product, in 3D.</h1>
+      <p class="sub" data-i18n="v3d.sub">Studio-quality images, a 360° video and an interactive 3D view for your website, without a photo shoot.</p>
+      <div class="cta-row">
+        <button type="button" class="btn primary js-open-quiz" data-i18n="v3d.ctaPrimary">Start with one product</button>
+        <a class="btn" href="#plans" data-i18n="v3d.ctaSecondary">See plans</a>
+      </div>
+    </div>
+
+    <figure class="v3-viewer">
+      <model-viewer id="mug-viewer"
+        src="/assets/3d/mug.glb"
+        alt="Interactive 3D model of a ceramic mug" data-i18n-alt="v3d.modelAlt"
+        camera-controls disable-zoom disable-pan disable-tap touch-action="pan-y"
+        camera-orbit="10deg 67deg 169%" max-camera-orbit="Infinity auto 169%" field-of-view="28deg"
+        camera-target="-0.0103m -0.0003m 0.0018m"
+        interaction-prompt="none"
+        environment-image="neutral" tone-mapping="agx" exposure="1.24"
+        shadow-intensity="0.9" shadow-softness="1"
+        ar ar-modes="webxr quick-look">
+        <picture slot="poster">
+          <source type="image/webp" srcset="/assets/3d/mug-front-600.webp 600w, /assets/3d/mug-front-1000.webp 1000w, /assets/3d/mug-front-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 520px">
+          <img src="/assets/3d/mug-front-1000.jpg" width="1000" height="1000" alt="Studio image of a ceramic mug" data-i18n-alt="v3d.posterAlt" fetchpriority="high">
+        </picture>
+        <button type="button" slot="ar-button" class="btn primary v3-viewer__ar" data-i18n="v3d.arButton">View in your room</button>
+      </model-viewer>
+      <figcaption>
+        <span data-i18n="v3d.sample">Sample: a ceramic mug</span>
+        <span class="v3-viewer__hint" data-i18n="v3d.dragHint">Drag to rotate</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="v3-section v3-compare">
+  <h2 class="display" data-i18n="v3d.beforeHeading">Before and after</h2>
+  <p class="v3-intro" data-i18n="v3d.beforeIntro">Send us photos of your product. We turn them into a 3D model, then refine it until it matches the real thing.</p>
+  <figure class="v3-compare__figure">
+    <div class="v3-video v3-video--wide">
+      <video muted loop playsinline preload="none" width="1440" height="720" data-poster="/assets/3d/mug-before-after-poster.jpg" aria-label="Before and after comparison video" data-i18n-aria-label="v3d.beforeVideoLabel">
+        <source data-src="/assets/3d/mug-before-after.mp4" type="video/mp4">
+        <source data-src="/assets/3d/mug-before-after.webm" type="video/webm">
+      </video>
+      <noscript><img src="/assets/3d/mug-before-after-poster.jpg" width="1440" height="720" alt="Before and after comparison" data-i18n-alt="v3d.beforeVideoLabel"></noscript>
+      <button type="button" class="v3-video__toggle" aria-label="Play video" data-i18n-aria-label="video.play"></button>
+    </div>
+    <figcaption>
+      <div class="v3-compare__halves">
+        <p><span class="v3-compare__label" data-i18n="v3d.beforeLabel">Before</span> <span data-i18n="v3d.beforeHalf">The first 3D draft, built from your photos. The colour is slightly off, and small marks and shadows show.</span></p>
+        <p><span class="v3-compare__label" data-i18n="v3d.afterLabel">After</span> <span data-i18n="v3d.afterHalf">The finished model. True colour and clean material, ready for images, video and your website.</span></p>
+      </div>
+      <p class="v3-compare__note" data-i18n="v3d.beforeCaption">We start from your photos and refine every detail until the product looks right.</p>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="v3-section v3-gallery">
+  <h2 class="display" data-i18n="v3d.galleryHeading">Studio images</h2>
+  <ul class="v3-gallery__grid" aria-label="Studio images of the sample mug" data-i18n-aria-label="v3d.galleryLabel">
+    <li>
+      <picture>
+        <source type="image/webp" srcset="/assets/3d/mug-front-600.webp 600w, /assets/3d/mug-front-1000.webp 1000w, /assets/3d/mug-front-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 440px">
+        <img src="/assets/3d/mug-front-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample mug from the front" data-i18n-alt="v3d.altFront">
+      </picture>
+    </li>
+    <li>
+      <picture>
+        <source type="image/webp" srcset="/assets/3d/mug-left-600.webp 600w, /assets/3d/mug-left-1000.webp 1000w, /assets/3d/mug-left-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 440px">
+        <img src="/assets/3d/mug-left-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample mug with its handle to the left" data-i18n-alt="v3d.altLeft">
+      </picture>
+    </li>
+    <li>
+      <picture>
+        <source type="image/webp" srcset="/assets/3d/mug-right-600.webp 600w, /assets/3d/mug-right-1000.webp 1000w, /assets/3d/mug-right-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 440px">
+        <img src="/assets/3d/mug-right-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample mug with its handle towards the camera" data-i18n-alt="v3d.altRight">
+      </picture>
+    </li>
+    <li>
+      <picture>
+        <source type="image/webp" srcset="/assets/3d/mug-top-600.webp 600w, /assets/3d/mug-top-1000.webp 1000w, /assets/3d/mug-top-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 440px">
+        <img src="/assets/3d/mug-top-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample mug from above" data-i18n-alt="v3d.altTop">
+      </picture>
+    </li>
+  </ul>
+</section>
+
+<section class="v3-section v3-how">
+  <h2 class="display" data-i18n="v3d.howHeading">How it works</h2>
+  <ol class="v3-steps">
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">1</span>
+      <h3 class="step-label" data-i18n="v3d.step1Title">Send photos</h3>
+      <p data-i18n="v3d.step1">Send us 4 to 5 photos of your product, or the product itself.</p>
+    </li>
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">2</span>
+      <h3 class="step-label" data-i18n="v3d.step2Title">Approve the shape</h3>
+      <p data-i18n="v3d.step2">We build the 3D model and you approve the shape.</p>
+    </li>
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">3</span>
+      <h3 class="step-label" data-i18n="v3d.step3Title">Refine</h3>
+      <p data-i18n="v3d.step3">We refine colours, materials and details.</p>
+    </li>
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">4</span>
+      <h3 class="step-label" data-i18n="v3d.step4Title">Receive your files</h3>
+      <p data-i18n="v3d.step4">You receive images, video and the 3D view, ready to use.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="pricing v3-plans" id="plans">
+  <div class="pricing-head">
+    <h2 class="display" data-i18n="v3d.plansHeading">Plans</h2>
+    <p data-i18n="v3d.plansBody">Priced per product.</p>
+  </div>
+  <div class="pricing-grid">
+
+    <div class="price-card">
+      <h3 class="price-name" data-i18n="v3d.basicName">Basic</h3>
+      <div class="price-amount" data-i18n="pricing.v3dBasic">¥25,000</div>
+      <div class="price-turnaround" data-i18n="v3d.perProduct">per product</div>
+      <ul class="price-features">
+        <li><a class="v3-term" href="#what-3d-model" data-i18n="v3d.basicF1">3D model</a></li>
+        <li><a class="v3-term" href="#what-studio-images" data-i18n="v3d.basicF2">4 studio images on a clean background</a></li>
+      </ul>
+      <button type="button" class="btn price-btn js-open-quiz" data-plan="basic" data-i18n="v3d.planCta">Get started</button>
+    </div>
+
+    <div class="price-card featured">
+      <div class="price-badge" data-i18n="v3d.recommended">Recommended</div>
+      <h3 class="price-name" data-i18n="v3d.standardName">Standard</h3>
+      <div class="price-amount" data-i18n="pricing.v3dStandard">¥40,000</div>
+      <div class="price-turnaround" data-i18n="v3d.perProduct">per product</div>
+      <ul class="price-features">
+        <li data-i18n="v3d.standardF1">Everything in Basic</li>
+        <li><a class="v3-term" href="#what-360-video" data-i18n="v3d.standardF2">360° product video</a></li>
+        <li><a class="v3-term" href="#what-3d-ar" data-i18n="v3d.standardF3">Interactive 3D view with AR on your website</a> <button class="info-tap" type="button" aria-label="What's AR?" data-i18n-aria-label="v3d.arAriaLabel" data-tooltip="AR shows the product at its real size in your own room, through your phone camera." data-i18n-tooltip="v3d.arTooltip"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></li>
+      </ul>
+      <button type="button" class="btn primary price-btn js-open-quiz" data-plan="standard" data-i18n="v3d.planCta">Get started</button>
+    </div>
+
+    <div class="price-card">
+      <h3 class="price-name" data-i18n="v3d.premiumName">Premium</h3>
+      <div class="price-amount" data-i18n="pricing.v3dPremium">¥80,000</div>
+      <div class="price-turnaround" data-i18n="v3d.perProduct">per product</div>
+      <ul class="price-features">
+        <li data-i18n="v3d.premiumF1">Everything in Standard</li>
+        <li><a class="v3-term" href="#what-lifestyle" data-i18n="v3d.premiumF2">3 to 4 lifestyle scenes</a></li>
+        <li><a class="v3-term" href="#what-colour-variants" data-i18n="v3d.premiumF3">Colour variants</a></li>
+      </ul>
+      <button type="button" class="btn price-btn js-open-quiz" data-plan="premium" data-i18n="v3d.planCta">Get started</button>
+    </div>
+
+  </div>
+
+  <div class="hosting-addon v3-addons">
+    <div class="hosting-addon-text">
+      <h3 class="hosting-addon-title" data-i18n="v3d.addonsHeading">Add-ons</h3>
+      <ul>
+        <li><span data-i18n="v3d.addon1Pre">Extra colour or glaze variant: </span><span data-i18n="pricing.v3dVariant">¥5,000</span></li>
+        <li data-i18n="v3d.addon2">Shiny, glass or metal products and detailed labels: +50%</li>
+        <li><span data-i18n="v3d.addon3Pre">Monthly visual subscription: </span><span data-i18n="pricing.v3dSub">¥15,000</span><span data-i18n="v3d.addon3Post"> a month</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="pricing-payment-note" data-i18n="v3d.worksNote">Works best with ceramics, packaging, cosmetics, tea and food products, and other everyday objects.</p>
+  <p class="pricing-tax-note" data-i18n="pricing.taxNote">All prices shown are the total you pay. No additional consumption tax.</p>
+</section>
+
+<section class="v3-section v3-explain" aria-labelledby="v3-explain-title">
+  <h2 class="display" id="v3-explain-title" data-i18n="v3d.explain.heading">What you get, in plain words</h2>
+  <ul class="v3-explain__grid">
+    <li id="what-3d-model" tabindex="-1">
+      <h3 data-i18n="v3d.explain.model.title">3D model</h3>
+      <p data-i18n="v3d.explain.model.what">A digital copy of your product that can be turned, lit and photographed again and again. Everything else is made from it.</p>
+      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.model.why">Add new images later without a new photo shoot.</span></p>
+    </li>
+    <li id="what-studio-images" tabindex="-1">
+      <h3 data-i18n="v3d.explain.images.title">Studio images</h3>
+      <p data-i18n="v3d.explain.images.what">Clean pictures of your product on a plain background, the kind used on online shop pages and marketplaces.</p>
+      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.images.why">Ready for your online shop, menus, flyers and ads, all with the same look.</span></p>
+    </li>
+    <li id="what-360-video" tabindex="-1">
+      <h3 data-i18n="v3d.explain.video.title">360° product video</h3>
+      <p data-i18n="v3d.explain.video.what">A short video that turns your product all the way around.</p>
+      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.video.why">Customers can see every side before they buy.</span></p>
+    </li>
+    <li id="what-3d-ar" tabindex="-1">
+      <h3 data-i18n="v3d.explain.ar.title">Interactive 3D with AR</h3>
+      <p data-i18n="v3d.explain.ar.what">Visitors drag to turn the product on your website. On a phone, they can place it on their own table.</p>
+      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.ar.why">They can judge size and look before ordering.</span></p>
+    </li>
+    <li id="what-lifestyle" tabindex="-1">
+      <h3 data-i18n="v3d.explain.lifestyle.title">Lifestyle scenes</h3>
+      <p data-i18n="v3d.explain.lifestyle.what">Your product in a styled setting, such as on a table or in a room.</p>
+      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.lifestyle.why">Shows how it looks in real life, for social media and ads.</span></p>
+    </li>
+    <li id="what-colour-variants" tabindex="-1">
+      <h3 data-i18n="v3d.explain.colours.title">Colour variants</h3>
+      <p data-i18n="v3d.explain.colours.what">The same product shown in other colours or glazes.</p>
+      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.colours.why">Show every option without producing each one.</span></p>
+    </li>
+  </ul>
+</section>
+
+<section class="faq" id="faq">
+  <div class="faq-head">
+    <h2 class="display" data-i18n="faq.heading">Questions, answered</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span data-i18n="v3d.faq.q1">Do I need to send the product?</span>
+        <span class="faq-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="faq-answer"><p data-i18n="v3d.faq.a1">No, 4 to 5 clear photos are often enough. For complex shapes we may ask for the product.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span data-i18n="v3d.faq.q2">How long does it take?</span>
+        <span class="faq-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="faq-answer"><p data-i18n="v3d.faq.a2">Usually 5 to 10 business days per product.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span data-i18n="v3d.faq.q3">Can I use the images anywhere?</span>
+        <span class="faq-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="faq-answer"><p data-i18n="v3d.faq.a3">Yes, on your website, online shops, social media and print.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span data-i18n="v3d.faq.q4">Can I add the 3D view to a website you didn't build?</span>
+        <span class="faq-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="faq-answer"><p data-i18n="v3d.faq.a4">Yes, we provide the files and the code snippet.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span data-i18n="v3d.faq.q5">What if the 3D shape isn't right?</span>
+        <span class="faq-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="faq-answer"><p data-i18n="v3d.faq.a5">You approve the shape before we create the final images.</p></div>
+    </div>
+  </div>
+</section>
+
+<!--__JSONLD_VISUALS_FAQ__-->
+
+<section class="v3-section v3-cta">
+  <h2 class="display" data-i18n="v3d.ctaHeading">Start with one product</h2>
+  <button type="button" class="btn primary js-open-quiz" data-i18n="v3d.ctaButton">Get started</button>
+  <p class="v3-updated" data-i18n="v3d.lastUpdated">Last updated: December 11, 2026</p>
+</section>
+
+</main>
+
+<footer id="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="/" class="aura-logo aura-logo--horizontal footer-logo" aria-label="Aura Sites, home">
+        <img src="/assets/logo/aura-sites-icon.svg" alt="" width="32" height="32" class="aura-logo__mark">
+        <span class="aura-logo__word aura-font-display">AURA <span class="aura-logo__word--dim">SITES</span></span>
+      </a>
+      <p class="footer-tagline" data-i18n="footer.tagline">Websites that feel handcrafted. At a pace that isn't.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/#work" data-i18n="nav.work">Work</a>
+      <a href="/#process" data-i18n="nav.process">Process</a>
+      <a href="/#pricing" data-i18n="nav.pricing">Pricing</a>
+      <a href="#" class="js-open-quiz" data-i18n="nav.contact">Get started</a>
+    </div>
+    <a class="footer-email" href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer.copyright">© 2026 Aura Sites. All rights reserved.</span>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/about" data-i18n="footer.aboutLink">About</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/3d" aria-current="page" data-i18n="footer.visualsLink">3D product visuals</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/restaurant-websites-tokyo" data-i18n="footer.restaurantPageLink">Restaurant websites in Tokyo</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/case-study-asiatis" data-i18n="footer.caseStudyLink">Case study: Asiatis</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/privacy" data-i18n="footer.privacyLink">Privacy policy</a>
+  </div>
+</footer>
+
+<!--__QUIZ_MODAL__-->
+
+<script src="/js/i18n-strings.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/visuals.js"></script>
+<script src="/js/reveal.js"></script>
+
+<!--__QUIZ_SCRIPTS__-->
+
+</body>
+</html>

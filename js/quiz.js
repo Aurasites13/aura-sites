@@ -15,10 +15,10 @@ const t = (key) => window.AuraI18n.t(key);
 // text fields are just as happy to travel this way, so one encoding covers
 // both stages. The Content-Type header is left for the browser to set, since
 // it must include the multipart boundary fetch/FormData generates.
-// Outside of Netlify hosting (e.g. the local dev server) this endpoint doesn't
-// exist, so failures are expected there and are swallowed rather than shown
-// to the user; the questionnaire flow never blocks on this.
-function submitToNetlify(formName, fields) {
+// Resolves to true only when Netlify accepted the submission, so a failed send
+// can be shown to the visitor instead of a success screen. Outside Netlify
+// hosting (e.g. a local preview) the endpoint doesn't exist and this is false.
+function submitToNetlify(formName, fields, timeoutMs = 20000) {
   const formData = new FormData();
   formData.append('form-name', formName);
   Object.entries(fields).forEach(([key, value]) => {
@@ -28,15 +28,86 @@ function submitToNetlify(formName, fields) {
       formData.append(key, value);
     }
   });
-  fetch('/', {
-    method: 'POST',
-    body: formData
-  }).catch((err) => {
-    console.warn('Netlify Forms submission failed (expected when not hosted on Netlify):', err);
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), timeoutMs);
+  return fetch('/', { method: 'POST', body: formData, signal: abort.signal })
+    .then((res) => {
+      if (!res.ok) console.warn('Netlify Forms submission refused:', res.status);
+      return res.ok;
+    })
+    .catch((err) => {
+      console.warn('Netlify Forms submission failed:', err);
+      return false;
+    })
+    .finally(() => clearTimeout(timer));
+}
+
+// --- uploads ---
+// Netlify takes one file per field and refuses requests over 8 MB. Each file
+// therefore gets its own field (photo-1, logo-1, ...), photos are shrunk in
+// the browser first, and anything over the limit is reported, never dropped.
+const MAX_FILES = 5;                          // per upload box
+const PHOTO_MAX_EDGE = 1600;                  // px, long side
+const PHOTO_MIN_BYTES = 300 * 1000;
+const PHOTO_MAX_BYTES = 500 * 1000;
+const UPLOAD_MAX_BYTES = 7.5 * 1000 * 1000;   // leaves room for the answers
+
+function loadImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('unreadable image')); };
+    img.src = url;
   });
 }
 
+// A JPEG no larger than 1600px, aiming for 300 to 500 KB. A file the browser can't read
+// as an image (a PDF, or HEIC outside Safari) is returned unchanged, so it
+// still gets sent and still counts toward the limit.
+async function shrinkPhoto(file) {
+  if (!file.type.startsWith('image/')) return file;
+  try {
+    const img = await loadImage(file);
+    if (!img.naturalWidth || !img.naturalHeight) return file;
+    let edge = PHOTO_MAX_EDGE;
+    let blob = null;
+    for (;;) {
+      const scale = Math.min(1, edge / Math.max(img.naturalWidth, img.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff'; // JPEG has no transparency
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      for (const quality of [0.86, 0.78, 0.7, 0.62]) {
+        blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
+        if (!blob || blob.size <= PHOTO_MAX_BYTES) break;
+      }
+      if (!blob || blob.size <= PHOTO_MAX_BYTES || edge <= 1000) {
+        // Well under the target: spend a little more on quality.
+        if (blob && blob.size < PHOTO_MIN_BYTES) {
+          const finer = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.93));
+          if (finer && finer.size <= PHOTO_MAX_BYTES) blob = finer;
+        }
+        break;
+      }
+      edge = Math.round(edge * 0.85);
+    }
+    if (!blob) return file;
+    return new File([blob], `${file.name.replace(/\.[^.]*$/, '')}.jpg`, { type: 'image/jpeg' });
+  } catch (e) {
+    return file;
+  }
+}
+
+function numberedFields(prefix, files) {
+  return Object.fromEntries((files || []).map((file, i) => [`${prefix}-${i + 1}`, file]));
+}
+
 function buildFormFields() {
+  const fileCount = (quiz.answers.logoFiles || []).length + (quiz.answers.photoFiles || []).length;
   return {
     'business-name': quiz.answers.businessName || '',
     'program': quiz.answers.program || '',
@@ -47,18 +118,25 @@ function buildFormFields() {
     'complexity': quiz.answers.complexity || '',
     'complexity-detail': quiz.answers.complexityDetail || '',
     'vibe': (quiz.answers.vibes || []).join(', '),
-    'vibe-other': quiz.answers.vibeOther || '',
+    'vibe-other': (quiz.answers.vibes || []).includes('other') ? quiz.answers.vibeOther || '' : '',
     'recommended-tier': quiz.answers.recommendedTier || '',
     'name': quiz.answers.name || '',
     'email': quiz.answers.email || '',
     'logo-design-request': quiz.answers.logoDesignRequest || '',
-    'logo-files': quiz.answers.logoFileObjects || [],
+    ...numberedFields('logo', quiz.answers.logoFiles),
     'photo-choice': quiz.answers.photoChoice || '',
-    'files': quiz.answers.fileObjects || [],
+    ...numberedFields('photo', quiz.answers.photoFiles),
+    'file-count': fileCount ? String(fileCount) : '',
     'domain': quiz.answers.domain || '',
     'hosting-interest': quiz.answers.hostingInterest || ''
   };
 }
+
+// Opened from the 3D product visuals page (<body data-service="3d">), the
+// questionnaire is shorter: the website questions (size, features, style,
+// logo, domain, hosting) are skipped and the recap shows the 3D price.
+const is3d = (a) => a.service === '3d';
+const PLAN_KEYS = { basic: 'Basic', standard: 'Standard', premium: 'Premium' };
 
 // When quiz.answers.preselectedTier is set (entered via a specific pricing
 // card's button rather than a generic "get started" entry point), the tier
@@ -68,11 +146,11 @@ const STEP_DEFS = [
   { id: 'business-name', phaseKey: 'quiz.phaseBasics' },
   { id: 'description', phaseKey: 'quiz.phaseBasics' },
   { id: 'email', phaseKey: 'quiz.phaseBasics' },
-  { id: 'size', phaseKey: 'quiz.phaseScope', when: a => !a.preselectedTier },
-  { id: 'pages-checklist', phaseKey: 'quiz.phaseScope', when: a => !a.preselectedTier && a.size === 'notsure' },
-  { id: 'complexity', phaseKey: 'quiz.phaseScope', when: a => !a.preselectedTier },
-  { id: 'complexity-detail', phaseKey: 'quiz.phaseScope', when: a => !a.preselectedTier && a.complexity === 'yes' },
-  { id: 'vibe', phaseKey: 'quiz.phaseStyleTimeline' },
+  { id: 'size', phaseKey: 'quiz.phaseScope', when: a => !a.preselectedTier && !is3d(a) },
+  { id: 'pages-checklist', phaseKey: 'quiz.phaseScope', when: a => !a.preselectedTier && !is3d(a) && a.size === 'notsure' },
+  { id: 'complexity', phaseKey: 'quiz.phaseScope', when: a => !a.preselectedTier && !is3d(a) },
+  { id: 'complexity-detail', phaseKey: 'quiz.phaseScope', when: a => !a.preselectedTier && !is3d(a) && a.complexity === 'yes' },
+  { id: 'vibe', phaseKey: 'quiz.phaseStyleTimeline', when: a => !is3d(a) },
   { id: 'recommendation', phaseKey: 'quiz.phaseRecommendation' }
 ];
 
@@ -113,6 +191,14 @@ function renderStep(id) {
   const active = getActiveSteps();
   const idx = active.findIndex(s => s.id === id);
   if (def) phaseLabel.textContent = t(def.phaseKey);
+  if (id === 'description') {
+    const forProduct = is3d(quiz.answers);
+    const node = document.querySelector('.quiz-step[data-step="description"]');
+    node.querySelector('.quiz-question').textContent =
+      t(forProduct ? 'quiz.visuals.descriptionQuestion' : 'quiz.description.question');
+    node.querySelector('.quiz-input').placeholder =
+      t(forProduct ? 'quiz.visuals.descriptionPlaceholder' : 'quiz.description.placeholder');
+  }
   if (idx >= 0) progressFill.style.width = `${((idx + 1) / active.length) * 100}%`;
   const first = active[0];
   const stepEl = document.querySelector(`.quiz-step[data-step="${id}"] .quiz-input`);
@@ -172,13 +258,22 @@ function trapFocus(e) {
 // (currently only "founding", from the founding-clients button) so the
 // inquiry email can show who applied through it; every other entry point
 // leaves it unset.
-function openQuiz(tier, program) {
+function openQuiz(tier, program, plan) {
   lastFocusedBeforeOpen = document.activeElement;
   setBackgroundInert(true);
   document.addEventListener('keydown', trapFocus);
   quiz.answers = {};
   if (tier) quiz.answers.preselectedTier = tier;
   if (program) quiz.answers.program = program;
+  if (document.body.dataset.service === '3d') {
+    quiz.answers.service = '3d';
+    quiz.answers.program = '3d-visuals';
+    if (PLAN_KEYS[plan]) quiz.answers.plan = plan;
+  }
+  const forProduct = is3d(quiz.answers);
+  document.querySelectorAll('.quiz-web-only').forEach(el => { el.hidden = forProduct; });
+  document.getElementById('quiz-photos-subtext').textContent =
+    t(forProduct ? 'quiz.visuals.photosSubtext' : 'quiz.postSubmit.subtext');
   quiz.currentStepId = STEP_DEFS[0].id;
   document.querySelectorAll('.quiz-input').forEach(el => { el.value = ''; el.style.borderColor = ''; });
   document.querySelectorAll('.option-card.selected').forEach(el => el.classList.remove('selected'));
@@ -190,6 +285,7 @@ function openQuiz(tier, program) {
   document.getElementById('dropzone-files').innerHTML = '';
   document.getElementById('quiz-no-photos').style.display = '';
   document.getElementById('logo-dropzone-files').innerHTML = '';
+  resetSending();
   document.getElementById('quiz-logo-dropzone').hidden = true;
   document.getElementById('quiz-logo-design-block').hidden = true;
   document.getElementById('quiz-booking-heading').hidden = false;
@@ -221,7 +317,7 @@ function closeQuiz() {
 document.querySelectorAll('.js-open-quiz').forEach(el => {
   el.addEventListener('click', (e) => {
     e.preventDefault();
-    openQuiz(el.dataset.tier, el.dataset.program);
+    openQuiz(el.dataset.tier, el.dataset.program, el.dataset.plan);
   });
 });
 
@@ -355,7 +451,22 @@ function computeRecommendation() {
 // The recommendation step doubles as a confirmation screen when the tier was
 // already chosen (a specific pricing card's button), rather than computed
 // from Scope-phase answers that were never asked in that path.
+function renderVisualsRecap() {
+  const plan = PLAN_KEYS[quiz.answers.plan];
+  quiz.answers.recommendedTier = plan ? `3d-${quiz.answers.plan}` : '3d-visuals';
+  document.getElementById('quiz-recommend-question').textContent = t('quiz.visuals.recQuestion');
+  document.getElementById('recommend-tier').textContent =
+    plan ? `${t('quiz.visuals.tierName')} · ${plan}` : t('quiz.visuals.tierName');
+  document.getElementById('recommend-price').textContent = plan
+    ? t(`pricing.v3d${plan}`)
+    : `${t('quiz.visuals.fromPre')}${t('pricing.v3dBasic')}${t('quiz.visuals.fromPost')}`;
+  document.getElementById('recommend-founding-label').hidden = true;
+  document.getElementById('recommend-turnaround').textContent = t('quiz.visuals.turnaround');
+  document.getElementById('recommend-blurb').textContent = t('quiz.visuals.blurb');
+}
+
 function renderRecommendation() {
+  if (is3d(quiz.answers)) { renderVisualsRecap(); return; }
   const preselected = quiz.answers.preselectedTier;
   const { tier, blurb } = preselected
     ? { tier: preselected, blurb: t(blurbKeyForTier(preselected)) }
@@ -396,20 +507,42 @@ window.AuraI18n.onChange(() => {
   }
 });
 
-document.getElementById('quiz-submit').addEventListener('click', () => {
+const submitBtn = document.getElementById('quiz-submit');
+const finishBtn = document.getElementById('quiz-finish-extras');
+const skipBtn = document.getElementById('quiz-skip-extras');
+let sendingExtras = false;
+
+function showError(id, html) {
+  const el = document.getElementById(id);
+  el.innerHTML = html;
+  el.hidden = !html;
+}
+
+submitBtn.addEventListener('click', async () => {
   const nameInput = document.getElementById('quiz-name');
   const name = nameInput.value.trim();
 
   nameInput.style.borderColor = name ? '' : 'rgba(255,120,120,0.6)';
-  if (!name) return;
+  if (!name || submitBtn.disabled) return;
 
   quiz.answers.name = name;
+  const answers = quiz.answers;
 
   // email was already captured (and validated) at the end of Phase 1; this
   // submission just carries the fuller answer set now that Phase 4 is done.
   // Captured now so the lead isn't lost even if the visitor closes the modal
   // before reaching (or instead of completing) the optional extras step.
-  submitToNetlify('project-inquiry', { 'submission-stage': 'initial', ...buildFormFields() });
+  showError('quiz-submit-error', '');
+  submitBtn.disabled = true;
+  submitBtn.textContent = t('quiz.upload.sending');
+  const sent = await submitToNetlify('project-inquiry', { 'submission-stage': 'initial', ...buildFormFields() });
+  if (answers !== quiz.answers) return; // the questionnaire was reopened meanwhile
+  submitBtn.disabled = false;
+  submitBtn.textContent = t('quiz.recommendation.submit');
+  if (!sent) {
+    showError('quiz-submit-error', t('quiz.upload.sendFailed'));
+    return;
+  }
 
   lastFirstName = name.split(' ')[0];
   const heading = document.getElementById('quiz-thanks-heading');
@@ -423,19 +556,12 @@ document.getElementById('quiz-submit').addEventListener('click', () => {
 // list of chosen filenames. Used for both the logo upload and the photos
 // upload, which are otherwise independent (different trigger, different
 // answer field).
-function setupDropzone(dropzoneEl, fileInputEl, filesContainerEl, onFilesChosen) {
+function setupDropzone(dropzoneEl, fileInputEl, onFilesChosen) {
   function handleFiles(files) {
     if (!files || !files.length) return;
-    filesContainerEl.innerHTML = '';
-    const names = [];
-    const fileObjects = Array.from(files);
-    fileObjects.forEach(f => {
-      const tag = document.createElement('span');
-      tag.textContent = f.name;
-      filesContainerEl.appendChild(tag);
-      names.push(f.name);
-    });
-    onFilesChosen(names, fileObjects);
+    const chosen = Array.from(files);
+    fileInputEl.value = ''; // so choosing the same files again still registers
+    onFilesChosen(chosen);
   }
   dropzoneEl.addEventListener('click', () => fileInputEl.click());
   // The dropzone is a div with role="button" (drag-and-drop needs a plain
@@ -458,28 +584,68 @@ function setupDropzone(dropzoneEl, fileInputEl, filesContainerEl, onFilesChosen)
 }
 
 const noPhotos = document.getElementById('quiz-no-photos');
+const uploadBoxes = [
+  { zone: 'quiz-logo-dropzone', input: 'quiz-logo-file-input', list: 'logo-dropzone-files', answer: 'logoFiles', prepare: (f) => f },
+  { zone: 'quiz-dropzone', input: 'quiz-file-input', list: 'dropzone-files', answer: 'photoFiles', prepare: shrinkPhoto }
+];
 
-setupDropzone(
-  document.getElementById('quiz-dropzone'),
-  document.getElementById('quiz-file-input'),
-  document.getElementById('dropzone-files'),
-  (names, fileObjects) => {
-    quiz.answers.fileCount = names.length;
-    quiz.answers.fileNames = names;
-    quiz.answers.fileObjects = fileObjects;
-    noPhotos.style.display = 'none';
-  }
-);
+const megabytes = (bytes) => (bytes / 1e6).toFixed(1);
+const readableSize = (bytes) => bytes < 1e6 ? `${Math.max(1, Math.round(bytes / 1000))} KB` : `${megabytes(bytes)} MB`;
 
-setupDropzone(
-  document.getElementById('quiz-logo-dropzone'),
-  document.getElementById('quiz-logo-file-input'),
-  document.getElementById('logo-dropzone-files'),
-  (names, fileObjects) => {
-    quiz.answers.logoFileNames = names;
-    quiz.answers.logoFileObjects = fileObjects;
-  }
-);
+// What stops the chosen files from being sent, as a message ('' if nothing).
+function uploadProblem() {
+  const crowded = uploadBoxes.find((box) => box.tooMany);
+  if (crowded) return t('quiz.upload.tooMany').replace('{count}', crowded.tooMany);
+  const total = uploadBoxes.reduce((sum, box) => sum + (quiz.answers[box.answer] || []).reduce((n, f) => n + f.size, 0), 0);
+  return total > UPLOAD_MAX_BYTES ? t('quiz.upload.tooLarge').replace('{size}', megabytes(total)) : '';
+}
+
+function refreshUploads() {
+  const preparing = uploadBoxes.some((box) => box.preparing);
+  finishBtn.disabled = preparing || sendingExtras;
+  skipBtn.disabled = sendingExtras;
+  finishBtn.textContent = t(sendingExtras ? 'quiz.upload.sending' : preparing ? 'quiz.upload.preparing' : 'quiz.postSubmit.finishBtn');
+  showError('quiz-upload-error', uploadProblem());
+}
+
+async function chooseFiles(box, files) {
+  const answers = quiz.answers;
+  const pick = box.pick = (box.pick || 0) + 1;
+  const list = document.getElementById(box.list);
+  list.innerHTML = '';
+  answers[box.answer] = [];
+  box.tooMany = files.length > MAX_FILES ? files.length : 0;
+  box.preparing = !box.tooMany;
+  showError('quiz-extras-error', '');
+  refreshUploads();
+  if (box.tooMany) return;
+  const ready = [];
+  for (const file of files) ready.push(await box.prepare(file));
+  if (pick !== box.pick || answers !== quiz.answers) return; // chosen again meanwhile
+  box.preparing = false;
+  answers[box.answer] = ready;
+  ready.forEach((f) => {
+    const tag = document.createElement('span');
+    tag.textContent = `${f.name} · ${readableSize(f.size)}`;
+    list.appendChild(tag);
+  });
+  if (box.answer === 'photoFiles') noPhotos.style.display = 'none';
+  refreshUploads();
+}
+
+function resetSending() {
+  sendingExtras = false;
+  uploadBoxes.forEach((box) => { box.pick = (box.pick || 0) + 1; box.tooMany = 0; box.preparing = false; });
+  submitBtn.disabled = false;
+  submitBtn.textContent = t('quiz.recommendation.submit');
+  showError('quiz-submit-error', '');
+  showError('quiz-extras-error', '');
+  refreshUploads();
+}
+
+uploadBoxes.forEach((box) => {
+  setupDropzone(document.getElementById(box.zone), document.getElementById(box.input), (files) => chooseFiles(box, files));
+});
 
 // "Do you have a logo already?" (post-submit): reveal the upload immediately
 // on Yes, or the design-request follow-up on No.
@@ -498,12 +664,29 @@ function captureDomainField() {
   if (domain) quiz.answers.domain = domain;
 }
 
-function finishExtras() {
+async function finishExtras() {
+  if (finishBtn.disabled) return;
+  if (uploadProblem()) {
+    refreshUploads();
+    document.getElementById('quiz-upload-error').scrollIntoView({ block: 'center' });
+    return;
+  }
   captureDomainField();
+  const answers = quiz.answers;
   // A second, fuller submission, only when the visitor actually completed this
   // step (not skipped) since skipping adds no new information over the
   // initial submission already sent when they hit Submit.
-  submitToNetlify('project-inquiry-lead', { 'submission-stage': 'extras', ...buildFormFields() });
+  showError('quiz-extras-error', '');
+  sendingExtras = true;
+  refreshUploads();
+  const sent = await submitToNetlify('project-inquiry-lead', { 'submission-stage': 'extras', ...buildFormFields() }, 45000);
+  if (answers !== quiz.answers) return;
+  sendingExtras = false;
+  refreshUploads();
+  if (!sent) {
+    showError('quiz-extras-error', t('quiz.upload.extrasFailed'));
+    return;
+  }
   goToStep('thanks');
 }
 
@@ -511,8 +694,8 @@ function skipExtras() {
   goToStep('thanks');
 }
 
-document.getElementById('quiz-finish-extras').addEventListener('click', finishExtras);
-document.getElementById('quiz-skip-extras').addEventListener('click', skipExtras);
+finishBtn.addEventListener('click', finishExtras);
+skipBtn.addEventListener('click', skipExtras);
 document.getElementById('quiz-thanks-continue').addEventListener('click', () => goToStep('booking'));
 
 // --- final step: book a discovery call (Cal.com inline embed) ---

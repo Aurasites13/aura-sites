@@ -25,6 +25,7 @@ window.AURA_I18N = {
       work: "Work",
       process: "Process",
       forRestaurants: "For restaurants",
+      visuals: "3D visuals",
       pricing: "Pricing",
       contact: "Get started",
       langToggleAriaLabel: "Language"
@@ -127,6 +128,12 @@ window.AURA_I18N = {
       extraStaff: 3000,
       premiumHandling: 2000,
       reprintHandling: 1500,
+      // 3D product visuals, in yen per product. Plain numbers, as above.
+      v3dBasic: 25000,
+      v3dStandard: 40000,
+      v3dPremium: 80000,
+      v3dVariant: 5000,
+      v3dSub: 15000,
       launch: {
         name: "Launch",
         desc: "A single-page or small brand site, done right.",
@@ -248,6 +255,7 @@ window.AURA_I18N = {
       note: "Note: English text is checked by a professional translator."
     },
     footer: {
+      visualsLink: "3D product visuals",
       tagline: "Websites that feel handcrafted. At a pace that isn't.",
       copyright: "© 2026 Aura Sites. All rights reserved.",
       privacyLink: "Privacy policy",
@@ -353,6 +361,128 @@ window.AURA_I18N = {
       contactHeading: "Contact",
       contactBody: "Questions about this policy can be sent to <a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a>."
     },
+    v3dHome: {
+      heading: "Show your product from every angle.",
+      body: "3D studio images and a 360° video, made from a few photos.",
+      button: "See how it works",
+      videoLabel: "Sample turntable video: a ceramic mug turning through 360 degrees"
+    },
+    video: {
+      play: "Play video",
+      pause: "Pause video"
+    },
+    v3d: {
+      pageTitle: "3D product visuals: studio images, 360° video and AR | Aura Sites",
+      metaDescription: "From a few photos of your product, Aura Sites makes a 3D model, studio images and a rotating video for your website and social media. From ¥25,000 per product.",
+      breadcrumbHome: "Home",
+      breadcrumbCurrent: "3D product visuals",
+      eyebrow: "3D product visuals",
+      h1: "Your product, in 3D.",
+      sub: "Studio-quality images, a 360° video and an interactive 3D view for your website, without a photo shoot.",
+      ctaPrimary: "Start with one product",
+      ctaSecondary: "See plans",
+      dragHint: "Drag to rotate",
+      sample: "Sample: a ceramic mug",
+      arButton: "View in your room",
+      modelAlt: "Interactive 3D model of a speckled ceramic mug with a tan band and a navy base",
+      posterAlt: "Studio image of a speckled ceramic mug with a tan band and a navy base",
+      beforeHeading: "Before and after",
+      beforeIntro: "Send us photos of your product. We turn them into a 3D model, then refine it until it matches the real thing.",
+      beforeLabel: "Before",
+      beforeHalf: "The first 3D draft, built from your photos. The colour is slightly off, and small marks and shadows show.",
+      afterLabel: "After",
+      afterHalf: "The finished model. True colour and clean material, ready for images, video and your website.",
+      explain: {
+        heading: "What you get, in plain words",
+        whyLabel: "Why it helps: ",
+        model: {
+          title: "3D model",
+          what: "A digital copy of your product that can be turned, lit and photographed again and again. Everything else is made from it.",
+          why: "Add new images later without a new photo shoot."
+        },
+        images: {
+          title: "Studio images",
+          what: "Clean pictures of your product on a plain background, the kind used on online shop pages and marketplaces.",
+          why: "Ready for your online shop, menus, flyers and ads, all with the same look."
+        },
+        video: {
+          title: "360° product video",
+          what: "A short video that turns your product all the way around.",
+          why: "Customers can see every side before they buy."
+        },
+        ar: {
+          title: "Interactive 3D with AR",
+          what: "Visitors drag to turn the product on your website. On a phone, they can place it on their own table.",
+          why: "They can judge size and look before ordering."
+        },
+        lifestyle: {
+          title: "Lifestyle scenes",
+          what: "Your product in a styled setting, such as on a table or in a room.",
+          why: "Shows how it looks in real life, for social media and ads."
+        },
+        colours: {
+          title: "Colour variants",
+          what: "The same product shown in other colours or glazes.",
+          why: "Show every option without producing each one."
+        }
+      },
+      beforeCaption: "We start from your photos and refine every detail until the product looks right.",
+      beforeVideoLabel: "Side by side comparison of the sample mug turning: the first version on the left, the finished version on the right",
+      galleryHeading: "Studio images",
+      galleryLabel: "Studio images of the sample mug",
+      altFront: "The sample mug seen from the front, handle to the right",
+      altLeft: "The sample mug with its handle turned to the left",
+      altRight: "The sample mug with its handle turned towards the camera",
+      altTop: "The sample mug seen from above, showing the inside",
+      howHeading: "How it works",
+      step1Title: "Send photos",
+      step1: "Send us 4 to 5 photos of your product, or the product itself.",
+      step2Title: "Approve the shape",
+      step2: "We build the 3D model and you approve the shape.",
+      step3Title: "Refine",
+      step3: "We refine colours, materials and details.",
+      step4Title: "Receive your files",
+      step4: "You receive images, video and the 3D view, ready to use.",
+      plansHeading: "Plans",
+      plansBody: "Priced per product.",
+      perProduct: "per product",
+      recommended: "Recommended",
+      basicName: "Basic",
+      basicF1: "3D model",
+      basicF2: "4 studio images on a clean background",
+      standardName: "Standard",
+      standardF1: "Everything in Basic",
+      standardF2: "360° product video",
+      standardF3: "Interactive 3D view with AR on your website",
+      premiumName: "Premium",
+      premiumF1: "Everything in Standard",
+      premiumF2: "3 to 4 lifestyle scenes",
+      premiumF3: "Colour variants",
+      arTooltip: "AR (augmented reality) shows the product at its real size in your own room, through your phone camera.",
+      arAriaLabel: "What's AR?",
+      planCta: "Get started",
+      addonsHeading: "Add-ons",
+      addon1Pre: "Extra colour or glaze variant: ",
+      addon2: "Shiny, glass or metal products and detailed labels: +50%",
+      addon3Pre: "Monthly visual subscription: ",
+      addon3Post: " a month (new seasonal images every month from your existing 3D models)",
+      worksNote: "Works best with ceramics, packaging, cosmetics, tea and food products, and other everyday objects.",
+      faq: {
+        q1: "Do I need to send the product?",
+        a1: "No, 4 to 5 clear photos are often enough. For complex shapes we may ask for the product.",
+        q2: "How long does it take?",
+        a2: "Usually 5 to 10 business days per product.",
+        q3: "Can I use the images anywhere?",
+        a3: "Yes, on your website, online shops, social media and print.",
+        q4: "Can I add the 3D view to a website you didn't build?",
+        a4: "Yes, we provide the files and the code snippet.",
+        q5: "What if the 3D shape isn't right?",
+        a5: "You approve the shape before we create the final images."
+      },
+      ctaHeading: "Start with one product",
+      ctaButton: "Get started",
+      lastUpdated: "Last updated: December 11, 2026"
+    },
     quiz: {
       modalAriaLabel: "Start a project",
       closeAriaLabel: "Close",
@@ -360,6 +490,17 @@ window.AURA_I18N = {
       phaseScope: "Scope",
       phaseStyleTimeline: "Style",
       phaseRecommendation: "Recommendation",
+      visuals: {
+        fromPre: "from ",
+        fromPost: "",
+        descriptionQuestion: "Which product should we start with?",
+        descriptionPlaceholder: "e.g. A hand-glazed ceramic mug in three colours",
+        recQuestion: "Here's a quick recap",
+        tierName: "3D product visuals",
+        turnaround: "Usually 5 to 10 business days per product",
+        blurb: "We'll ask for 4 to 5 clear photos of your product. For complex shapes we may ask for the product itself.",
+        photosSubtext: "Got photos of your product? Add 4 to 5 now, or send them later."
+      },
       common: {
         back: "Back",
         next: "Next",
@@ -427,6 +568,16 @@ window.AURA_I18N = {
         blurbLaunch: "A focused one-page site is exactly what Launch is built for.",
         blurbGrow: "A multi-page site with room to grow fits the Grow tier well."
       },
+      followUp: "If you have not heard back within 2 business days, write to us at <a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a>.",
+      upload: {
+        hint: "Up to 5 photos. We make them smaller before sending.",
+        tooMany: "You chose {count} files. Please choose up to 5. None of them are attached yet.",
+        tooLarge: "These files are {size} MB together, and we can receive up to 7.5 MB. Please choose fewer photos, or email them to <a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a>.",
+        preparing: "Preparing photos…",
+        sending: "Sending…",
+        sendFailed: "Your inquiry did not send. Please try again, or write to us at <a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a>.",
+        extrasFailed: "Your files and details did not send, but your inquiry did arrive. Please try again, or email them to <a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a>."
+      },
       postSubmit: {
         question: "You're in",
         logoDesignQuestion: "Would you like us to design one for you?",
@@ -464,6 +615,7 @@ window.AURA_I18N = {
       work: "実績",
       process: "制作の流れ",
       forRestaurants: "飲食店の方へ",
+      visuals: "3D制作",
       pricing: "料金",
       contact: "はじめる",
       langToggleAriaLabel: "言語"
@@ -528,7 +680,7 @@ window.AURA_I18N = {
     },
     founding: {
       eyebrow: "モニター募集",
-      heading: "最初の5件、モニター価格でご提供します。",
+      heading: "最初の5件、<wbr>モニター価格で<wbr>ご提供します。",
       body: "Aura Sitesは立ち上げ間もないスタジオです。実績づくりのため、少数のモニターのお客様を募集しています。モニター価格でのご提供に加え、制作を担当する代表が最初から最後まで直接対応します。その代わりに、公開後の短い感想（お客様の声）と、制作事例としての掲載許可をお願いしています。",
       point1Label: "モニター価格",
       point1Body: "Launchプランは¥120,000（通常¥180,000）、Growプランは¥320,000（通常¥480,000）。先着5件限定です。",
@@ -555,6 +707,12 @@ window.AURA_I18N = {
       extraStaff: 3000,
       premiumHandling: 2000,
       reprintHandling: 1500,
+      // 3D product visuals, in yen per product. Plain numbers, as above.
+      v3dBasic: 25000,
+      v3dStandard: 40000,
+      v3dPremium: 80000,
+      v3dVariant: 5000,
+      v3dSub: 15000,
       launch: {
         name: "Launch",
         desc: "1ページ、または小規模なブランドサイトを、確かな品質で。",
@@ -601,7 +759,7 @@ window.AURA_I18N = {
       }
     },
     aiSearch: {
-      heading: "観光客に、見つけてもらえるサイトに",
+      heading: "観光客に、<wbr>見つけてもらえる<wbr>サイトに",
       body: "Google検索はもちろん、ChatGPTなどのAI検索でも紹介されやすいサイトを制作します。",
       termLabel: "AI検索対策",
       restaurantLink: "飲食店向けの詳しい内容を見る"
@@ -676,6 +834,7 @@ window.AURA_I18N = {
       note: "注記：英語表記はプロの翻訳者が確認します。"
     },
     footer: {
+      visualsLink: "3D商品ビジュアル",
       tagline: "手仕事のような丁寧さを、驚くほどの速さで届けるウェブサイト。",
       copyright: "© 2026 Aura Sites. 無断複写・転載を禁じます。",
       privacyLink: "プライバシーポリシー",
@@ -781,6 +940,128 @@ window.AURA_I18N = {
       contactHeading: "お問い合わせ",
       contactBody: "本ポリシーに関するご質問は、<a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a> までお送りください。"
     },
+    v3dHome: {
+      heading: "どの角度からも、<wbr>商品の魅力を。",
+      body: "写真数枚から、<wbr>3Dのスタジオ画像と<wbr>360°動画を。",
+      button: "詳しく見る",
+      videoLabel: "制作サンプルの回転動画：陶器のマグカップが360度回ります"
+    },
+    video: {
+      play: "動画を再生",
+      pause: "動画を一時停止"
+    },
+    v3d: {
+      pageTitle: "商品の3Dビジュアル制作｜スタジオ画像・360°動画・AR｜Aura Sites",
+      metaDescription: "商品の写真4〜5枚から、3Dモデル、スタジオ画像、回転する商品動画をお作りします。ホームページやネットショップ、SNSに。1商品¥25,000から。",
+      breadcrumbHome: "ホーム",
+      breadcrumbCurrent: "商品の3Dビジュアル",
+      eyebrow: "3Dビジュアル制作",
+      h1: "あなたの商品を、<br>3Dで。",
+      sub: "スタジオ品質の<wbr>画像と<wbr>360°動画、<wbr>ホームページで<wbr>自由に<wbr>回して<wbr>見られる<wbr>3Dビュー。<wbr>撮影の<wbr>手配は<wbr>必要ありません。",
+      ctaPrimary: "まずは1商品から",
+      ctaSecondary: "料金を見る",
+      dragHint: "ドラッグで回転できます",
+      sample: "制作サンプル：<wbr>陶器の<wbr>マグカップ",
+      arButton: "お部屋に置いてみる",
+      modelAlt: "制作サンプルの3Dモデル。茶色の帯と紺色の底をもつ、斑点模様の陶器のマグカップ",
+      posterAlt: "茶色の帯と紺色の底をもつ、斑点模様の陶器のマグカップのスタジオ画像",
+      beforeHeading: "仕上げの前と後",
+      beforeIntro: "商品の<wbr>写真を<wbr>お送りください。<wbr>3Dモデルにして、<wbr>実物に<wbr>近づくまで<wbr>細かく<wbr>整えます。",
+      beforeLabel: "Before（調整前）",
+      beforeHalf: "お送りいただいた<wbr>写真から<wbr>作った<wbr>最初の<wbr>3Dです。<wbr>色が<wbr>少し<wbr>ずれ、<wbr>細かな<wbr>汚れや<wbr>影が<wbr>残っています。",
+      afterLabel: "After（仕上げ後）",
+      afterHalf: "仕上げた<wbr>モデルです。<wbr>色と<wbr>素材が<wbr>実物に<wbr>近づき、<wbr>画像・動画・<wbr>ホームページに<wbr>そのまま<wbr>使えます。",
+      explain: {
+        heading: "「できること」\u2060を<wbr>やさしく<wbr>説明",
+        whyLabel: "役立つ点：",
+        model: {
+          title: "3Dモデル",
+          what: "商品を<wbr>デジタルで<wbr>再現した<wbr>データです。<wbr>回したり、<wbr>光を<wbr>変えて<wbr>撮り直したり<wbr>でき、<wbr>ほかの<wbr>すべての<wbr>元に<wbr>なります。",
+          why: "新しい<wbr>撮影を<wbr>しなくても、<wbr>あとから<wbr>画像を<wbr>追加できます。"
+        },
+        images: {
+          title: "スタジオ画像",
+          what: "無地の<wbr>背景で<wbr>商品だけを<wbr>見せる<wbr>画像です。<wbr>ネットショップや<wbr>通販サイトの<wbr>商品ページで<wbr>よく<wbr>使われる<wbr>形式です。",
+          why: "ネットショップ、<wbr>メニュー、<wbr>チラシ、<wbr>広告まで、<wbr>同じ<wbr>雰囲気で<wbr>そろえられます。"
+        },
+        video: {
+          title: "360°商品動画",
+          what: "商品を<wbr>ぐるっと<wbr>一周見せる<wbr>短い<wbr>動画です。",
+          why: "買う前に、<wbr>あらゆる<wbr>角度から<wbr>確認してもらえます。"
+        },
+        ar: {
+          title: "3D表示とAR",
+          what: "ホームページ上で<wbr>商品を<wbr>ドラッグして<wbr>回せます。<wbr>スマートフォンでは、<wbr>自分の<wbr>テーブルの<wbr>上に<wbr>商品を<wbr>置いたように<wbr>表示できます。",
+          why: "サイズ感や<wbr>雰囲気を、<wbr>注文前に<wbr>確かめてもらえます。"
+        },
+        lifestyle: {
+          title: "ライフスタイル画像",
+          what: "テーブルや<wbr>部屋など、<wbr>実際の<wbr>使用シーンに<wbr>商品を<wbr>置いた<wbr>画像です。",
+          why: "使っている<wbr>イメージを、<wbr>SNSや<wbr>広告で<wbr>伝えられます。"
+        },
+        colours: {
+          title: "カラーバリエーション",
+          what: "同じ<wbr>商品を、<wbr>色や<wbr>釉薬を<wbr>変えて<wbr>見せる<wbr>画像です。",
+          why: "一つずつ<wbr>作らなくても、<wbr>選べる<wbr>種類を<wbr>すべて<wbr>見せられます。"
+        }
+      },
+      beforeCaption: "お送りいただいた<wbr>写真をもとに、<wbr>商品らしさが<wbr>きちんと<wbr>伝わるまで<wbr>細部を<wbr>整えます。<wbr>左が<wbr>調整前、<wbr>右が<wbr>仕上げ後です。",
+      beforeVideoLabel: "制作サンプルの比較動画。左が調整前、右が仕上げ後のマグカップです",
+      galleryHeading: "スタジオ画像",
+      galleryLabel: "制作サンプルのスタジオ画像",
+      altFront: "正面から見たマグカップ。持ち手は右側",
+      altLeft: "持ち手を左に向けたマグカップ",
+      altRight: "持ち手を手前に向けたマグカップ",
+      altTop: "上から見たマグカップ。内側の様子がわかります",
+      howHeading: "ご依頼の流れ",
+      step1Title: "写真を送る",
+      step1: "商品の<wbr>写真を<wbr>4\u2060〜\u20605枚、<wbr>または<wbr>商品そのものを<wbr>お送りください。",
+      step2Title: "形を確認する",
+      step2: "3Dモデルを<wbr>お作りし、<wbr>形を<wbr>ご確認<wbr>いただきます。",
+      step3Title: "細部を整える",
+      step3: "色や<wbr>質感、<wbr>細かな<wbr>部分を<wbr>丁寧に<wbr>仕上げます。",
+      step4Title: "受け取る",
+      step4: "画像、<wbr>動画、<wbr>3Dビューを、<wbr>すぐに<wbr>使える形で<wbr>お渡しします。",
+      plansHeading: "料金プラン",
+      plansBody: "1商品あたりの料金です。",
+      perProduct: "1商品あたり",
+      recommended: "おすすめ",
+      basicName: "Basic",
+      basicF1: "3Dモデル",
+      basicF2: "すっきりした<wbr>背景の<wbr>スタジオ画像4点",
+      standardName: "Standard",
+      standardF1: "Basicの内容すべて",
+      standardF2: "360°の商品動画",
+      standardF3: "ホームページで<wbr>使える<wbr>3Dビュー<wbr>（AR対応）",
+      premiumName: "Premium",
+      premiumF1: "Standardの内容すべて",
+      premiumF2: "使用シーンの<wbr>イメージ画像<wbr>3\u2060〜\u20604点",
+      premiumF3: "色違いの<wbr>バリエーション",
+      arTooltip: "AR（拡張現実）を使うと、スマートフォンのカメラ越しに、商品を実物大でお部屋に置いて確かめられます。",
+      arAriaLabel: "ARとは？",
+      planCta: "はじめる",
+      addonsHeading: "オプション",
+      addon1Pre: "色・釉薬の<wbr>追加バリエーション：",
+      addon2: "光沢・ガラス・<wbr>金属素材の<wbr>商品や、<wbr>細かな<wbr>ラベルのある<wbr>商品：+50%",
+      addon3Pre: "月額ビジュアルプラン：月",
+      addon3Post: "（制作済みの<wbr>3Dモデルから、<wbr>季節に<wbr>合わせた<wbr>新しい<wbr>画像を<wbr>毎月<wbr>お届けします）",
+      worksNote: "陶器、<wbr>パッケージ商品、<wbr>化粧品、<wbr>お茶や<wbr>食品、<wbr>そのほか<wbr>日用品との<wbr>相性が<wbr>特に<wbr>良い<wbr>サービスです。",
+      faq: {
+        q1: "商品を<wbr>送る<wbr>必要は<wbr>ありますか？",
+        a1: "いいえ。<wbr>はっきり<wbr>写った<wbr>写真が<wbr>4\u2060〜\u20605枚あれば、<wbr>足りることが<wbr>ほとんどです。<wbr>形が<wbr>複雑な<wbr>場合は、<wbr>商品を<wbr>お預かりすることがあります。",
+        q2: "どのくらいの<wbr>期間が<wbr>かかりますか？",
+        a2: "1商品あたり、<wbr>通常<wbr>5\u2060〜\u206010営業日です。",
+        q3: "画像は<wbr>どこでも<wbr>使えますか？",
+        a3: "はい。<wbr>ホームページ、<wbr>ネットショップ、<wbr>SNS、<wbr>印刷物に<wbr>お使いいただけます。",
+        q4: "他社が<wbr>制作した<wbr>ホームページにも、<wbr>3Dビューを<wbr>追加できますか？",
+        a4: "はい。<wbr>必要な<wbr>ファイルと、<wbr>貼り付けて<wbr>使える<wbr>コードを<wbr>お渡しします。",
+        q5: "3Dの形が<wbr>イメージと<wbr>違う場合は<wbr>どうなりますか？",
+        a5: "最終的な<wbr>画像を<wbr>制作する前に、<wbr>形を<wbr>ご確認・<wbr>ご承認いただきます。"
+      },
+      ctaHeading: "まずは、1商品から。",
+      ctaButton: "はじめる",
+      lastUpdated: "最終更新日：2026年12月11日"
+    },
     quiz: {
       modalAriaLabel: "プロジェクトを始める",
       closeAriaLabel: "閉じる",
@@ -788,6 +1069,17 @@ window.AURA_I18N = {
       phaseScope: "規模",
       phaseStyleTimeline: "スタイル",
       phaseRecommendation: "ご提案",
+      visuals: {
+        fromPre: "",
+        fromPost: "〜",
+        descriptionQuestion: "最初に制作したい商品を教えてください",
+        descriptionPlaceholder: "例：手作りの釉薬をかけた陶器のマグカップ、3色",
+        recQuestion: "内容をご確認ください",
+        tierName: "商品の3Dビジュアル",
+        turnaround: "1商品あたり、通常5〜10営業日",
+        blurb: "はっきり写った商品の写真を4〜5枚お願いします。形が複雑な場合は、商品をお預かりすることがあります。",
+        photosSubtext: "商品の写真はお手元にありますか？4〜5枚を今アップロードするか、後ほどお送りください。"
+      },
       common: {
         back: "戻る",
         next: "次へ",
@@ -854,6 +1146,16 @@ window.AURA_I18N = {
         blurbStudio: "このような本格的なサイトには、ページ数無制限で柔軟に対応できるStudioプランが向いています。",
         blurbLaunch: "1ページに絞ったサイトには、Launchプランがぴったりです。",
         blurbGrow: "成長の余地がある複数ページのサイトには、Growプランがよく合います。"
+      },
+      followUp: "2営業日以内に<wbr>返信がない場合は、<wbr><a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a> まで<wbr>ご連絡ください。",
+      upload: {
+        hint: "写真は<wbr>5枚まで。<wbr>送信前に<wbr>自動で<wbr>軽くします。",
+        tooMany: "{count}件が<wbr>選ばれています。<wbr>5件までに<wbr>してください。<wbr>まだ<wbr>添付されて<wbr>いません。",
+        tooLarge: "ファイルの<wbr>合計が<wbr>{size}MBです。<wbr>受け取れるのは<wbr>7.5MBまでです。<wbr>写真を<wbr>減らすか、<wbr><a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a> へ<wbr>メールで<wbr>お送りください。",
+        preparing: "写真を準備中…",
+        sending: "送信中…",
+        sendFailed: "お問い合わせを<wbr>送信<wbr>できませんでした。<wbr>もう一度<wbr>お試し<wbr>いただくか、<wbr><a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a> まで<wbr>ご連絡ください。",
+        extrasFailed: "ファイルと<wbr>追加情報を<wbr>送信<wbr>できませんでしたが、<wbr>お問い合わせは<wbr>届いています。<wbr>もう一度<wbr>お試し<wbr>いただくか、<wbr><a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a> へ<wbr>メールで<wbr>お送りください。"
       },
       postSubmit: {
         question: "受付が完了しました",

@@ -106,9 +106,18 @@
   <input type="text" name="name">
   <input type="email" name="email">
   <input type="text" name="logo-design-request">
-  <input type="file" name="logo-files" multiple>
+  <input type="file" name="logo-1">
+  <input type="file" name="logo-2">
+  <input type="file" name="logo-3">
+  <input type="file" name="logo-4">
+  <input type="file" name="logo-5">
   <input type="text" name="photo-choice">
-  <input type="file" name="files" multiple>
+  <input type="file" name="photo-1">
+  <input type="file" name="photo-2">
+  <input type="file" name="photo-3">
+  <input type="file" name="photo-4">
+  <input type="file" name="photo-5">
+  <input type="text" name="file-count">
   <input type="text" name="domain">
   <input type="text" name="hosting-interest">
 </form>
@@ -131,9 +140,18 @@
   <input type="text" name="name">
   <input type="email" name="email">
   <input type="text" name="logo-design-request">
-  <input type="file" name="logo-files" multiple>
+  <input type="file" name="logo-1">
+  <input type="file" name="logo-2">
+  <input type="file" name="logo-3">
+  <input type="file" name="logo-4">
+  <input type="file" name="logo-5">
   <input type="text" name="photo-choice">
-  <input type="file" name="files" multiple>
+  <input type="file" name="photo-1">
+  <input type="file" name="photo-2">
+  <input type="file" name="photo-3">
+  <input type="file" name="photo-4">
+  <input type="file" name="photo-5">
+  <input type="text" name="file-count">
   <input type="text" name="domain">
   <input type="text" name="hosting-interest">
 </form>
@@ -150,6 +168,7 @@
     <a href="#work" data-i18n="nav.work">実績</a>
     <a href="#process" data-i18n="nav.process">制作の流れ</a>
     <a href="/restaurant-websites-tokyo" data-i18n="nav.forRestaurants">飲食店の方へ</a>
+    <a href="/3d" data-i18n="nav.visuals">3D制作</a>
     <a href="#pricing" data-i18n="nav.pricing">料金</a>
     <a href="#" class="js-open-quiz" data-i18n="nav.contact">はじめる</a>
     <div class="lang-toggle" role="group" aria-label="言語" data-i18n-aria-label="nav.langToggleAriaLabel">
@@ -340,10 +359,37 @@
   </div>
 </section>
 
+<section class="ai-search-feature">
+  <h2 class="display" data-i18n="aiSearch.heading">観光客に、<wbr>見つけてもらえる<wbr>サイトに</h2>
+  <p data-i18n="aiSearch.body">Google検索はもちろん、ChatGPTなどのAI検索でも紹介されやすいサイトを制作します。</p>
+  <p class="feature-term-tag"><span data-i18n="aiSearch.termLabel">AI検索対策</span> <button class="info-tap" type="button" aria-label="AI検索対策とは？" data-i18n-aria-label="tooltips.aiSearchGeneralAriaLabel" data-tooltip="ChatGPTなどのAIに『渋谷でおすすめのレストランは？』と聞かれたとき、あなたのお店が紹介されやすくなるようにサイトを整えることです。" data-i18n-tooltip="tooltips.aiSearchGeneral"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></p>
+  <p><a href="/restaurant-websites-tokyo" data-i18n="aiSearch.restaurantLink">飲食店向けの詳しい内容を見る</a></p>
+</section>
+
+<!-- 3D product visuals: a small pointer to /3d, halfway down,
+     after the service and the work and before the offers and prices. -->
+<section class="v3-teaser" aria-labelledby="v3-teaser-title">
+  <div class="v3-teaser__inner">
+    <div class="v3-video v3-video--thumb">
+      <video muted loop playsinline preload="none" width="720" height="720" data-poster="/assets/3d/mug-turntable-poster.jpg" aria-label="制作サンプルの回転動画：陶器のマグカップが360度回ります" data-i18n-aria-label="v3dHome.videoLabel">
+        <source data-src="/assets/3d/mug-turntable.mp4" type="video/mp4">
+        <source data-src="/assets/3d/mug-turntable.webm" type="video/webm">
+      </video>
+      <noscript><img src="/assets/3d/mug-turntable-poster.jpg" width="720" height="720" alt="制作サンプルの回転動画：陶器のマグカップが360度回ります" data-i18n-alt="v3dHome.videoLabel"></noscript>
+      <button type="button" class="v3-video__toggle" aria-label="動画を再生" data-i18n-aria-label="video.play"></button>
+    </div>
+    <div class="v3-teaser__text">
+      <h2 class="display" id="v3-teaser-title" data-i18n="v3dHome.heading">どの角度からも、<wbr>商品の魅力を。</h2>
+      <p data-i18n="v3dHome.body">写真数枚から、<wbr>3Dのスタジオ画像と<wbr>360°動画を。</p>
+      <a class="btn" href="/3d" data-i18n="v3dHome.button">詳しく見る</a>
+    </div>
+  </div>
+</section>
+
 <section class="founding-clients">
   <div class="founding-clients-head">
     <div class="eyebrow" data-i18n="founding.eyebrow">モニター募集</div>
-    <h2 class="display" data-i18n="founding.heading">最初の5件、モニター価格でご提供します。</h2>
+    <h2 class="display" data-i18n="founding.heading">最初の5件、<wbr>モニター価格で<wbr>ご提供します。</h2>
     <p data-i18n="founding.body">Aura Sitesは立ち上げ間もないスタジオです。実績づくりのため、少数のモニターのお客様を募集しています。モニター価格でのご提供に加え、制作を担当する代表が最初から最後まで直接対応します。その代わりに、公開後の短い感想（お客様の声）と、制作事例としての掲載許可をお願いしています。</p>
   </div>
   <div class="founding-points">
@@ -643,13 +689,6 @@
 }
 </script>
 
-<section class="ai-search-feature">
-  <h2 class="display" data-i18n="aiSearch.heading">観光客に、見つけてもらえるサイトに</h2>
-  <p data-i18n="aiSearch.body">Google検索はもちろん、ChatGPTなどのAI検索でも紹介されやすいサイトを制作します。</p>
-  <p class="feature-term-tag"><span data-i18n="aiSearch.termLabel">AI検索対策</span> <button class="info-tap" type="button" aria-label="AI検索対策とは？" data-i18n-aria-label="tooltips.aiSearchGeneralAriaLabel" data-tooltip="ChatGPTなどのAIに『渋谷でおすすめのレストランは？』と聞かれたとき、あなたのお店が紹介されやすくなるようにサイトを整えることです。" data-i18n-tooltip="tooltips.aiSearchGeneral"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></p>
-  <p><a href="/restaurant-websites-tokyo" data-i18n="aiSearch.restaurantLink">飲食店向けの詳しい内容を見る</a></p>
-</section>
-
 <section class="global-reach">
   <h2 class="display" data-i18n="globalReach.heading">お客様の言葉で、話そう。</h2>
   <p data-i18n="globalReach.body">お客様は、いくつもの言語を話します。あなたのサイトは、それに応えられていますか？Aura Sitesのすべてのプロジェクトには、プロフェッショナルな翻訳が含まれています。日本語・英語をはじめ25年以上の実績を持つ翻訳会社、Asiatisとの提携によるものです。見た目が美しいだけでなく、訪れるすべての方に正しく伝わるサイトをお届けします。</p>
@@ -840,6 +879,8 @@
     <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
     <a class="footer-bottom-link" href="/about" data-i18n="footer.aboutLink">Aura Sitesについて</a>
     <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/3d" data-i18n="footer.visualsLink">3D商品ビジュアル</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
     <a class="footer-bottom-link" href="/restaurant-websites-tokyo" data-i18n="footer.restaurantPageLink">東京の飲食店向け英語ホームページ制作</a>
     <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
     <a class="footer-bottom-link" href="/case-study-asiatis" data-i18n="footer.caseStudyLink">制作事例：Asiatis</a>
@@ -942,12 +983,15 @@
         </div>
         <input type="text" class="quiz-input" id="quiz-name" placeholder="お名前" data-i18n-placeholder="quiz.recommendation.namePlaceholder" autocomplete="name" style="margin-top:24px;">
         <p class="quiz-consent" data-i18n="quiz.recommendation.consent">送信すると、<a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したものとみなされます。</p>
+        <p class="quiz-error" id="quiz-submit-error" role="alert" hidden></p>
         <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">戻る</button><button class="btn primary" id="quiz-submit" data-i18n="quiz.recommendation.submit">送信</button></div>
       </div>
 
       <div class="quiz-step" data-step="post-submit">
         <div class="quiz-question" data-i18n="quiz.postSubmit.question">受付が完了しました</div>
+        <p class="quiz-followup" data-i18n="quiz.followUp">2営業日以内に<wbr>返信がない場合は、<wbr><a href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a> まで<wbr>ご連絡ください。</p>
 
+        <div class="quiz-web-only">
         <div class="quiz-subtext" data-i18n="quiz.hasLogo.question">すでにロゴをお持ちですか？</div>
         <div class="quiz-options" data-field="hasLogo" id="post-submit-logo-options">
           <button class="option-card" data-value="yes" data-i18n="quiz.common.yes">はい</button>
@@ -968,14 +1012,19 @@
           </div>
         </div>
 
-        <p class="quiz-subtext" style="margin-top:24px;" data-i18n="quiz.postSubmit.subtext">写真の準備はできていますか？今アップロードしていただくとスムーズです。まだの場合はスキップしていただいても、後ほどご相談の際に整理できます。</p>
+        </div>
+
+        <p class="quiz-subtext" id="quiz-photos-subtext" style="margin-top:24px;" data-i18n="quiz.postSubmit.subtext">写真の準備はできていますか？今アップロードしていただくとスムーズです。まだの場合はスキップしていただいても、後ほどご相談の際に整理できます。</p>
 
         <div class="dropzone" id="quiz-dropzone" tabindex="0" role="button">
           <input type="file" id="quiz-file-input" multiple hidden>
           <span class="dropzone-label" data-i18n="quiz.postSubmit.dropzoneLabel">ここにファイルをドラッグ＆ドロップ、またはクリックして選択</span>
           <div class="dropzone-files" id="dropzone-files"></div>
         </div>
+        <p class="quiz-hint" data-i18n="quiz.upload.hint">写真は<wbr>5枚まで。<wbr>送信前に<wbr>自動で<wbr>軽くします。</p>
+        <p class="quiz-error" id="quiz-upload-error" role="alert" hidden></p>
 
+        <div class="quiz-web-only">
         <div id="quiz-no-photos">
           <div class="quiz-subtext" style="margin-top:20px;" data-i18n="quiz.postSubmit.noPhotosLabel">まだ写真がない場合は？</div>
           <div class="quiz-options" data-field="photoChoice">
@@ -993,11 +1042,15 @@
           <button class="option-card" data-value="notsure" data-i18n="quiz.common.notSure">未定</button>
         </div>
 
+        </div>
+
+        <p class="quiz-error" id="quiz-extras-error" role="alert" hidden></p>
         <div class="quiz-nav"><button class="btn" id="quiz-skip-extras" data-i18n="quiz.postSubmit.skipBtn">今はスキップ</button><button class="btn primary" id="quiz-finish-extras" data-i18n="quiz.postSubmit.finishBtn">完了</button></div>
       </div>
 
       <div class="quiz-step" data-step="thanks">
         <div class="quiz-question" id="quiz-thanks-heading">Thanks! Let's find a time to talk.</div>
+        <p class="quiz-followup" data-i18n="quiz.followUp">2営業日以内に<wbr>返信がない場合は、<wbr><a href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a> まで<wbr>ご連絡ください。</p>
         <div class="quiz-nav"><span></span><button class="btn primary" id="quiz-thanks-continue" data-i18n="quiz.thanks.continueBtn">次へ</button></div>
       </div>
 
@@ -1023,6 +1076,7 @@
 <script src="/js/i18n-strings.js"></script>
 <script src="/js/i18n.js"></script>
 <script src="/js/main.js"></script>
+<script src="/js/visuals.js"></script>
 <script src="/js/reveal.js"></script>
 
 <!-- Cal.com embed loader (official @calcom/embed-core snippet). This just

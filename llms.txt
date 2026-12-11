@@ -13,6 +13,10 @@
 
 - Homepage: overview, process, portfolio, pricing (Launch, Grow, Studio tiers), FAQ.
   [Japanese](https://aurasites.studio/) / [English](https://aurasites.studio/en/)
+- 3D product visuals: a 3D model, studio images, a 360° video and an interactive
+  3D view with AR, made from 4 to 5 photos of a product. Per product: Basic
+  ¥25,000, Standard ¥40,000, Premium ¥80,000.
+  [Japanese](https://aurasites.studio/3d.html) / [English](https://aurasites.studio/en/3d.html)
 - English websites for restaurants in Tokyo: who this service is for, what's included, and real prices.
   [Japanese](https://aurasites.studio/restaurant-websites-tokyo.html) / [English](https://aurasites.studio/en/restaurant-websites-tokyo.html)
 - About: founder, languages spoken, why Aura Sites exists.

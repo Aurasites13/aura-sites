@@ -225,6 +225,12 @@ body{
   .site-nav{ padding-left:28px; padding-right:28px; }
   .nav-links{ gap:21px; }
 }
+/* six links: tighten further just above the menu-button breakpoint */
+@media (min-width: 761px) and (max-width: 810px){
+  .nav-links{ gap:16px; }
+  .nav-links a{ white-space:nowrap; }
+  .nav-links .lang-toggle{ margin-left:0; padding-left:14px; }
+}
 
 @media (max-width: 760px){
   .site-nav{ padding: 20px 24px; }
@@ -1007,13 +1013,13 @@ h1 em{
 }
 
 /* ---- global reach / translation ---- */
-/* Same single-statement feature pattern as .global-reach just below it
-   (reused rather than duplicated as a new design), for the AI-search
-   feature callout. */
+/* Single-statement feature, same look as .global-reach below. It sits between
+   the stats and the 3D teaser: 180px under the stats like other sections, and
+   with the teaser's own padding 200px above that card. */
 .ai-search-feature{
   position:relative;
   z-index:3;
-  padding: 100px 24px 20px;
+  padding: 20px 24px 160px;
   text-align:center;
   max-width:700px;
   margin:0 auto;
@@ -1024,6 +1030,8 @@ h1 em{
   letter-spacing:-0.01em;
   margin-bottom:16px;
 }
+.ai-search-feature h2{ text-wrap:balance; }
+html[lang="ja"] .ai-search-feature h2{ word-break:keep-all; overflow-wrap:anywhere; } /* breaks only at <wbr> */
 .ai-search-feature p{
   max-width:560px;
   margin:0 auto;
@@ -1049,7 +1057,7 @@ h1 em{
 .global-reach{
   position:relative;
   z-index:3;
-  padding: 20px 24px 100px;
+  padding: 100px 24px;
   text-align:center;
   max-width:700px;
   margin:0 auto;
@@ -1152,6 +1160,7 @@ h1 em{
   letter-spacing:-0.01em;
   margin-bottom:16px;
 }
+html[lang="ja"] .founding-clients-head h2{ word-break:keep-all; overflow-wrap:anywhere; } /* breaks only at <wbr> */
 .founding-clients-head p{
   color: var(--ink-dim);
   font-size:16px;
@@ -1365,6 +1374,7 @@ footer{
   border-bottom:1px solid transparent;
   transition: color 0.3s ease, border-color 0.3s ease;
 }
+.footer-bottom-link{ white-space:nowrap; } /* Japanese link names wrap as a whole */
 .footer-bottom-link:hover{ color: var(--cyan); border-color: rgba(77,232,255,0.4); }
 
 @media (max-width: 640px){
@@ -1620,6 +1630,19 @@ textarea.quiz-input{ resize:vertical; min-height:88px; line-height:1.5; }
 }
 .quiz-consent a:hover{ border-color: rgba(77,232,255,0.6); }
 
+.quiz-followup, .quiz-hint, .quiz-error{
+  font-size:13px;
+  line-height:1.6;
+  color: var(--ink-dim);
+  overflow-wrap:anywhere;
+}
+.quiz-followup{ margin:-14px 0 22px; }
+.quiz-hint{ margin-top:8px; text-align:center; }
+.quiz-error{ margin-top:14px; color:#FFB4B4; }
+.quiz-followup a, .quiz-error a{ color: var(--cyan); text-decoration:none; border-bottom:1px solid rgba(77,232,255,0.3); }
+html[lang="ja"] :is(.quiz-followup, .quiz-hint, .quiz-error){ word-break:keep-all; } /* breaks at <wbr> */
+.quiz-nav .btn:disabled{ opacity:0.55; cursor:default; }
+
 .dropzone{
   border:1px dashed var(--line);
   border-radius:12px;
@@ -1818,3 +1841,266 @@ textarea.quiz-input{ resize:vertical; min-height:88px; line-height:1.5; }
   .legal-header{ padding:20px 24px; }
   .legal-doc{ padding:48px 20px 96px; }
 }
+
+/* ---- 3D product visuals -------------------------------------------------
+   The homepage teaser (.v3-teaser) and the /3d page (.v3-*). Plans, FAQ,
+   steps and add-ons reuse the pricing, faq, timeline and hosting styles. */
+.v3-teaser a.btn, .v3-hero a.btn{ display:inline-block; text-decoration:none; }
+
+/* silent loop video with its own quiet play/pause control */
+.v3-video{ position:relative; }
+.v3-video video, .v3-video img{ display:block; width:100%; height:auto; }
+.v3-video__toggle{
+  position:absolute;
+  right:10px; bottom:10px;
+  width:34px; height:34px;
+  border-radius:50%;
+  border:1px solid rgba(234,246,255,0.28);
+  background: rgba(6,10,14,0.66);
+  color: var(--ink);
+  cursor:pointer;
+}
+.v3-video__toggle::before{ /* play triangle */
+  content:'';
+  position:absolute;
+  left:13px; top:10px;
+  border-style:solid;
+  border-width:6px 0 6px 10px;
+  border-color: transparent transparent transparent currentColor;
+}
+.v3-video__toggle.is-playing::before{ /* pause bars */
+  box-sizing:border-box;
+  left:11px; top:11px;
+  width:10px; height:11px;
+  border-width:0 3px;
+  border-color: currentColor;
+}
+.v3-video__toggle:focus-visible{ border-radius:50%; }
+
+/* homepage teaser: one small card halfway down. The space around it (200px each
+   side, counting the neighbours' padding) is a little more than between other
+   sections, so it reads as its own moment. */
+.v3-teaser{
+  position:relative;
+  z-index:3;
+  padding: 40px 24px 180px;
+}
+.v3-teaser__inner{
+  max-width:660px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:20px;
+  padding:24px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background: var(--surface);
+  text-align:center;
+}
+.v3-video--thumb{ flex:none; width:128px; }
+.v3-video--thumb video, .v3-video--thumb img{
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:12px;
+  background:#c9c8c6;
+}
+.v3-video--thumb .v3-video__toggle{ right:6px; bottom:6px; width:26px; height:26px; }
+.v3-video--thumb .v3-video__toggle::before{ left:9px; top:7px; border-width:5px 0 5px 8px; }
+.v3-video--thumb .v3-video__toggle.is-playing::before{ left:8px; top:8px; width:8px; height:8px; border-width:0 2.5px; }
+.v3-teaser h2{
+  font-size:21px;
+  font-weight:500;
+  line-height:1.35;
+  margin-bottom:8px;
+}
+html[lang="ja"] .v3-teaser :is(h2, p){ word-break:keep-all; } /* breaks only at <wbr> */
+.v3-teaser__text > p{
+  color: var(--ink-dim);
+  font-size:15px;
+  line-height:1.6;
+  margin-bottom:18px;
+}
+@media (min-width: 600px){
+  .v3-teaser__inner{ flex-direction:row; gap:28px; text-align:left; }
+}
+.v3-teaser h2, .v3-hero h1, .v3-section h2, .v3-intro, .v3-compare__note{ text-wrap:balance; }
+.v3-teaser, .v3-page main{ line-break:strict; } /* no Japanese line starting with ー etc. */
+html[lang="ja"] .v3-hero h1{ font-size: clamp(34px, 4.4vw, 52px); line-height:1.25; }
+/* Japanese lines on /3d break at punctuation and at the <wbr> between phrases */
+html[lang="ja"] .v3-page main{ word-break:keep-all; overflow-wrap:anywhere; }
+
+/* /3d page */
+.v3-hero{
+  position:relative;
+  z-index:3;
+  max-width:1080px;
+  margin:0 auto;
+  padding: 120px 24px 40px;
+}
+.v3-breadcrumb{ margin-bottom:28px; }
+.v3-breadcrumb a{ text-decoration:none; }
+.v3-hero__grid{ display:grid; gap:36px; align-items:center; }
+.v3-hero__grid > *{ min-width:0; }
+.v3-hero h1{ font-size: clamp(38px, 5.4vw, 64px); margin-bottom:20px; }
+.v3-hero .sub{ margin-bottom:30px; }
+.v3-hero .cta-row{ flex-wrap:wrap; }
+@media (min-width: 860px){
+  .v3-hero{ padding-top:140px; }
+  .v3-hero__grid{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:56px; }
+}
+.v3-viewer{ width:100%; max-width:520px; margin:0 auto; }
+.v3-viewer model-viewer{
+  display:block;
+  width:100%;
+  height:auto; /* the component's own default is 150px */
+  aspect-ratio:1;
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid rgba(77,232,255,0.35);
+  box-shadow: 0 0 46px rgba(77,232,255,0.12);
+  /* the same studio backdrop as the renders, so the poster hands over cleanly */
+  background: linear-gradient(to bottom, #9b9a98 0%, #cfcecc 13%, #dcdbd9 32%, #dbdad8 100%);
+  --poster-color: transparent;
+}
+.v3-viewer model-viewer:focus-within{ outline:2px solid var(--cyan); outline-offset:3px; }
+.v3-viewer picture, .v3-viewer picture img{ display:block; width:100%; height:100%; object-fit:cover; }
+.v3-viewer model-viewer:not(:defined) > button{ display:none; }
+.v3-viewer__ar{
+  position:absolute;
+  left:50%; bottom:14px;
+  transform:translateX(-50%);
+  white-space:nowrap;
+}
+.v3-viewer__ar.btn:hover{ transform:translateX(-50%); }
+.v3-viewer figcaption{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:4px 16px;
+  margin-top:12px;
+  font-size:13px;
+  color: var(--ink-dim);
+}
+
+.v3-section{
+  position:relative;
+  z-index:3;
+  max-width:920px;
+  margin:0 auto;
+  padding: 80px 24px 0;
+  text-align:center;
+}
+.v3-section h2{
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight:500;
+  letter-spacing:-0.01em;
+  margin-bottom:36px;
+}
+
+.v3-compare__figure .v3-video{
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+  background:#c9c8c6;
+}
+.v3-compare__figure video{ aspect-ratio:2; }
+.v3-intro, .v3-compare__note{
+  max-width:560px;
+  margin:0 auto;
+  color: var(--ink-dim);
+  font-size:16px;
+  line-height:1.6;
+}
+.v3-compare h2{ margin-bottom:16px; }
+.v3-intro{ margin-bottom:28px; }
+.v3-compare__halves{ display:grid; gap:18px; margin:18px 0 28px; }
+.v3-compare__halves p{ color: var(--ink-dim); font-size:14px; line-height:1.65; padding:0 12px; }
+.v3-compare__label{
+  display:block;
+  margin-bottom:4px;
+  font-family:'Space Grotesk', sans-serif;
+  font-weight:600;
+  color: var(--ink);
+}
+/* side by side, each under its half of the video */
+@media (min-width: 600px){ .v3-compare__halves{ grid-template-columns: 1fr 1fr; gap:0; } }
+
+/* what each deliverable is; the plans link to these cards */
+.v3-explain__grid{ list-style:none; display:grid; gap:16px; text-align:left; }
+.v3-explain__grid li{
+  display:flex;
+  flex-direction:column;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background: var(--surface);
+  padding:22px;
+  scroll-margin-top:110px; /* clear of the fixed menu */
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.v3-explain__grid li:target{ border-color: rgba(77,232,255,0.55); box-shadow: 0 0 28px rgba(77,232,255,0.12); }
+.v3-explain h3{ font-family:'Space Grotesk', sans-serif; font-size:17px; font-weight:600; margin-bottom:10px; }
+.v3-explain li p{ font-size:14px; line-height:1.65; }
+.v3-explain li .v3-explain__why{ margin-top:auto; padding-top:14px; font-size:13px; color: var(--ink-dim); }
+.v3-explain__why > span:first-child{ color: var(--cyan); }
+@media (min-width: 600px){ .v3-explain__grid{ grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px){ .v3-explain__grid{ grid-template-columns: repeat(3, 1fr); } }
+
+/* feature names in the plans: same look, underlined only on hover or focus */
+.v3-term{ color:inherit; text-decoration:none; padding:4px 0; }
+.v3-term:hover, .v3-term:focus-visible{
+  text-decoration:underline;
+  text-decoration-color: var(--cyan);
+  text-underline-offset:3px;
+}
+
+.v3-gallery__grid{
+  list-style:none;
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:20px;
+}
+.v3-gallery__grid li{
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+  background:#c9c8c6;
+}
+.v3-gallery__grid picture, .v3-gallery__grid img{ display:block; width:100%; height:auto; }
+@media (max-width: 600px){
+  .v3-gallery__grid{
+    display:flex;
+    gap:14px;
+    margin:0 -24px;
+    padding:4px 24px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scroll-padding-inline:24px;
+    scrollbar-width:none;
+  }
+  .v3-gallery__grid::-webkit-scrollbar{ display:none; }
+  .v3-gallery__grid li{ flex:0 0 82%; scroll-snap-align:start; }
+}
+
+.v3-steps{
+  list-style:none;
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:16px;
+}
+.v3-steps h3.step-label{ margin-bottom:8px; }
+.v3-steps p{ font-size:14px; line-height:1.6; color: var(--ink-dim); }
+@media (min-width: 600px){ .v3-steps{ grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px){ .v3-steps{ grid-template-columns: repeat(4, 1fr); } }
+
+.v3-plans{ padding-top:100px; padding-bottom:0; scroll-margin-top:20px; }
+.v3-plans .pricing-head{ margin-bottom:48px; }
+.v3-plans .price-name{ margin-bottom:18px; }
+.v3-addons .hosting-addon-title{ margin-bottom:12px; }
+.v3-addons ul{ list-style:none; display:flex; flex-direction:column; gap:8px; }
+.v3-addons li{ font-size:14px; line-height:1.6; color: var(--ink-dim); }
+
+.v3-page .faq{ padding-top:100px; padding-bottom:0; }
+.v3-cta{ padding-top:110px; padding-bottom:120px; }
+.v3-cta h2{ margin-bottom:28px; }
+.v3-updated{ margin-top:36px; font-size:12px; color: var(--ink-dim); }
