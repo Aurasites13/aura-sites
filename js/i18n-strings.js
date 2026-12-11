@@ -434,11 +434,6 @@ window.AURA_I18N = {
       addon3Mid: " to ",
       addon3Post: " a month (new seasonal images every month from your existing 3D models)",
       worksNote: "Works best with ceramics, packaging, cosmetics, tea and food products, and other everyday objects.",
-      whoHeading: "Who it's for",
-      who1: "Craft and ceramic shops",
-      who2: "Tea and souvenir brands selling to visitors or abroad",
-      who3: "Online shops with many product variants",
-      who4: "Crowdfunding projects that need visuals before production",
       faq: {
         q1: "Do I need to send the product?",
         a1: "No, 4 to 5 clear photos are often enough. For complex shapes we may ask for the product.",
@@ -975,11 +970,6 @@ window.AURA_I18N = {
       addon3Mid: "〜",
       addon3Post: "（制作済みの3Dモデルから、季節に合わせた新しい画像を毎月お届けします）",
       worksNote: "陶器、パッケージ商品、化粧品、お茶や食品、そのほか日用品との相性が特に良いサービスです。",
-      whoHeading: "こんな方におすすめ",
-      who1: "器やクラフトを扱うお店",
-      who2: "訪日客や海外のお客様に届けたい、お茶・お土産のブランド",
-      who3: "色や種類など、バリエーションの多いネットショップ",
-      who4: "量産前にビジュアルが必要な、クラウドファンディング",
       faq: {
         q1: "商品を送る必要はありますか？",
         a1: "いいえ。はっきり写った写真が4〜5枚あれば、足りることがほとんどです。形が複雑な場合は、商品をお預かりすることがあります。",
