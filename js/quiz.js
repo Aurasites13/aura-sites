@@ -385,8 +385,8 @@ function renderVisualsRecap() {
   document.getElementById('recommend-tier').textContent =
     plan ? `${t('quiz.visuals.tierName')} · ${plan}` : t('quiz.visuals.tierName');
   document.getElementById('recommend-price').textContent = plan
-    ? `${t(`pricing.v3d${plan}Min`)} ${t('v3d.rangeSep')} ${t(`pricing.v3d${plan}Max`)}`
-    : `${t('quiz.visuals.fromPre')}${t('pricing.v3dBasicMin')}${t('quiz.visuals.fromPost')}`;
+    ? t(`pricing.v3d${plan}`)
+    : `${t('quiz.visuals.fromPre')}${t('pricing.v3dBasic')}${t('quiz.visuals.fromPost')}`;
   document.getElementById('recommend-founding-label').hidden = true;
   document.getElementById('recommend-turnaround').textContent = t('quiz.visuals.turnaround');
   document.getElementById('recommend-blurb').textContent = t('quiz.visuals.blurb');

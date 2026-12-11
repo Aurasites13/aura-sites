@@ -2035,8 +2035,6 @@ html[lang="ja"] .v3-hero h1{ font-size: clamp(34px, 4.4vw, 52px); line-height:1.
 .v3-plans{ padding-top:100px; padding-bottom:0; scroll-margin-top:20px; }
 .v3-plans .pricing-head{ margin-bottom:48px; }
 .v3-plans .price-name{ margin-bottom:18px; }
-.v3-amount{ font-size:26px; column-gap:8px; }
-.v3-amount__sep{ font-size:14px; font-weight:400; color: var(--ink-dim); }
 .v3-addons .hosting-addon-title{ margin-bottom:12px; }
 .v3-addons ul{ list-style:none; display:flex; flex-direction:column; gap:8px; }
 .v3-addons li{ font-size:14px; line-height:1.6; color: var(--ink-dim); }

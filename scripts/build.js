@@ -204,8 +204,8 @@ function buildCardDesignJsonLd(lang) {
     }
   });
 }
-// 3D product visuals (/3d): one Service with its three plans, each a yen
-// price range per product, from the same numbers the page shows. Add-ons
+// 3D product visuals (/3d): one Service with its three plans, each one yen
+// price per product, from the same numbers the page shows. Add-ons
 // modify an order, so they stay in the visible copy only (as with meishi).
 function buildVisualsJsonLd(lang) {
   const yen = (key) => rawValue(lang, `pricing.${key}`);
@@ -214,10 +214,11 @@ function buildVisualsJsonLd(lang) {
     '@type': 'Offer',
     name: translate(lang, `v3d.${name}`),
     description,
+    price: yen(`v3d${key}`),
+    priceCurrency: 'JPY',
     priceSpecification: {
       '@type': 'PriceSpecification',
-      minPrice: yen(`v3d${key}Min`),
-      maxPrice: yen(`v3d${key}Max`),
+      price: yen(`v3d${key}`),
       priceCurrency: 'JPY',
       valueAddedTaxIncluded: true
     }
@@ -235,8 +236,8 @@ function buildVisualsJsonLd(lang) {
     inLanguage: lang,
     offers: {
       '@type': 'AggregateOffer',
-      lowPrice: yen('v3dBasicMin'),
-      highPrice: yen('v3dPremiumMax'),
+      lowPrice: yen('v3dBasic'),
+      highPrice: yen('v3dPremium'),
       priceCurrency: 'JPY',
       offerCount: 3
     },
