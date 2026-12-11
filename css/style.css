@@ -1861,88 +1861,51 @@ textarea.quiz-input{ resize:vertical; min-height:88px; line-height:1.5; }
 }
 .v3-video__toggle:focus-visible{ border-radius:50%; }
 
-/* the turntable seen through a small round window, like a second orb */
-.v3-video--orb{ width:100%; max-width:340px; margin:0 auto; }
-.v3-video--orb video, .v3-video--orb img{
-  aspect-ratio:1;
-  object-fit:cover;
-  border-radius:50%;
-  background:#c9c8c6;
-}
-.v3-video--orb::after{ /* cyan rim and soft inner shade of the glass */
-  content:'';
-  position:absolute; inset:0;
-  aspect-ratio:1;
-  border-radius:50%;
-  pointer-events:none;
-  box-shadow:
-    inset 0 0 0 1px rgba(77,232,255,0.6),
-    inset 0 0 3px 2px rgba(77,232,255,0.35),
-    inset 0 0 44px 12px rgba(12,52,72,0.55),
-    0 0 36px rgba(77,232,255,0.18);
-}
-.v3-video--orb .v3-video__toggle{ z-index:1; right:6%; bottom:6%; }
-
-/* homepage teaser: stacked first, side by side from 600px */
+/* homepage teaser: one small card near the end of the page */
 .v3-teaser{
   position:relative;
   z-index:3;
-  padding: 40px 24px 0;
+  padding: 0 24px 96px;
 }
 .v3-teaser__inner{
-  max-width:860px;
+  max-width:660px;
   margin:0 auto;
-  display:grid;
-  gap:36px;
+  display:flex;
+  flex-direction:column;
   align-items:center;
+  gap:20px;
+  padding:24px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background: var(--surface);
   text-align:center;
 }
-.v3-teaser__inner > *{ min-width:0; }
-.v3-teaser .v3-video--orb{ max-width:260px; }
-.v3-teaser h2{
-  font-size: clamp(28px, 3.6vw, 38px);
-  font-weight:500;
-  letter-spacing:-0.01em;
-  line-height:1.2;
-  margin-bottom:14px;
+.v3-video--thumb{ flex:none; width:128px; }
+.v3-video--thumb video, .v3-video--thumb img{
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:12px;
+  background:#c9c8c6;
 }
+.v3-video--thumb .v3-video__toggle{ right:6px; bottom:6px; width:26px; height:26px; }
+.v3-video--thumb .v3-video__toggle::before{ left:9px; top:7px; border-width:5px 0 5px 8px; }
+.v3-video--thumb .v3-video__toggle.is-playing::before{ left:8px; top:8px; width:8px; height:8px; border-width:0 2.5px; }
+.v3-teaser h2{
+  font-size:21px;
+  font-weight:500;
+  line-height:1.35;
+  margin-bottom:8px;
+}
+html[lang="ja"] .v3-teaser :is(h2, p){ word-break:keep-all; } /* breaks only at <wbr> */
 .v3-teaser__text > p{
   color: var(--ink-dim);
-  font-size:16px;
+  font-size:15px;
   line-height:1.6;
-  margin-bottom:24px;
-}
-.v3-prices{
-  list-style:none;
-  display:grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-}
-.v3-prices li{ padding:12px 4px; }
-.v3-prices li + li{ border-left:1px solid var(--line); }
-.v3-prices__name{ display:block; font-size:12px; color: var(--ink-dim); margin-bottom:4px; }
-.v3-prices__price{
-  display:block;
-  font-family:'Space Grotesk', sans-serif;
-  font-size:17px;
-  font-weight:600;
-  color: var(--cyan);
-  white-space:nowrap;
-}
-.v3-prices__price small{ font-family:'Inter', sans-serif; font-size:11px; font-weight:400; color: var(--ink-dim); }
-.v3-prices__unit{ font-size:12px; color: var(--ink-dim); margin:8px 0 22px; }
-@media (max-width: 359px){
-  .v3-teaser{ padding-left:16px; padding-right:16px; }
-  .v3-prices li{ padding-left:0; padding-right:0; }
-  .v3-prices__price{ font-size:14px; }
-  .v3-prices__price small{ font-size:10px; }
+  margin-bottom:18px;
 }
 @media (min-width: 600px){
-  .v3-teaser__inner{ grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap:40px; text-align:left; }
-  .v3-teaser .v3-video--orb{ max-width:340px; }
+  .v3-teaser__inner{ flex-direction:row; gap:28px; text-align:left; }
 }
-
 .v3-teaser h2, .v3-hero h1, .v3-section h2, .v3-compare figcaption{ text-wrap:balance; }
 .v3-teaser, .v3-page main{ line-break:strict; } /* no Japanese line starting with ー etc. */
 html[lang="ja"] .v3-hero h1{ font-size: clamp(34px, 4.4vw, 52px); line-height:1.25; }

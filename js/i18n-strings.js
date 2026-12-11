@@ -366,13 +366,8 @@ window.AURA_I18N = {
       contactBody: "Questions about this policy can be sent to <a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a>."
     },
     v3dHome: {
-      label: "New: 3D product visuals",
       heading: "Show your product from every angle.",
-      body: "From a few photos of your product, we create a 3D model, studio images and a rotating product video, ready for your website and social media.",
-      pricesLabel: "Starting prices, per product",
-      fromPre: "from ",
-      fromPost: "",
-      perProduct: "per product",
+      body: "3D studio images and a 360° video, made from a few photos.",
       button: "See how it works",
       videoLabel: "Sample turntable video: a ceramic mug turning through 360 degrees"
     },
@@ -468,6 +463,8 @@ window.AURA_I18N = {
       phaseStyleTimeline: "Style",
       phaseRecommendation: "Recommendation",
       visuals: {
+        fromPre: "from ",
+        fromPost: "",
         descriptionQuestion: "Which product should we start with?",
         descriptionPlaceholder: "e.g. A hand-glazed ceramic mug in three colours",
         recQuestion: "Here's a quick recap",
@@ -910,13 +907,8 @@ window.AURA_I18N = {
       contactBody: "本ポリシーに関するご質問は、<a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a> までお送りください。"
     },
     v3dHome: {
-      label: "新サービス：商品の3Dビジュアル",
-      heading: "どの角度からも、<br>商品の魅力を。",
-      body: "商品の写真を数枚お送りいただくだけで、3Dモデル、スタジオ画像、回転する商品動画をお作りします。ホームページやSNSで、そのままお使いいただけます。",
-      pricesLabel: "1商品あたりの料金の目安",
-      fromPre: "",
-      fromPost: "〜",
-      perProduct: "1商品あたり",
+      heading: "どの角度からも、<wbr>商品の魅力を。",
+      body: "写真数枚から、<wbr>3Dのスタジオ画像と<wbr>360°動画を。",
       button: "詳しく見る",
       videoLabel: "制作サンプルの回転動画：陶器のマグカップが360度回ります"
     },
@@ -1012,6 +1004,8 @@ window.AURA_I18N = {
       phaseStyleTimeline: "スタイル",
       phaseRecommendation: "ご提案",
       visuals: {
+        fromPre: "",
+        fromPost: "〜",
         descriptionQuestion: "最初に制作したい商品を教えてください",
         descriptionPlaceholder: "例：手作りの釉薬をかけた陶器のマグカップ、3色",
         recQuestion: "内容をご確認ください",
