@@ -287,10 +287,12 @@ exports.handler = async (event) => {
 
     const subjectName = data.name || data.email || 'a new lead';
     const subjectPrefix = isExtrasFollowUp ? 'Files added to inquiry' : 'New project inquiry';
+    // Questionnaires opened on the /3d page send program "3d-visuals".
+    const subjectTag = data.program === '3d-visuals' ? '[3D] ' : '';
     const res = await postToResend(apiKey, {
       from: fromEmail,
       to: [toEmail],
-      subject: `${subjectPrefix}: ${subjectName}`,
+      subject: `${subjectTag}${subjectPrefix}: ${subjectName}`,
       html: buildEmailHtml(data, { followUp: isExtrasFollowUp })
     });
 
