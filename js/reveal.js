@@ -22,6 +22,12 @@
 
   const BUILD_GROUPS = [
     { id: 'nav', container: document.querySelector('nav'), items: document.querySelectorAll('nav .aura-logo, nav .nav-links > a') },
+    { id: 'v3-teaser', container: document.querySelector('.v3-teaser__inner'), items: document.querySelectorAll('.v3-teaser__inner > *') },
+    { id: 'v3-compare', container: document.querySelector('.v3-compare'), items: document.querySelectorAll('.v3-compare > *') },
+    { id: 'v3-gallery', container: document.querySelector('.v3-gallery'), items: document.querySelectorAll('.v3-gallery > *') },
+    { id: 'v3-how', container: document.querySelector('.v3-steps'), items: document.querySelectorAll('.v3-steps > li') },
+    { id: 'v3-explain', container: document.querySelector('.v3-explain'), items: document.querySelectorAll('.v3-explain > *') },
+    { id: 'v3-cta', container: document.querySelector('.v3-cta'), items: document.querySelectorAll('.v3-cta > *') },
     { id: 'process-head', container: document.querySelector('.assembly-head'), items: document.querySelectorAll('.assembly-head > *') },
     { id: 'process-tabs', container: document.querySelector('.tier-toggle'), items: document.querySelectorAll('.tier-toggle > .tier-tab') },
     { id: 'process-timeline', container: document.querySelector('.timeline'), items: document.querySelectorAll('.timeline > .timeline-step') },
