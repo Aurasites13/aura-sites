@@ -93,7 +93,7 @@ window.AURA_I18N = {
       heading: "Be one of our first five.",
       body: "Aura Sites is new, and we're building our portfolio with a small number of founding clients. In return for a short testimonial and permission to feature your project once it's live, you get a special founding rate and direct access to the person building your site.",
       point1Label: "Founding rate",
-      point1Body: "Launch at ¥120,000 (regular ¥180,000) or Grow at ¥320,000 (regular ¥480,000), for our first five projects only.",
+      point1Body: "Launch at <span class=\"price-with-tax\">¥120,000<span class=\"tax-note\"> (tax included)</span></span>, regular price <span class=\"price-with-tax\">¥180,000<span class=\"tax-note\"> (tax included)</span></span>. Grow at <span class=\"price-with-tax\">¥320,000<span class=\"tax-note\"> (tax included)</span></span>, regular price <span class=\"price-with-tax\">¥480,000<span class=\"tax-note\"> (tax included)</span></span>. Both rates are for our first five projects only.",
       point2Label: "Direct access",
       point2Body: "You work with the founder from first call to launch, with no hand-offs.",
       point3Label: "Featured project",
@@ -116,7 +116,8 @@ window.AURA_I18N = {
       // the pricing page, once under the suggested price on the
       // questionnaire's recommendation screen. Not duplicated as literal
       // text anywhere else.
-      taxNote: "All prices shown are the total you pay. No additional consumption tax.",
+      taxNote: "All prices shown include consumption tax and are the total you pay.",
+      taxIncluded: " (tax included)",
       // Business card (meishi) design prices, in yen. Plain numbers, not
       // formatted strings -- see the AuraFormatYen comment above. Reused
       // by the meishi section and its JSON-LD; the questionnaire doesn't
@@ -250,8 +251,8 @@ window.AURA_I18N = {
       extrasHeading: "Extras",
       extra1Prefix: "Additional staff, same design: ",
       extra1Suffix: " per person (100 cards)",
-      extra2Prefix: "Premium paper or foil: printing cost + ",
-      extra3Prefix: "Reprints: printing cost + ",
+      extra2Prefix: "Premium paper or foil: printing cost + ",
+      extra3Prefix: "Reprints: printing cost + ",
       note: "Note: English text is checked by a professional translator."
     },
     footer: {
@@ -265,7 +266,7 @@ window.AURA_I18N = {
     },
     restaurantPage: {
       pageTitle: "English websites for restaurants in Tokyo | Aura Sites",
-      metaDescription: "Aura Sites builds English and bilingual websites for restaurants in Tokyo, so foreign tourists can find you on Google and AI assistants like ChatGPT. Fixed pricing from ¥120,000.",
+      metaDescription: "Aura Sites builds English and bilingual websites for restaurants in Tokyo, so foreign tourists can find you on Google and AI assistants like ChatGPT. Fixed pricing from ¥120,000 (tax included).",
       backLink: "&larr; Back to home",
       breadcrumbHome: "Home",
       breadcrumbCurrent: "Restaurant websites in Tokyo",
@@ -277,7 +278,7 @@ window.AURA_I18N = {
       q2Heading: "Do I need an English website for my restaurant in Japan?",
       q2Body: "If you want foreign tourists and residents to find you, yes. Many visitors search for restaurants in English before they arrive, and an AI assistant asked for a recommendation can only mention your restaurant if it can find and understand information about it online. A Japanese-only site, or no site at all, makes that much harder.",
       q3Heading: "How much does a restaurant website cost in Japan?",
-      q3Body: "Aura Sites has three fixed tiers, so there's no open-ended quote. Launch (a single page or small site) is ¥180,000, currently ¥120,000 as a founding rate for our first five projects. Grow (a full multi-page site) is ¥480,000, currently ¥320,000 as a founding rate. Studio (complex builds, e-commerce, or bespoke work) is scoped and quoted per project. See the full breakdown on the",
+      q3Body: "Aura Sites has three fixed tiers, so there's no open-ended quote. Launch (a single page or small site) is <span class=\"price-with-tax\">¥180,000<span class=\"tax-note\"> (tax included)</span></span>, currently <span class=\"price-with-tax\">¥120,000<span class=\"tax-note\"> (tax included)</span></span> as a founding rate for our first five projects. Grow (a full multi-page site) is <span class=\"price-with-tax\">¥480,000<span class=\"tax-note\"> (tax included)</span></span>, currently <span class=\"price-with-tax\">¥320,000<span class=\"tax-note\"> (tax included)</span></span> as a founding rate. Studio (complex builds, e-commerce, or bespoke work) is scoped and quoted per project. See the full breakdown on the",
       q3LinkText: "pricing section",
       q3End: ".",
       q4Heading: "How can my restaurant attract foreign tourists online?",
@@ -465,7 +466,6 @@ window.AURA_I18N = {
       addon1Pre: "Extra colour or glaze variant: ",
       addon2: "Shiny, glass or metal products and detailed labels: +50%",
       addon2Tax: " (calculated on the tax-included price)",
-      taxIncluded: " (tax included)",
       addon3Pre: "Monthly visual subscription: ",
       addon3Post: " a month",
       addon3Detail: "New seasonal images every month from your existing 3D models",
@@ -686,7 +686,7 @@ window.AURA_I18N = {
       heading: "最初の5件、<wbr>モニター価格で<wbr>ご提供します。",
       body: "Aura Sitesは立ち上げ間もないスタジオです。実績づくりのため、少数のモニターのお客様を募集しています。モニター価格でのご提供に加え、制作を担当する代表が最初から最後まで直接対応します。その代わりに、公開後の短い感想（お客様の声）と、制作事例としての掲載許可をお願いしています。",
       point1Label: "モニター価格",
-      point1Body: "Launchプランは¥120,000（通常¥180,000）、Growプランは¥320,000（通常¥480,000）。先着5件限定です。",
+      point1Body: "Launchプランは<span class=\"price-with-tax\">¥120,000<span class=\"tax-note\">（税込）</span></span>、通常価格<span class=\"price-with-tax\">¥180,000<span class=\"tax-note\">（税込）</span></span>。Growプランは<span class=\"price-with-tax\">¥320,000<span class=\"tax-note\">（税込）</span></span>、通常価格<span class=\"price-with-tax\">¥480,000<span class=\"tax-note\">（税込）</span></span>。どちらも先着5件限定です。",
       point2Label: "代表が直接対応",
       point2Body: "最初のご相談から公開まで、担当者の引き継ぎはありません。",
       point3Label: "制作事例として掲載",
@@ -702,7 +702,8 @@ window.AURA_I18N = {
       body: "料金は固定パッケージ制。青天井の見積もりではないので、始める前に内容をしっかりご確認いただけます。",
       foundingLabel: "モニター価格・先着5件",
       paymentNote: "制作費は2回に分けて、着手時に50％、完成後のご承認をいただいてから残り50％をお支払いいただきます。ホスティング（任意）は別途月額です。",
-      taxNote: "表示価格はすべてお支払い総額です（追加の消費税はかかりません）",
+      taxNote: "表示価格はすべて税込のお支払い総額です。",
+      taxIncluded: "（税込）",
       cardDesign: 15000,
       cardDesignPrint: 19800,
       cardAddonDesign: 8000,
@@ -830,8 +831,8 @@ window.AURA_I18N = {
       card3BodyPrefix: "サイトのロゴ・配色・フォントを使用／サイトへのQRコード付き／印刷100枚込みは",
       card3BodySuffix: "",
       extrasHeading: "オプション",
-      extra1Prefix: "追加スタッフ分（同じデザイン）：1名につき",
-      extra1Suffix: "（100枚）",
+      extra1Prefix: "追加スタッフ分（同じデザイン）：100枚・1名につき",
+      extra1Suffix: "",
       extra2Prefix: "高級紙・箔押しなど：印刷実費＋",
       extra3Prefix: "増刷：印刷実費＋",
       note: "注記：英語表記はプロの翻訳者が確認します。"
@@ -847,7 +848,7 @@ window.AURA_I18N = {
     },
     restaurantPage: {
       pageTitle: "東京の飲食店向け 英語ホームページ制作 | Aura Sites",
-      metaDescription: "Aura Sitesは、東京の飲食店向けに英語・バイリンガルサイトを制作します。GoogleでもChatGPTなどのAI検索でも見つけてもらえるサイトを、¥120,000からの固定価格で。",
+      metaDescription: "Aura Sitesは、東京の飲食店向けに英語・バイリンガルサイトを制作します。GoogleでもChatGPTなどのAI検索でも見つけてもらえるサイトを、¥120,000（税込）からの固定価格で。",
       backLink: "&larr; ホームに戻る",
       breadcrumbHome: "ホーム",
       breadcrumbCurrent: "東京の飲食店向け英語ホームページ制作",
@@ -859,7 +860,7 @@ window.AURA_I18N = {
       q2Heading: "日本の飲食店に英語ホームページは必要ですか？",
       q2Body: "外国人観光客や在住者に見つけてもらいたいなら、必要です。多くの旅行者は来日前に英語でレストランを検索します。また、AIアシスタントがおすすめを聞かれたとき、オンライン上で情報を見つけて理解できなければ、あなたのお店を紹介することはできません。日本語のみのサイト、またはサイト自体がない場合、それがずっと難しくなります。",
       q3Heading: "飲食店のホームページ制作の費用は？",
-      q3Body: "Aura Sitesには3つの固定プランがあり、青天井の見積もりはありません。Launch（1ページまたは小規模サイト）は通常¥180,000、現在は先着5件限定のモニター価格で¥120,000です。Grow（本格的な複数ページサイト）は通常¥480,000、現在はモニター価格で¥320,000です。Studio（複雑な構築、ECサイト、オーダーメイドのインタラクション）は案件ごとの個別見積もりです。詳しい内訳は",
+      q3Body: "Aura Sitesには3つの固定プランがあり、青天井の見積もりはありません。Launch（1ページまたは小規模サイト）は通常<span class=\"price-with-tax\">¥180,000<span class=\"tax-note\">（税込）</span></span>、現在は先着5件限定のモニター価格で<span class=\"price-with-tax\">¥120,000<span class=\"tax-note\">（税込）</span></span>です。Grow（本格的な複数ページサイト）は通常<span class=\"price-with-tax\">¥480,000<span class=\"tax-note\">（税込）</span></span>、現在はモニター価格で<span class=\"price-with-tax\">¥320,000<span class=\"tax-note\">（税込）</span></span>です。Studio（複雑な構築、ECサイト、オーダーメイドのインタラクション）は案件ごとの個別見積もりです。詳しい内訳は",
       q3LinkText: "料金セクション",
       q3End: "。",
       q4Heading: "外国人観光客を集客するには？",
@@ -1047,7 +1048,6 @@ window.AURA_I18N = {
       addon1Pre: "色・釉薬の<wbr>追加バリエーション：",
       addon2: "光沢・ガラス・<wbr>金属素材の<wbr>商品や、<wbr>細かな<wbr>ラベルのある<wbr>商品：+50%",
       addon2Tax: "（税込価格に<wbr>対して<wbr>加算します）",
-      taxIncluded: "（税込）",
       addon3Pre: "月額ビジュアルプラン：月",
       addon3Post: "",
       addon3Detail: "制作済みの<wbr>3Dモデルから、<wbr>季節に<wbr>合わせた<wbr>新しい<wbr>画像を<wbr>毎月<wbr>お届けします。",

@@ -130,9 +130,9 @@ function buildServiceJsonLd(lang) {
       offer.price = price;
       offer.priceCurrency = 'JPY';
       // Additive alongside the price/priceCurrency shorthand above, not a
-      // replacement for it -- Aura Sites is tax-exempt, so the listed
-      // price is already the final total (see pricing.taxNote on the
-      // page itself).
+      // replacement for it -- the listed price already includes
+      // consumption tax and is the final total (see pricing.taxNote on
+      // the page itself).
       offer.priceSpecification = {
         '@type': 'PriceSpecification',
         price,

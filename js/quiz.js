@@ -461,7 +461,7 @@ function renderVisualsRecap() {
     ? t(`pricing.v3d${plan}`)
     : `${t('quiz.visuals.fromPre')}${t('pricing.v3dBasic')}${t('quiz.visuals.fromPost')}`;
   document.getElementById('recommend-price').innerHTML =
-    `<span>${price}</span><span class="tax-note">${t('v3d.taxIncluded')}</span>`;
+    `<div class="price-group"><span>${price}</span><span class="tax-note">${t('pricing.taxIncluded')}</span></div>`;
   document.getElementById('recommend-founding-label').hidden = true;
   document.getElementById('recommend-turnaround').textContent = t('quiz.visuals.turnaround');
   document.getElementById('recommend-blurb').textContent = t('quiz.visuals.blurb');
@@ -481,7 +481,9 @@ function renderRecommendation() {
   const priceEl = document.getElementById('recommend-price');
   const foundingLabelEl = document.getElementById('recommend-founding-label');
   if (info.foundingPrice) {
-    priceEl.innerHTML = `<span class="price-founding">${info.foundingPrice}</span><span class="price-regular">${info.price}</span>`;
+    const note = `<span class="tax-note">${t('pricing.taxIncluded')}</span>`;
+    priceEl.innerHTML = `<div class="price-group"><span class="price-founding">${info.foundingPrice}</span>${note}</div>` +
+      `<div class="price-group"><span class="price-regular">${info.price}</span>${note}</div>`;
     foundingLabelEl.textContent = info.foundingLabel;
     foundingLabelEl.hidden = false;
   } else {

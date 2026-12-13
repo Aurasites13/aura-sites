@@ -2100,8 +2100,14 @@ html[lang="ja"] .v3-page main{ word-break:keep-all; overflow-wrap:anywhere; }
 .tax-note{ font-family:'Inter', sans-serif; font-size:13px; font-weight:400; letter-spacing:0; color: var(--cyan); white-space:nowrap; }
 .tax-note--wraps{ white-space:normal; }
 .price-with-tax{ white-space:nowrap; }
-.v3-price, .recommend-price{ column-gap:6px; }
-html[lang="ja"] :is(.v3-price, .recommend-price){ column-gap:0; }
+.v3-price, .price-group{ column-gap:6px; }
+html[lang="ja"] :is(.v3-price, .price-group){ column-gap:0; }
+/* a price and its tax note stay together; groups wrap as a whole */
+.price-group{ display:flex; align-items:baseline; flex-wrap:wrap; }
+/* the struck-through regular price gets the quieter grey note */
+.price-regular + .tax-note{ color: var(--ink-dim); }
+.hosting-amount + .tax-note{ margin-left:6px; }
+html[lang="ja"] .hosting-amount + .tax-note{ margin-left:0; }
 .v3-addon-detail{ display:block; }
 .v3-addons .hosting-addon-title{ margin-bottom:12px; }
 .v3-addons ul{ list-style:none; display:flex; flex-direction:column; gap:8px; }
