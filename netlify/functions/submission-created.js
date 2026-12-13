@@ -17,6 +17,11 @@
 //                    production this is set to "Aura Sites
 //                    <notifications@aurasites.studio>", a domain verified
 //                    (DKIM + SPF) in Resend.
+//
+// 3D product visuals inquiries (program "3d-visuals") also get their uploaded
+// photos and logo attached to the email. Nothing extra is needed for that: the
+// submission data already holds a public link per file, so no Netlify token or
+// other environment variable is used. See the attachment section below.
 
 const https = require('https');
 
@@ -28,7 +33,7 @@ const https = require('https');
 // delivery failure would. https.request has been available in every Node
 // version Netlify could plausibly be running, so this removes that variable
 // entirely regardless of which runtime the function executes under.
-function postToResend(apiKey, body) {
+function postToResend(apiKey, body, timeoutMs = 8000) {
   return new Promise((resolve, reject) => {
     const payload = JSON.stringify(body);
     const req = https.request(
@@ -48,7 +53,7 @@ function postToResend(apiKey, body) {
       }
     );
     req.on('error', reject);
-    req.setTimeout(8000, () => req.destroy(new Error('Resend did not answer within 8 seconds')));
+    req.setTimeout(timeoutMs, () => req.destroy(new Error(`Resend did not answer within ${timeoutMs / 1000} seconds`)));
     req.write(payload);
     req.end();
   });
@@ -186,6 +191,128 @@ function fileLinksHtml(value) {
     .join('<br>');
 }
 
+// ---- Attachments (3D product visuals inquiries only) ----------------------
+// Each uploaded file reaches the function as a public link. This downloads the
+// files and attaches them to the email, so they show as thumbnails in Gmail.
+// The links stay in the email body either way, and any trouble with a file
+// only means that file is missing as an attachment: the email is still sent.
+//
+// Resend allows at most 40 MB per email AFTER base64 encoding (about 30 MB of
+// raw files). Netlify itself caps a form at 8 MB, so real uploads stay far
+// below; the 15 MB cap here (about 20 MB encoded) is a safe margin.
+const ATTACH_MAX_TOTAL_BYTES = 15 * 1024 * 1024;
+const ATTACH_DOWNLOAD_MS = 8000;      // all downloads run at the same time, this is the longest any may take
+const ATTACH_SEND_MS = 20000;         // time allowed for Resend to accept an email that has attachments
+// Only Netlify's own file hosts are downloaded. A visitor could post any text
+// in a photo field, and the function must not fetch arbitrary addresses.
+const FILE_HOST_PATTERN = /(^|\.)(cloudfront\.net|netlify\.com|netlify\.app)$/i;
+const TYPE_EXTENSIONS = {
+  'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif',
+  'image/svg+xml': '.svg', 'image/heic': '.heic', 'image/heif': '.heif', 'application/pdf': '.pdf'
+};
+
+function submissionRef(payload) {
+  return payload ? `form ${payload.form_name || '?'}, submission ${payload.id || '?'}` : 'unreadable submission';
+}
+
+function nameFromUrl(url) {
+  try { return decodeURIComponent(new URL(url).pathname.split('/').pop()); } catch (e) { return String(url).split('/').pop(); }
+}
+
+// The files in a submission as { url, filename }, whether Netlify gave a plain
+// link or a { url, filename } object (same shapes fileLinksHtml accepts).
+function fileRefsIn(data, keys) {
+  const refs = [];
+  keys.forEach((key) => {
+    const value = data[key];
+    (Array.isArray(value) ? value : [value]).forEach((f) => {
+      let url;
+      let filename;
+      if (typeof f === 'string') url = f.trim();
+      else if (f && typeof f === 'object') { url = f.url || f.Url || f.link || f.path; filename = f.filename || f.name; }
+      if (typeof url !== 'string' || !url) return;
+      refs.push({ key, url, filename: filename || nameFromUrl(url) });
+    });
+  });
+  return refs;
+}
+
+// A file name that is safe in an email: no folders or odd characters, a normal
+// length, an extension Gmail can recognise, and unique within this email.
+function attachmentName(name, contentType, taken) {
+  let base = String(name || '').split(/[\\/]/).pop().replace(/[\u0000-\u001f\u007f<>:"|?*]/g, '_').trim() || 'file';
+  const ext = base.match(/\.[A-Za-z0-9]{2,5}$/);
+  if (!ext) base += TYPE_EXTENSIONS[String(contentType).split(';')[0].trim().toLowerCase()] || '';
+  if (base.length > 100) {
+    const e = base.match(/\.[A-Za-z0-9]{2,5}$/);
+    const tail = e ? e[0] : '';
+    base = base.slice(0, 100 - tail.length) + tail;
+  }
+  const dot = base.lastIndexOf('.');
+  let out = base;
+  for (let n = 2; taken.has(out.toLowerCase()); n++) {
+    out = dot > 0 ? `${base.slice(0, dot)}-${n}${base.slice(dot)}` : `${base}-${n}`;
+  }
+  taken.add(out.toLowerCase());
+  return out;
+}
+
+function downloadFile(url, maxBytes, timeoutMs) {
+  return new Promise((resolve, reject) => {
+    let u;
+    try { u = new URL(url); } catch (e) { return reject(new Error('not a valid link')); }
+    if (u.protocol !== 'https:' || !FILE_HOST_PATTERN.test(u.hostname)) {
+      return reject(new Error(`link is not on an allowed file host (${u.hostname || 'none'})`));
+    }
+    const timer = setTimeout(() => req.destroy(new Error(`download did not finish within ${timeoutMs / 1000} seconds`)), timeoutMs);
+    const req = https.get(u, (res) => {
+      if (res.statusCode !== 200) { res.resume(); return reject(new Error(`download answered ${res.statusCode}`)); }
+      if ((Number(res.headers['content-length']) || 0) > maxBytes) { res.resume(); return reject(new Error('file is too big to attach')); }
+      const chunks = [];
+      let got = 0;
+      res.on('data', (chunk) => {
+        got += chunk.length;
+        if (got > maxBytes) req.destroy(new Error('file is too big to attach'));
+        else chunks.push(chunk);
+      });
+      res.on('end', () => resolve({ buffer: Buffer.concat(chunks), contentType: res.headers['content-type'] || '' }));
+      res.on('error', reject);
+    });
+    req.on('error', reject);
+    req.on('close', () => clearTimeout(timer));
+  });
+}
+
+// Returns Resend-ready attachments ({ filename, content } with base64 content).
+// Never throws: every problem is logged as "ATTACHMENT FAILED" with the file
+// name, and that file simply stays a link in the email.
+async function collectAttachments(data, payload) {
+  const where = submissionRef(payload);
+  const failed = (name, reason) => console.error(`submission-created: ATTACHMENT FAILED (${where}): ${name}: ${reason}`);
+  try {
+    const refs = fileRefsIn(data, [...PHOTO_KEYS, ...LOGO_KEYS]);
+    const downloads = await Promise.all(refs.map((r) =>
+      downloadFile(r.url, ATTACH_MAX_TOTAL_BYTES, ATTACH_DOWNLOAD_MS)
+        .then((file) => ({ r, file }), (err) => { failed(r.filename, (err && err.message) || String(err)); return null; })));
+    const taken = new Set();
+    const attachments = [];
+    let total = 0;
+    downloads.filter(Boolean).forEach(({ r, file }) => {
+      if (!file.buffer.length) return failed(r.filename, 'the downloaded file is empty');
+      if (total + file.buffer.length > ATTACH_MAX_TOTAL_BYTES) {
+        return failed(r.filename, 'over the total size limit for attachments (the link in the email still works)');
+      }
+      total += file.buffer.length;
+      attachments.push({ filename: attachmentName(r.filename, file.contentType, taken), content: file.buffer.toString('base64') });
+    });
+    if (attachments.length) console.log(`submission-created: attaching ${attachments.length} file(s), ${total} bytes (${where})`);
+    return attachments;
+  } catch (err) {
+    failed('all files', (err && err.message) || String(err));
+    return [];
+  }
+}
+
 function buildEmailHtml(data, opts = {}) {
   const name = data.name || '(no name given)';
   const email = data.email || '';
@@ -271,8 +398,7 @@ const REPLY_TO_PATTERN = /^[A-Za-z0-9_%+'-]+(\.[A-Za-z0-9_%+'-]+)*@([A-Za-z0-9-]
 // A failed email must show up in Netlify's function log: one searchable line
 // and an error status. The inquiry itself stays under Forms in Netlify.
 function notSent(statusCode, reason, payload) {
-  const ref = payload ? `form ${payload.form_name || '?'}, submission ${payload.id || '?'}` : 'unreadable submission';
-  console.error(`submission-created: EMAIL NOT SENT (${ref}): ${reason}`);
+  console.error(`submission-created: EMAIL NOT SENT (${submissionRef(payload)}): ${reason}`);
   return { statusCode, body: `Email not sent: ${reason}` };
 }
 
@@ -331,7 +457,19 @@ exports.handler = async (event) => {
     };
     const replyTo = String(data.email || '').trim();
     if (REPLY_TO_PATTERN.test(replyTo)) message.reply_to = replyTo;
-    const res = await postToResend(apiKey, message);
+
+    // 3D inquiries only: website inquiries keep their links-only email.
+    const attachments = data.program === '3d-visuals' ? await collectAttachments(data, payload) : [];
+    if (attachments.length) message.attachments = attachments;
+    let res = await postToResend(apiKey, message, attachments.length ? ATTACH_SEND_MS : undefined);
+    // Resend refused the email with a 4xx (for example, an attachment it did not
+    // accept): send it once more without the attachments, links only, so the
+    // inquiry still arrives. Timeouts and 5xx are not repeated, to avoid a double email.
+    if (attachments.length && res.status >= 400 && res.status < 500) {
+      console.error(`submission-created: ATTACHMENT FAILED (${submissionRef(payload)}): ${attachments.map((a) => a.filename).join(', ')}: Resend answered ${res.status} ${res.body}; sending without attachments`);
+      delete message.attachments;
+      res = await postToResend(apiKey, message);
+    }
 
     if (res.status < 200 || res.status >= 300) {
       return notSent(502, `Resend API error ${res.status} ${res.body}`, payload);
