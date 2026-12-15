@@ -263,27 +263,34 @@
       </div>
     </div>
 
-    <figure class="v3-viewer">
-      <model-viewer id="product-viewer"
-        src="/assets/3d/bowl.glb"
-        alt="黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器" data-i18n-alt="v3d.modelAlt"
-        camera-controls disable-zoom disable-pan disable-tap touch-action="pan-y"
-        camera-orbit="30deg 64deg 150%" max-camera-orbit="Infinity auto 150%" field-of-view="28deg"
-        interaction-prompt="none"
-        environment-image="neutral" tone-mapping="agx" exposure="1.55"
-        shadow-intensity="0.9" shadow-softness="1"
-        ar ar-modes="webxr quick-look" ar-scale="fixed">
-        <picture slot="poster">
-          <source type="image/webp" srcset="/assets/3d/bowl-front-600.webp 600w, /assets/3d/bowl-front-1000.webp 1000w, /assets/3d/bowl-front-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 520px">
-          <img src="/assets/3d/bowl-front-1000.jpg" width="1000" height="1000" alt="黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器" data-i18n-alt="v3d.posterAlt" fetchpriority="high">
-        </picture>
-        <button type="button" slot="ar-button" class="btn primary v3-viewer__ar" data-i18n="v3d.arButton">お部屋に置いてみる</button>
-      </model-viewer>
-      <figcaption>
-        <span data-i18n="v3d.sample">制作サンプル：<wbr>手づくりの<wbr>陶器の<wbr>器</span>
-        <span class="v3-viewer__hint" data-i18n="v3d.dragHint">ドラッグで回転できます</span>
-      </figcaption>
-    </figure>
+    <div class="v3-hero__viewer">
+      <figure class="v3-viewer">
+        <model-viewer id="product-viewer"
+          src="/assets/3d/bowl.glb"
+          alt="黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器" data-i18n-alt="v3d.modelAlt"
+          camera-controls disable-zoom disable-pan disable-tap touch-action="pan-y"
+          camera-orbit="30deg 64deg 150%" max-camera-orbit="Infinity auto 150%" field-of-view="28deg"
+          interaction-prompt="none"
+          environment-image="neutral" tone-mapping="agx" exposure="1.55"
+          shadow-intensity="0.9" shadow-softness="1"
+          ar ar-modes="webxr quick-look" ar-scale="fixed">
+          <picture slot="poster">
+            <source type="image/webp" srcset="/assets/3d/bowl-front-600.webp 600w, /assets/3d/bowl-front-1000.webp 1000w, /assets/3d/bowl-front-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 520px">
+            <img src="/assets/3d/bowl-front-1000.jpg" width="1000" height="1000" alt="黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器" data-i18n-alt="v3d.posterAlt" fetchpriority="high">
+          </picture>
+          <button type="button" slot="ar-button" class="btn primary v3-viewer__ar" data-i18n="v3d.arButton">お部屋に置いてみる</button>
+        </model-viewer>
+        <figcaption>
+          <span data-i18n="v3d.sample">制作サンプル：<wbr>手づくりの<wbr>陶器の<wbr>器</span>
+          <span class="v3-viewer__hint" data-i18n="v3d.dragHint">ドラッグで回転できます</span>
+        </figcaption>
+      </figure>
+      <div class="v3-viewer__explain" id="what-3d-ar" tabindex="-1">
+        <h2 data-i18n="v3d.explain.ar.title">3D表示とAR</h2>
+        <p data-i18n="v3d.explain.ar.what">ホームページ上で<wbr>商品を<wbr>ドラッグして<wbr>回せます。<wbr>スマートフォンでは、<wbr>自分の<wbr>テーブルの<wbr>上に<wbr>商品を<wbr>置いたように<wbr>表示できます。</p>
+        <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">役立つ点：</span><span data-i18n="v3d.explain.ar.why">サイズ感や<wbr>雰囲気を、<wbr>注文前に<wbr>確かめてもらえます。</span></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -304,78 +311,154 @@
   </figure>
 </section>
 
-<section class="v3-section v3-gallery">
-  <h2 class="display" data-i18n="v3d.galleryHeading">スタジオ画像</h2>
-  <ul class="v3-gallery__grid" aria-label="制作サンプルのスタジオ画像（器）" data-i18n-aria-label="v3d.galleryLabel">
-    <li>
-      <picture>
-        <source type="image/webp" srcset="/assets/3d/bowl-front-600.webp 600w, /assets/3d/bowl-front-1000.webp 1000w, /assets/3d/bowl-front-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 440px">
-        <img src="/assets/3d/bowl-front-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="斜め前から見た器" data-i18n-alt="v3d.altFront">
-      </picture>
-    </li>
-    <li>
-      <picture>
-        <source type="image/webp" srcset="/assets/3d/bowl-inside-600.webp 600w, /assets/3d/bowl-inside-1000.webp 1000w, /assets/3d/bowl-inside-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 440px">
-        <img src="/assets/3d/bowl-inside-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="内側が見えるように傾けた器" data-i18n-alt="v3d.altInside">
-      </picture>
-    </li>
-    <li>
-      <picture>
-        <source type="image/webp" srcset="/assets/3d/bowl-top-600.webp 600w, /assets/3d/bowl-top-1000.webp 1000w, /assets/3d/bowl-top-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 440px">
-        <img src="/assets/3d/bowl-top-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="真上から見た器" data-i18n-alt="v3d.altTop">
-      </picture>
-    </li>
-    <li>
-      <picture>
-        <source type="image/webp" srcset="/assets/3d/bowl-side-600.webp 600w, /assets/3d/bowl-side-1000.webp 1000w, /assets/3d/bowl-side-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 440px">
-        <img src="/assets/3d/bowl-side-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="真横から見た器" data-i18n-alt="v3d.altSide">
-      </picture>
-    </li>
-  </ul>
+<section class="v3-row v3-row--model" id="what-3d-model" tabindex="-1">
+  <div class="v3-row__media">
+    <figure class="v3-behind">
+      <a href="/assets/3d/bowl-behind-the-scenes-2400.webp">
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-behind-the-scenes-1200.webp 1200w, /assets/3d/bowl-behind-the-scenes-2400.webp 2400w" sizes="(max-width: 860px) 92vw, 560px">
+          <img src="/assets/3d/bowl-behind-the-scenes-2400.jpg" width="2400" height="1380" loading="lazy" decoding="async" alt="Blenderの制作画面。陶器の器の3Dモデル、質感のノード、写真から作ったテクスチャ" data-i18n-alt="v3d.behindAlt">
+        </picture>
+      </a>
+      <figcaption data-i18n="v3d.behindCaption">実際の<wbr>制作画面です。<wbr>3Dソフト（Blender）で、<wbr>形・<wbr>釉薬の質感・<wbr>光を<wbr>一つずつ<wbr>調整しています。</figcaption>
+    </figure>
+  </div>
+  <div class="v3-row__text">
+      <h2 class="display" data-i18n="v3d.explain.model.title">3Dモデル</h2>
+      <p data-i18n="v3d.explain.model.what">商品を<wbr>デジタルで<wbr>再現した<wbr>データです。<wbr>回したり、<wbr>光を<wbr>変えて<wbr>撮り直したり<wbr>でき、<wbr>ほかの<wbr>すべての<wbr>元に<wbr>なります。</p>
+      <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">役立つ点：</span><span data-i18n="v3d.explain.model.why">新しい<wbr>撮影を<wbr>しなくても、<wbr>あとから<wbr>画像を<wbr>追加できます。</span></p>
+    </div>
 </section>
 
-<section class="v3-section v3-360" id="video-360">
-  <h2 class="display" data-i18n="v3d.video360Heading">360°商品動画</h2>
-  <p class="v3-intro" data-i18n="v3d.video360Line">ぐるっと<wbr>一周、<wbr>すべての<wbr>角度を<wbr>数秒で。</p>
-  <div class="v3-video v3-video--turntable">
-    <video muted loop playsinline preload="none" width="720" height="720" data-poster="/assets/3d/bowl-turntable-poster.jpg" aria-label="制作サンプルの360°動画：陶器の器がぐるっと一周します" data-i18n-aria-label="v3d.video360Label">
-      <source data-src="/assets/3d/bowl-turntable.mp4" type="video/mp4">
-      <source data-src="/assets/3d/bowl-turntable.webm" type="video/webm">
-    </video>
-    <noscript><img src="/assets/3d/bowl-turntable-poster.jpg" width="720" height="720" alt="制作サンプルの360°動画：陶器の器がぐるっと一周します" data-i18n-alt="v3d.video360Label"></noscript>
-    <button type="button" class="v3-video__toggle" aria-label="動画を再生" data-i18n-aria-label="video.play"></button>
+<section class="v3-row v3-row--flip v3-gallery" id="what-studio-images" tabindex="-1">
+  <div class="v3-row__media">
+    <ul class="v3-gallery__grid" aria-label="制作サンプルのスタジオ画像（器）" data-i18n-aria-label="v3d.galleryLabel">
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-front-600.webp 600w, /assets/3d/bowl-front-1000.webp 1000w, /assets/3d/bowl-front-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 270px">
+          <img src="/assets/3d/bowl-front-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="斜め前から見た器" data-i18n-alt="v3d.altFront">
+        </picture>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-inside-600.webp 600w, /assets/3d/bowl-inside-1000.webp 1000w, /assets/3d/bowl-inside-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 270px">
+          <img src="/assets/3d/bowl-inside-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="内側が見えるように傾けた器" data-i18n-alt="v3d.altInside">
+        </picture>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-top-600.webp 600w, /assets/3d/bowl-top-1000.webp 1000w, /assets/3d/bowl-top-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 270px">
+          <img src="/assets/3d/bowl-top-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="真上から見た器" data-i18n-alt="v3d.altTop">
+        </picture>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-side-600.webp 600w, /assets/3d/bowl-side-1000.webp 1000w, /assets/3d/bowl-side-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 270px">
+          <img src="/assets/3d/bowl-side-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="真横から見た器" data-i18n-alt="v3d.altSide">
+        </picture>
+      </li>
+    </ul>
+  </div>
+  <div class="v3-row__text">
+      <h2 class="display" data-i18n="v3d.galleryHeading">スタジオ画像</h2>
+      <p data-i18n="v3d.explain.images.what">無地の<wbr>背景で<wbr>商品だけを<wbr>見せる<wbr>画像です。<wbr>ネットショップや<wbr>通販サイトの<wbr>商品ページで<wbr>よく<wbr>使われる<wbr>形式です。</p>
+      <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">役立つ点：</span><span data-i18n="v3d.explain.images.why">ネットショップ、<wbr>メニュー、<wbr>チラシ、<wbr>広告まで、<wbr>同じ<wbr>雰囲気で<wbr>そろえられます。</span></p>
+    </div>
+</section>
+
+<section class="v3-row v3-row--360" id="what-360-video" tabindex="-1">
+  <div class="v3-row__media">
+    <div class="v3-video v3-video--turntable">
+      <video muted loop playsinline preload="none" width="720" height="720" data-poster="/assets/3d/bowl-turntable-poster.jpg" aria-label="制作サンプルの360°動画：陶器の器がぐるっと一周します" data-i18n-aria-label="v3d.video360Label">
+        <source data-src="/assets/3d/bowl-turntable.mp4" type="video/mp4">
+        <source data-src="/assets/3d/bowl-turntable.webm" type="video/webm">
+      </video>
+      <noscript><img src="/assets/3d/bowl-turntable-poster.jpg" width="720" height="720" alt="制作サンプルの360°動画：陶器の器がぐるっと一周します" data-i18n-alt="v3d.video360Label"></noscript>
+      <button type="button" class="v3-video__toggle" aria-label="動画を再生" data-i18n-aria-label="video.play"></button>
+    </div>
+  </div>
+  <div class="v3-row__text">
+      <h2 class="display" data-i18n="v3d.video360Heading">360°商品動画</h2>
+      <p data-i18n="v3d.explain.video.what">商品を<wbr>ぐるっと<wbr>一周見せる<wbr>短い<wbr>動画です。</p>
+      <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">役立つ点：</span><span data-i18n="v3d.explain.video.why">買う前に、<wbr>あらゆる<wbr>角度から<wbr>確認してもらえます。</span></p>
+    </div>
+</section>
+
+<section class="v3-row v3-row--wide v3-scenes" id="what-lifestyle" tabindex="-1">
+  <div class="v3-row__text">
+      <h2 class="display" data-i18n="v3d.scenesHeading">使用シーンの画像</h2>
+      <p data-i18n="v3d.explain.lifestyle.what">テーブルや<wbr>部屋など、<wbr>実際の<wbr>使用シーンに<wbr>商品を<wbr>置いた<wbr>画像です。</p>
+      <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">役立つ点：</span><span data-i18n="v3d.explain.lifestyle.why">使っている<wbr>イメージを、<wbr>SNSや<wbr>広告で<wbr>伝えられます。</span></p>
+    </div>
+  <div class="v3-row__media">
+    <ul class="v3-scenes__list">
+      <li>
+        <picture>
+          <source media="(max-width: 700px)" type="image/webp" srcset="/assets/3d/bowl-scene-plaster-portrait-800.webp 800w, /assets/3d/bowl-scene-plaster-portrait-1600.webp 1600w" sizes="92vw">
+          <source media="(max-width: 700px)" type="image/jpeg" srcset="/assets/3d/bowl-scene-plaster-portrait-800.jpg 800w, /assets/3d/bowl-scene-plaster-portrait-1600.jpg 1600w" sizes="92vw">
+          <source type="image/webp" srcset="/assets/3d/bowl-scene-plaster-1000.webp 1000w, /assets/3d/bowl-scene-plaster-1920.webp 1920w" sizes="(min-width: 960px) 920px, 92vw">
+          <img src="/assets/3d/bowl-scene-plaster-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="やわらかな窓の光が差す、白い羽目板の壁と白い台の上に置かれた器" data-i18n-alt="v3d.scenePlasterAlt">
+        </picture>
+      </li>
+      <li>
+        <picture>
+          <source media="(max-width: 700px)" type="image/webp" srcset="/assets/3d/bowl-scene-deck-portrait-800.webp 800w, /assets/3d/bowl-scene-deck-portrait-1600.webp 1600w" sizes="92vw">
+          <source media="(max-width: 700px)" type="image/jpeg" srcset="/assets/3d/bowl-scene-deck-portrait-800.jpg 800w, /assets/3d/bowl-scene-deck-portrait-1600.jpg 1600w" sizes="92vw">
+          <source type="image/webp" srcset="/assets/3d/bowl-scene-deck-1000.webp 1000w, /assets/3d/bowl-scene-deck-1920.webp 1920w" sizes="(min-width: 960px) 450px, 45vw">
+          <img src="/assets/3d/bowl-scene-deck-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="木漏れ日が落ちる、使い込まれた木のテーブルの上の器" data-i18n-alt="v3d.sceneDeckAlt">
+        </picture>
+      </li>
+      <li>
+        <picture>
+          <source media="(max-width: 700px)" type="image/webp" srcset="/assets/3d/bowl-scene-tile-portrait-800.webp 800w, /assets/3d/bowl-scene-tile-portrait-1600.webp 1600w" sizes="92vw">
+          <source media="(max-width: 700px)" type="image/jpeg" srcset="/assets/3d/bowl-scene-tile-portrait-800.jpg 800w, /assets/3d/bowl-scene-tile-portrait-1600.jpg 1600w" sizes="92vw">
+          <source type="image/webp" srcset="/assets/3d/bowl-scene-tile-1000.webp 1000w, /assets/3d/bowl-scene-tile-1920.webp 1920w" sizes="(min-width: 960px) 450px, 45vw">
+          <img src="/assets/3d/bowl-scene-tile-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="白いタイル壁の前の、明るいオーク材のカウンターに置かれた器" data-i18n-alt="v3d.sceneTileAlt">
+        </picture>
+      </li>
+    </ul>
   </div>
 </section>
 
-<section class="v3-section v3-scenes" id="lifestyle-images">
-  <h2 class="display" data-i18n="v3d.scenesHeading">使用シーンの画像</h2>
-  <p class="v3-intro" data-i18n="v3d.scenesLine">同じ<wbr>3Dモデルを、<wbr>好きな<wbr>場所に。<wbr>撮影も<wbr>スタジオも<wbr>要りません。</p>
-  <ul class="v3-scenes__list">
-    <li>
-      <picture>
-        <source media="(max-width: 700px)" type="image/webp" srcset="/assets/3d/bowl-scene-plaster-portrait-800.webp 800w, /assets/3d/bowl-scene-plaster-portrait-1600.webp 1600w" sizes="92vw">
-        <source media="(max-width: 700px)" type="image/jpeg" srcset="/assets/3d/bowl-scene-plaster-portrait-800.jpg 800w, /assets/3d/bowl-scene-plaster-portrait-1600.jpg 1600w" sizes="92vw">
-        <source type="image/webp" srcset="/assets/3d/bowl-scene-plaster-1000.webp 1000w, /assets/3d/bowl-scene-plaster-1920.webp 1920w" sizes="(min-width: 960px) 872px, 92vw">
-        <img src="/assets/3d/bowl-scene-plaster-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="やわらかな窓の光が差す、白い羽目板の壁と白い台の上に置かれた器" data-i18n-alt="v3d.scenePlasterAlt">
-      </picture>
-    </li>
-    <li>
-      <picture>
-        <source media="(max-width: 700px)" type="image/webp" srcset="/assets/3d/bowl-scene-deck-portrait-800.webp 800w, /assets/3d/bowl-scene-deck-portrait-1600.webp 1600w" sizes="92vw">
-        <source media="(max-width: 700px)" type="image/jpeg" srcset="/assets/3d/bowl-scene-deck-portrait-800.jpg 800w, /assets/3d/bowl-scene-deck-portrait-1600.jpg 1600w" sizes="92vw">
-        <source type="image/webp" srcset="/assets/3d/bowl-scene-deck-1000.webp 1000w, /assets/3d/bowl-scene-deck-1920.webp 1920w" sizes="(min-width: 960px) 426px, 45vw">
-        <img src="/assets/3d/bowl-scene-deck-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="木漏れ日が落ちる、使い込まれた木のテーブルの上の器" data-i18n-alt="v3d.sceneDeckAlt">
-      </picture>
-    </li>
-    <li>
-      <picture>
-        <source media="(max-width: 700px)" type="image/webp" srcset="/assets/3d/bowl-scene-tile-portrait-800.webp 800w, /assets/3d/bowl-scene-tile-portrait-1600.webp 1600w" sizes="92vw">
-        <source media="(max-width: 700px)" type="image/jpeg" srcset="/assets/3d/bowl-scene-tile-portrait-800.jpg 800w, /assets/3d/bowl-scene-tile-portrait-1600.jpg 1600w" sizes="92vw">
-        <source type="image/webp" srcset="/assets/3d/bowl-scene-tile-1000.webp 1000w, /assets/3d/bowl-scene-tile-1920.webp 1920w" sizes="(min-width: 960px) 426px, 45vw">
-        <img src="/assets/3d/bowl-scene-tile-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="白いタイル壁の前の、明るいオーク材のカウンターに置かれた器" data-i18n-alt="v3d.sceneTileAlt">
-      </picture>
-    </li>
-  </ul>
+<section class="v3-row v3-row--wide v3-variants" id="what-colour-variants" tabindex="-1">
+  <div class="v3-row__text">
+      <h2 class="display" data-i18n="v3d.explain.colours.title">カラーバリエーション</h2>
+      <p data-i18n="v3d.explain.colours.what">同じ<wbr>商品を、<wbr>色や<wbr>釉薬を<wbr>変えて<wbr>見せる<wbr>画像です。</p>
+      <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">役立つ点：</span><span data-i18n="v3d.explain.colours.why">一つずつ<wbr>作らなくても、<wbr>選べる<wbr>種類を<wbr>すべて<wbr>見せられます。</span></p>
+    </div>
+  <div class="v3-row__media">
+    <ul class="v3-variants__grid">
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-front-600.webp 600w, /assets/3d/bowl-front-1000.webp 1000w, /assets/3d/bowl-front-1600.webp 1600w" sizes="(max-width: 700px) 45vw, 215px">
+          <img src="/assets/3d/bowl-front-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="実物の釉薬の、サンプルの器" data-i18n-alt="v3d.altVariantOriginal">
+        </picture>
+        <span class="v3-variants__label" data-i18n="v3d.variantOriginal">実物</span>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-variant-celadon-600.webp 600w, /assets/3d/bowl-variant-celadon-1000.webp 1000w, /assets/3d/bowl-variant-celadon-1600.webp 1600w" sizes="(max-width: 700px) 45vw, 215px">
+          <img src="/assets/3d/bowl-variant-celadon-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="青磁の釉薬をかけた器（色違いのイメージ）" data-i18n-alt="v3d.altVariantCeladon">
+        </picture>
+        <span class="v3-variants__label" data-i18n="v3d.variantCeladon">青磁</span>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-variant-indigo-600.webp 600w, /assets/3d/bowl-variant-indigo-1000.webp 1000w, /assets/3d/bowl-variant-indigo-1600.webp 1600w" sizes="(max-width: 700px) 45vw, 215px">
+          <img src="/assets/3d/bowl-variant-indigo-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="藍色の釉薬をかけた器（色違いのイメージ）" data-i18n-alt="v3d.altVariantIndigo">
+        </picture>
+        <span class="v3-variants__label" data-i18n="v3d.variantIndigo">藍</span>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-variant-white-600.webp 600w, /assets/3d/bowl-variant-white-1000.webp 1000w, /assets/3d/bowl-variant-white-1600.webp 1600w" sizes="(max-width: 700px) 45vw, 215px">
+          <img src="/assets/3d/bowl-variant-white-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="白い釉薬をかけた器（色違いのイメージ）" data-i18n-alt="v3d.altVariantWhite">
+        </picture>
+        <span class="v3-variants__label" data-i18n="v3d.variantWhite">白</span>
+      </li>
+    </ul>
+    <p class="v3-variants__note" data-i18n="v3d.variantsCaption">同じ<wbr>3Dモデルから<wbr>作った、<wbr>色違いの<wbr>イメージです。</p>
+  </div>
 </section>
 
 <section class="v3-section v3-how">
@@ -462,42 +545,6 @@
 
   <p class="pricing-payment-note" data-i18n="v3d.worksNote">陶器、<wbr>パッケージ商品、<wbr>化粧品、<wbr>お茶や<wbr>食品、<wbr>そのほか<wbr>日用品との<wbr>相性が<wbr>特に<wbr>良い<wbr>サービスです。</p>
   <p class="pricing-tax-note" data-i18n="pricing.taxNote">表示価格はすべて税込のお支払い総額です。</p>
-</section>
-
-<section class="v3-section v3-explain" aria-labelledby="v3-explain-title">
-  <h2 class="display" id="v3-explain-title" data-i18n="v3d.explain.heading">「できること」⁠を<wbr>やさしく<wbr>説明</h2>
-  <ul class="v3-explain__grid">
-    <li id="what-3d-model" tabindex="-1">
-      <h3 data-i18n="v3d.explain.model.title">3Dモデル</h3>
-      <p data-i18n="v3d.explain.model.what">商品を<wbr>デジタルで<wbr>再現した<wbr>データです。<wbr>回したり、<wbr>光を<wbr>変えて<wbr>撮り直したり<wbr>でき、<wbr>ほかの<wbr>すべての<wbr>元に<wbr>なります。</p>
-      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">役立つ点：</span><span data-i18n="v3d.explain.model.why">新しい<wbr>撮影を<wbr>しなくても、<wbr>あとから<wbr>画像を<wbr>追加できます。</span></p>
-    </li>
-    <li id="what-studio-images" tabindex="-1">
-      <h3 data-i18n="v3d.explain.images.title">スタジオ画像</h3>
-      <p data-i18n="v3d.explain.images.what">無地の<wbr>背景で<wbr>商品だけを<wbr>見せる<wbr>画像です。<wbr>ネットショップや<wbr>通販サイトの<wbr>商品ページで<wbr>よく<wbr>使われる<wbr>形式です。</p>
-      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">役立つ点：</span><span data-i18n="v3d.explain.images.why">ネットショップ、<wbr>メニュー、<wbr>チラシ、<wbr>広告まで、<wbr>同じ<wbr>雰囲気で<wbr>そろえられます。</span></p>
-    </li>
-    <li id="what-360-video" tabindex="-1">
-      <h3 data-i18n="v3d.explain.video.title">360°商品動画</h3>
-      <p data-i18n="v3d.explain.video.what">商品を<wbr>ぐるっと<wbr>一周見せる<wbr>短い<wbr>動画です。</p>
-      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">役立つ点：</span><span data-i18n="v3d.explain.video.why">買う前に、<wbr>あらゆる<wbr>角度から<wbr>確認してもらえます。</span></p>
-    </li>
-    <li id="what-3d-ar" tabindex="-1">
-      <h3 data-i18n="v3d.explain.ar.title">3D表示とAR</h3>
-      <p data-i18n="v3d.explain.ar.what">ホームページ上で<wbr>商品を<wbr>ドラッグして<wbr>回せます。<wbr>スマートフォンでは、<wbr>自分の<wbr>テーブルの<wbr>上に<wbr>商品を<wbr>置いたように<wbr>表示できます。</p>
-      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">役立つ点：</span><span data-i18n="v3d.explain.ar.why">サイズ感や<wbr>雰囲気を、<wbr>注文前に<wbr>確かめてもらえます。</span></p>
-    </li>
-    <li id="what-lifestyle" tabindex="-1">
-      <h3 data-i18n="v3d.explain.lifestyle.title">ライフスタイル画像</h3>
-      <p data-i18n="v3d.explain.lifestyle.what">テーブルや<wbr>部屋など、<wbr>実際の<wbr>使用シーンに<wbr>商品を<wbr>置いた<wbr>画像です。</p>
-      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">役立つ点：</span><span data-i18n="v3d.explain.lifestyle.why">使っている<wbr>イメージを、<wbr>SNSや<wbr>広告で<wbr>伝えられます。</span></p>
-    </li>
-    <li id="what-colour-variants" tabindex="-1">
-      <h3 data-i18n="v3d.explain.colours.title">カラーバリエーション</h3>
-      <p data-i18n="v3d.explain.colours.what">同じ<wbr>商品を、<wbr>色や<wbr>釉薬を<wbr>変えて<wbr>見せる<wbr>画像です。</p>
-      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">役立つ点：</span><span data-i18n="v3d.explain.colours.why">一つずつ<wbr>作らなくても、<wbr>選べる<wbr>種類を<wbr>すべて<wbr>見せられます。</span></p>
-    </li>
-  </ul>
 </section>
 
 <section class="faq" id="faq">

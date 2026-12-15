@@ -364,8 +364,9 @@ window.AURA_I18N = {
     },
     v3dHome: {
       heading: "Show your product from every angle.",
-      body: "3D studio images and a 360° video, made from a few photos.",
+      body: "A few photos become a digital twin of your product: studio images, 360° video and lifestyle shots.",
       button: "See how it works",
+      moreLink: "We also make 3D product visuals →",
       videoLabel: "Sample turntable video: a ceramic bowl turning through 360 degrees"
     },
     video: {
@@ -388,7 +389,6 @@ window.AURA_I18N = {
       modelAlt: "A handmade ceramic bowl with a tan and dark brown glaze",
       posterAlt: "A handmade ceramic bowl with a tan and dark brown glaze",
       explain: {
-        heading: "What you get, in plain words",
         whyLabel: "Why it helps: ",
         model: {
           title: "3D model",
@@ -396,12 +396,10 @@ window.AURA_I18N = {
           why: "Add new images later without a new photo shoot."
         },
         images: {
-          title: "Studio images",
           what: "Clean pictures of your product on a plain background, the kind used on online shop pages and marketplaces.",
           why: "Ready for your online shop, menus, flyers and ads, all with the same look."
         },
         video: {
-          title: "360° product video",
           what: "A short video that turns your product all the way around.",
           why: "Customers can see every side before they buy."
         },
@@ -411,7 +409,6 @@ window.AURA_I18N = {
           why: "They can judge size and look before ordering."
         },
         lifestyle: {
-          title: "Lifestyle scenes",
           what: "Your product in a styled setting, such as on a table or in a room.",
           why: "Shows how it looks in real life, for social media and ads."
         },
@@ -435,13 +432,22 @@ window.AURA_I18N = {
       altTop: "The sample bowl from directly above",
       altSide: "The sample bowl from the side",
       video360Heading: "360° product video",
-      video360Line: "Every angle, in a few seconds.",
       video360Label: "Sample 360° video: the ceramic bowl turning all the way around",
       scenesHeading: "Lifestyle images",
-      scenesLine: "The same 3D model, in any setting. No photo shoot, no studio.",
       scenePlasterAlt: "The sample bowl on a white plinth against a white panelled wall in soft window light",
       sceneDeckAlt: "The sample bowl on a weathered wood table in the sun, with leaf shadows",
       sceneTileAlt: "The sample bowl on a light oak counter in front of a white tile wall",
+      behindAlt: "The Blender working file: the bowl's 3D model, its material nodes and the texture made from photos",
+      behindCaption: "This is the real working file. We adjust the shape, the glaze and the lighting by hand in Blender.",
+      variantOriginal: "Original",
+      variantCeladon: "Celadon",
+      variantIndigo: "Indigo",
+      variantWhite: "White",
+      altVariantOriginal: "The sample bowl in its original glaze",
+      altVariantCeladon: "The sample bowl in a celadon glaze (example colour version)",
+      altVariantIndigo: "The sample bowl in an indigo glaze (example colour version)",
+      altVariantWhite: "The sample bowl in a white glaze (example colour version)",
+      variantsCaption: "Example colour versions, made from the same 3D model.",
       howHeading: "How it works",
       step1Title: "Send photos",
       step1: "Send us 4 to 5 photos of your product, or the product itself.",
@@ -953,8 +959,9 @@ window.AURA_I18N = {
     },
     v3dHome: {
       heading: "どの角度からも、<wbr>商品の魅力を。",
-      body: "写真数枚から、<wbr>3Dのスタジオ画像と<wbr>360°動画を。",
+      body: "写真数枚から、<wbr>商品の<wbr>デジタルツインを。<wbr>スタジオ画像、<wbr>360°動画、<wbr>使用シーンの<wbr>画像まで。",
       button: "詳しく見る",
+      moreLink: "商品の<wbr>3Dビジュアルも<wbr>お作りします →",
       videoLabel: "制作サンプルの回転動画：陶器の器が360度回ります"
     },
     video: {
@@ -977,7 +984,6 @@ window.AURA_I18N = {
       modelAlt: "黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器",
       posterAlt: "黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器",
       explain: {
-        heading: "「できること」\u2060を<wbr>やさしく<wbr>説明",
         whyLabel: "役立つ点：",
         model: {
           title: "3Dモデル",
@@ -985,12 +991,10 @@ window.AURA_I18N = {
           why: "新しい<wbr>撮影を<wbr>しなくても、<wbr>あとから<wbr>画像を<wbr>追加できます。"
         },
         images: {
-          title: "スタジオ画像",
           what: "無地の<wbr>背景で<wbr>商品だけを<wbr>見せる<wbr>画像です。<wbr>ネットショップや<wbr>通販サイトの<wbr>商品ページで<wbr>よく<wbr>使われる<wbr>形式です。",
           why: "ネットショップ、<wbr>メニュー、<wbr>チラシ、<wbr>広告まで、<wbr>同じ<wbr>雰囲気で<wbr>そろえられます。"
         },
         video: {
-          title: "360°商品動画",
           what: "商品を<wbr>ぐるっと<wbr>一周見せる<wbr>短い<wbr>動画です。",
           why: "買う前に、<wbr>あらゆる<wbr>角度から<wbr>確認してもらえます。"
         },
@@ -1000,7 +1004,6 @@ window.AURA_I18N = {
           why: "サイズ感や<wbr>雰囲気を、<wbr>注文前に<wbr>確かめてもらえます。"
         },
         lifestyle: {
-          title: "ライフスタイル画像",
           what: "テーブルや<wbr>部屋など、<wbr>実際の<wbr>使用シーンに<wbr>商品を<wbr>置いた<wbr>画像です。",
           why: "使っている<wbr>イメージを、<wbr>SNSや<wbr>広告で<wbr>伝えられます。"
         },
@@ -1024,13 +1027,22 @@ window.AURA_I18N = {
       altTop: "真上から見た器",
       altSide: "真横から見た器",
       video360Heading: "360°商品動画",
-      video360Line: "ぐるっと<wbr>一周、<wbr>すべての<wbr>角度を<wbr>数秒で。",
       video360Label: "制作サンプルの360°動画：陶器の器がぐるっと一周します",
       scenesHeading: "使用シーンの画像",
-      scenesLine: "同じ<wbr>3Dモデルを、<wbr>好きな<wbr>場所に。<wbr>撮影も<wbr>スタジオも<wbr>要りません。",
       scenePlasterAlt: "やわらかな窓の光が差す、白い羽目板の壁と白い台の上に置かれた器",
       sceneDeckAlt: "木漏れ日が落ちる、使い込まれた木のテーブルの上の器",
       sceneTileAlt: "白いタイル壁の前の、明るいオーク材のカウンターに置かれた器",
+      behindAlt: "Blenderの制作画面。陶器の器の3Dモデル、質感のノード、写真から作ったテクスチャ",
+      behindCaption: "実際の<wbr>制作画面です。<wbr>3Dソフト（Blender）で、<wbr>形・<wbr>釉薬の質感・<wbr>光を<wbr>一つずつ<wbr>調整しています。",
+      variantOriginal: "実物",
+      variantCeladon: "青磁",
+      variantIndigo: "藍",
+      variantWhite: "白",
+      altVariantOriginal: "実物の釉薬の、サンプルの器",
+      altVariantCeladon: "青磁の釉薬をかけた器（色違いのイメージ）",
+      altVariantIndigo: "藍色の釉薬をかけた器（色違いのイメージ）",
+      altVariantWhite: "白い釉薬をかけた器（色違いのイメージ）",
+      variantsCaption: "同じ<wbr>3Dモデルから<wbr>作った、<wbr>色違いの<wbr>イメージです。",
       howHeading: "ご依頼の流れ",
       step1Title: "写真を送る",
       step1: "商品の<wbr>写真を<wbr>4\u2060〜\u20605枚、<wbr>または<wbr>商品そのものを<wbr>お送りください。",

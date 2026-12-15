@@ -380,6 +380,17 @@ h1 em{
   display:flex;
   gap:14px;
 }
+/* quiet pointer to the 3D page under the hero buttons: a text link, same look as the other secondary links */
+.hero-more-link{
+  margin-top:26px;
+  font-size:14px;
+  color: var(--cyan);
+  text-decoration:none;
+  border-bottom:1px solid rgba(77,232,255,0.3);
+  text-shadow: 0 2px 14px rgba(0,0,0,0.65);
+  transition: border-color 0.3s ease;
+}
+.hero-more-link:hover, .hero-more-link:focus-visible{ border-color: rgba(77,232,255,0.7); }
 .btn{
   font-family:'Inter', sans-serif;
   font-size:14px;
@@ -1883,46 +1894,50 @@ html[lang="ja"] :is(.quiz-followup, .quiz-hint, .quiz-error){ word-break:keep-al
 .v3-teaser{
   position:relative;
   z-index:3;
-  padding: 40px 24px 180px;
+  padding: 30px 24px 140px;
 }
 .v3-teaser__inner{
-  max-width:660px;
+  max-width:1040px;
   margin:0 auto;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
+  display:grid;
   gap:20px;
-  padding:24px;
+  align-items:center;
+  padding:16px;
   border:1px solid var(--line);
   border-radius:18px;
   background: var(--surface);
   text-align:center;
 }
-.v3-video--thumb{ flex:none; width:128px; }
-.v3-video--thumb video, .v3-video--thumb img{
+.v3-teaser__inner > *{ min-width:0; }
+.v3-video--feature video, .v3-video--feature img{
   aspect-ratio:1;
   object-fit:cover;
   border-radius:12px;
   background:#c9c8c6;
 }
-.v3-video--thumb .v3-video__toggle{ right:6px; bottom:6px; width:26px; height:26px; }
-.v3-video--thumb .v3-video__toggle::before{ left:9px; top:7px; border-width:5px 0 5px 8px; }
-.v3-video--thumb .v3-video__toggle.is-playing::before{ left:8px; top:8px; width:8px; height:8px; border-width:0 2.5px; }
+.v3-video--feature{ width:100%; max-width:560px; margin:0 auto; }
 .v3-teaser h2{
-  font-size:21px;
+  font-size: clamp(26px, 3.4vw, 40px);
   font-weight:500;
-  line-height:1.35;
-  margin-bottom:8px;
+  line-height:1.25;
+  margin-bottom:14px;
+  text-wrap:balance;
 }
 html[lang="ja"] .v3-teaser :is(h2, p){ word-break:keep-all; } /* breaks only at <wbr> */
+.v3-teaser__text{ padding:0 8px 12px; }
 .v3-teaser__text > p{
   color: var(--ink-dim);
-  font-size:15px;
-  line-height:1.6;
-  margin-bottom:18px;
+  font-size:16px;
+  line-height:1.65;
+  margin-bottom:24px;
+  max-width:440px;
+  margin-inline:auto;
 }
-@media (min-width: 600px){
-  .v3-teaser__inner{ flex-direction:row; gap:28px; text-align:left; }
+@media (min-width: 860px){
+  .v3-teaser__inner{ grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap:48px; text-align:left; padding:20px 48px 20px 20px; }
+  .v3-video--feature{ margin:0; }
+  .v3-teaser__text{ padding:0; }
+  .v3-teaser__text > p{ margin-inline:0; }
 }
 .v3-teaser h2, .v3-hero h1, .v3-section h2, .v3-intro, .v3-proof figcaption{ text-wrap:balance; }
 .v3-teaser, .v3-page main{ line-break:strict; } /* no Japanese line starting with ー etc. */
@@ -1947,7 +1962,12 @@ html[lang="ja"] .v3-page main{ word-break:keep-all; overflow-wrap:anywhere; }
 .v3-hero .cta-row{ flex-wrap:wrap; }
 @media (min-width: 860px){
   .v3-hero{ padding-top:140px; }
-  .v3-hero__grid{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:56px; }
+  .v3-hero__grid{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:0 56px; }
+  /* the text is centred against the viewer only; the AR note hangs below it */
+  .v3-hero__viewer{ display:contents; }
+  .v3-hero__text{ grid-column:1; grid-row:1; }
+  .v3-hero__viewer .v3-viewer{ grid-column:2; grid-row:1; }
+  .v3-hero__viewer .v3-viewer__explain{ grid-column:2; grid-row:2; width:100%; max-width:520px; margin-inline:auto; }
 }
 .v3-viewer{ width:100%; max-width:520px; margin:0 auto; }
 .v3-viewer model-viewer{
@@ -2045,7 +2065,7 @@ html[lang="ja"] .v3-page main{ word-break:keep-all; overflow-wrap:anywhere; }
 
 /* 360 degree video: modest in size, same loop video as elsewhere */
 .v3-video--turntable{
-  max-width:400px;
+  max-width:440px;
   margin:0 auto;
   border:1px solid var(--line);
   border-radius:14px;
@@ -2072,25 +2092,88 @@ html[lang="ja"] .v3-page main{ word-break:keep-all; overflow-wrap:anywhere; }
   .v3-scenes__list img{ aspect-ratio:4 / 5; } /* the portrait files, so nothing jumps when they load */
 }
 
-/* what each deliverable is; the plans link to these cards */
-.v3-explain__grid{ list-style:none; display:grid; gap:16px; text-align:left; }
-.v3-explain__grid li{
-  display:flex;
-  flex-direction:column;
+/* what each deliverable is, beside its example; the plans link to these rows */
+.v3-row{
+  position:relative;
+  z-index:3;
+  max-width:1040px;
+  margin:0 auto;
+  padding: 96px 24px 0;
+  display:grid;
+  gap:28px;
+  align-items:center;
+  text-align:left;
+  scroll-margin-top:96px; /* clear of the fixed menu */
+}
+.v3-row > *{ min-width:0; }
+.v3-row:focus{ outline:none; }
+@media (min-width: 860px){
+  .v3-row{ grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap:56px; }
+  .v3-row--flip .v3-row__media{ order:2 }
+}
+.v3-row__text h2{
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight:500;
+  letter-spacing:-0.01em;
+  line-height:1.2;
+  margin-bottom:16px;
+  text-wrap:balance;
+  transition: color 0.4s ease;
+}
+.v3-row:target .v3-row__text h2, .v3-viewer__explain:target h2{ color: var(--cyan); }
+.v3-row__text p, .v3-viewer__explain p{ color: var(--ink-dim); font-size:16px; line-height:1.65; }
+.v3-row__text .v3-row__why, .v3-viewer__explain .v3-row__why{ margin-top:14px; font-size:14px; }
+.v3-row__why > span:first-child{ color: var(--cyan); }
+/* rows with a wide example: text above, centred, example below */
+.v3-row--wide{ display:block; text-align:center; }
+.v3-row--wide .v3-row__text{ max-width:600px; margin:0 auto 32px; }
+.v3-row--wide .v3-row__media{ max-width:920px; margin:0 auto; }
+
+/* the AR note under the viewer in the hero */
+.v3-hero__viewer{ width:100%; max-width:520px; margin:0 auto; }
+.v3-viewer__explain{
+  margin-top:20px;
+  padding:16px 18px;
   border:1px solid var(--line);
   border-radius:14px;
   background: var(--surface);
-  padding:22px;
-  scroll-margin-top:110px; /* clear of the fixed menu */
-  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  text-align:left;
+  scroll-margin-top:112px;
 }
-.v3-explain__grid li:target{ border-color: rgba(77,232,255,0.55); box-shadow: 0 0 28px rgba(77,232,255,0.12); }
-.v3-explain h3{ font-family:'Space Grotesk', sans-serif; font-size:17px; font-weight:600; margin-bottom:10px; }
-.v3-explain li p{ font-size:14px; line-height:1.65; }
-.v3-explain li .v3-explain__why{ margin-top:auto; padding-top:14px; font-size:13px; color: var(--ink-dim); }
-.v3-explain__why > span:first-child{ color: var(--cyan); }
-@media (min-width: 600px){ .v3-explain__grid{ grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 900px){ .v3-explain__grid{ grid-template-columns: repeat(3, 1fr); } }
+.v3-viewer__explain:focus{ outline:none; }
+.v3-viewer__explain h2{
+  font-family:'Space Grotesk', sans-serif;
+  font-size:16px;
+  font-weight:600;
+  margin-bottom:6px;
+  transition: color 0.4s ease;
+}
+.v3-viewer__explain p{ font-size:14px; line-height:1.6; }
+.v3-viewer__explain .v3-row__why{ margin-top:8px; font-size:13px; }
+
+/* the real Blender file */
+.v3-behind a{
+  display:block;
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+  background:#1b1b1b;
+}
+.v3-behind a:focus-visible{ outline:2px solid var(--cyan); outline-offset:3px; }
+.v3-behind img{ display:block; width:100%; height:auto; }
+.v3-behind figcaption{ margin-top:12px; font-size:13px; line-height:1.6; color: var(--ink-dim); }
+
+/* colour variants: four squares, two by two on phones */
+.v3-variants__grid{ list-style:none; display:grid; grid-template-columns: repeat(2, 1fr); gap:14px; }
+@media (min-width: 701px){ .v3-variants__grid{ grid-template-columns: repeat(4, 1fr); gap:16px; } }
+.v3-variants__grid picture, .v3-variants__grid img{ display:block; width:100%; height:auto; }
+.v3-variants__grid img{
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#c9c8c6;
+}
+.v3-variants__label{ display:block; margin-top:8px; font-size:14px; color: var(--ink); }
+.v3-variants__note{ margin-top:18px; font-size:14px; color: var(--ink-dim); }
 
 /* feature names in the plans: same look, underlined only on hover or focus */
 .v3-term{ color:inherit; text-decoration:none; padding:4px 0; }
@@ -2104,7 +2187,7 @@ html[lang="ja"] .v3-page main{ word-break:keep-all; overflow-wrap:anywhere; }
   list-style:none;
   display:grid;
   grid-template-columns: repeat(2, 1fr);
-  gap:20px;
+  gap:14px;
 }
 .v3-gallery__grid li{
   border:1px solid var(--line);
