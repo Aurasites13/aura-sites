@@ -2062,6 +2062,25 @@ html[lang="ja"] .v3-page main{ word-break:keep-all; overflow-wrap:anywhere; }
   background:#e6e8ec;
 }
 .v3-proof figcaption{ margin-top:16px; font-size:14px; line-height:1.65; }
+.v3-proof__full{ display:block; }
+/* phones: photo and render pairs in the same swipe row as the studio images */
+@media (min-width: 600.02px){
+  .v3-gallery__grid.v3-compare{ display:none; }
+}
+@media (max-width: 600px){
+  .v3-proof__full{ display:none; }
+  .v3-gallery__grid.v3-compare li{ border:0; border-radius:0; overflow:visible; background:none; }
+  .v3-compare img{ border-radius:14px; }
+  .v3-compare__labels{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    margin-top:8px;
+    color: var(--ink-dim);
+    font-size:12px;
+    line-height:1.4;
+    text-align:center;
+  }
+}
 
 /* 360 degree video: modest in size, same loop video as elsewhere */
 .v3-video--turntable{

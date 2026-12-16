@@ -306,7 +306,45 @@
     </div>
   </figure>
   <figure class="v3-proof">
-    <img src="/assets/3d/bowl-photo-vs-render-1000.webp" width="1000" height="1339" loading="lazy" decoding="async" alt="Four angles of the real bowl in photos on the left, and the 3D render at the same angles on the right" data-i18n-alt="v3d.proofAlt">
+    <!-- one tall image on desktop, a swipe row of pairs on phones; the blank sources stop each from downloading the other -->
+    <picture class="v3-proof__full">
+      <source media="(max-width: 600px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+      <img src="/assets/3d/bowl-photo-vs-render-1000.webp" width="1000" height="1339" loading="lazy" decoding="async" alt="Four angles of the real bowl in photos on the left, and the 3D render at the same angles on the right" data-i18n-alt="v3d.proofAlt">
+    </picture>
+    <ul class="v3-gallery__grid v3-compare">
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-compare-1-600.webp 600w, /assets/3d/bowl-compare-1-1000.webp 1000w" sizes="82vw">
+          <img src="/assets/3d/bowl-compare-1-1000.jpg" width="1000" height="326" loading="lazy" decoding="async" alt="Angle 1 of 4: photo of the real bowl next to the 3D render" data-i18n-alt="v3d.compareAlt1">
+        </picture>
+        <div class="v3-compare__labels" aria-hidden="true"><span data-i18n="v3d.comparePhoto">Photo</span><span data-i18n="v3d.compareRender">3D render</span></div>
+      </li>
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-compare-2-600.webp 600w, /assets/3d/bowl-compare-2-1000.webp 1000w" sizes="82vw">
+          <img src="/assets/3d/bowl-compare-2-1000.jpg" width="1000" height="326" loading="lazy" decoding="async" alt="Angle 2 of 4: photo of the real bowl next to the 3D render" data-i18n-alt="v3d.compareAlt2">
+        </picture>
+        <div class="v3-compare__labels" aria-hidden="true"><span data-i18n="v3d.comparePhoto">Photo</span><span data-i18n="v3d.compareRender">3D render</span></div>
+      </li>
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-compare-3-600.webp 600w, /assets/3d/bowl-compare-3-1000.webp 1000w" sizes="82vw">
+          <img src="/assets/3d/bowl-compare-3-1000.jpg" width="1000" height="326" loading="lazy" decoding="async" alt="Angle 3 of 4: photo of the real bowl next to the 3D render" data-i18n-alt="v3d.compareAlt3">
+        </picture>
+        <div class="v3-compare__labels" aria-hidden="true"><span data-i18n="v3d.comparePhoto">Photo</span><span data-i18n="v3d.compareRender">3D render</span></div>
+      </li>
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-compare-4-600.webp 600w, /assets/3d/bowl-compare-4-1000.webp 1000w" sizes="82vw">
+          <img src="/assets/3d/bowl-compare-4-1000.jpg" width="1000" height="326" loading="lazy" decoding="async" alt="Angle 4 of 4: photo of the real bowl next to the 3D render" data-i18n-alt="v3d.compareAlt4">
+        </picture>
+        <div class="v3-compare__labels" aria-hidden="true"><span data-i18n="v3d.comparePhoto">Photo</span><span data-i18n="v3d.compareRender">3D render</span></div>
+      </li>
+    </ul>
     <figcaption data-i18n="v3d.proofCaption">Left: photos of the real bowl. Right: the 3D render at the same angles. We check the colours side by side.</figcaption>
   </figure>
 </section>
