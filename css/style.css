@@ -265,7 +265,7 @@ body{
 /* ---- hero: fly through the aura, then a product builds itself inside ---- */
 .hero{
   position:relative;
-  height: 380vh;
+  height: 260vh;
 }
 .hero-stage{
   position:sticky;
@@ -373,6 +373,13 @@ html[lang="ja"] .home-3d .hero-content h1{ line-height:1.2; }
   .hero-still{ left:auto; right:max(48px, calc(50vw - 540px)); top:50%; width:min(38vw, 62vh); transform:translateY(-50%); }
 }
 
+/* once inside the orb the text comes in on its own */
+.hero-content{ visibility:hidden; transition: visibility 0s linear 0.3s, opacity 0.3s ease, transform 0.3s ease; }
+.hero-content.is-in{
+  opacity:1; transform:none; visibility:visible; pointer-events:all;
+  transition: opacity 0.9s ease 0.45s, transform 0.9s cubic-bezier(0.19,1,0.22,1) 0.45s;
+}
+
 /* ---- hero: loading state, shown until the 3D scene draws its first frame ---- */
 .hero-loader{
   position:absolute;
@@ -406,7 +413,7 @@ html[lang="ja"] .home-3d .hero-content h1{ line-height:1.2; }
 /* ---- hero: fallback when the 3D scene never becomes ready in time ---- */
 html.no-3d-scene .hero{ height:100vh; }
 html.no-3d-scene .hero-stage{ position:relative; }
-html.no-3d-scene .hero-content{ opacity:1; transform:none; pointer-events:all; }
+html.no-3d-scene .hero-content{ visibility:visible; opacity:1; transform:none; pointer-events:all; }
 html.no-3d-scene .light-wash,
 html.no-3d-scene #intro-caption,
 html.no-3d-scene .hero-build,
@@ -1692,7 +1699,7 @@ html[lang="ja"] :is(.quiz-followup, .quiz-hint, .quiz-error){ word-break:keep-al
 @media (prefers-reduced-motion: reduce){
   .hero{ height:100vh; }
   .hero-stage{ position:relative; }
-  .hero-content{ opacity:1; transform:none; pointer-events:all; }
+  .hero-content{ visibility:visible; opacity:1; transform:none; pointer-events:all; transition:none; }
   .light-wash, .hero-build{ display:none; }
   .hero-still{ display:block; }
   .build-el{ opacity:1 !important; transform:none !important; transition:none !important; }
