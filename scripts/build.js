@@ -229,7 +229,7 @@ function buildVisualsJsonLd(lang) {
     name: translate(lang, 'v3d.breadcrumbCurrent'),
     serviceType: '3D product visualization',
     url: absoluteUrl('3d', lang),
-    image: `${SITE_ORIGIN}/assets/3d/og-mug.jpg`,
+    image: `${SITE_ORIGIN}/assets/3d/og-bowl.jpg`,
     description: translate(lang, 'v3d.metaDescription'),
     provider: { '@type': 'ProfessionalService', name: 'Aura Sites', url: absoluteUrl('', lang) },
     areaServed: 'JP',

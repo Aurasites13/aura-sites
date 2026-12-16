@@ -63,20 +63,22 @@
     }, { threshold: 0.25 }).observe(box);
   });
 
-  // The gallery is a swipeable row on narrow screens; only then does it need
-  // to be a keyboard stop (so the arrow keys can scroll it).
-  const gallery = document.querySelector('.v3-gallery__grid');
-  if (gallery) {
-    const syncTabStop = () => {
-      if (gallery.scrollWidth > gallery.clientWidth + 1) gallery.tabIndex = 0;
-      else gallery.removeAttribute('tabindex');
+  // The gallery and the process strip are swipeable rows on narrow screens;
+  // only then do they need to be a keyboard stop (so the arrow keys can scroll).
+  const rows = document.querySelectorAll('.v3-gallery__grid, .v3-process__scroll');
+  if (rows.length) {
+    const syncTabStops = () => {
+      rows.forEach((row) => {
+        if (row.scrollWidth > row.clientWidth + 1) row.tabIndex = 0;
+        else row.removeAttribute('tabindex');
+      });
     };
-    window.addEventListener('resize', syncTabStop);
-    syncTabStop();
+    window.addEventListener('resize', syncTabStops);
+    syncTabStops();
   }
 
   // The model turns slowly by itself unless reduced motion is asked for.
-  const viewer = document.getElementById('mug-viewer');
+  const viewer = document.getElementById('product-viewer');
   if (viewer) {
     const syncRotation = () => {
       viewer.toggleAttribute('auto-rotate', !reducedMotion.matches);

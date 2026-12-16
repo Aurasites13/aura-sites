@@ -17,26 +17,24 @@
 <meta property="og:title" content="3D product visuals: studio images, 360° video and AR | Aura Sites" data-i18n-content="v3d.pageTitle">
 <meta property="og:description" content="From a few photos of your product, Aura Sites makes a 3D model, studio images and a rotating video for your website and social media. From ¥25,000 (tax included) per product." data-i18n-content="v3d.metaDescription">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://aurasites.studio/assets/3d/og-mug.jpg">
+<meta property="og:image" content="https://aurasites.studio/assets/3d/og-bowl.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Studio image of a speckled ceramic mug with a tan band and a navy base" data-i18n-content="v3d.posterAlt">
+<meta property="og:image:alt" content="A handmade ceramic bowl with a tan and dark brown glaze" data-i18n-content="v3d.posterAlt">
 <meta property="og:url" content="https://aurasites.studio/en/3d.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="3D product visuals: studio images, 360° video and AR | Aura Sites" data-i18n-content="v3d.pageTitle">
 <meta name="twitter:description" content="From a few photos of your product, Aura Sites makes a 3D model, studio images and a rotating video for your website and social media. From ¥25,000 (tax included) per product." data-i18n-content="v3d.metaDescription">
-<meta name="twitter:image" content="https://aurasites.studio/assets/3d/og-mug.jpg">
+<meta name="twitter:image" content="https://aurasites.studio/assets/3d/og-bowl.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
 
-<!-- Google's <model-viewer>, used on this page only. The mug is compressed
-     with meshopt, so the viewer is told where its decoder lives first. -->
-<script>
-  self.ModelViewerElement = self.ModelViewerElement || {};
-  self.ModelViewerElement.meshoptDecoderLocation = '/js/meshopt_decoder.js';
-</script>
+<!-- Google's <model-viewer>, used on this page only. The bowl is compressed
+     with Draco, which the viewer decodes on its own (it fetches the decoder
+     from Google's host). Models compressed with meshopt would need
+     self.ModelViewerElement.meshoptDecoderLocation set before this script. -->
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
 
 <script type="application/ld+json">
@@ -67,7 +65,7 @@
   "name": "3D product visuals",
   "serviceType": "3D product visualization",
   "url": "https://aurasites.studio/en/3d.html",
-  "image": "https://aurasites.studio/assets/3d/og-mug.jpg",
+  "image": "https://aurasites.studio/assets/3d/og-bowl.jpg",
   "description": "From a few photos of your product, Aura Sites makes a 3D model, studio images and a rotating video for your website and social media. From ¥25,000 (tax included) per product.",
   "provider": {
     "@type": "ProfessionalService",
@@ -265,81 +263,238 @@
       </div>
     </div>
 
-    <figure class="v3-viewer">
-      <model-viewer id="mug-viewer"
-        src="/assets/3d/mug.glb"
-        alt="Interactive 3D model of a speckled ceramic mug with a tan band and a navy base" data-i18n-alt="v3d.modelAlt"
-        camera-controls disable-zoom disable-pan disable-tap touch-action="pan-y"
-        camera-orbit="10deg 67deg 169%" max-camera-orbit="Infinity auto 169%" field-of-view="28deg"
-        camera-target="-0.0103m -0.0003m 0.0018m"
-        interaction-prompt="none"
-        environment-image="neutral" tone-mapping="agx" exposure="1.24"
-        shadow-intensity="0.9" shadow-softness="1"
-        ar ar-modes="webxr quick-look">
-        <picture slot="poster">
-          <source type="image/webp" srcset="/assets/3d/mug-front-600.webp 600w, /assets/3d/mug-front-1000.webp 1000w, /assets/3d/mug-front-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 520px">
-          <img src="/assets/3d/mug-front-1000.jpg" width="1000" height="1000" alt="Studio image of a speckled ceramic mug with a tan band and a navy base" data-i18n-alt="v3d.posterAlt" fetchpriority="high">
-        </picture>
-        <button type="button" slot="ar-button" class="btn primary v3-viewer__ar" data-i18n="v3d.arButton">View in your room</button>
-      </model-viewer>
-      <figcaption>
-        <span data-i18n="v3d.sample">Sample: a ceramic mug</span>
-        <span class="v3-viewer__hint" data-i18n="v3d.dragHint">Drag to rotate</span>
-      </figcaption>
-    </figure>
+    <div class="v3-hero__viewer">
+      <figure class="v3-viewer">
+        <model-viewer id="product-viewer"
+          src="/assets/3d/bowl.glb"
+          alt="A handmade ceramic bowl with a tan and dark brown glaze" data-i18n-alt="v3d.modelAlt"
+          camera-controls disable-zoom disable-pan disable-tap touch-action="pan-y"
+          camera-orbit="30deg 64deg 150%" max-camera-orbit="Infinity auto 150%" field-of-view="28deg"
+          interaction-prompt="none"
+          environment-image="neutral" tone-mapping="agx" exposure="1.55"
+          shadow-intensity="0.9" shadow-softness="1"
+          ar ar-modes="webxr quick-look" ar-scale="fixed">
+          <picture slot="poster">
+            <source type="image/webp" srcset="/assets/3d/bowl-front-600.webp 600w, /assets/3d/bowl-front-1000.webp 1000w, /assets/3d/bowl-front-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 520px">
+            <img src="/assets/3d/bowl-front-1000.jpg" width="1000" height="1000" alt="A handmade ceramic bowl with a tan and dark brown glaze" data-i18n-alt="v3d.posterAlt" fetchpriority="high">
+          </picture>
+          <button type="button" slot="ar-button" class="btn primary v3-viewer__ar" data-i18n="v3d.arButton">View in your room</button>
+        </model-viewer>
+        <figcaption>
+          <span data-i18n="v3d.sample">Sample: a handmade ceramic bowl</span>
+          <span class="v3-viewer__hint" data-i18n="v3d.dragHint">Drag to rotate</span>
+        </figcaption>
+      </figure>
+      <div class="v3-viewer__explain" id="what-3d-ar" tabindex="-1">
+        <h2 data-i18n="v3d.explain.ar.title">Interactive 3D with AR</h2>
+        <p data-i18n="v3d.explain.ar.what">Visitors drag to turn the product on your website. On a phone, they can place it on their own table.</p>
+        <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.ar.why">They can judge size and look before ordering.</span></p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="v3-section v3-compare">
-  <h2 class="display" data-i18n="v3d.beforeHeading">Before and after</h2>
-  <p class="v3-intro" data-i18n="v3d.beforeIntro">Send us photos of your product. We turn them into a 3D model, then refine it until it matches the real thing.</p>
-  <figure class="v3-compare__figure">
-    <div class="v3-video v3-video--wide">
-      <video muted loop playsinline preload="none" width="1440" height="720" data-poster="/assets/3d/mug-before-after-poster.jpg" aria-label="Side by side comparison of the sample mug turning: the first version on the left, the finished version on the right" data-i18n-aria-label="v3d.beforeVideoLabel">
-        <source data-src="/assets/3d/mug-before-after.mp4" type="video/mp4">
-        <source data-src="/assets/3d/mug-before-after.webm" type="video/webm">
-      </video>
-      <noscript><img src="/assets/3d/mug-before-after-poster.jpg" width="1440" height="720" alt="Side by side comparison of the sample mug turning: the first version on the left, the finished version on the right" data-i18n-alt="v3d.beforeVideoLabel"></noscript>
-      <button type="button" class="v3-video__toggle" aria-label="Play video" data-i18n-aria-label="video.play"></button>
+<section class="v3-section v3-twin">
+  <h2 class="display"><span data-i18n="v3d.twinHeading">From your photos to a digital twin⁠</span><button class="info-tap" type="button" aria-label="What's a digital twin?" data-i18n-aria-label="v3d.twinAriaLabel" data-tooltip="An exact 3D copy of your real product. Once it exists, new images and videos need no photo shoot." data-i18n-tooltip="v3d.twinTooltip"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></h2>
+  <p class="v3-intro" data-i18n="v3d.twinIntro">We build a 3D model from phone photos, then compare it with the real product until the colours match.</p>
+  <figure class="v3-process">
+    <!-- one wide strip on desktop, four cards on phones; the blank sources stop each from downloading the other -->
+    <div class="v3-process__scroll">
+      <picture>
+        <source media="(max-width: 600px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+        <source type="image/webp" srcset="/assets/3d/bowl-process-1200.webp 1200w, /assets/3d/bowl-process-2400.webp 2400w" sizes="(max-width: 700px) 1100px, 872px">
+        <img src="/assets/3d/bowl-process-2400.jpg" width="2400" height="716" loading="lazy" decoding="async" alt="From phone photos to the finished render: your photos, the 3D mesh, the shape and the final render" data-i18n-alt="v3d.processAlt">
+      </picture>
     </div>
-    <figcaption>
-      <div class="v3-compare__halves">
-        <p><span class="v3-compare__label" data-i18n="v3d.beforeLabel">Before</span> <span data-i18n="v3d.beforeHalf">The first 3D draft, built from your photos. The colour is slightly off, and small marks and shadows show.</span></p>
-        <p><span class="v3-compare__label" data-i18n="v3d.afterLabel">After</span> <span data-i18n="v3d.afterHalf">The finished model. True colour and clean material, ready for images, video and your website.</span></p>
-      </div>
-      <p class="v3-compare__note" data-i18n="v3d.beforeCaption">We start from your photos and refine every detail until the product looks right.</p>
-    </figcaption>
+    <ul class="v3-gallery__grid v3-step-cards" aria-label="From your photos to the final render, in 4 steps" data-i18n-aria-label="v3d.stepsLabel">
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-step-1-photo-400.webp 400w, /assets/3d/bowl-step-1-photo-760.webp 760w" sizes="78vw">
+          <img src="/assets/3d/bowl-step-1-photo-760.jpg" width="760" height="760" loading="lazy" decoding="async" alt="Step 1 of 4: the phone photos" data-i18n-alt="v3d.stepAlt1">
+        </picture>
+        <p class="v3-step-cards__label"><span class="v3-step-cards__num">01</span> <span data-i18n="v3d.stepTitle1">Your photos</span><span class="v3-step-cards__sub" lang="ja">スマホで撮った写真</span></p>
+      </li>
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-step-2-mesh-400.webp 400w, /assets/3d/bowl-step-2-mesh-760.webp 760w" sizes="78vw">
+          <img src="/assets/3d/bowl-step-2-mesh-760.jpg" width="760" height="760" loading="lazy" decoding="async" alt="Step 2 of 4: the 3D mesh" data-i18n-alt="v3d.stepAlt2">
+        </picture>
+        <p class="v3-step-cards__label"><span class="v3-step-cards__num">02</span> <span data-i18n="v3d.stepTitle2">3D mesh</span><span class="v3-step-cards__sub" lang="ja">3Dメッシュ</span></p>
+      </li>
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-step-3-shape-400.webp 400w, /assets/3d/bowl-step-3-shape-760.webp 760w" sizes="78vw">
+          <img src="/assets/3d/bowl-step-3-shape-760.jpg" width="760" height="760" loading="lazy" decoding="async" alt="Step 3 of 4: the shape of the bowl" data-i18n-alt="v3d.stepAlt3">
+        </picture>
+        <p class="v3-step-cards__label"><span class="v3-step-cards__num">03</span> <span data-i18n="v3d.stepTitle3">Shape</span><span class="v3-step-cards__sub" lang="ja">形状</span></p>
+      </li>
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-step-4-render-400.webp 400w, /assets/3d/bowl-step-4-render-760.webp 760w" sizes="78vw">
+          <img src="/assets/3d/bowl-step-4-render-760.jpg" width="760" height="760" loading="lazy" decoding="async" alt="Step 4 of 4: the final render" data-i18n-alt="v3d.stepAlt4">
+        </picture>
+        <p class="v3-step-cards__label"><span class="v3-step-cards__num">04</span> <span data-i18n="v3d.stepTitle4">Final render</span><span class="v3-step-cards__sub" lang="ja">完成レンダー</span></p>
+      </li>
+    </ul>
+  </figure>
+  <figure class="v3-proof">
+    <img src="/assets/3d/bowl-photo-vs-render-1000.webp" width="1000" height="1339" loading="lazy" decoding="async" alt="Four angles of the real bowl in photos on the left, and the 3D render at the same angles on the right" data-i18n-alt="v3d.proofAlt">
+    <figcaption data-i18n="v3d.proofCaption">Left: photos of the real bowl. Right: the 3D render at the same angles. We check the colours side by side.</figcaption>
   </figure>
 </section>
 
-<section class="v3-section v3-gallery">
-  <h2 class="display" data-i18n="v3d.galleryHeading">Studio images</h2>
-  <ul class="v3-gallery__grid" aria-label="Studio images of the sample mug" data-i18n-aria-label="v3d.galleryLabel">
-    <li>
-      <picture>
-        <source type="image/webp" srcset="/assets/3d/mug-front-600.webp 600w, /assets/3d/mug-front-1000.webp 1000w, /assets/3d/mug-front-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 440px">
-        <img src="/assets/3d/mug-front-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample mug seen from the front, handle to the right" data-i18n-alt="v3d.altFront">
-      </picture>
-    </li>
-    <li>
-      <picture>
-        <source type="image/webp" srcset="/assets/3d/mug-left-600.webp 600w, /assets/3d/mug-left-1000.webp 1000w, /assets/3d/mug-left-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 440px">
-        <img src="/assets/3d/mug-left-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample mug with its handle turned to the left" data-i18n-alt="v3d.altLeft">
-      </picture>
-    </li>
-    <li>
-      <picture>
-        <source type="image/webp" srcset="/assets/3d/mug-right-600.webp 600w, /assets/3d/mug-right-1000.webp 1000w, /assets/3d/mug-right-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 440px">
-        <img src="/assets/3d/mug-right-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample mug with its handle turned towards the camera" data-i18n-alt="v3d.altRight">
-      </picture>
-    </li>
-    <li>
-      <picture>
-        <source type="image/webp" srcset="/assets/3d/mug-top-600.webp 600w, /assets/3d/mug-top-1000.webp 1000w, /assets/3d/mug-top-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 440px">
-        <img src="/assets/3d/mug-top-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample mug seen from above, showing the inside" data-i18n-alt="v3d.altTop">
-      </picture>
-    </li>
-  </ul>
+<section class="v3-row v3-row--model" id="what-3d-model" tabindex="-1">
+  <div class="v3-row__media">
+    <figure class="v3-behind">
+      <a href="/assets/3d/bowl-behind-the-scenes-2400.webp">
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-behind-the-scenes-1200.webp 1200w, /assets/3d/bowl-behind-the-scenes-2400.webp 2400w" sizes="(max-width: 860px) 92vw, 560px">
+          <img src="/assets/3d/bowl-behind-the-scenes-2400.jpg" width="2400" height="1380" loading="lazy" decoding="async" alt="The Blender working file: the bowl's 3D model, its material nodes and the texture made from photos" data-i18n-alt="v3d.behindAlt">
+        </picture>
+      </a>
+      <figcaption data-i18n="v3d.behindCaption">This is the real working file. We adjust the shape, the glaze and the lighting by hand in Blender.</figcaption>
+    </figure>
+  </div>
+  <div class="v3-row__text">
+      <h2 class="display" data-i18n="v3d.explain.model.title">3D model</h2>
+      <p data-i18n="v3d.explain.model.what">A digital copy of your product that can be turned, lit and photographed again and again. Everything else is made from it.</p>
+      <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.model.why">Add new images later without a new photo shoot.</span></p>
+    </div>
+</section>
+
+<section class="v3-row v3-row--flip v3-gallery" id="what-studio-images" tabindex="-1">
+  <div class="v3-row__media">
+    <ul class="v3-gallery__grid" aria-label="Studio images of the sample bowl" data-i18n-aria-label="v3d.galleryLabel">
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-front-600.webp 600w, /assets/3d/bowl-front-1000.webp 1000w, /assets/3d/bowl-front-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 270px">
+          <img src="/assets/3d/bowl-front-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample bowl from a three-quarter angle" data-i18n-alt="v3d.altFront">
+        </picture>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-inside-600.webp 600w, /assets/3d/bowl-inside-1000.webp 1000w, /assets/3d/bowl-inside-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 270px">
+          <img src="/assets/3d/bowl-inside-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample bowl tilted to show the inside" data-i18n-alt="v3d.altInside">
+        </picture>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-top-600.webp 600w, /assets/3d/bowl-top-1000.webp 1000w, /assets/3d/bowl-top-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 270px">
+          <img src="/assets/3d/bowl-top-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample bowl from directly above" data-i18n-alt="v3d.altTop">
+        </picture>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-side-600.webp 600w, /assets/3d/bowl-side-1000.webp 1000w, /assets/3d/bowl-side-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 270px">
+          <img src="/assets/3d/bowl-side-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample bowl from the side" data-i18n-alt="v3d.altSide">
+        </picture>
+      </li>
+    </ul>
+  </div>
+  <div class="v3-row__text">
+      <h2 class="display" data-i18n="v3d.galleryHeading">Studio images</h2>
+      <p data-i18n="v3d.explain.images.what">Clean pictures of your product on a plain background, the kind used on online shop pages and marketplaces.</p>
+      <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.images.why">Ready for your online shop, menus, flyers and ads, all with the same look.</span></p>
+    </div>
+</section>
+
+<section class="v3-row v3-row--360" id="what-360-video" tabindex="-1">
+  <div class="v3-row__media">
+    <div class="v3-video v3-video--turntable">
+      <video muted loop playsinline preload="none" width="720" height="720" data-poster="/assets/3d/bowl-turntable-poster.jpg" aria-label="Sample 360° video: the ceramic bowl turning all the way around" data-i18n-aria-label="v3d.video360Label">
+        <source data-src="/assets/3d/bowl-turntable.mp4" type="video/mp4">
+        <source data-src="/assets/3d/bowl-turntable.webm" type="video/webm">
+      </video>
+      <noscript><img src="/assets/3d/bowl-turntable-poster.jpg" width="720" height="720" alt="Sample 360° video: the ceramic bowl turning all the way around" data-i18n-alt="v3d.video360Label"></noscript>
+      <button type="button" class="v3-video__toggle" aria-label="Play video" data-i18n-aria-label="video.play"></button>
+    </div>
+  </div>
+  <div class="v3-row__text">
+      <h2 class="display" data-i18n="v3d.video360Heading">360° product video</h2>
+      <p data-i18n="v3d.explain.video.what">A short video that turns your product all the way around.</p>
+      <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.video.why">Customers can see every side before they buy.</span></p>
+    </div>
+</section>
+
+<section class="v3-row v3-row--wide v3-scenes" id="what-lifestyle" tabindex="-1">
+  <div class="v3-row__text">
+      <h2 class="display" data-i18n="v3d.scenesHeading">Lifestyle images</h2>
+      <p data-i18n="v3d.explain.lifestyle.what">Your product in a styled setting, such as on a table or in a room.</p>
+      <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.lifestyle.why">Shows how it looks in real life, for social media and ads.</span></p>
+    </div>
+  <div class="v3-row__media">
+    <ul class="v3-scenes__list">
+      <li>
+        <picture>
+          <source media="(max-width: 700px)" type="image/webp" srcset="/assets/3d/bowl-scene-plaster-portrait-800.webp 800w, /assets/3d/bowl-scene-plaster-portrait-1600.webp 1600w" sizes="92vw">
+          <source media="(max-width: 700px)" type="image/jpeg" srcset="/assets/3d/bowl-scene-plaster-portrait-800.jpg 800w, /assets/3d/bowl-scene-plaster-portrait-1600.jpg 1600w" sizes="92vw">
+          <source type="image/webp" srcset="/assets/3d/bowl-scene-plaster-1000.webp 1000w, /assets/3d/bowl-scene-plaster-1920.webp 1920w" sizes="(min-width: 960px) 920px, 92vw">
+          <img src="/assets/3d/bowl-scene-plaster-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="The sample bowl on a white plinth against a white panelled wall in soft window light" data-i18n-alt="v3d.scenePlasterAlt">
+        </picture>
+      </li>
+      <li>
+        <picture>
+          <source media="(max-width: 700px)" type="image/webp" srcset="/assets/3d/bowl-scene-deck-portrait-800.webp 800w, /assets/3d/bowl-scene-deck-portrait-1600.webp 1600w" sizes="92vw">
+          <source media="(max-width: 700px)" type="image/jpeg" srcset="/assets/3d/bowl-scene-deck-portrait-800.jpg 800w, /assets/3d/bowl-scene-deck-portrait-1600.jpg 1600w" sizes="92vw">
+          <source type="image/webp" srcset="/assets/3d/bowl-scene-deck-1000.webp 1000w, /assets/3d/bowl-scene-deck-1920.webp 1920w" sizes="(min-width: 960px) 450px, 45vw">
+          <img src="/assets/3d/bowl-scene-deck-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="The sample bowl on a weathered wood table in the sun, with leaf shadows" data-i18n-alt="v3d.sceneDeckAlt">
+        </picture>
+      </li>
+      <li>
+        <picture>
+          <source media="(max-width: 700px)" type="image/webp" srcset="/assets/3d/bowl-scene-tile-portrait-800.webp 800w, /assets/3d/bowl-scene-tile-portrait-1600.webp 1600w" sizes="92vw">
+          <source media="(max-width: 700px)" type="image/jpeg" srcset="/assets/3d/bowl-scene-tile-portrait-800.jpg 800w, /assets/3d/bowl-scene-tile-portrait-1600.jpg 1600w" sizes="92vw">
+          <source type="image/webp" srcset="/assets/3d/bowl-scene-tile-1000.webp 1000w, /assets/3d/bowl-scene-tile-1920.webp 1920w" sizes="(min-width: 960px) 450px, 45vw">
+          <img src="/assets/3d/bowl-scene-tile-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="The sample bowl on a light oak counter in front of a white tile wall" data-i18n-alt="v3d.sceneTileAlt">
+        </picture>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="v3-row v3-row--wide v3-variants" id="what-colour-variants" tabindex="-1">
+  <div class="v3-row__text">
+      <h2 class="display" data-i18n="v3d.explain.colours.title">Colour variants</h2>
+      <p data-i18n="v3d.explain.colours.what">The same product shown in other colours or glazes.</p>
+      <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.colours.why">Show every option without producing each one.</span></p>
+    </div>
+  <div class="v3-row__media">
+    <ul class="v3-variants__grid">
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-front-600.webp 600w, /assets/3d/bowl-front-1000.webp 1000w, /assets/3d/bowl-front-1600.webp 1600w" sizes="(max-width: 700px) 45vw, 215px">
+          <img src="/assets/3d/bowl-front-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample bowl in its original glaze" data-i18n-alt="v3d.altVariantOriginal">
+        </picture>
+        <span class="v3-variants__label" data-i18n="v3d.variantOriginal">Original</span>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-variant-celadon-600.webp 600w, /assets/3d/bowl-variant-celadon-1000.webp 1000w, /assets/3d/bowl-variant-celadon-1600.webp 1600w" sizes="(max-width: 700px) 45vw, 215px">
+          <img src="/assets/3d/bowl-variant-celadon-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample bowl in a celadon glaze (example colour version)" data-i18n-alt="v3d.altVariantCeladon">
+        </picture>
+        <span class="v3-variants__label" data-i18n="v3d.variantCeladon">Celadon</span>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-variant-indigo-600.webp 600w, /assets/3d/bowl-variant-indigo-1000.webp 1000w, /assets/3d/bowl-variant-indigo-1600.webp 1600w" sizes="(max-width: 700px) 45vw, 215px">
+          <img src="/assets/3d/bowl-variant-indigo-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample bowl in an indigo glaze (example colour version)" data-i18n-alt="v3d.altVariantIndigo">
+        </picture>
+        <span class="v3-variants__label" data-i18n="v3d.variantIndigo">Indigo</span>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-variant-white-600.webp 600w, /assets/3d/bowl-variant-white-1000.webp 1000w, /assets/3d/bowl-variant-white-1600.webp 1600w" sizes="(max-width: 700px) 45vw, 215px">
+          <img src="/assets/3d/bowl-variant-white-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample bowl in a white glaze (example colour version)" data-i18n-alt="v3d.altVariantWhite">
+        </picture>
+        <span class="v3-variants__label" data-i18n="v3d.variantWhite">White</span>
+      </li>
+    </ul>
+    <p class="v3-variants__note" data-i18n="v3d.variantsCaption">Example colour versions, made from the same 3D model.</p>
+  </div>
 </section>
 
 <section class="v3-section v3-how">
@@ -426,42 +581,6 @@
 
   <p class="pricing-payment-note" data-i18n="v3d.worksNote">Works best with ceramics, packaging, cosmetics, tea and food products, and other everyday objects.</p>
   <p class="pricing-tax-note" data-i18n="pricing.taxNote">All prices shown include consumption tax and are the total you pay.</p>
-</section>
-
-<section class="v3-section v3-explain" aria-labelledby="v3-explain-title">
-  <h2 class="display" id="v3-explain-title" data-i18n="v3d.explain.heading">What you get, in plain words</h2>
-  <ul class="v3-explain__grid">
-    <li id="what-3d-model" tabindex="-1">
-      <h3 data-i18n="v3d.explain.model.title">3D model</h3>
-      <p data-i18n="v3d.explain.model.what">A digital copy of your product that can be turned, lit and photographed again and again. Everything else is made from it.</p>
-      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.model.why">Add new images later without a new photo shoot.</span></p>
-    </li>
-    <li id="what-studio-images" tabindex="-1">
-      <h3 data-i18n="v3d.explain.images.title">Studio images</h3>
-      <p data-i18n="v3d.explain.images.what">Clean pictures of your product on a plain background, the kind used on online shop pages and marketplaces.</p>
-      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.images.why">Ready for your online shop, menus, flyers and ads, all with the same look.</span></p>
-    </li>
-    <li id="what-360-video" tabindex="-1">
-      <h3 data-i18n="v3d.explain.video.title">360° product video</h3>
-      <p data-i18n="v3d.explain.video.what">A short video that turns your product all the way around.</p>
-      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.video.why">Customers can see every side before they buy.</span></p>
-    </li>
-    <li id="what-3d-ar" tabindex="-1">
-      <h3 data-i18n="v3d.explain.ar.title">Interactive 3D with AR</h3>
-      <p data-i18n="v3d.explain.ar.what">Visitors drag to turn the product on your website. On a phone, they can place it on their own table.</p>
-      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.ar.why">They can judge size and look before ordering.</span></p>
-    </li>
-    <li id="what-lifestyle" tabindex="-1">
-      <h3 data-i18n="v3d.explain.lifestyle.title">Lifestyle scenes</h3>
-      <p data-i18n="v3d.explain.lifestyle.what">Your product in a styled setting, such as on a table or in a room.</p>
-      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.lifestyle.why">Shows how it looks in real life, for social media and ads.</span></p>
-    </li>
-    <li id="what-colour-variants" tabindex="-1">
-      <h3 data-i18n="v3d.explain.colours.title">Colour variants</h3>
-      <p data-i18n="v3d.explain.colours.what">The same product shown in other colours or glazes.</p>
-      <p class="v3-explain__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.colours.why">Show every option without producing each one.</span></p>
-    </li>
-  </ul>
 </section>
 
 <section class="faq" id="faq">
@@ -560,7 +679,7 @@
 <section class="v3-section v3-cta">
   <h2 class="display" data-i18n="v3d.ctaHeading">Start with one product</h2>
   <button type="button" class="btn primary js-open-quiz" data-i18n="v3d.ctaButton">Get started</button>
-  <p class="v3-updated" data-i18n="v3d.lastUpdated">Last updated: December 11, 2026</p>
+  <p class="v3-updated" data-i18n="v3d.lastUpdated">Last updated: December 15, 2026</p>
 </section>
 
 </main>

@@ -364,9 +364,10 @@ window.AURA_I18N = {
     },
     v3dHome: {
       heading: "Show your product from every angle.",
-      body: "3D studio images and a 360° video, made from a few photos.",
+      body: "A few photos become a digital twin of your product: studio images, 360° video and lifestyle shots.",
       button: "See how it works",
-      videoLabel: "Sample turntable video: a ceramic mug turning through 360 degrees"
+      moreLink: "We also make 3D product visuals →",
+      videoLabel: "Sample turntable video: a ceramic bowl turning through 360 degrees"
     },
     video: {
       play: "Play video",
@@ -383,18 +384,11 @@ window.AURA_I18N = {
       ctaPrimary: "Start with one product",
       ctaSecondary: "See plans",
       dragHint: "Drag to rotate",
-      sample: "Sample: a ceramic mug",
+      sample: "Sample: a handmade ceramic bowl",
       arButton: "View in your room",
-      modelAlt: "Interactive 3D model of a speckled ceramic mug with a tan band and a navy base",
-      posterAlt: "Studio image of a speckled ceramic mug with a tan band and a navy base",
-      beforeHeading: "Before and after",
-      beforeIntro: "Send us photos of your product. We turn them into a 3D model, then refine it until it matches the real thing.",
-      beforeLabel: "Before",
-      beforeHalf: "The first 3D draft, built from your photos. The colour is slightly off, and small marks and shadows show.",
-      afterLabel: "After",
-      afterHalf: "The finished model. True colour and clean material, ready for images, video and your website.",
+      modelAlt: "A handmade ceramic bowl with a tan and dark brown glaze",
+      posterAlt: "A handmade ceramic bowl with a tan and dark brown glaze",
       explain: {
-        heading: "What you get, in plain words",
         whyLabel: "Why it helps: ",
         model: {
           title: "3D model",
@@ -402,12 +396,10 @@ window.AURA_I18N = {
           why: "Add new images later without a new photo shoot."
         },
         images: {
-          title: "Studio images",
           what: "Clean pictures of your product on a plain background, the kind used on online shop pages and marketplaces.",
           why: "Ready for your online shop, menus, flyers and ads, all with the same look."
         },
         video: {
-          title: "360° product video",
           what: "A short video that turns your product all the way around.",
           why: "Customers can see every side before they buy."
         },
@@ -417,7 +409,6 @@ window.AURA_I18N = {
           why: "They can judge size and look before ordering."
         },
         lifestyle: {
-          title: "Lifestyle scenes",
           what: "Your product in a styled setting, such as on a table or in a room.",
           why: "Shows how it looks in real life, for social media and ads."
         },
@@ -427,14 +418,45 @@ window.AURA_I18N = {
           why: "Show every option without producing each one."
         }
       },
-      beforeCaption: "We start from your photos and refine every detail until the product looks right.",
-      beforeVideoLabel: "Side by side comparison of the sample mug turning: the first version on the left, the finished version on the right",
+      twinHeading: "From your photos to a digital twin\u2060",
+      twinIntro: "We build a 3D model from phone photos, then compare it with the real product until the colours match.",
+      twinAriaLabel: "What's a digital twin?",
+      twinTooltip: "An exact 3D copy of your real product. Once it exists, new images and videos need no photo shoot.",
+      processAlt: "From phone photos to the finished render: your photos, the 3D mesh, the shape and the final render",
+      stepsLabel: "From your photos to the final render, in 4 steps",
+      stepTitle1: "Your photos",
+      stepAlt1: "Step 1 of 4: the phone photos",
+      stepTitle2: "3D mesh",
+      stepAlt2: "Step 2 of 4: the 3D mesh",
+      stepTitle3: "Shape",
+      stepAlt3: "Step 3 of 4: the shape of the bowl",
+      stepTitle4: "Final render",
+      stepAlt4: "Step 4 of 4: the final render",
+      proofAlt: "Four angles of the real bowl in photos on the left, and the 3D render at the same angles on the right",
+      proofCaption: "Left: photos of the real bowl. Right: the 3D render at the same angles. We check the colours side by side.",
       galleryHeading: "Studio images",
-      galleryLabel: "Studio images of the sample mug",
-      altFront: "The sample mug seen from the front, handle to the right",
-      altLeft: "The sample mug with its handle turned to the left",
-      altRight: "The sample mug with its handle turned towards the camera",
-      altTop: "The sample mug seen from above, showing the inside",
+      galleryLabel: "Studio images of the sample bowl",
+      altFront: "The sample bowl from a three-quarter angle",
+      altInside: "The sample bowl tilted to show the inside",
+      altTop: "The sample bowl from directly above",
+      altSide: "The sample bowl from the side",
+      video360Heading: "360° product video",
+      video360Label: "Sample 360° video: the ceramic bowl turning all the way around",
+      scenesHeading: "Lifestyle images",
+      scenePlasterAlt: "The sample bowl on a white plinth against a white panelled wall in soft window light",
+      sceneDeckAlt: "The sample bowl on a weathered wood table in the sun, with leaf shadows",
+      sceneTileAlt: "The sample bowl on a light oak counter in front of a white tile wall",
+      behindAlt: "The Blender working file: the bowl's 3D model, its material nodes and the texture made from photos",
+      behindCaption: "This is the real working file. We adjust the shape, the glaze and the lighting by hand in Blender.",
+      variantOriginal: "Original",
+      variantCeladon: "Celadon",
+      variantIndigo: "Indigo",
+      variantWhite: "White",
+      altVariantOriginal: "The sample bowl in its original glaze",
+      altVariantCeladon: "The sample bowl in a celadon glaze (example colour version)",
+      altVariantIndigo: "The sample bowl in an indigo glaze (example colour version)",
+      altVariantWhite: "The sample bowl in a white glaze (example colour version)",
+      variantsCaption: "Example colour versions, made from the same 3D model.",
       howHeading: "How it works",
       step1Title: "Send photos",
       step1: "Send us 4 to 5 photos of your product, or the product itself.",
@@ -484,7 +506,7 @@ window.AURA_I18N = {
       },
       ctaHeading: "Start with one product",
       ctaButton: "Get started",
-      lastUpdated: "Last updated: December 11, 2026"
+      lastUpdated: "Last updated: December 15, 2026"
     },
     quiz: {
       modalAriaLabel: "Start a project",
@@ -497,7 +519,7 @@ window.AURA_I18N = {
         fromPre: "from ",
         fromPost: "",
         descriptionQuestion: "Which product should we start with?",
-        descriptionPlaceholder: "e.g. A hand-glazed ceramic mug in three colours",
+        descriptionPlaceholder: "e.g. A handmade ceramic bowl in three glazes",
         recQuestion: "Here's a quick recap",
         tierName: "3D product visuals",
         turnaround: "Usually 5 to 10 business days per product",
@@ -946,9 +968,10 @@ window.AURA_I18N = {
     },
     v3dHome: {
       heading: "どの角度からも、<wbr>商品の魅力を。",
-      body: "写真数枚から、<wbr>3Dのスタジオ画像と<wbr>360°動画を。",
+      body: "写真数枚から、<wbr>商品の<wbr>デジタルツインを。<wbr>スタジオ画像、<wbr>360°動画、<wbr>使用シーンの<wbr>画像まで。",
       button: "詳しく見る",
-      videoLabel: "制作サンプルの回転動画：陶器のマグカップが360度回ります"
+      moreLink: "商品の<wbr>3Dビジュアルも<wbr>お作りします →",
+      videoLabel: "制作サンプルの回転動画：陶器の器が360度回ります"
     },
     video: {
       play: "動画を再生",
@@ -965,18 +988,11 @@ window.AURA_I18N = {
       ctaPrimary: "まずは1商品から",
       ctaSecondary: "料金を見る",
       dragHint: "ドラッグで回転できます",
-      sample: "制作サンプル：<wbr>陶器の<wbr>マグカップ",
+      sample: "制作サンプル：<wbr>手づくりの<wbr>陶器の<wbr>器",
       arButton: "お部屋に置いてみる",
-      modelAlt: "制作サンプルの3Dモデル。茶色の帯と紺色の底をもつ、斑点模様の陶器のマグカップ",
-      posterAlt: "茶色の帯と紺色の底をもつ、斑点模様の陶器のマグカップのスタジオ画像",
-      beforeHeading: "仕上げの前と後",
-      beforeIntro: "商品の<wbr>写真を<wbr>お送りください。<wbr>3Dモデルにして、<wbr>実物に<wbr>近づくまで<wbr>細かく<wbr>整えます。",
-      beforeLabel: "Before（調整前）",
-      beforeHalf: "お送りいただいた<wbr>写真から<wbr>作った<wbr>最初の<wbr>3Dです。<wbr>色が<wbr>少し<wbr>ずれ、<wbr>細かな<wbr>汚れや<wbr>影が<wbr>残っています。",
-      afterLabel: "After（仕上げ後）",
-      afterHalf: "仕上げた<wbr>モデルです。<wbr>色と<wbr>素材が<wbr>実物に<wbr>近づき、<wbr>画像・動画・<wbr>ホームページに<wbr>そのまま<wbr>使えます。",
+      modelAlt: "黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器",
+      posterAlt: "黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器",
       explain: {
-        heading: "「できること」\u2060を<wbr>やさしく<wbr>説明",
         whyLabel: "役立つ点：",
         model: {
           title: "3Dモデル",
@@ -984,12 +1000,10 @@ window.AURA_I18N = {
           why: "新しい<wbr>撮影を<wbr>しなくても、<wbr>あとから<wbr>画像を<wbr>追加できます。"
         },
         images: {
-          title: "スタジオ画像",
           what: "無地の<wbr>背景で<wbr>商品だけを<wbr>見せる<wbr>画像です。<wbr>ネットショップや<wbr>通販サイトの<wbr>商品ページで<wbr>よく<wbr>使われる<wbr>形式です。",
           why: "ネットショップ、<wbr>メニュー、<wbr>チラシ、<wbr>広告まで、<wbr>同じ<wbr>雰囲気で<wbr>そろえられます。"
         },
         video: {
-          title: "360°商品動画",
           what: "商品を<wbr>ぐるっと<wbr>一周見せる<wbr>短い<wbr>動画です。",
           why: "買う前に、<wbr>あらゆる<wbr>角度から<wbr>確認してもらえます。"
         },
@@ -999,7 +1013,6 @@ window.AURA_I18N = {
           why: "サイズ感や<wbr>雰囲気を、<wbr>注文前に<wbr>確かめてもらえます。"
         },
         lifestyle: {
-          title: "ライフスタイル画像",
           what: "テーブルや<wbr>部屋など、<wbr>実際の<wbr>使用シーンに<wbr>商品を<wbr>置いた<wbr>画像です。",
           why: "使っている<wbr>イメージを、<wbr>SNSや<wbr>広告で<wbr>伝えられます。"
         },
@@ -1009,14 +1022,45 @@ window.AURA_I18N = {
           why: "一つずつ<wbr>作らなくても、<wbr>選べる<wbr>種類を<wbr>すべて<wbr>見せられます。"
         }
       },
-      beforeCaption: "お送りいただいた<wbr>写真をもとに、<wbr>商品らしさが<wbr>きちんと<wbr>伝わるまで<wbr>細部を<wbr>整えます。<wbr>左が<wbr>調整前、<wbr>右が<wbr>仕上げ後です。",
-      beforeVideoLabel: "制作サンプルの比較動画。左が調整前、右が仕上げ後のマグカップです",
+      twinHeading: "写真から、<wbr>デジタルツインへ\u2060",
+      twinIntro: "スマホで<wbr>撮った<wbr>写真から<wbr>3Dモデルを<wbr>作り、<wbr>実物と<wbr>見比べながら<wbr>色を<wbr>合わせます。",
+      twinAriaLabel: "デジタルツインとは？",
+      twinTooltip: "実物の商品をそっくり再現した3Dモデルのことです。一度作れば、撮影なしで新しい画像や動画を作れます。",
+      processAlt: "スマホで撮った写真から完成レンダーまでの4つの段階：写真、3Dメッシュ、形状、完成レンダー",
+      stepsLabel: "写真から完成レンダーまでの4ステップ",
+      stepTitle1: "スマホで撮った写真",
+      stepAlt1: "4ステップのうち1つ目：スマホで撮った写真",
+      stepTitle2: "3Dメッシュ",
+      stepAlt2: "4ステップのうち2つ目：3Dメッシュ",
+      stepTitle3: "形状",
+      stepAlt3: "4ステップのうち3つ目：器の形状",
+      stepTitle4: "完成レンダー",
+      stepAlt4: "4ステップのうち4つ目：完成レンダー",
+      proofAlt: "左は実物の器を撮った写真4点、右は同じ角度の3Dレンダー",
+      proofCaption: "左が<wbr>実物の<wbr>写真、<wbr>右が<wbr>3Dレンダー。<wbr>同じ<wbr>角度で<wbr>並べて、<wbr>色を<wbr>確かめています。",
       galleryHeading: "スタジオ画像",
-      galleryLabel: "制作サンプルのスタジオ画像",
-      altFront: "正面から見たマグカップ。持ち手は右側",
-      altLeft: "持ち手を左に向けたマグカップ",
-      altRight: "持ち手を手前に向けたマグカップ",
-      altTop: "上から見たマグカップ。内側の様子がわかります",
+      galleryLabel: "制作サンプルのスタジオ画像（器）",
+      altFront: "斜め前から見た器",
+      altInside: "内側が見えるように傾けた器",
+      altTop: "真上から見た器",
+      altSide: "真横から見た器",
+      video360Heading: "360°商品動画",
+      video360Label: "制作サンプルの360°動画：陶器の器がぐるっと一周します",
+      scenesHeading: "使用シーンの画像",
+      scenePlasterAlt: "やわらかな窓の光が差す、白い羽目板の壁と白い台の上に置かれた器",
+      sceneDeckAlt: "木漏れ日が落ちる、使い込まれた木のテーブルの上の器",
+      sceneTileAlt: "白いタイル壁の前の、明るいオーク材のカウンターに置かれた器",
+      behindAlt: "Blenderの制作画面。陶器の器の3Dモデル、質感のノード、写真から作ったテクスチャ",
+      behindCaption: "実際の<wbr>制作画面です。<wbr>3Dソフト（Blender）で、<wbr>形・<wbr>釉薬の質感・<wbr>光を<wbr>一つずつ<wbr>調整しています。",
+      variantOriginal: "実物",
+      variantCeladon: "青磁",
+      variantIndigo: "藍",
+      variantWhite: "白",
+      altVariantOriginal: "実物の釉薬の、サンプルの器",
+      altVariantCeladon: "青磁の釉薬をかけた器（色違いのイメージ）",
+      altVariantIndigo: "藍色の釉薬をかけた器（色違いのイメージ）",
+      altVariantWhite: "白い釉薬をかけた器（色違いのイメージ）",
+      variantsCaption: "同じ<wbr>3Dモデルから<wbr>作った、<wbr>色違いの<wbr>イメージです。",
       howHeading: "ご依頼の流れ",
       step1Title: "写真を送る",
       step1: "商品の<wbr>写真を<wbr>4\u2060〜\u20605枚、<wbr>または<wbr>商品そのものを<wbr>お送りください。",
@@ -1066,7 +1110,7 @@ window.AURA_I18N = {
       },
       ctaHeading: "まずは、1商品から。",
       ctaButton: "はじめる",
-      lastUpdated: "最終更新日：2026年12月11日"
+      lastUpdated: "最終更新日：2026年12月15日"
     },
     quiz: {
       modalAriaLabel: "プロジェクトを始める",
@@ -1079,7 +1123,7 @@ window.AURA_I18N = {
         fromPre: "",
         fromPost: "〜",
         descriptionQuestion: "最初に制作したい商品を教えてください",
-        descriptionPlaceholder: "例：手作りの釉薬をかけた陶器のマグカップ、3色",
+        descriptionPlaceholder: "例：手づくりの陶器の器（釉薬3色）",
         recQuestion: "内容をご確認ください",
         tierName: "商品の3Dビジュアル",
         turnaround: "1商品あたり、通常5〜10営業日",

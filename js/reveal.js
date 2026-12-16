@@ -23,10 +23,8 @@
   const BUILD_GROUPS = [
     { id: 'nav', container: document.querySelector('nav'), items: document.querySelectorAll('nav .aura-logo, nav .nav-links > a') },
     { id: 'v3-teaser', container: document.querySelector('.v3-teaser__inner'), items: document.querySelectorAll('.v3-teaser__inner > *') },
-    { id: 'v3-compare', container: document.querySelector('.v3-compare'), items: document.querySelectorAll('.v3-compare > *') },
-    { id: 'v3-gallery', container: document.querySelector('.v3-gallery'), items: document.querySelectorAll('.v3-gallery > *') },
+    { id: 'v3-twin', container: document.querySelector('.v3-twin'), items: document.querySelectorAll('.v3-twin > *') },
     { id: 'v3-how', container: document.querySelector('.v3-steps'), items: document.querySelectorAll('.v3-steps > li') },
-    { id: 'v3-explain', container: document.querySelector('.v3-explain'), items: document.querySelectorAll('.v3-explain > *') },
     { id: 'v3-cta', container: document.querySelector('.v3-cta'), items: document.querySelectorAll('.v3-cta > *') },
     { id: 'process-head', container: document.querySelector('.assembly-head'), items: document.querySelectorAll('.assembly-head > *') },
     { id: 'process-tabs', container: document.querySelector('.tier-toggle'), items: document.querySelectorAll('.tier-toggle > .tier-tab') },
@@ -46,6 +44,11 @@
     { id: 'faq-items', container: document.querySelector('.faq-list'), items: document.querySelectorAll('.faq-list > .faq-item') },
     { id: 'footer', container: document.querySelector('footer'), items: [document.querySelector('footer')] }
   ];
+
+  // /3d: each explanation row (text beside its example) builds in as one group
+  document.querySelectorAll('.v3-row').forEach(row => {
+    BUILD_GROUPS.push({ id: 'v3-row-' + (row.id || 'row'), container: row, items: row.querySelectorAll(':scope > *') });
+  });
 
   BUILD_GROUPS.forEach(group => {
     if (!group.container || !group.items) return;

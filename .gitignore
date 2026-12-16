@@ -9,3 +9,7 @@ dist/
 # rendered brand-video exports (large MP4s + render/capture scripts)
 assets/video-1-exports/
 assets/video-2-exports/
+
+# user originals and files waiting to be deleted: never publish (repo is public)
+assets/3d/source/
+assets/3d/_to_delete/
