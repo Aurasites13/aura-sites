@@ -26,6 +26,18 @@
         <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><button class="btn primary quiz-next" data-i18n="quiz.common.next">Next</button></div>
       </div>
 
+      <div class="quiz-step" data-step="product-count">
+        <div class="quiz-question" data-i18n="quiz.visuals.countQuestion">How many products would you like in 3D?</div>
+        <div class="quiz-options quiz-options-stack" data-field="productCount">
+          <button class="option-card" data-value="1" data-i18n="quiz.visuals.count1">Just one to start</button>
+          <button class="option-card" data-value="2-5" data-i18n="quiz.visuals.count2">2 to 5</button>
+          <button class="option-card" data-value="6-20" data-i18n="quiz.visuals.count3">6 to 20</button>
+          <button class="option-card" data-value="21+" data-i18n="quiz.visuals.count4">More than 20</button>
+          <button class="option-card" data-value="notsure" data-i18n="quiz.common.notSure">Not sure</button>
+        </div>
+        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">Back</button><span></span></div>
+      </div>
+
       <div class="quiz-step" data-step="size">
         <div class="quiz-question" data-i18n="quiz.size.question">Roughly how big is this?</div>
         <div class="quiz-options quiz-options-stack" data-field="size">
@@ -84,9 +96,6 @@
         <div class="quiz-question" id="quiz-recommend-question" data-i18n="quiz.recommendation.question">Here's what we'd suggest</div>
         <div class="recommend-card" id="recommend-card">
           <div class="recommend-tier" id="recommend-tier">Grow</div>
-          <div class="recommend-price" id="recommend-price">¥480,000〜</div>
-          <div class="price-founding-label" id="recommend-founding-label" hidden>Founding rate, first five projects</div>
-          <p class="recommend-tax-note" id="recommend-tax-note" data-i18n="pricing.taxNote">All prices shown include consumption tax and are the total you pay.</p>
           <div class="recommend-turnaround" id="recommend-turnaround">~1–2 week turnaround</div>
           <p class="recommend-blurb" id="recommend-blurb">A multi-page site with room to grow fits the Grow tier well.</p>
         </div>

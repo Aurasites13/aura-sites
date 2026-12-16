@@ -33,3 +33,22 @@
   from = "/ja/*"
   to = "/:splat"
   status = 301
+
+# The 3D studio moved from /3d to the home page in December 2026. Keeps old
+# links and search results working.
+[[redirects]]
+  from = "/3d"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/3d.html"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/en/3d"
+  to = "/en/"
+  status = 301
+[[redirects]]
+  from = "/en/3d.html"
+  to = "/en/"
+  status = 301

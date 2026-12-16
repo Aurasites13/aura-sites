@@ -113,6 +113,7 @@ function buildFormFields() {
     'program': quiz.answers.program || '',
     'description': quiz.answers.description || '',
     'has-logo': quiz.answers.hasLogo || '',
+    'product-count': quiz.answers.productCount || '',
     'size': quiz.answers.size || '',
     'pages': (quiz.answers.pages || []).join(', '),
     'complexity': quiz.answers.complexity || '',
@@ -132,11 +133,11 @@ function buildFormFields() {
   };
 }
 
-// Opened from the 3D product visuals page (<body data-service="3d">), the
+// Opened from the home page, which is the 3D studio (<body data-service="3d">), the
 // questionnaire is shorter: the website questions (size, features, style,
-// logo, domain, hosting) are skipped and the recap shows the 3D price.
+// logo, domain, hosting) are skipped and one about the number of products is
+// asked instead, since that is what a quote starts from.
 const is3d = (a) => a.service === '3d';
-const PLAN_KEYS = { basic: 'Basic', standard: 'Standard', premium: 'Premium' };
 
 // When quiz.answers.preselectedTier is set (entered via a specific pricing
 // card's button rather than a generic "get started" entry point), the tier
@@ -146,6 +147,7 @@ const STEP_DEFS = [
   { id: 'business-name', phaseKey: 'quiz.phaseBasics' },
   { id: 'description', phaseKey: 'quiz.phaseBasics' },
   { id: 'email', phaseKey: 'quiz.phaseBasics' },
+  { id: 'product-count', phaseKey: 'quiz.phaseScope', when: is3d },
   { id: 'size', phaseKey: 'quiz.phaseScope', when: a => !a.preselectedTier && !is3d(a) },
   { id: 'pages-checklist', phaseKey: 'quiz.phaseScope', when: a => !a.preselectedTier && !is3d(a) && a.size === 'notsure' },
   { id: 'complexity', phaseKey: 'quiz.phaseScope', when: a => !a.preselectedTier && !is3d(a) },
@@ -154,20 +156,8 @@ const STEP_DEFS = [
   { id: 'recommendation', phaseKey: 'quiz.phaseRecommendation' }
 ];
 
-// Launch and Grow carry a founding rate alongside the regular price (see the
-// pricing cards in index.html); Studio never has one. Both this screen and
-// the pricing cards read the exact same pricing.* keys from js/i18n-strings.js
-// via t(), so the two can't drift apart -- this just adds the founding-rate
-// fields the pricing cards already use to the same lookup.
 function getTierInfo(tier) {
-  const hasFoundingRate = tier === 'launch' || tier === 'grow';
-  return {
-    name: t(`pricing.${tier}.name`),
-    price: t(`pricing.${tier}.price`),
-    turnaround: t(`pricing.${tier}.turnaround`),
-    foundingPrice: hasFoundingRate ? t(`pricing.${tier}.foundingPrice`) : null,
-    foundingLabel: hasFoundingRate ? t('pricing.foundingLabel') : null
-  };
+  return { name: t(`pricing.${tier}.name`), turnaround: t(`pricing.${tier}.turnaround`) };
 }
 
 const quiz = {
@@ -258,7 +248,7 @@ function trapFocus(e) {
 // (currently only "founding", from the founding-clients button) so the
 // inquiry email can show who applied through it; every other entry point
 // leaves it unset.
-function openQuiz(tier, program, plan) {
+function openQuiz(tier, program) {
   lastFocusedBeforeOpen = document.activeElement;
   setBackgroundInert(true);
   document.addEventListener('keydown', trapFocus);
@@ -268,7 +258,6 @@ function openQuiz(tier, program, plan) {
   if (document.body.dataset.service === '3d') {
     quiz.answers.service = '3d';
     quiz.answers.program = '3d-visuals';
-    if (PLAN_KEYS[plan]) quiz.answers.plan = plan;
   }
   const forProduct = is3d(quiz.answers);
   document.querySelectorAll('.quiz-web-only').forEach(el => { el.hidden = forProduct; });
@@ -317,7 +306,7 @@ function closeQuiz() {
 document.querySelectorAll('.js-open-quiz').forEach(el => {
   el.addEventListener('click', (e) => {
     e.preventDefault();
-    openQuiz(el.dataset.tier, el.dataset.program, el.dataset.plan);
+    openQuiz(el.dataset.tier, el.dataset.program);
   });
 });
 
@@ -452,17 +441,9 @@ function computeRecommendation() {
 // already chosen (a specific pricing card's button), rather than computed
 // from Scope-phase answers that were never asked in that path.
 function renderVisualsRecap() {
-  const plan = PLAN_KEYS[quiz.answers.plan];
-  quiz.answers.recommendedTier = plan ? `3d-${quiz.answers.plan}` : '3d-visuals';
+  quiz.answers.recommendedTier = '3d-visuals';
   document.getElementById('quiz-recommend-question').textContent = t('quiz.visuals.recQuestion');
-  document.getElementById('recommend-tier').textContent =
-    plan ? `${t('quiz.visuals.tierName')} · ${plan}` : t('quiz.visuals.tierName');
-  const price = plan
-    ? t(`pricing.v3d${plan}`)
-    : `${t('quiz.visuals.fromPre')}${t('pricing.v3dBasic')}${t('quiz.visuals.fromPost')}`;
-  document.getElementById('recommend-price').innerHTML =
-    `<div class="price-group"><span>${price}</span><span class="tax-note">${t('pricing.taxIncluded')}</span></div>`;
-  document.getElementById('recommend-founding-label').hidden = true;
+  document.getElementById('recommend-tier').textContent = t('quiz.visuals.tierName');
   document.getElementById('recommend-turnaround').textContent = t('quiz.visuals.turnaround');
   document.getElementById('recommend-blurb').textContent = t('quiz.visuals.blurb');
 }
@@ -478,18 +459,6 @@ function renderRecommendation() {
   document.getElementById('quiz-recommend-question').textContent =
     t(preselected ? 'quiz.recommendation.questionConfirm' : 'quiz.recommendation.question');
   document.getElementById('recommend-tier').textContent = info.name;
-  const priceEl = document.getElementById('recommend-price');
-  const foundingLabelEl = document.getElementById('recommend-founding-label');
-  if (info.foundingPrice) {
-    const note = `<span class="tax-note">${t('pricing.taxIncluded')}</span>`;
-    priceEl.innerHTML = `<div class="price-group"><span class="price-founding">${info.foundingPrice}</span>${note}</div>` +
-      `<div class="price-group"><span class="price-regular">${info.price}</span>${note}</div>`;
-    foundingLabelEl.textContent = info.foundingLabel;
-    foundingLabelEl.hidden = false;
-  } else {
-    priceEl.innerHTML = info.price;
-    foundingLabelEl.hidden = true;
-  }
   document.getElementById('recommend-turnaround').textContent = info.turnaround;
   document.getElementById('recommend-blurb').textContent = blurb;
 }

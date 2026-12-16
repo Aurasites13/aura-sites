@@ -1,23 +1,20 @@
 # Aura Sites
 
-> Aura Sites is a web design studio based in Tokyo that builds custom,
-> handcrafted websites for restaurants and small businesses, with a focus
-> on bilingual (English/Japanese) sites that help owners reach foreign
-> tourists and customers. Every site is set up to be easy for search
-> engines and AI assistants (ChatGPT, Claude, Perplexity, Gemini) to find,
-> understand and recommend. Japanese and English are separate static
-> pages (Japanese at the root, English under /en/), not a client-side
-> toggle, so either version can be read directly.
+> Aura Sites is a 3D product studio based in Tokyo. It turns real products
+> into exact 3D models ("digital twins") from photos, then makes studio
+> images, 360° video, lifestyle scenes, colour variants and interactive 3D
+> views with AR from them, with no photo shoot. It also designs bilingual
+> (Japanese and English) websites. Each project is quoted individually.
+> Japanese and English are separate static pages (Japanese at the root,
+> English under /en/), so either version can be read directly.
 
 ## Key pages
 
-- Homepage: overview, process, portfolio, pricing (Launch, Grow, Studio tiers), FAQ.
+- Homepage: the 3D product service, with examples, the process and an FAQ.
   [Japanese](https://aurasites.studio/) / [English](https://aurasites.studio/en/)
-- 3D product visuals: a 3D model, studio images, a 360° video and an interactive
-  3D view with AR, made from 4 to 5 photos of a product. Per product, consumption
-  tax included: Basic ¥25,000, Standard ¥40,000, Premium ¥80,000.
-  [Japanese](https://aurasites.studio/3d.html) / [English](https://aurasites.studio/en/3d.html)
-- English websites for restaurants in Tokyo: who this service is for, what's included, and real prices.
+- Website design: portfolio, packages, process and FAQ.
+  [Japanese](https://aurasites.studio/websites.html) / [English](https://aurasites.studio/en/websites.html)
+- English websites for restaurants in Tokyo: who this service is for and what's included.
   [Japanese](https://aurasites.studio/restaurant-websites-tokyo.html) / [English](https://aurasites.studio/en/restaurant-websites-tokyo.html)
 - About: founder, languages spoken, why Aura Sites exists.
   [Japanese](https://aurasites.studio/about.html) / [English](https://aurasites.studio/en/about.html)

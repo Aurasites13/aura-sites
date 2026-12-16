@@ -41,7 +41,7 @@ tierTabs.forEach(tab => {
 });
 
 // keep the currently displayed tier's day labels in sync with the active language
-window.AuraI18n.onChange(() => setTier(activeTier, { instant: true }));
+if (tierTabs.length) window.AuraI18n.onChange(() => setTier(activeTier, { instant: true }));
 
 // --- Founding clients: optional "what they say" row, only once real quotes
 // exist in js/i18n-strings.js (founding.quotes). Empty for now by design.

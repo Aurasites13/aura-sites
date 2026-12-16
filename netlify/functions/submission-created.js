@@ -72,6 +72,7 @@ const FIELD_DEFS = [
   { key: 'program', label: 'Program', enum: true },
   { key: 'description', label: 'One-line description' },
   { key: 'has-logo', label: 'Has a logo already', enum: true },
+  { key: 'product-count', label: 'Number of products', enum: true },
   { key: 'size', label: 'Scope', enum: true },
   { key: 'pages', label: 'Pages needed' },
   { key: 'complexity', label: 'Needs payments, bookings, or logins', enum: true },
@@ -136,10 +137,7 @@ const VALUE_LABELS = {
   stock: 'Use stock photos',
   ai: 'Use AI-generated',
   founding: 'Founding client',
-  '3d-visuals': '3D product visuals',
-  '3d-basic': '3D product visuals: Basic',
-  '3d-standard': '3D product visuals: Standard',
-  '3d-premium': '3D product visuals: Premium'
+  '3d-visuals': '3D product visuals'
 };
 
 function humanizeEnum(value) {
@@ -447,7 +445,7 @@ exports.handler = async (event) => {
 
     const subjectName = data.name || data.email || 'a new lead';
     const subjectPrefix = isExtrasFollowUp ? 'Files added to inquiry' : 'New project inquiry';
-    // Questionnaires opened on the /3d page send program "3d-visuals".
+    // Questionnaires opened on the home page (3D) send program "3d-visuals".
     const subjectTag = data.program === '3d-visuals' ? '[3D] ' : '';
     const message = {
       from: fromEmail,

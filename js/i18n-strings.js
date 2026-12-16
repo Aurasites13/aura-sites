@@ -4,44 +4,48 @@
 // translations are provided, section by section. Fill in the `ja` object
 // below in place, key by key; nothing else in the codebase needs to change.
 //
-// A handful of keys (the business card prices under `pricing`) hold a
-// plain number instead of a string -- the single source of truth for a
-// yen amount, so it's never hardcoded as formatted text anywhere else.
-// Both the build script (scripts/build.js, server-side) and this file's
-// own t()/applyToDom() (js/i18n.js, client-side) format a number through
-// AuraFormatYen below before it reaches the page, so the two can never
-// drift out of sync with each other.
-window.AuraFormatYen = function (n) {
-  var s = String(Math.round(Number(n)));
-  return '¥' + s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-};
+// No prices live here: this file is public, and every project is quoted.
 window.AURA_I18N = {
   en: {
     meta: {
-      title: "Aura Sites – Custom Website Design, Built Fast",
-      description: "Custom website design without templates. Aura Sites builds fast, handcrafted sites for businesses in Japan and beyond, from single-page launches to full custom builds."
+      title: "Aura Sites | 3D product models, images and AR from Tokyo",
+      description: "Aura Sites is a Tokyo studio that turns real products into exact 3D models, then makes studio images, 360° video, lifestyle scenes and AR from them, with no photo shoot."
     },
     nav: {
-      work: "Work",
-      process: "Process",
-      forRestaurants: "For restaurants",
-      visuals: "3D visuals",
-      pricing: "Pricing",
-      contact: "Get started",
+      examples: "What you get",
+      how: "How it works",
+      websites: "Websites",
+      about: "About",
+      contact: "Get a quote",
       langToggleAriaLabel: "Language"
     },
-    hero: {
-      introCaption: "Aura Sites",
+    webPage: {
+      metaTitle: "Custom website design in Tokyo, in English and Japanese | Aura Sites",
+      metaDescription: "Custom, bilingual websites for businesses in Japan. Designed from scratch, translated by professionals and delivered in days or weeks, with a quote for each project.",
+      breadcrumbCurrent: "Website design",
       h1: "Websites that feel <em>handcrafted</em>,<br>at a pace that isn't",
       sub: "Studio-quality design, delivered in days, not months.",
       ctaPrimary: "Start a project",
       ctaSecondary: "See the work",
+      visualsHeading: "Your products in 3D, on your own site",
+      visualsBody: "We build products in 3D too. Visitors can turn them by hand on your site, or place them in their own room.",
+      visualsCta: "See the 3D studio"
+    },
+    hero: {
+      buildMesh: "3D mesh",
+      buildGlaze: "Colour and glaze",
+      buildDone: "Drag to turn",
+      introCaption: "Aura Sites",
+      h1: "Your product,<br><em>in 3D</em>.",
+      sub: "We build an exact 3D copy from photos of your product. Every image, video and AR view comes from it, with no photo shoot.",
+      ctaPrimary: "Get a quote",
+      ctaSecondary: "See what you get",
       scrollCue: "scroll to enter"
     },
     process: {
       heading: "Watch a site come together",
       body: "Every project starts from a blank canvas and takes shape in front of you. No templates, no recycled layouts.",
-      tierToggleAriaLabel: "Pricing tier",
+      tierToggleAriaLabel: "Package",
       tabLaunch: "Launch",
       tabGrow: "Grow",
       tabStudio: "Studio",
@@ -85,15 +89,15 @@ window.AURA_I18N = {
       stat1Label: "days from kickoff to launch",
       stat2Number: "100%",
       stat2Label: "custom-designed, no templates",
-      stat3Number: "3",
-      stat3Label: "fixed pricing tiers, no surprises"
+      stat3Number: "2",
+      stat3Label: "languages on every site, translated by professionals"
     },
     founding: {
       eyebrow: "Founding clients",
       heading: "Be one of our first five.",
       body: "Aura Sites is new, and we're building our portfolio with a small number of founding clients. In return for a short testimonial and permission to feature your project once it's live, you get a special founding rate and direct access to the person building your site.",
       point1Label: "Founding rate",
-      point1Body: "Launch at <span class=\"price-with-tax\">¥120,000<span class=\"tax-note\"> (tax included)</span></span>, regular price <span class=\"price-with-tax\">¥180,000<span class=\"tax-note\"> (tax included)</span></span>. Grow at <span class=\"price-with-tax\">¥320,000<span class=\"tax-note\"> (tax included)</span></span>, regular price <span class=\"price-with-tax\">¥480,000<span class=\"tax-note\"> (tax included)</span></span>. Both rates are for our first five projects only.",
+      point1Body: "A special rate for our first five website projects, set out clearly in your quote.",
       point2Label: "Direct access",
       point2Body: "You work with the founder from first call to launch, with no hand-offs.",
       point3Label: "Featured project",
@@ -108,38 +112,12 @@ window.AURA_I18N = {
       quotes: []
     },
     pricing: {
-      heading: "Pricing",
-      body: "Fixed packages, not open-ended quotes, so you know what you're getting before we start.",
-      foundingLabel: "Founding rate, first five projects",
+      heading: "Packages",
+      body: "Three ways to work together. Tell us what you need and we send a clear quote before anything starts.",
       paymentNote: "Project fees are paid in two parts: 50% to start, 50% after you approve the finished site. Optional hosting is billed monthly.",
-      // Reused in exactly two places: once below the last pricing block on
-      // the pricing page, once under the suggested price on the
-      // questionnaire's recommendation screen. Not duplicated as literal
-      // text anywhere else.
-      taxNote: "All prices shown include consumption tax and are the total you pay.",
-      taxIncluded: " (tax included)",
-      // Business card (meishi) design prices, in yen. Plain numbers, not
-      // formatted strings -- see the AuraFormatYen comment above. Reused
-      // by the meishi section and its JSON-LD; the questionnaire doesn't
-      // read these (no meishi question yet).
-      cardDesign: 15000,
-      cardDesignPrint: 19800,
-      cardAddonDesign: 8000,
-      cardAddonPrint: 11800,
-      extraStaff: 3000,
-      premiumHandling: 2000,
-      reprintHandling: 1500,
-      // 3D product visuals, in yen per product. Plain numbers, as above.
-      v3dBasic: 25000,
-      v3dStandard: 40000,
-      v3dPremium: 80000,
-      v3dVariant: 5000,
-      v3dSub: 15000,
       launch: {
         name: "Launch",
         desc: "A single-page or small brand site, done right.",
-        foundingPrice: "¥120,000<span>〜</span>",
-        price: "¥180,000<span>〜</span>",
         turnaround: "~3 day turnaround",
         feature1: "Up to 3 pages",
         feature2: "Custom design, no templates",
@@ -147,14 +125,12 @@ window.AURA_I18N = {
         feature4: "1 revision round",
         feature5: "Professional translation included (English + more)",
         feature6: "AI search ready (basic setup)",
-        cta: "Get started"
+        cta: "Get a quote"
       },
       grow: {
         badge: "Most popular",
         name: "Grow",
         desc: "A full multi-page site for a growing business.",
-        foundingPrice: "¥320,000<span>〜</span>",
-        price: "¥480,000<span>〜</span>",
         turnaround: "~1–2 week turnaround",
         feature1: "Up to 8 pages",
         feature2: "Custom design, no templates",
@@ -164,12 +140,11 @@ window.AURA_I18N = {
         feature5: "3 revision rounds",
         feature6: "Professional translation included (English + more)",
         feature7: "AI search optimization",
-        cta: "Get started"
+        cta: "Get a quote"
       },
       studio: {
         name: "Studio",
         desc: "Complex builds, e-commerce, or bespoke interaction.",
-        price: "Custom quote",
         turnaround: "Scoped per project",
         feature1: "Unlimited pages",
         feature2: "E-commerce &amp; integrations",
@@ -186,10 +161,6 @@ window.AURA_I18N = {
       termLabel: "AI search optimization",
       restaurantLink: "See how this works for restaurants in Tokyo"
     },
-    aiReport: {
-      title: "Monthly AI visibility report",
-      note: "Pricing coming soon"
-    },
     globalReach: {
       heading: "Speak your customers' language.",
       body: "Your customers speak more than one language, shouldn't your website? Every Aura Sites project includes professional translation, done in partnership with Asiatis, a translation agency with over 25 years of experience across Japanese, English, and beyond. Your site won't just look great, it'll be understood correctly by everyone who visits."
@@ -197,9 +168,7 @@ window.AURA_I18N = {
     hosting: {
       title: "Hosting",
       bodyPre: "An optional add-on, independent of your plan. Turn it on now or add it later. You'll also need a domain",
-      bodyPost: "pointing at your site.",
-      amount: "¥4,000",
-      period: "/month"
+      bodyPost: "pointing at your site."
     },
     tooltips: {
       cms: "A simple dashboard for editing your own text and photos later, no coding needed.",
@@ -237,6 +206,10 @@ window.AURA_I18N = {
       body: "Templates start with someone else's decisions already made. We start with yours, then build backward into a site shaped entirely around your business, not a theme you're renting."
     },
     meishi: {
+      card3Body: "Uses your site's logo, colors and fonts / QR code linking to your site / printing available",
+      extra1: "Additional staff, same design",
+      extra2: "Premium paper or foil",
+      extra3: "Reprints",
       heading: "Business Card Design",
       lead: "Bilingual Japanese/English meishi designed to match your website. Order the design only, or let us handle printing and delivery too.",
       highlightTag: "Best value with a website",
@@ -245,19 +218,12 @@ window.AURA_I18N = {
       card2Name: "Design + 100 printed cards",
       card2Body: "Everything above, printed on standard stock and delivered to your home or office",
       card3Name: "Add-on with any website plan",
-      card3AddonPrintName: "Add-on with 100 printed cards",
-      card3BodyPrefix: "Uses your site's logo, colors and fonts / QR code linking to your site / ",
-      card3BodySuffix: " with 100 printed cards",
       extrasHeading: "Extras",
-      extra1Prefix: "Additional staff, same design: ",
-      extra1Suffix: " per person (100 cards)",
-      extra2Prefix: "Premium paper or foil: printing cost + ",
-      extra3Prefix: "Reprints: printing cost + ",
       note: "Note: English text is checked by a professional translator."
     },
     footer: {
-      visualsLink: "3D product visuals",
-      tagline: "Websites that feel handcrafted. At a pace that isn't.",
+      websitesLink: "Website design",
+      tagline: "Your product, in 3D. Made in Tokyo.",
       copyright: "© 2026 Aura Sites. All rights reserved.",
       privacyLink: "Privacy policy",
       aboutLink: "About",
@@ -266,11 +232,11 @@ window.AURA_I18N = {
     },
     restaurantPage: {
       pageTitle: "English websites for restaurants in Tokyo | Aura Sites",
-      metaDescription: "Aura Sites builds English and bilingual websites for restaurants in Tokyo, so foreign tourists can find you on Google and AI assistants like ChatGPT. Fixed pricing from ¥120,000 (tax included).",
+      metaDescription: "Aura Sites builds English and bilingual websites for restaurants in Tokyo, so foreign tourists can find you on Google and AI assistants like ChatGPT.",
       backLink: "&larr; Back to home",
       breadcrumbHome: "Home",
       breadcrumbCurrent: "Restaurant websites in Tokyo",
-      lastUpdated: "Last updated: October 19, 2026",
+      lastUpdated: "Last updated: December 16, 2026",
       title: "English websites for restaurants in Tokyo",
       intro: "Aura Sites is a Tokyo-based web design studio that builds English and bilingual websites for restaurants and small businesses in Japan, so foreign tourists and customers can find you, read your menu, and get in touch, whether they're searching on Google or asking an AI assistant.",
       q1Heading: "Who builds English websites for restaurants in Tokyo?",
@@ -278,32 +244,30 @@ window.AURA_I18N = {
       q2Heading: "Do I need an English website for my restaurant in Japan?",
       q2Body: "If you want foreign tourists and residents to find you, yes. Many visitors search for restaurants in English before they arrive, and an AI assistant asked for a recommendation can only mention your restaurant if it can find and understand information about it online. A Japanese-only site, or no site at all, makes that much harder.",
       q3Heading: "How much does a restaurant website cost in Japan?",
-      q3Body: "Aura Sites has three fixed tiers, so there's no open-ended quote. Launch (a single page or small site) is <span class=\"price-with-tax\">¥180,000<span class=\"tax-note\"> (tax included)</span></span>, currently <span class=\"price-with-tax\">¥120,000<span class=\"tax-note\"> (tax included)</span></span> as a founding rate for our first five projects. Grow (a full multi-page site) is <span class=\"price-with-tax\">¥480,000<span class=\"tax-note\"> (tax included)</span></span>, currently <span class=\"price-with-tax\">¥320,000<span class=\"tax-note\"> (tax included)</span></span> as a founding rate. Studio (complex builds, e-commerce, or bespoke work) is scoped and quoted per project. See the full breakdown on the",
-      q3LinkText: "pricing section",
-      q3End: ".",
+      q3Body: "It depends on the number of pages, the languages you need, and extras such as online booking. Tell us about your restaurant and we send a clear quote before any work starts. Professional English translation is always included.",
       q4Heading: "How can my restaurant attract foreign tourists online?",
       q4Body: "Start with a site that actually answers what a visitor needs: your menu, hours, location, and whether you take reservations, in English as well as Japanese. From there, the same site needs to be easy for search engines and AI assistants to read, which is what AI search optimization (included from the Launch tier up) is for.",
       q5Heading: "How do I get my restaurant recommended by ChatGPT?",
       q5Body: "No one can guarantee a specific AI recommendation, because AI answers change by person and by day. What actually helps is making your site easy for AI to find, understand, and quote: clear English text (not just a photo of your menu), a current address and hours, and answers to the questions people actually ask. That's the basis of AI search optimization.",
-      ctaHeading: "See pricing and get started",
-      ctaBody: "Fixed packages for Launch, Grow and Studio, with AI search optimization included from Launch up.",
-      ctaButton: "See pricing"
+      ctaHeading: "See our work and get a quote",
+      ctaBody: "See the sites we have built and what each package includes.",
+      ctaButton: "See website design"
     },
     aboutPage: {
       pageTitle: "About | Aura Sites",
       backLink: "&larr; Back to home",
       breadcrumbHome: "Home",
       breadcrumbCurrent: "About",
-      lastUpdated: "Last updated: October 19, 2026",
+      lastUpdated: "Last updated: December 16, 2026",
       title: "About Aura Sites",
       photoTodo: "TODO: add a founder photo here",
-      intro: "Aura Sites is run by Maximilien, a web designer and developer based in Tokyo, working in English, Japanese and French.",
+      intro: "Aura Sites is a 3D product and web studio run by Maximilien in Tokyo, working in English, Japanese and French.",
       whyHeading: "Why Aura Sites exists",
-      whyBody: "Most small businesses in Japan, restaurants especially, are stuck choosing between an expensive agency, a generic template builder, or no real website at all. Aura Sites exists to build the middle option: a custom, handcrafted site, delivered fast, at a fixed price, with professional translation and AI search optimization included rather than sold as a confusing extra.",
+      whyBody: "Good product images usually mean a photo shoot, and a new shoot for every season, colour or market. An exact 3D copy of the product only has to be made once. Aura Sites exists to bring that to smaller makers and brands, not only to companies with a global marketing team.",
       approachHeading: "How we work",
-      approachBody: "Every project starts from a blank canvas, not a template, and goes through the same process regardless of tier: a discovery call, a first look at the design, then a short path to launch. Translation is handled by Asiatis, a translation agency with over 25 years of experience, not machine translation.",
+      approachBody: "We start from photos of your real product, or the product itself. We build the 3D model, you approve the shape, and we compare the colours with the original before making any final images. We also design and build websites, with translation by Asiatis, a translation agency with over 25 years of experience.",
       basedHeading: "Based in Tokyo",
-      basedBody: "Aura Sites is based in Tokyo and works with businesses across Japan, in person where useful and remotely everywhere else."
+      basedBody: "Aura Sites is based in Tokyo and works with makers and brands across Japan, in person where useful and remotely everywhere else."
     },
     caseStudyAsiatis: {
       pageTitle: "Case study: Asiatis | Aura Sites",
@@ -343,7 +307,7 @@ window.AURA_I18N = {
       useIntro: "We use the information above only to:",
       use1: "Respond to your inquiry and evaluate your project",
       use2: "Schedule and conduct a discovery call with you",
-      use3: "Deliver the web design services you've engaged us for, if we move forward together",
+      use3: "Deliver the 3D and web design services you've engaged us for, if we move forward together",
       useNoSale: "We do not sell your information, and we do not use it for advertising.",
       thirdPartyHeading: "Third-party services",
       thirdPartyIntro: "We rely on a small number of trusted service providers to run this site and deliver our services. Your information may be processed by:",
@@ -362,27 +326,29 @@ window.AURA_I18N = {
       contactHeading: "Contact",
       contactBody: "Questions about this policy can be sent to <a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a>."
     },
-    v3dHome: {
-      heading: "Show your product from every angle.",
-      body: "A few photos become a digital twin of your product: studio images, 360° video and lifestyle shots.",
-      button: "See how it works",
-      moreLink: "We also make 3D product visuals →",
-      videoLabel: "Sample turntable video: a ceramic bowl turning through 360 degrees"
-    },
     video: {
       play: "Play video",
       pause: "Pause video"
     },
     v3d: {
-      pageTitle: "3D product visuals: studio images, 360° video and AR | Aura Sites",
-      metaDescription: "From a few photos of your product, Aura Sites makes a 3D model, studio images and a rotating video for your website and social media. From ¥25,000 (tax included) per product.",
+      serviceName: "3D product models and visuals",
+      examplesHeading: "One 3D model, everything you need",
+      examplesIntro: "Every example below comes from the same model of the same handmade bowl.",
+      quoteHeading: "A quote made for your products",
+      quoteIntro: "Every product is different, so we price each project on three things.",
+      quote1Title: "How many products",
+      quote1: "One is fine to start. The price per product goes down as the number goes up.",
+      quote2Title: "What they are made of",
+      quote2: "Glass, metal and detailed labels take more work than matte ceramic or wood.",
+      quote3Title: "What you need",
+      quote3: "Studio images, 360° video, AR, lifestyle scenes or colour variants.",
+      quoteCta: "Get a quote",
+      quoteNote: "It takes about two minutes. You see the full price before any work starts.",
+      websitesHeading: "Need somewhere to show it?",
+      websitesBody: "We also design and build websites in Japanese and English, with your 3D products already in place.",
+      websitesCta: "See our website work",
       breadcrumbHome: "Home",
-      breadcrumbCurrent: "3D product visuals",
-      eyebrow: "3D product visuals",
-      h1: "Your product, in 3D.",
-      sub: "Studio-quality images, a 360° video and an interactive 3D view for your website, without a photo shoot.",
-      ctaPrimary: "Start with one product",
-      ctaSecondary: "See plans",
+      eyebrow: "3D product studio, Tokyo",
       dragHint: "Drag to rotate",
       sample: "Sample: a handmade ceramic bowl",
       arButton: "View in your room",
@@ -466,32 +432,6 @@ window.AURA_I18N = {
       step3: "We refine colours, materials and details.",
       step4Title: "Receive your files",
       step4: "You receive images, video and the 3D view, ready to use.",
-      plansHeading: "Plans",
-      plansBody: "Priced per product.",
-      perProduct: "per product",
-      recommended: "Recommended",
-      basicName: "Basic",
-      basicF1: "3D model",
-      basicF2: "4 studio images on a clean background",
-      standardName: "Standard",
-      standardF1: "Everything in Basic",
-      standardF2: "360° product video",
-      standardF3: "Interactive 3D view with AR on your website",
-      premiumName: "Premium",
-      premiumF1: "Everything in Standard",
-      premiumF2: "3 to 4 lifestyle scenes",
-      premiumF3: "Colour variants",
-      arTooltip: "AR (augmented reality) shows the product at its real size in your own room, through your phone camera.",
-      arAriaLabel: "What's AR?",
-      planCta: "Get started",
-      addonsHeading: "Add-ons",
-      addon1Pre: "Extra colour or glaze variant: ",
-      addon2: "Shiny, glass or metal products and detailed labels: +50%",
-      addon2Tax: " (calculated on the tax-included price)",
-      addon3Pre: "Monthly visual subscription: ",
-      addon3Post: " a month",
-      addon3Detail: "New seasonal images every month from your existing 3D models",
-      worksNote: "Works best with ceramics, packaging, cosmetics, tea and food products, and other everyday objects.",
       faq: {
         q1: "Do I need to send the product?",
         a1: "No, 4 to 5 clear photos are often enough. For complex shapes we may ask for the product.",
@@ -502,11 +442,13 @@ window.AURA_I18N = {
         q4: "Can I add the 3D view to a website you didn't build?",
         a4: "Yes, we provide the files and the code snippet.",
         q5: "What if the 3D shape isn't right?",
-        a5: "You approve the shape before we create the final images."
+        a5: "You approve the shape before we create the final images.",
+        q6: "How much does it cost?",
+        a6: "It depends on how many products you have, what they are made of and what you need from them. Send us a few photos and we reply with a full price, with no obligation."
       },
       ctaHeading: "Start with one product",
-      ctaButton: "Get started",
-      lastUpdated: "Last updated: December 15, 2026"
+      ctaButton: "Get a quote",
+      lastUpdated: "Last updated: December 16, 2026"
     },
     quiz: {
       modalAriaLabel: "Start a project",
@@ -516,14 +458,17 @@ window.AURA_I18N = {
       phaseStyleTimeline: "Style",
       phaseRecommendation: "Recommendation",
       visuals: {
-        fromPre: "from ",
-        fromPost: "",
+        countQuestion: "How many products would you like in 3D?",
+        count1: "Just one to start",
+        count2: "2 to 5",
+        count3: "6 to 20",
+        count4: "More than 20",
         descriptionQuestion: "Which product should we start with?",
         descriptionPlaceholder: "e.g. A handmade ceramic bowl in three glazes",
         recQuestion: "Here's a quick recap",
         tierName: "3D product visuals",
         turnaround: "Usually 5 to 10 business days per product",
-        blurb: "We'll ask for 4 to 5 clear photos of your product. For complex shapes we may ask for the product itself.",
+        blurb: "We reply with a full price, with no obligation. On the next step you can add 4 to 5 photos, which helps us quote faster.",
         photosSubtext: "Got photos of your product? Add 4 to 5 now, or send them later."
       },
       common: {
@@ -633,30 +578,44 @@ window.AURA_I18N = {
 
   ja: {
     meta: {
-      title: "オーラサイト｜高品質でスピーディーなホームページ制作",
-      description: "テンプレートを使わないオリジナルのホームページ制作。オーラサイトは日本国内外の事業者向けに、スピーディーで高品質なウェブサイトを制作します。"
+      title: "Aura Sites｜商品の3Dモデル・画像・AR制作（東京）",
+      description: "Aura Sitesは、商品の写真から精密な3Dモデルを制作する東京のスタジオです。撮影なしで、スタジオ画像、360°動画、使用シーンの画像、ARまでお作りします。"
     },
     nav: {
-      work: "実績",
-      process: "制作の流れ",
-      forRestaurants: "飲食店の方へ",
-      visuals: "3D制作",
-      pricing: "料金",
-      contact: "はじめる",
+      examples: "できること",
+      how: "ご依頼の流れ",
+      websites: "ホームページ制作",
+      about: "私たちについて",
+      contact: "見積もりを依頼",
       langToggleAriaLabel: "言語"
     },
-    hero: {
-      introCaption: "Aura Sites",
+    webPage: {
+      metaTitle: "ホームページ制作（日本語・英語）｜Aura Sites",
+      metaDescription: "日本の事業者向けの、日英対応オリジナルホームページ制作。ゼロからデザインし、プロの翻訳込みで、数日から数週間でお届けします。お見積もりは案件ごとにお出しします。",
+      breadcrumbCurrent: "ホームページ制作",
       h1: "手仕事のような<br><em>丁寧さ</em>を、<br>驚くほどの速さで",
       sub: "スタジオ品質のデザインを、数ヶ月ではなく数日で。",
       ctaPrimary: "プロジェクトを始める",
       ctaSecondary: "実績を見る",
+      visualsHeading: "商品を3Dで、<wbr>あなたのサイトに",
+      visualsBody: "商品の3Dモデルも制作しています。訪れた方が自分の手で回したり、お部屋に置いて確かめたりできます。",
+      visualsCta: "3D制作を見る"
+    },
+    hero: {
+      buildMesh: "3Dメッシュ",
+      buildGlaze: "色と釉薬",
+      buildDone: "ドラッグで回せます",
+      introCaption: "Aura Sites",
+      h1: "商品を、<br><em>3Dで</em>。",
+      sub: "商品の<wbr>写真から、<wbr>本物<wbr>そっくりの<wbr>3Dモデルを<wbr>制作。<wbr>画像も<wbr>動画も<wbr>ARも、<wbr>撮影なしで<wbr>お届けします。",
+      ctaPrimary: "見積もりを依頼",
+      ctaSecondary: "できることを見る",
       scrollCue: "スクロールして進む"
     },
     process: {
       heading: "サイトが形になっていく様子を",
       body: "どのプロジェクトも、白紙の状態からあなたの目の前で形になっていきます。テンプレートも、使い回しのレイアウトもありません。",
-      tierToggleAriaLabel: "料金プラン",
+      tierToggleAriaLabel: "パッケージ",
       tabLaunch: "Launch",
       tabGrow: "Grow",
       tabStudio: "Studio",
@@ -700,15 +659,15 @@ window.AURA_I18N = {
       stat1Label: "キックオフから公開までの日数",
       stat2Number: "100%",
       stat2Label: "テンプレートを使わない完全オーダーメイド",
-      stat3Number: "3",
-      stat3Label: "追加費用のない、明確な3つの料金プラン"
+      stat3Number: "2",
+      stat3Label: "言語に対応。翻訳はプロが担当"
     },
     founding: {
       eyebrow: "モニター募集",
-      heading: "最初の5件、<wbr>モニター価格で<wbr>ご提供します。",
+      heading: "最初の5件、<wbr>モニターの<wbr>お客様を<wbr>募集しています。",
       body: "Aura Sitesは立ち上げ間もないスタジオです。実績づくりのため、少数のモニターのお客様を募集しています。モニター価格でのご提供に加え、制作を担当する代表が最初から最後まで直接対応します。その代わりに、公開後の短い感想（お客様の声）と、制作事例としての掲載許可をお願いしています。",
       point1Label: "モニター価格",
-      point1Body: "Launchプランは<span class=\"price-with-tax\">¥120,000<span class=\"tax-note\">（税込）</span></span>、通常価格<span class=\"price-with-tax\">¥180,000<span class=\"tax-note\">（税込）</span></span>。Growプランは<span class=\"price-with-tax\">¥320,000<span class=\"tax-note\">（税込）</span></span>、通常価格<span class=\"price-with-tax\">¥480,000<span class=\"tax-note\">（税込）</span></span>。どちらも先着5件限定です。",
+      point1Body: "先着5件のホームページ制作を特別価格でお受けします。金額はお見積もりで明確にお伝えします。",
       point2Label: "代表が直接対応",
       point2Body: "最初のご相談から公開まで、担当者の引き継ぎはありません。",
       point3Label: "制作事例として掲載",
@@ -720,30 +679,12 @@ window.AURA_I18N = {
       quotes: []
     },
     pricing: {
-      heading: "料金",
-      body: "料金は固定パッケージ制。青天井の見積もりではないので、始める前に内容をしっかりご確認いただけます。",
-      foundingLabel: "モニター価格・先着5件",
+      heading: "パッケージ",
+      body: "進め方は3種類。ご要望を伺い、着手前に明確なお見積もりをお送りします。",
       paymentNote: "制作費は2回に分けて、着手時に50％、完成後のご承認をいただいてから残り50％をお支払いいただきます。ホスティング（任意）は別途月額です。",
-      taxNote: "表示価格はすべて税込のお支払い総額です。",
-      taxIncluded: "（税込）",
-      cardDesign: 15000,
-      cardDesignPrint: 19800,
-      cardAddonDesign: 8000,
-      cardAddonPrint: 11800,
-      extraStaff: 3000,
-      premiumHandling: 2000,
-      reprintHandling: 1500,
-      // 3D product visuals, in yen per product. Plain numbers, as above.
-      v3dBasic: 25000,
-      v3dStandard: 40000,
-      v3dPremium: 80000,
-      v3dVariant: 5000,
-      v3dSub: 15000,
       launch: {
         name: "Launch",
         desc: "1ページ、または小規模なブランドサイトを、確かな品質で。",
-        foundingPrice: "¥120,000<span>〜</span>",
-        price: "¥180,000<span>〜</span>",
         turnaround: "約3日で納品",
         feature1: "最大3ページ",
         feature2: "テンプレートを使わないオーダーメイドデザイン",
@@ -751,14 +692,12 @@ window.AURA_I18N = {
         feature4: "修正1回",
         feature5: "プロによる翻訳込み（英語ほか対応）",
         feature6: "AI検索対策（基本）",
-        cta: "はじめる"
+        cta: "見積もりを依頼"
       },
       grow: {
         badge: "人気No.1",
         name: "Grow",
         desc: "成長するビジネスのための、本格的な複数ページサイト。",
-        foundingPrice: "¥320,000<span>〜</span>",
-        price: "¥480,000<span>〜</span>",
         turnaround: "約1〜2週間で納品",
         feature1: "最大8ページ",
         feature2: "テンプレートを使わないオーダーメイドデザイン",
@@ -768,12 +707,11 @@ window.AURA_I18N = {
         feature5: "修正3回",
         feature6: "プロによる翻訳込み（英語ほか対応）",
         feature7: "AI検索対策（本格）",
-        cta: "はじめる"
+        cta: "見積もりを依頼"
       },
       studio: {
         name: "Studio",
         desc: "複雑な構築、ECサイト、オーダーメイドのインタラクションまで。",
-        price: "個別見積もり",
         turnaround: "案件ごとに個別対応",
         feature1: "ページ数無制限",
         feature2: "ECサイト・外部連携",
@@ -790,10 +728,6 @@ window.AURA_I18N = {
       termLabel: "AI検索対策",
       restaurantLink: "飲食店向けの詳しい内容を見る"
     },
-    aiReport: {
-      title: "月次AI検索レポート",
-      note: "価格は近日公開"
-    },
     globalReach: {
       heading: "お客様の言葉で、話そう。",
       body: "お客様は、いくつもの言語を話します。あなたのサイトは、それに応えられていますか？Aura Sitesのすべてのプロジェクトには、プロフェッショナルな翻訳が含まれています。日本語・英語をはじめ25年以上の実績を持つ翻訳会社、Asiatisとの提携によるものです。見た目が美しいだけでなく、訪れるすべての方に正しく伝わるサイトをお届けします。"
@@ -801,9 +735,7 @@ window.AURA_I18N = {
     hosting: {
       title: "ホスティング",
       bodyPre: "プランとは別のオプションアイテムです。今すぐでも後からでも有効にできます。サイトを公開するには、ドメイン",
-      bodyPost: "を指定する必要もあります。",
-      amount: "月額¥4,000",
-      period: ""
+      bodyPost: "を指定する必要もあります。"
     },
     tooltips: {
       cms: "コーディング不要で、あとから自分でテキストや写真を編集できるシンプルな管理画面です。",
@@ -841,6 +773,10 @@ window.AURA_I18N = {
       body: "テンプレートは、すでに他人の判断で組み立てられています。私たちはあなたの意思から出発し、借り物のテーマではなく、あなたのビジネスのためだけに設計されたサイトを、逆算しながら形にしていきます。"
     },
     meishi: {
+      card3Body: "サイトのロゴ・配色・フォントを使用／サイトへのQRコード付き／印刷も承ります",
+      extra1: "追加スタッフ分（同じデザイン）",
+      extra2: "高級紙・箔押しなど",
+      extra3: "増刷",
       heading: "名刺デザイン",
       lead: "Webサイトと統一したデザインで、日英バイリンガルの名刺をお作りします。デザインのみ、または印刷・お届けまでまとめてご依頼いただけます。",
       highlightTag: "サイトと一緒がお得",
@@ -849,19 +785,12 @@ window.AURA_I18N = {
       card2Name: "デザイン＋印刷100枚",
       card2Body: "上記に加え、標準用紙で印刷し、ご自宅またはオフィスへお届けします",
       card3Name: "サイト制作と同時にご依頼",
-      card3AddonPrintName: "サイト制作と同時にご依頼（印刷100枚込み）",
-      card3BodyPrefix: "サイトのロゴ・配色・フォントを使用／サイトへのQRコード付き／印刷100枚込みは",
-      card3BodySuffix: "",
       extrasHeading: "オプション",
-      extra1Prefix: "追加スタッフ分（同じデザイン）：100枚・1名につき",
-      extra1Suffix: "",
-      extra2Prefix: "高級紙・箔押しなど：印刷実費＋",
-      extra3Prefix: "増刷：印刷実費＋",
       note: "注記：英語表記はプロの翻訳者が確認します。"
     },
     footer: {
-      visualsLink: "3D商品ビジュアル",
-      tagline: "手仕事のような丁寧さを、驚くほどの速さで届けるウェブサイト。",
+      websitesLink: "ホームページ制作",
+      tagline: "商品を、3Dで。東京から。",
       copyright: "© 2026 Aura Sites. 無断複写・転載を禁じます。",
       privacyLink: "プライバシーポリシー",
       aboutLink: "Aura Sitesについて",
@@ -870,11 +799,11 @@ window.AURA_I18N = {
     },
     restaurantPage: {
       pageTitle: "東京の飲食店向け 英語ホームページ制作 | Aura Sites",
-      metaDescription: "Aura Sitesは、東京の飲食店向けに英語・バイリンガルサイトを制作します。GoogleでもChatGPTなどのAI検索でも見つけてもらえるサイトを、¥120,000（税込）からの固定価格で。",
+      metaDescription: "Aura Sitesは、東京の飲食店向けに英語・バイリンガルサイトを制作します。GoogleでもChatGPTなどのAI検索でも見つけてもらえるサイトをお作りします。",
       backLink: "&larr; ホームに戻る",
       breadcrumbHome: "ホーム",
       breadcrumbCurrent: "東京の飲食店向け英語ホームページ制作",
-      lastUpdated: "最終更新日：2026年10月19日",
+      lastUpdated: "最終更新日：2026年12月16日",
       title: "東京の飲食店向け 英語ホームページ制作",
       intro: "Aura Sitesは、東京を拠点に、日本国内の飲食店・小規模事業者向けに英語・バイリンガルサイトを制作するウェブデザインスタジオです。外国人観光客やお客様が、Google検索でもAIアシスタントに尋ねた場合でも、あなたのお店を見つけ、メニューを読み、連絡を取れるようにします。",
       q1Heading: "東京で飲食店の英語ホームページを制作しているのは？",
@@ -882,32 +811,30 @@ window.AURA_I18N = {
       q2Heading: "日本の飲食店に英語ホームページは必要ですか？",
       q2Body: "外国人観光客や在住者に見つけてもらいたいなら、必要です。多くの旅行者は来日前に英語でレストランを検索します。また、AIアシスタントがおすすめを聞かれたとき、オンライン上で情報を見つけて理解できなければ、あなたのお店を紹介することはできません。日本語のみのサイト、またはサイト自体がない場合、それがずっと難しくなります。",
       q3Heading: "飲食店のホームページ制作の費用は？",
-      q3Body: "Aura Sitesには3つの固定プランがあり、青天井の見積もりはありません。Launch（1ページまたは小規模サイト）は通常<span class=\"price-with-tax\">¥180,000<span class=\"tax-note\">（税込）</span></span>、現在は先着5件限定のモニター価格で<span class=\"price-with-tax\">¥120,000<span class=\"tax-note\">（税込）</span></span>です。Grow（本格的な複数ページサイト）は通常<span class=\"price-with-tax\">¥480,000<span class=\"tax-note\">（税込）</span></span>、現在はモニター価格で<span class=\"price-with-tax\">¥320,000<span class=\"tax-note\">（税込）</span></span>です。Studio（複雑な構築、ECサイト、オーダーメイドのインタラクション）は案件ごとの個別見積もりです。詳しい内訳は",
-      q3LinkText: "料金セクション",
-      q3End: "。",
+      q3Body: "ページ数、必要な言語、オンライン予約などの機能によって変わります。お店について教えていただければ、着手前に明確なお見積もりをお送りします。プロによる英語翻訳は必ず含まれます。",
       q4Heading: "外国人観光客を集客するには？",
       q4Body: "まずは、訪れる人が実際に必要とする情報、メニュー、営業時間、場所、予約の可否などに、日本語だけでなく英語でもきちんと答えられるサイトを用意することから始まります。そのうえで、同じサイトが検索エンジンやAIアシスタントにも読み取りやすい状態になっている必要があります。これがAI検索対策（Launchプラン以上に含まれます）の役割です。",
       q5Heading: "自分のお店がChatGPTにおすすめされるには？",
       q5Body: "特定のAIによるおすすめを保証できる人はいません。AIの回答は、聞く人や日によって変わるからです。実際に役立つのは、AIがあなたのサイトを見つけやすく、理解しやすく、引用しやすい状態にすることです。メニューを写真だけでなく明確な英語のテキストで示す、最新の住所・営業時間を記載する、お客様が実際に尋ねる質問に答える、といった対応です。これがAI検索対策の基本です。",
-      ctaHeading: "料金を見て、はじめる",
-      ctaBody: "Launch・Grow・Studioの固定パッケージ。Launchプラン以上でAI検索対策が含まれます。",
-      ctaButton: "料金を見る"
+      ctaHeading: "制作事例を見て、見積もりを依頼",
+      ctaBody: "これまでの制作事例と、各パッケージの内容をご覧いただけます。",
+      ctaButton: "ホームページ制作を見る"
     },
     aboutPage: {
       pageTitle: "Aura Sitesについて | Aura Sites",
       backLink: "&larr; ホームに戻る",
       breadcrumbHome: "ホーム",
       breadcrumbCurrent: "Aura Sitesについて",
-      lastUpdated: "最終更新日：2026年10月19日",
+      lastUpdated: "最終更新日：2026年12月16日",
       title: "Aura Sitesについて",
       photoTodo: "TODO：創業者の写真をここに追加",
-      intro: "Aura Sitesは、東京を拠点に、英語・日本語・フランス語で活動するウェブデザイナー兼開発者のMaximilienが運営しています。",
+      intro: "Aura Sitesは、東京を拠点に、Maximilienが運営する商品3D・ウェブ制作のスタジオです。英語・日本語・フランス語で対応します。",
       whyHeading: "Aura Sitesが生まれた理由",
-      whyBody: "日本の多くの小規模事業者、特に飲食店は、高額な制作会社か、汎用的なテンプレートビルダーか、あるいはまともなウェブサイトを持たないかという選択を迫られています。Aura Sitesは、その中間の選択肢を提供するために生まれました。オーダーメイドのサイトを、スピーディーに、固定価格で、プロの翻訳とAI検索対策を分かりにくい追加オプションとしてではなく、最初から含めてお届けします。",
+      whyBody: "良い商品画像には、たいてい撮影が必要です。季節や色、販売する国が変わるたびに、また撮影が必要になります。商品の精密な3Dモデルなら、一度作るだけで済みます。Aura Sitesは、それを大企業だけでなく、小さなメーカーやブランドにも届けるために生まれました。",
       approachHeading: "制作の進め方",
-      approachBody: "どのプロジェクトも、テンプレートではなく白紙の状態から始まり、プランに関わらず同じプロセスを踏みます。ヒアリング、デザイン初稿の確認、そして短期間での公開です。翻訳は機械翻訳ではなく、25年以上の実績を持つ翻訳会社Asiatisが担当します。",
+      approachBody: "実際の商品の写真、または商品そのものからスタートします。3Dモデルを作り、形をご確認いただき、色を実物と見比べてから、最終的な画像を制作します。ホームページの制作も行っており、翻訳は25年以上の実績を持つ翻訳会社Asiatisが担当します。",
       basedHeading: "拠点は東京",
-      basedBody: "Aura Sitesは東京を拠点に、日本各地の事業者と対応しています。可能な場合は対面で、それ以外はリモートで対応します。"
+      basedBody: "Aura Sitesは東京を拠点に、日本各地のメーカーやブランドとお仕事をしています。可能な場合は対面で、それ以外はリモートで対応します。"
     },
     caseStudyAsiatis: {
       pageTitle: "制作事例：Asiatis | Aura Sites",
@@ -947,7 +874,7 @@ window.AURA_I18N = {
       useIntro: "上記の情報は、以下の目的にのみ利用します。",
       use1: "お問い合わせへの対応およびプロジェクト内容の検討",
       use2: "ディスカバリーコールの日程調整および実施",
-      use3: "ご契約いただいた場合における、Webデザインサービスの提供",
+      use3: "ご契約いただいた場合における、3D制作およびWebデザインサービスの提供",
       useNoSale: "当社はお客様の情報を第三者に販売することはなく、広告目的で利用することもありません。",
       thirdPartyHeading: "第三者サービスの利用",
       thirdPartyIntro: "当社は、本ウェブサイトの運営およびサービス提供のため、信頼できる少数のサービス提供者を利用しています。お客様の情報は、以下により処理される場合があります。",
@@ -966,27 +893,29 @@ window.AURA_I18N = {
       contactHeading: "お問い合わせ",
       contactBody: "本ポリシーに関するご質問は、<a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a> までお送りください。"
     },
-    v3dHome: {
-      heading: "どの角度からも、<wbr>商品の魅力を。",
-      body: "写真数枚から、<wbr>商品の<wbr>デジタルツインを。<wbr>スタジオ画像、<wbr>360°動画、<wbr>使用シーンの<wbr>画像まで。",
-      button: "詳しく見る",
-      moreLink: "商品の<wbr>3Dビジュアルも<wbr>お作りします →",
-      videoLabel: "制作サンプルの回転動画：陶器の器が360度回ります"
-    },
     video: {
       play: "動画を再生",
       pause: "動画を一時停止"
     },
     v3d: {
-      pageTitle: "商品の3Dビジュアル制作｜スタジオ画像・360°動画・AR｜Aura Sites",
-      metaDescription: "商品の写真4〜5枚から、3Dモデル、スタジオ画像、回転する商品動画をお作りします。ホームページやネットショップ、SNSに。1商品¥25,000（税込）から。",
+      serviceName: "商品の3Dモデル・ビジュアル制作",
+      examplesHeading: "ひとつの3Dモデルから、<wbr>すべてを",
+      examplesIntro: "ここから<wbr>ご紹介するのは、<wbr>すべて<wbr>同じ<wbr>手づくりの<wbr>器の<wbr>3Dモデルから<wbr>作った<wbr>ものです。",
+      quoteHeading: "商品に<wbr>合わせて、<wbr>お見積もりします",
+      quoteIntro: "商品は<wbr>一つひとつ<wbr>違います。<wbr>お見積もりは、<wbr>次の<wbr>3つを<wbr>もとに<wbr>お出しします。",
+      quote1Title: "商品の数",
+      quote1: "まずは<wbr>1点から<wbr>どうぞ。<wbr>点数が<wbr>増えるほど、<wbr>1点あたりの<wbr>価格は<wbr>下がります。",
+      quote2Title: "素材と形",
+      quote2: "ガラスや<wbr>金属、<wbr>細かな<wbr>ラベルは、<wbr>陶器や<wbr>木よりも<wbr>手間が<wbr>かかります。",
+      quote3Title: "必要なもの",
+      quote3: "スタジオ画像、<wbr>360°動画、<wbr>AR、<wbr>使用シーンの<wbr>画像、<wbr>色違いなど。",
+      quoteCta: "見積もりを依頼",
+      quoteNote: "入力は<wbr>2分ほどです。<wbr>着手前に、<wbr>必ず<wbr>総額を<wbr>お伝えします。",
+      websitesHeading: "見せる<wbr>場所も、<wbr>作れます",
+      websitesBody: "日本語と<wbr>英語の<wbr>ホームページも<wbr>制作しています。<wbr>3Dの<wbr>商品を<wbr>組み込んだ<wbr>状態で<wbr>お届けします。",
+      websitesCta: "ホームページ制作を見る",
       breadcrumbHome: "ホーム",
-      breadcrumbCurrent: "商品の3Dビジュアル",
-      eyebrow: "3Dビジュアル制作",
-      h1: "あなたの商品を、<br>3Dで。",
-      sub: "スタジオ品質の<wbr>画像と<wbr>360°動画、<wbr>ホームページで<wbr>自由に<wbr>回して<wbr>見られる<wbr>3Dビュー。<wbr>撮影の<wbr>手配は<wbr>必要ありません。",
-      ctaPrimary: "まずは1商品から",
-      ctaSecondary: "料金を見る",
+      eyebrow: "商品の3D制作スタジオ（東京）",
       dragHint: "ドラッグで回転できます",
       sample: "制作サンプル：<wbr>手づくりの<wbr>陶器の<wbr>器",
       arButton: "お部屋に置いてみる",
@@ -1070,32 +999,6 @@ window.AURA_I18N = {
       step3: "色や<wbr>質感、<wbr>細かな<wbr>部分を<wbr>丁寧に<wbr>仕上げます。",
       step4Title: "受け取る",
       step4: "画像、<wbr>動画、<wbr>3Dビューを、<wbr>すぐに<wbr>使える形で<wbr>お渡しします。",
-      plansHeading: "料金プラン",
-      plansBody: "1商品あたりの料金です。",
-      perProduct: "1商品あたり",
-      recommended: "おすすめ",
-      basicName: "Basic",
-      basicF1: "3Dモデル",
-      basicF2: "すっきりした<wbr>背景の<wbr>スタジオ画像4点",
-      standardName: "Standard",
-      standardF1: "Basicの内容すべて",
-      standardF2: "360°の商品動画",
-      standardF3: "ホームページで<wbr>使える<wbr>3Dビュー<wbr>（AR対応）",
-      premiumName: "Premium",
-      premiumF1: "Standardの内容すべて",
-      premiumF2: "使用シーンの<wbr>イメージ画像<wbr>3\u2060〜\u20604点",
-      premiumF3: "色違いの<wbr>バリエーション",
-      arTooltip: "AR（拡張現実）を使うと、スマートフォンのカメラ越しに、商品を実物大でお部屋に置いて確かめられます。",
-      arAriaLabel: "ARとは？",
-      planCta: "はじめる",
-      addonsHeading: "オプション",
-      addon1Pre: "色・釉薬の<wbr>追加バリエーション：",
-      addon2: "光沢・ガラス・<wbr>金属素材の<wbr>商品や、<wbr>細かな<wbr>ラベルのある<wbr>商品：+50%",
-      addon2Tax: "（税込価格に<wbr>対して<wbr>加算します）",
-      addon3Pre: "月額ビジュアルプラン：月",
-      addon3Post: "",
-      addon3Detail: "制作済みの<wbr>3Dモデルから、<wbr>季節に<wbr>合わせた<wbr>新しい<wbr>画像を<wbr>毎月<wbr>お届けします。",
-      worksNote: "陶器、<wbr>パッケージ商品、<wbr>化粧品、<wbr>お茶や<wbr>食品、<wbr>そのほか<wbr>日用品との<wbr>相性が<wbr>特に<wbr>良い<wbr>サービスです。",
       faq: {
         q1: "商品を<wbr>送る<wbr>必要は<wbr>ありますか？",
         a1: "いいえ。<wbr>はっきり<wbr>写った<wbr>写真が<wbr>4\u2060〜\u20605枚あれば、<wbr>足りることが<wbr>ほとんどです。<wbr>形が<wbr>複雑な<wbr>場合は、<wbr>商品を<wbr>お預かりすることがあります。",
@@ -1106,11 +1009,13 @@ window.AURA_I18N = {
         q4: "他社が<wbr>制作した<wbr>ホームページにも、<wbr>3Dビューを<wbr>追加できますか？",
         a4: "はい。<wbr>必要な<wbr>ファイルと、<wbr>貼り付けて<wbr>使える<wbr>コードを<wbr>お渡しします。",
         q5: "3Dの形が<wbr>イメージと<wbr>違う場合は<wbr>どうなりますか？",
-        a5: "最終的な<wbr>画像を<wbr>制作する前に、<wbr>形を<wbr>ご確認・<wbr>ご承認いただきます。"
+        a5: "最終的な<wbr>画像を<wbr>制作する前に、<wbr>形を<wbr>ご確認・<wbr>ご承認いただきます。",
+        q6: "費用は<wbr>どのくらいですか？",
+        a6: "商品の<wbr>数、<wbr>素材、<wbr>必要な<wbr>ものに<wbr>よって<wbr>変わります。<wbr>写真を<wbr>何枚か<wbr>お送り<wbr>いただければ、<wbr>総額の<wbr>お見積もりを<wbr>お返しします。<wbr>ご依頼の<wbr>義務は<wbr>ありません。"
       },
       ctaHeading: "まずは、1商品から。",
-      ctaButton: "はじめる",
-      lastUpdated: "最終更新日：2026年12月15日"
+      ctaButton: "見積もりを依頼",
+      lastUpdated: "最終更新日：2026年12月16日"
     },
     quiz: {
       modalAriaLabel: "プロジェクトを始める",
@@ -1120,14 +1025,17 @@ window.AURA_I18N = {
       phaseStyleTimeline: "スタイル",
       phaseRecommendation: "ご提案",
       visuals: {
-        fromPre: "",
-        fromPost: "〜",
+        countQuestion: "3Dにしたい商品は何点ありますか？",
+        count1: "まずは1点",
+        count2: "2〜5点",
+        count3: "6〜20点",
+        count4: "21点以上",
         descriptionQuestion: "最初に制作したい商品を教えてください",
         descriptionPlaceholder: "例：手づくりの陶器の器（釉薬3色）",
         recQuestion: "内容をご確認ください",
         tierName: "商品の3Dビジュアル",
         turnaround: "1商品あたり、通常5〜10営業日",
-        blurb: "はっきり写った商品の写真を4〜5枚お願いします。形が複雑な場合は、商品をお預かりすることがあります。",
+        blurb: "総額のお見積もりをお返しします。ご依頼の義務はありません。次の画面で写真を4〜5枚お送りいただくと、より早くお見積もりできます。",
         photosSubtext: "商品の写真はお手元にありますか？4〜5枚を今アップロードするか、後ほどお送りください。"
       },
       common: {

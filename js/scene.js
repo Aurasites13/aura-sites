@@ -781,14 +781,13 @@ const SPARK_ORB_SURFACE_RADIUS = 2.05; // matches the wireframe's own radius
 const SPARK_THROUGH_DIM = 0.4;      // dimmed, not hidden, while inside the orb's volume
 
 // Visibility is tied directly to rawScrollProgress -- the same un-eased
-// value that drives heroContent's own reveal (contentReveal kicks in past
-// 0.78 there). Fading out over the same window and fully retiring at that
-// exact threshold means the spark is always gone by the time the headline
-// starts appearing, with no separate scroll math to keep in sync. This is
+// value that drives heroContent's own reveal and the product that builds
+// inside the orb (js/hero-product.js, from 0.46). Retiring at that exact
+// threshold means the spark is always gone before the product appears. This is
 // the hard rule and takes priority over everything below: once retired,
 // gone for good, regardless of where the on/off cycle happened to be.
-const SPARK_FADE_START = 0.42;
-const SPARK_FADE_END = 0.78;
+const SPARK_FADE_START = 0.26;
+const SPARK_FADE_END = 0.46;
 
 // Recurring presence cycle, independent of scroll speed: visible for 30s,
 // hidden for 2 minutes, repeating for as long as someone lingers before
@@ -812,7 +811,7 @@ const SPARK_BURST_LEG_RANGE = [0.28, 0.55];
 // scrolling through the fly-through), so through-passes are triggered by
 // scroll position, not a long random real-world interval that might not
 // fire in time -- guarantees at least one, likely two, actually happen.
-const SPARK_THROUGH_SCROLL_THRESHOLDS = [0.14, 0.34];
+const SPARK_THROUGH_SCROLL_THRESHOLDS = [0.08, 0.2];
 
 const sparkTrailPositions = new Float32Array(SPARK_TRAIL_MAX * 3);
 const sparkTrailAlphas = new Float32Array(SPARK_TRAIL_MAX);
@@ -1038,6 +1037,10 @@ function easeInOutCubic(x) {
 }
 
 let flyProgress = 0;
+// The flight into the drop takes the first part of the scroll. The rest is
+// for the product that builds itself inside (js/hero-product.js).
+const FLY_END = 0.52;
+const CONTENT_REVEAL = [0.66, 0.84];
 // Raw (un-eased) scroll fraction through the hero, exposed at module level
 // so the data-spark can tie its own visibility to the exact same value
 // that drives the headline/CTA reveal below (contentReveal), rather than
@@ -1050,14 +1053,14 @@ function updateScrollProgress() {
   let raw = scrollable > 0 ? -rect.top / scrollable : 0;
   raw = Math.max(0, Math.min(1, raw));
   rawScrollProgress = raw;
-  flyProgress = easeInOutCubic(raw);
+  flyProgress = easeInOutCubic(Math.min(1, raw / FLY_END));
 
   lightWash.style.opacity = Math.min(1, flyProgress * 1.6) * (flyProgress > 0.92 ? Math.max(0, 1 - (flyProgress - 0.92) / 0.08) : 1);
 
   // fade the centered hero logo out as the camera flies into the aura
   introCaption.style.opacity = Math.max(0, 1 - flyProgress / 0.5);
 
-  const contentReveal = raw > 0.78 ? Math.min(1, (raw - 0.78) / 0.22) : 0;
+  const contentReveal = Math.min(1, Math.max(0, (raw - CONTENT_REVEAL[0]) / (CONTENT_REVEAL[1] - CONTENT_REVEAL[0])));
   heroContent.style.opacity = contentReveal;
   heroContent.style.transform = `translateY(${14 * (1 - contentReveal)}px)`;
   heroContent.style.pointerEvents = contentReveal > 0.9 ? 'all' : 'none';
@@ -1120,6 +1123,7 @@ function renderFrame(dt) {
   renderer.clear();
   renderer.render(bgScene, camera);
   renderer.render(scene, camera);
+  if (window.AuraHeroProduct) window.AuraHeroProduct(dt, rawScrollProgress);
 
   // Signal that a real, fully set-up frame has actually been drawn (not
   // just that this script finished downloading), so the static HTML loader

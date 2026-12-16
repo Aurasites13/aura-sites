@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="__LANG__">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="webPage.metaTitle">Aura Sites – Custom Website Design, Built Fast</title>
+<meta name="description" content="Custom website design without templates. Aura Sites builds fast, handcrafted sites for businesses in Japan and beyond, from single-page launches to full custom builds." data-i18n-content="webPage.metaDescription">
+<!--__SEO_HEAD__-->
+
+<!-- Favicon: temporary placeholder using the hero's aura/orb motif, simplified
+     for legibility at small sizes. Swap for the real logo mark once it exists. -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-180.png" sizes="180x180" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+
+<!-- Open Graph / Twitter Card. Each generated page is a real, separate
+     static file per language now (see scripts/build.mjs), so a crawler
+     reading the raw HTML sees exactly the language this page is for. -->
+<meta property="og:title" content="Aura Sites – Custom Website Design, Built Fast" data-i18n-content="webPage.metaTitle">
+<meta property="og:description" content="Custom website design without templates. Aura Sites builds fast, handcrafted sites for businesses in Japan and beyond, from single-page launches to full custom builds." data-i18n-content="webPage.metaDescription">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aurasites.studio/assets/og-image.jpg">
+<meta property="og:url" content="__SELF_URL__">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aura Sites – Custom Website Design, Built Fast" data-i18n-content="webPage.metaTitle">
+<meta name="twitter:description" content="Custom website design without templates. Aura Sites builds fast, handcrafted sites for businesses in Japan and beyond, from single-page launches to full custom builds." data-i18n-content="webPage.metaDescription">
+<meta name="twitter:image" content="https://aurasites.studio/assets/og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+
+<!--__JSONLD_BREADCRUMB__-->
+</head>
+<body class="web-page">
+
+<!--__QUIZ_FORMS__-->
+
+<nav class="site-nav">
+  <a href="/" class="aura-logo aura-logo--horizontal" aria-label="Aura Sites, home">
+    <img src="/assets/logo/aura-sites-icon.svg" alt="" width="40" height="40" class="aura-logo__mark">
+    <span class="aura-logo__word aura-font-display">AURA <span class="aura-logo__word--dim">SITES</span></span>
+  </a>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="nav-links">
+    <a href="/#examples" data-i18n="nav.examples">What you get</a>
+    <a href="/#how" data-i18n="nav.how">How it works</a>
+    <a href="/websites" aria-current="page" data-i18n="nav.websites">Websites</a>
+    <a href="/about" class="nav-about" data-i18n="nav.about">About</a>
+    <a href="#" class="js-open-quiz" data-i18n="nav.contact">Get a quote</a>
+    <!--__LANG_TOGGLE__-->
+  </div>
+</nav>
+
+<section class="web-hero">
+  <nav class="legal-breadcrumb" aria-label="Breadcrumb">
+    <a href="/" data-i18n="v3d.breadcrumbHome">Home</a> / <span data-i18n="webPage.breadcrumbCurrent">Website design</span>
+  </nav>
+  <h1 class="display" data-i18n="webPage.h1">Websites that feel <em>handcrafted</em>,<br>at a pace that isn't</h1>
+  <p class="sub" data-i18n="webPage.sub">Studio-quality design, delivered in days, not months.</p>
+  <div class="cta-row">
+    <button class="btn primary js-open-quiz" data-i18n="webPage.ctaPrimary">Start a project</button>
+    <button class="btn js-scroll-work" data-i18n="webPage.ctaSecondary">See the work</button>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="work-head">
+    <h2 class="display" data-i18n="work.heading">Recent work</h2>
+    <p data-i18n="work.body">A few examples of how far the same process can stretch, from editorial and warm to clean and functional.</p>
+  </div>
+  <div class="work-grid">
+
+    <div class="work-card">
+      <div class="mock">
+        <div class="mock-chrome"><span></span><span></span><span></span></div>
+        <picture class="mock-shot">
+          <source srcset="/assets/work/jingu.webp" type="image/webp">
+          <img src="/assets/work/jingu.jpg" alt="Aura Sites custom website design example for the JINGŪ matcha brand, an editorial homepage hero with a bowl of whisked matcha" data-i18n-alt="work.jinguAlt" loading="lazy">
+        </picture>
+      </div>
+      <div class="work-meta">
+        <h3 data-i18n="work.jinguTitle">JINGŪ</h3>
+        <p data-i18n="work.jinguDesc">Premium matcha brand, editorial Japanese aesthetic, multi-page.</p>
+        <div class="tags"><span data-i18n="work.jinguTag1">Brand</span><span data-i18n="work.jinguTag2">E-commerce</span></div>
+        <a class="work-link" href="https://jingumatcha.netlify.app" target="_blank" rel="noopener" data-i18n="work.jinguLinkText">jingumatcha.netlify.app ↗</a>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="mock">
+        <div class="mock-chrome"><span></span><span></span><span></span></div>
+        <picture class="mock-shot">
+          <source srcset="/assets/work/pec.webp" type="image/webp">
+          <img src="/assets/work/pec.jpg" alt="Aura Sites custom website design example for PEC, a private education concierge site for Tokyo families" data-i18n-alt="work.pecAlt" loading="lazy">
+        </picture>
+      </div>
+      <div class="work-meta">
+        <h3 data-i18n="work.pecTitle">PEC</h3>
+        <p data-i18n="work.pecDesc">Private education concierge for tutoring, IELTS/EIKEN, study abroad.</p>
+        <div class="tags"><span data-i18n="work.pecTag1">Education</span><span data-i18n="work.pecTag2">Concierge</span></div>
+        <a class="work-link" href="https://pec-website.netlify.app/" target="_blank" rel="noopener" data-i18n="work.pecLinkText">View site ↗</a>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="mock">
+        <div class="mock-chrome"><span></span><span></span><span></span></div>
+        <picture class="mock-shot">
+          <source srcset="/assets/work/luxury-japan.webp" type="image/webp">
+          <img src="/assets/work/luxury-japan.jpg" alt="Aura Sites custom website design example for Luxury Japan, a homepage hero with a Zen rock garden and a blossoming weeping cherry tree beside a traditional plaster wall" data-i18n-alt="work.ljAlt" loading="lazy">
+        </picture>
+      </div>
+      <div class="work-meta">
+        <h3 data-i18n="work.ljTitle">Luxury Japan</h3>
+        <p data-i18n="work.ljDesc">Bespoke inbound travel concierge. AI/DX tooling and workflow automation for their team.</p>
+        <div class="tags"><span data-i18n="work.ljTag1">Travel</span><span data-i18n="work.ljTag2">AI/DX</span></div>
+        <a class="work-link" href="https://luxuryjapan.tv" target="_blank" rel="noopener" data-i18n="work.ljLinkText">luxuryjapan.tv ↗</a>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="mock">
+        <div class="mock-chrome"><span></span><span></span><span></span></div>
+        <picture class="mock-shot">
+          <source srcset="/assets/work/asiatis.webp" type="image/webp">
+          <img src="/assets/work/asiatis.jpg" alt="Aura Sites custom website design example for Asiatis, a bilingual certified translation agency site" data-i18n-alt="work.asiatisAlt" loading="lazy">
+        </picture>
+      </div>
+      <div class="work-meta">
+        <h3 data-i18n="work.asiatisTitle">Asiatis</h3>
+        <p data-i18n="work.asiatisDesc">Certified translation agency, bilingual English and French site with service pages, a blog and a quote flow.</p>
+        <div class="tags"><span data-i18n="work.asiatisTag1">Translation</span><span data-i18n="work.asiatisTag2">Bilingual</span></div>
+        <a class="work-link" href="https://asiatis.ca/en" target="_blank" rel="noopener" data-i18n="work.asiatisLinkText">asiatis.ca ↗</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="assembly" id="process">
+  <div class="assembly-head">
+    <h2 class="display" data-i18n="process.heading">Watch a site come together</h2>
+    <p data-i18n="process.body">Every project starts from a blank canvas and takes shape in front of you. No templates, no recycled layouts.</p>
+  </div>
+
+  <div class="tier-toggle" role="tablist" data-i18n-aria-label="process.tierToggleAriaLabel" aria-label="Pricing tier">
+    <button class="tier-tab" data-tier="launch" role="tab" aria-selected="false" data-i18n="process.tabLaunch">Launch</button>
+    <button class="tier-tab active" data-tier="grow" role="tab" aria-selected="true" data-i18n="process.tabGrow">Grow</button>
+    <button class="tier-tab" data-tier="studio" role="tab" aria-selected="false" data-i18n="process.tabStudio">Studio</button>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-step">
+      <span class="step-num">1</span>
+      <span class="step-label" data-i18n="process.stepDiscovery">Discovery call</span>
+      <span class="step-day">Day 1</span>
+    </div>
+    <div class="timeline-step">
+      <span class="step-num">2</span>
+      <span class="step-label" data-i18n="process.stepFirstLook">First look</span>
+      <span class="step-day">Day 5</span>
+    </div>
+    <div class="timeline-step">
+      <span class="step-num">3</span>
+      <span class="step-label" data-i18n="process.stepLive">Live</span>
+      <span class="step-day">Day 10–14</span>
+    </div>
+  </div>
+</section>
+
+<section class="social-proof">
+  <div class="social-stats">
+    <div class="stat-item">
+      <div class="stat-number display" data-i18n="socialProof.stat1Number">3 to 14</div>
+      <div class="stat-label" data-i18n="socialProof.stat1Label">days from kickoff to launch</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number display" data-i18n="socialProof.stat2Number">100%</div>
+      <div class="stat-label" data-i18n="socialProof.stat2Label">custom-designed, no templates</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number display" data-i18n="socialProof.stat3Number">3</div>
+      <div class="stat-label" data-i18n="socialProof.stat3Label">fixed pricing tiers, no surprises</div>
+    </div>
+  </div>
+</section>
+
+<section class="ai-search-feature">
+  <h2 class="display" data-i18n="aiSearch.heading">Found by tourists, wherever they search</h2>
+  <p data-i18n="aiSearch.body">Every site we build is set up to appear on Google, and in AI assistants like ChatGPT, Claude and Perplexity.</p>
+  <p class="feature-term-tag"><span data-i18n="aiSearch.termLabel">AI search optimization</span> <button class="info-tap" type="button" aria-label="What's AI search optimization?" data-i18n-aria-label="tooltips.aiSearchGeneralAriaLabel" data-tooltip="Setting up your site so that when someone asks an AI like ChatGPT &quot;Where should I eat in Shibuya?&quot;, your business is more likely to be recommended." data-i18n-tooltip="tooltips.aiSearchGeneral"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></p>
+  <p><a href="/restaurant-websites-tokyo" data-i18n="aiSearch.restaurantLink">See how this works for restaurants in Tokyo</a></p>
+</section>
+
+<section class="web-3d-link">
+  <h2 class="display" data-i18n="webPage.visualsHeading">Your products in 3D, on your own site</h2>
+  <p data-i18n="webPage.visualsBody">We can build your products in 3D and place them on the site.</p>
+  <a class="btn" href="/" data-i18n="webPage.visualsCta">See the 3D studio</a>
+</section>
+
+<section class="founding-clients">
+  <div class="founding-clients-head">
+    <div class="eyebrow" data-i18n="founding.eyebrow">Founding clients</div>
+    <h2 class="display" data-i18n="founding.heading">Be one of our first five.</h2>
+    <p data-i18n="founding.body">Aura Sites is new, and we're building our portfolio with a small number of founding clients. In return for a short testimonial and permission to feature your project once it's live, you get a special founding rate and direct access to the person building your site.</p>
+  </div>
+  <div class="founding-points">
+    <div class="founding-point">
+      <h3 data-i18n="founding.point1Label">Founding rate</h3>
+      <p data-i18n="founding.point1Body">A special rate for our first five website projects, set out in your quote.</p>
+    </div>
+    <div class="founding-point">
+      <h3 data-i18n="founding.point2Label">Direct access</h3>
+      <p data-i18n="founding.point2Body">You work with the founder from first call to launch, with no hand-offs.</p>
+    </div>
+    <div class="founding-point">
+      <h3 data-i18n="founding.point3Label">Featured project</h3>
+      <p data-i18n="founding.point3Body">With your permission, we showcase your business in our portfolio and on social media.</p>
+    </div>
+  </div>
+  <p class="founding-bonus" data-i18n="founding.meishiLine">First five clients: card design included free</p>
+  <div class="founding-cta">
+    <button class="btn primary js-open-quiz" data-program="founding" data-i18n="founding.button">Claim a founding spot</button>
+    <div class="founding-note" data-i18n="founding.note">Limited to five projects.</div>
+  </div>
+  <!--
+    Deliberately empty and hidden until real founding-client testimonials
+    exist. js/main.js reveals this and fills it in only if
+    founding.quotes (js/i18n-strings.js) has entries -- add real quotes
+    there when they exist; no HTML/CSS changes needed to bring this row in.
+  -->
+  <div class="founding-quotes" id="founding-quotes" hidden>
+    <h3 class="founding-quotes-heading" data-i18n="founding.quotesHeading">What founding clients say</h3>
+    <div class="founding-quotes-grid" id="founding-quotes-grid"></div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="pricing-head">
+    <h2 class="display" data-i18n="pricing.heading">Pricing</h2>
+    <p data-i18n="pricing.body">Fixed packages, not open-ended quotes, so you know what you're getting before we start.</p>
+  </div>
+  <div class="pricing-grid">
+
+    <div class="price-card">
+      <div class="price-name" data-i18n="pricing.launch.name">Launch</div>
+      <div class="price-desc" data-i18n="pricing.launch.desc">A single-page or small brand site, done right.</div>
+      <div class="price-turnaround" data-i18n="pricing.launch.turnaround">~3 day turnaround</div>
+      <ul class="price-features">
+        <li data-i18n="pricing.launch.feature1">Up to 3 pages</li>
+        <li data-i18n="pricing.launch.feature2">Custom design, no templates</li>
+        <li data-i18n="pricing.launch.feature3">Mobile-optimized</li>
+        <li data-i18n="pricing.launch.feature4">1 revision round</li>
+        <li data-i18n="pricing.launch.feature5">Professional translation included (English + more)</li>
+        <li data-i18n="pricing.launch.feature6">AI search ready (basic setup)</li>
+      </ul>
+      <button class="btn price-btn js-open-quiz" data-tier="launch" data-i18n="pricing.launch.cta">Get started</button>
+    </div>
+
+    <div class="price-card featured">
+      <div class="price-badge" data-i18n="pricing.grow.badge">Most popular</div>
+      <div class="price-name" data-i18n="pricing.grow.name">Grow</div>
+      <div class="price-desc" data-i18n="pricing.grow.desc">A full multi-page site for a growing business.</div>
+      <div class="price-turnaround" data-i18n="pricing.grow.turnaround">~1–2 week turnaround</div>
+      <ul class="price-features">
+        <li data-i18n="pricing.grow.feature1">Up to 8 pages</li>
+        <li data-i18n="pricing.grow.feature2">Custom design, no templates</li>
+        <li><span data-i18n="pricing.grow.feature3Pre">CMS</span> <button class="info-tap" type="button" aria-label="What's a CMS?" data-i18n-aria-label="tooltips.cmsAriaLabel" data-tooltip="A simple dashboard for editing your own text and photos later, no coding needed." data-i18n-tooltip="tooltips.cms"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button> <span data-i18n="pricing.grow.feature3Post">for easy updates</span></li>
+        <li data-i18n="pricing.grow.feature4">Copywriting support</li>
+        <li data-i18n="pricing.grow.feature5">3 revision rounds</li>
+        <li data-i18n="pricing.grow.feature6">Professional translation included (English + more)</li>
+        <li><span data-i18n="pricing.grow.feature7">AI search optimization</span> <button class="info-tap" type="button" aria-label="What's included in AI search optimization?" data-i18n-aria-label="tooltips.aiSearchProAriaLabel" data-tooltip="Includes research into what people actually ask AI assistants, FAQ content written to answer those questions, and bilingual setup so both languages are easy for AI to read and recommend." data-i18n-tooltip="tooltips.aiSearchPro"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></li>
+      </ul>
+      <button class="btn primary price-btn js-open-quiz" data-tier="grow" data-i18n="pricing.grow.cta">Get started</button>
+    </div>
+
+    <div class="price-card">
+      <div class="price-name" data-i18n="pricing.studio.name">Studio</div>
+      <div class="price-desc" data-i18n="pricing.studio.desc">Complex builds, e-commerce, or bespoke interaction.</div>
+      <div class="price-turnaround" data-i18n="pricing.studio.turnaround">Scoped per project</div>
+      <ul class="price-features">
+        <li data-i18n="pricing.studio.feature1">Unlimited pages</li>
+        <li data-i18n="pricing.studio.feature2">E-commerce &amp; integrations</li>
+        <li data-i18n="pricing.studio.feature3">Bespoke interaction &amp; motion</li>
+        <li data-i18n="pricing.studio.feature4">Dedicated support</li>
+        <li data-i18n="pricing.studio.feature5">Professional translation included (English + more)</li>
+        <li><span data-i18n="pricing.studio.feature6">AI search optimization</span> <button class="info-tap" type="button" aria-label="What's included in AI search optimization?" data-i18n-aria-label="tooltips.aiSearchProAriaLabel" data-tooltip="Includes research into what people actually ask AI assistants, FAQ content written to answer those questions, and bilingual setup so both languages are easy for AI to read and recommend." data-i18n-tooltip="tooltips.aiSearchPro"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></li>
+      </ul>
+      <button class="btn price-btn js-open-quiz" data-tier="studio" data-i18n="pricing.studio.cta">Talk to us</button>
+    </div>
+
+  </div>
+
+  <p class="pricing-payment-note" data-i18n="pricing.paymentNote">Project fees are paid in two parts: 50% to start, 50% after you approve the finished site. Optional hosting is billed monthly.</p>
+
+  <div class="hosting-addon">
+    <div class="hosting-addon-text">
+      <h3 class="hosting-addon-title"><span data-i18n="hosting.title">Hosting</span> <button class="info-tap" type="button" aria-label="What's hosting?" data-i18n-aria-label="tooltips.hostingAriaLabel" data-tooltip="Where your website actually lives online. Without it, your site can't go live." data-i18n-tooltip="tooltips.hosting"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></h3>
+      <p><span data-i18n="hosting.bodyPre">An optional add-on, independent of your plan. Turn it on now or add it later. You'll also need a domain</span> <button class="info-tap" type="button" aria-label="What's a domain?" data-i18n-aria-label="tooltips.domainAriaLabel" data-tooltip="Your website's address, what people type to find you, like aurasites.com." data-i18n-tooltip="tooltips.domain"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button> <span data-i18n="hosting.bodyPost">pointing at your site.</span></p>
+    </div>
+  </div>
+
+  <div class="meishi-addon" id="business-cards">
+    <div class="meishi-addon-head">
+      <h3 class="meishi-addon-title" data-i18n="meishi.heading">Business Card Design</h3>
+      <p data-i18n="meishi.lead">Bilingual Japanese/English meishi designed to match your website. Order the design only, or let us handle printing and delivery too.</p>
+    </div>
+    <div class="meishi-cards">
+      <div class="meishi-card">
+        <div class="meishi-card-name" data-i18n="meishi.card1Name">Card design</div>
+        <p class="meishi-card-body" data-i18n="meishi.card1Body">Japanese front, English back / up to 2 revision rounds / print-ready files</p>
+      </div>
+      <div class="meishi-card">
+        <div class="meishi-card-name" data-i18n="meishi.card2Name">Design + 100 printed cards</div>
+        <p class="meishi-card-body" data-i18n="meishi.card2Body">Everything above, printed on standard stock and delivered to your home or office</p>
+      </div>
+      <div class="meishi-card meishi-card-highlight">
+        <span class="meishi-card-tag" data-i18n="meishi.highlightTag">Best value with a website</span>
+        <div class="meishi-card-name" data-i18n="meishi.card3Name">Add-on with any website plan</div>
+        <p class="meishi-card-body" data-i18n="meishi.card3Body">Uses your site's logo, colors and fonts / QR code linking to your site / printing available</p>
+      </div>
+    </div>
+    <div class="meishi-extras">
+      <div class="meishi-extras-heading" data-i18n="meishi.extrasHeading">Extras</div>
+      <ul>
+        <li data-i18n="meishi.extra1">Additional staff, same design</li>
+        <li data-i18n="meishi.extra2">Premium paper or foil</li>
+        <li data-i18n="meishi.extra3">Reprints</li>
+      </ul>
+    </div>
+    <p class="meishi-note" data-i18n="meishi.note">Note: English text is checked by a professional translator.</p>
+  </div>
+
+  <!-- Structured data for the business card design service above.
+       Generated per-language by scripts/build.js (see
+       buildCardDesignJsonLd) -- not hand-edited here. -->
+  <!--__JSONLD_CARD_SERVICE__-->
+
+</section>
+
+<!-- Structured data for the packages above, without prices. Generated
+     per-language by scripts/build.js (see buildServiceJsonLd). -->
+<!--__JSONLD_SERVICE__-->
+
+<section class="global-reach">
+  <h2 class="display" data-i18n="globalReach.heading">Speak your customers' language.</h2>
+  <p data-i18n="globalReach.body">Your customers speak more than one language, shouldn't your website? Every Aura Sites project includes professional translation, done in partnership with Asiatis, a translation agency with over 25 years of experience across Japanese, English, and beyond. Your site won't just look great, it'll be understood correctly by everyone who visits.</p>
+</section>
+
+<section class="faq" id="faq">
+  <div class="faq-head">
+    <h2 class="display" data-i18n="faq.heading">Questions, answered</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span data-i18n="faq.q1">How fast can you actually turn this around?</span>
+        <span class="faq-chevron">⌄</span>
+      </button>
+      <div class="faq-answer">
+        <p data-i18n="faq.a1">Turnaround depends on your tier. Launch sites typically go live within three days, Grow sites within one to two weeks, and Studio builds are scoped individually given how much they can vary.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span data-i18n="faq.q2">How many rounds of revisions do I get?</span>
+        <span class="faq-chevron">⌄</span>
+      </button>
+      <div class="faq-answer">
+        <p data-i18n="faq.a2">Launch includes one round of revisions, Grow includes three, and Studio is scoped to fit your specific needs. Additional rounds can always be added if required.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span data-i18n="faq.q3">What do you need from me to get started?</span>
+        <span class="faq-chevron">⌄</span>
+      </button>
+      <div class="faq-answer">
+        <p data-i18n="faq.a3">We begin with a short discovery call to understand your goals for the project. From there, it helps to have your logo, photos, brand colors, existing copy, and access to your domain or hosting account if available. If you don't have these yet, we're happy to help fill in the gaps.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span data-i18n="faq.q4">How does payment work?</span>
+        <span class="faq-chevron">⌄</span>
+      </button>
+      <div class="faq-answer">
+        <p data-i18n="faq.a4">We split the project fee in two: 50% to start, and the remaining 50% after you've reviewed and approved the finished site. If you cancel before we deliver the first design concept, you receive a full refund. Optional hosting is billed separately each month. Your timeline begins once we've received the deposit and the basic materials we need (text, photos, logo).</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span data-i18n="faq.q5">What's your refund policy?</span>
+        <span class="faq-chevron">⌄</span>
+      </button>
+      <div class="faq-answer">
+        <p data-i18n="faq.a5">If you cancel before we deliver the first concept, you'll receive a full refund, as minimal work will have taken place. Once the First Look is delivered, that design and development time represents completed work, so it becomes non-refundable from that point forward, even if you choose not to continue.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span data-i18n="faq.q6">Do you offer the website in other languages?</span>
+        <span class="faq-chevron">⌄</span>
+      </button>
+      <div class="faq-answer">
+        <p data-i18n="faq.a6">Yes, this is included in every project, not an extra cost. We partner with Asiatis, a translation agency with over 25 years of experience, to make sure your site reads naturally and accurately for international customers, not just machine-translated.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span data-i18n="faq.q7">Can you guarantee my restaurant appears in ChatGPT?</span>
+        <span class="faq-chevron">⌄</span>
+      </button>
+      <div class="faq-answer">
+        <p data-i18n="faq.a7">No one can guarantee that, because AI answers change by person and by day. What we do is make your site as easy as possible for AI to find, understand and recommend, and we can show you where you appear each month.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span data-i18n="faq.q8">Can I order business cards without a website?</span>
+        <span class="faq-chevron">⌄</span>
+      </button>
+      <div class="faq-answer">
+        <p data-i18n="faq.a8">Yes. Cards can be ordered on their own, and are discounted when added to a website plan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQPage structured data for the FAQ section above, generated
+     per-language by scripts/build.mjs (see buildFaqJsonLd) from the
+     same faq.q1..q7/a1..a7 i18n keys the visible FAQ uses, so the two
+     can not drift apart. Not hand-edited here. -->
+<!--__JSONLD_FAQ__-->
+
+<section class="why-not-template">
+  <h2 class="display" data-i18n="whyNotTemplate.heading">Not another template</h2>
+  <p data-i18n="whyNotTemplate.body">Templates start with someone else's decisions already made. We start with yours, then build backward into a site shaped entirely around your business, not a theme you're renting.</p>
+</section>
+
+<footer id="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="/" class="aura-logo aura-logo--horizontal footer-logo" aria-label="Aura Sites, home">
+        <img src="/assets/logo/aura-sites-icon.svg" alt="" width="32" height="32" class="aura-logo__mark">
+        <span class="aura-logo__word aura-font-display">AURA <span class="aura-logo__word--dim">SITES</span></span>
+      </a>
+      <p class="footer-tagline" data-i18n="footer.tagline">Websites that feel handcrafted. At a pace that isn't.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/#examples" data-i18n="nav.examples">What you get</a>
+      <a href="/#how" data-i18n="nav.how">How it works</a>
+      <a href="/websites" data-i18n="nav.websites">Websites</a>
+      <a href="/about" data-i18n="nav.about">About</a>
+      <a href="#" class="js-open-quiz" data-i18n="nav.contact">Get a quote</a>
+    </div>
+    <a class="footer-email" href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer.copyright">© 2026 Aura Sites. All rights reserved.</span>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/about" data-i18n="footer.aboutLink">About</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/websites" aria-current="page" data-i18n="footer.websitesLink">Website design</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/restaurant-websites-tokyo" data-i18n="footer.restaurantPageLink">Restaurant websites in Tokyo</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/case-study-asiatis" data-i18n="footer.caseStudyLink">Case study: Asiatis</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/privacy" data-i18n="footer.privacyLink">Privacy policy</a>
+  </div>
+</footer>
+
+<!--__QUIZ_MODAL__-->
+
+<script src="/js/i18n-strings.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/reveal.js"></script>
+
+<!--__QUIZ_SCRIPTS__-->
+
+</body>
+</html>
