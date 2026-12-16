@@ -781,13 +781,13 @@ const SPARK_ORB_SURFACE_RADIUS = 2.05; // matches the wireframe's own radius
 const SPARK_THROUGH_DIM = 0.4;      // dimmed, not hidden, while inside the orb's volume
 
 // Visibility is tied directly to rawScrollProgress -- the same un-eased
-// value that drives heroContent's own reveal and the product that builds
-// inside the orb (js/hero-product.js, from 0.46). Retiring at that exact
-// threshold means the spark is always gone before the product appears. This is
+// value that decides when the headline and the product inside the orb
+// (js/hero-product.js) start, from 0.6. Retiring just before that
+// means the spark is always gone by the time the product appears. This is
 // the hard rule and takes priority over everything below: once retired,
 // gone for good, regardless of where the on/off cycle happened to be.
-const SPARK_FADE_START = 0.26;
-const SPARK_FADE_END = 0.46;
+const SPARK_FADE_START = 0.34;
+const SPARK_FADE_END = 0.56;
 
 // Recurring presence cycle, independent of scroll speed: visible for 30s,
 // hidden for 2 minutes, repeating for as long as someone lingers before
@@ -811,7 +811,7 @@ const SPARK_BURST_LEG_RANGE = [0.28, 0.55];
 // scrolling through the fly-through), so through-passes are triggered by
 // scroll position, not a long random real-world interval that might not
 // fire in time -- guarantees at least one, likely two, actually happen.
-const SPARK_THROUGH_SCROLL_THRESHOLDS = [0.08, 0.2];
+const SPARK_THROUGH_SCROLL_THRESHOLDS = [0.1, 0.27];
 
 const sparkTrailPositions = new Float32Array(SPARK_TRAIL_MAX * 3);
 const sparkTrailAlphas = new Float32Array(SPARK_TRAIL_MAX);
@@ -1037,13 +1037,15 @@ function easeInOutCubic(x) {
 }
 
 let flyProgress = 0;
-// The flight into the drop takes the first part of the scroll. The rest is
-// for the product that builds itself inside (js/hero-product.js).
-const FLY_END = 0.52;
-const CONTENT_REVEAL = [0.66, 0.84];
+// Scrolling only flies the camera into the drop. Once inside, the headline and
+// the product (js/hero-product.js) play by themselves, on a clock. Scrolling
+// back out past the lower value resets them, so they play again next time.
+const FLY_END = 0.8;
+const ENTER_AT = 0.6, LEAVE_AT = 0.5;
+let insideOrb = false;
 // Raw (un-eased) scroll fraction through the hero, exposed at module level
 // so the data-spark can tie its own visibility to the exact same value
-// that drives the headline/CTA reveal below (contentReveal), rather than
+// that starts the headline and product below, rather than
 // duplicating scroll math or guessing at an equivalent threshold.
 let rawScrollProgress = 0;
 function updateScrollProgress() {
@@ -1060,10 +1062,9 @@ function updateScrollProgress() {
   // fade the centered hero logo out as the camera flies into the aura
   introCaption.style.opacity = Math.max(0, 1 - flyProgress / 0.5);
 
-  const contentReveal = Math.min(1, Math.max(0, (raw - CONTENT_REVEAL[0]) / (CONTENT_REVEAL[1] - CONTENT_REVEAL[0])));
-  heroContent.style.opacity = contentReveal;
-  heroContent.style.transform = `translateY(${14 * (1 - contentReveal)}px)`;
-  heroContent.style.pointerEvents = contentReveal > 0.9 ? 'all' : 'none';
+  if (raw >= ENTER_AT) insideOrb = true;
+  else if (raw < LEAVE_AT) insideOrb = false;
+  heroContent.classList.toggle('is-in', insideOrb);
 
   scrollCue.style.opacity = raw < 0.04 ? 1 : 0;
 }
@@ -1123,7 +1124,7 @@ function renderFrame(dt) {
   renderer.clear();
   renderer.render(bgScene, camera);
   renderer.render(scene, camera);
-  if (window.AuraHeroProduct) window.AuraHeroProduct(dt, rawScrollProgress);
+  if (window.AuraHeroProduct) window.AuraHeroProduct(dt, insideOrb);
 
   // Signal that a real, fully set-up frame has actually been drawn (not
   // just that this script finished downloading), so the static HTML loader

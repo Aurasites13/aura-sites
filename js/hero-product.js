@@ -1,7 +1,8 @@
-// --- Inside the orb: a product builds itself as you scroll ---
+// --- Inside the orb: a product builds itself ---
 // Loaded after scene.js and shares its renderer. Once the camera has flown
 // into the drop, the sample bowl appears in the order the studio really works:
-// the 3D mesh draws in, then the glaze fills it from the foot to the rim.
+// the 3D mesh draws in, then the glaze fills it from the foot to the rim. It
+// plays on its own in under three seconds, whatever the scrolling does.
 // When it is finished it turns slowly and can be dragged round.
 //
 // The model is a light copy of assets/3d/bowl.glb (26,000 triangles, plus a
@@ -12,9 +13,11 @@
 (function () {
   if (prefersReducedMotion || typeof renderer === 'undefined') return; // CSS shows a still image instead
 
-  // how far through the hero (0 to 1) each part of the build starts and ends
-  const MESH = [0.46, 0.62];
-  const GLAZE = [0.62, 0.84];
+  // seconds after entering the orb that each part of the build starts and ends
+  const MESH = [0.15, 1.25];
+  const GLAZE = [1.1, 2.7];
+  const LENGTH = 2.7;
+  const REWIND = 3; // how much faster it undoes itself when you scroll back out
   const TOP = 0.578; // height of the bowl in model units, its width is 1
 
   const stage = document.getElementById('hero-stage');
@@ -128,6 +131,17 @@
     const rim = new THREE.DirectionalLight(0x9ed8e6, 0.9);
     rim.position.set(3, 1.5, -3);
     bowlScene.add(key, rim);
+
+    // Draw it once, off screen and complete, while the visitor is still at the
+    // top. Otherwise the graphics card prepares it on the way in, as a pause.
+    layout();
+    drawn.value = fill.value = 1;
+    const warm = new THREE.WebGLRenderTarget(16, 16);
+    warm.texture.encoding = THREE.sRGBEncoding; // same as the screen, so the same shaders
+    renderer.setRenderTarget(warm);
+    renderer.render(bowlScene, bowlCamera);
+    renderer.setRenderTarget(null);
+    warm.dispose();
     ready = true;
   }
 
@@ -199,30 +213,37 @@
 
   // --- one frame, called by scene.js after it has drawn the water ---
   let label = '';
-  window.AuraHeroProduct = function (dt, progress) {
-    const mesh = phase(progress, MESH);
-    const coat = phase(progress, GLAZE);
-    const done = ready && coat >= 1;
+  let clock = 0;
+  window.AuraHeroProduct = function (dt, inside) {
+    if (ready) clock = Math.min(LENGTH, Math.max(0, clock + (inside ? dt : -dt * REWIND)));
+    const mesh = phase(clock, MESH);
+    const coat = phase(clock, GLAZE);
+    const done = clock >= LENGTH;
     if (done !== finished) {
       finished = done;
       // horizontal drags turn the bowl, vertical ones still scroll the page
       canvas.style.touchAction = done ? 'pan-y pinch-zoom' : '';
     }
-    const next = !ready || mesh <= 0.02 ? '' : coat <= 0 ? 'mesh' : coat < 1 ? 'glaze' : 'done';
+    const next = mesh <= 0 || !inside ? '' : coat <= 0 ? 'mesh' : coat < 1 ? 'glaze' : 'done';
     if (caption && next !== label) {
       label = next;
       caption.dataset.phase = next;
     }
-    if (!ready || mesh <= 0) return;
+    if (mesh <= 0) {
+      spin.angle = spin.speed = 0; // starts from its best side every time
+      return;
+    }
 
-    if (spin.id === null) {
-      spin.angle += (spin.speed + (done ? 0.22 : 0.12)) * dt;
+    if (done && spin.id === null) {
+      spin.angle += (spin.speed + 0.22) * dt;
       spin.speed *= Math.exp(-dt * 3.2);
     }
     drawn.value = -0.02 + ease(mesh) * (TOP + 0.06);
     fill.value = -0.05 + ease(coat) * (TOP + 0.1);
     glow.value = 1 - phase(coat, [0.86, 1]);
-    turntable.rotation.y = -1.5 + spin.angle + progress * 1.6;
+    // swings round as it builds, slowing to the gentle turn it keeps
+    const left = 1 - clock / LENGTH;
+    turntable.rotation.y = -0.1 + spin.angle - 2.2 * left * left - 0.22 * LENGTH * left;
     renderer.clearDepth();
     renderer.render(bowlScene, bowlCamera);
   };
