@@ -298,12 +298,48 @@
   <h2 class="display"><span data-i18n="v3d.twinHeading">写真から、<wbr>デジタルツインへ⁠</span><button class="info-tap" type="button" aria-label="デジタルツインとは？" data-i18n-aria-label="v3d.twinAriaLabel" data-tooltip="実物の商品をそっくり再現した3Dモデルのことです。一度作れば、撮影なしで新しい画像や動画を作れます。" data-i18n-tooltip="v3d.twinTooltip"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></h2>
   <p class="v3-intro" data-i18n="v3d.twinIntro">スマホで<wbr>撮った<wbr>写真から<wbr>3Dモデルを<wbr>作り、<wbr>実物と<wbr>見比べながら<wbr>色を<wbr>合わせます。</p>
   <figure class="v3-process">
+    <!-- one wide strip on desktop, four cards on phones; the blank sources stop each from downloading the other -->
     <div class="v3-process__scroll">
       <picture>
+        <source media="(max-width: 600px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
         <source type="image/webp" srcset="/assets/3d/bowl-process-1200.webp 1200w, /assets/3d/bowl-process-2400.webp 2400w" sizes="(max-width: 700px) 1100px, 872px">
         <img src="/assets/3d/bowl-process-2400.jpg" width="2400" height="716" loading="lazy" decoding="async" alt="スマホで撮った写真から完成レンダーまでの4つの段階：写真、3Dメッシュ、形状、完成レンダー" data-i18n-alt="v3d.processAlt">
       </picture>
     </div>
+    <ul class="v3-gallery__grid v3-step-cards" aria-label="写真から完成レンダーまでの4ステップ" data-i18n-aria-label="v3d.stepsLabel">
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-step-1-photo-400.webp 400w, /assets/3d/bowl-step-1-photo-760.webp 760w" sizes="78vw">
+          <img src="/assets/3d/bowl-step-1-photo-760.jpg" width="760" height="760" loading="lazy" decoding="async" alt="4ステップのうち1つ目：スマホで撮った写真" data-i18n-alt="v3d.stepAlt1">
+        </picture>
+        <p class="v3-step-cards__label"><span class="v3-step-cards__num">01</span> <span data-i18n="v3d.stepTitle1">スマホで撮った写真</span><span class="v3-step-cards__sub" lang="ja">スマホで撮った写真</span></p>
+      </li>
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-step-2-mesh-400.webp 400w, /assets/3d/bowl-step-2-mesh-760.webp 760w" sizes="78vw">
+          <img src="/assets/3d/bowl-step-2-mesh-760.jpg" width="760" height="760" loading="lazy" decoding="async" alt="4ステップのうち2つ目：3Dメッシュ" data-i18n-alt="v3d.stepAlt2">
+        </picture>
+        <p class="v3-step-cards__label"><span class="v3-step-cards__num">02</span> <span data-i18n="v3d.stepTitle2">3Dメッシュ</span><span class="v3-step-cards__sub" lang="ja">3Dメッシュ</span></p>
+      </li>
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-step-3-shape-400.webp 400w, /assets/3d/bowl-step-3-shape-760.webp 760w" sizes="78vw">
+          <img src="/assets/3d/bowl-step-3-shape-760.jpg" width="760" height="760" loading="lazy" decoding="async" alt="4ステップのうち3つ目：器の形状" data-i18n-alt="v3d.stepAlt3">
+        </picture>
+        <p class="v3-step-cards__label"><span class="v3-step-cards__num">03</span> <span data-i18n="v3d.stepTitle3">形状</span><span class="v3-step-cards__sub" lang="ja">形状</span></p>
+      </li>
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-step-4-render-400.webp 400w, /assets/3d/bowl-step-4-render-760.webp 760w" sizes="78vw">
+          <img src="/assets/3d/bowl-step-4-render-760.jpg" width="760" height="760" loading="lazy" decoding="async" alt="4ステップのうち4つ目：完成レンダー" data-i18n-alt="v3d.stepAlt4">
+        </picture>
+        <p class="v3-step-cards__label"><span class="v3-step-cards__num">04</span> <span data-i18n="v3d.stepTitle4">完成レンダー</span><span class="v3-step-cards__sub" lang="ja">完成レンダー</span></p>
+      </li>
+    </ul>
   </figure>
   <figure class="v3-proof">
     <img src="/assets/3d/bowl-photo-vs-render-1000.webp" width="1000" height="1339" loading="lazy" decoding="async" alt="左は実物の器を撮った写真4点、右は同じ角度の3Dレンダー" data-i18n-alt="v3d.proofAlt">

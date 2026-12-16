@@ -2052,6 +2052,25 @@ html[lang="ja"] .v3-page main{ word-break:keep-all; overflow-wrap:anywhere; }
   .v3-process__scroll::-webkit-scrollbar{ display:none; }
   .v3-process img{ width:1100px; max-width:none; }
 }
+/* phones: the four steps as cards, in the same swipe row as the studio images */
+@media (min-width: 600.02px){
+  .v3-gallery__grid.v3-step-cards{ display:none; }
+}
+@media (max-width: 600px){
+  .v3-process__scroll{ display:none; }
+  .v3-gallery__grid.v3-step-cards li{ border:0; border-radius:0; overflow:visible; background:none; }
+  .v3-step-cards picture{
+    box-sizing:border-box;
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    background:#c9c8c6;
+  }
+  .v3-step-cards__label{ margin-top:8px; font-size:14px; line-height:1.4; color: var(--ink); }
+  .v3-step-cards__num{ margin-right:4px; color: var(--ink-dim); }
+  .v3-step-cards__sub{ display:block; margin-top:2px; font-size:12px; color: var(--ink-dim); }
+  html[lang=ja] .v3-step-cards__sub{ display:none; }
+}
 .v3-proof{ max-width:560px; margin:40px auto 0; }
 .v3-proof img{
   display:block;

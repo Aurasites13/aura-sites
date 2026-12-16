@@ -298,12 +298,48 @@
   <h2 class="display"><span data-i18n="v3d.twinHeading">From your photos to a digital twin⁠</span><button class="info-tap" type="button" aria-label="What's a digital twin?" data-i18n-aria-label="v3d.twinAriaLabel" data-tooltip="An exact 3D copy of your real product. Once it exists, new images and videos need no photo shoot." data-i18n-tooltip="v3d.twinTooltip"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></h2>
   <p class="v3-intro" data-i18n="v3d.twinIntro">We build a 3D model from phone photos, then compare it with the real product until the colours match.</p>
   <figure class="v3-process">
+    <!-- one wide strip on desktop, four cards on phones; the blank sources stop each from downloading the other -->
     <div class="v3-process__scroll">
       <picture>
+        <source media="(max-width: 600px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
         <source type="image/webp" srcset="/assets/3d/bowl-process-1200.webp 1200w, /assets/3d/bowl-process-2400.webp 2400w" sizes="(max-width: 700px) 1100px, 872px">
         <img src="/assets/3d/bowl-process-2400.jpg" width="2400" height="716" loading="lazy" decoding="async" alt="From phone photos to the finished render: your photos, the 3D mesh, the shape and the final render" data-i18n-alt="v3d.processAlt">
       </picture>
     </div>
+    <ul class="v3-gallery__grid v3-step-cards" aria-label="From your photos to the final render, in 4 steps" data-i18n-aria-label="v3d.stepsLabel">
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-step-1-photo-400.webp 400w, /assets/3d/bowl-step-1-photo-760.webp 760w" sizes="78vw">
+          <img src="/assets/3d/bowl-step-1-photo-760.jpg" width="760" height="760" loading="lazy" decoding="async" alt="Step 1 of 4: the phone photos" data-i18n-alt="v3d.stepAlt1">
+        </picture>
+        <p class="v3-step-cards__label"><span class="v3-step-cards__num">01</span> <span data-i18n="v3d.stepTitle1">Your photos</span><span class="v3-step-cards__sub" lang="ja">スマホで撮った写真</span></p>
+      </li>
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-step-2-mesh-400.webp 400w, /assets/3d/bowl-step-2-mesh-760.webp 760w" sizes="78vw">
+          <img src="/assets/3d/bowl-step-2-mesh-760.jpg" width="760" height="760" loading="lazy" decoding="async" alt="Step 2 of 4: the 3D mesh" data-i18n-alt="v3d.stepAlt2">
+        </picture>
+        <p class="v3-step-cards__label"><span class="v3-step-cards__num">02</span> <span data-i18n="v3d.stepTitle2">3D mesh</span><span class="v3-step-cards__sub" lang="ja">3Dメッシュ</span></p>
+      </li>
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-step-3-shape-400.webp 400w, /assets/3d/bowl-step-3-shape-760.webp 760w" sizes="78vw">
+          <img src="/assets/3d/bowl-step-3-shape-760.jpg" width="760" height="760" loading="lazy" decoding="async" alt="Step 3 of 4: the shape of the bowl" data-i18n-alt="v3d.stepAlt3">
+        </picture>
+        <p class="v3-step-cards__label"><span class="v3-step-cards__num">03</span> <span data-i18n="v3d.stepTitle3">Shape</span><span class="v3-step-cards__sub" lang="ja">形状</span></p>
+      </li>
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-step-4-render-400.webp 400w, /assets/3d/bowl-step-4-render-760.webp 760w" sizes="78vw">
+          <img src="/assets/3d/bowl-step-4-render-760.jpg" width="760" height="760" loading="lazy" decoding="async" alt="Step 4 of 4: the final render" data-i18n-alt="v3d.stepAlt4">
+        </picture>
+        <p class="v3-step-cards__label"><span class="v3-step-cards__num">04</span> <span data-i18n="v3d.stepTitle4">Final render</span><span class="v3-step-cards__sub" lang="ja">完成レンダー</span></p>
+      </li>
+    </ul>
   </figure>
   <figure class="v3-proof">
     <img src="/assets/3d/bowl-photo-vs-render-1000.webp" width="1000" height="1339" loading="lazy" decoding="async" alt="Four angles of the real bowl in photos on the left, and the 3D render at the same angles on the right" data-i18n-alt="v3d.proofAlt">
