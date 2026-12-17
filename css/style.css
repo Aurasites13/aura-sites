@@ -359,6 +359,55 @@ html[lang="ja"] .home-3d .hero-content h1{
 .hero-build[data-phase="mesh"] [data-for="mesh"],
 .hero-build[data-phase="glaze"] [data-for="glaze"],
 .hero-build[data-phase="done"] [data-for="done"]{ opacity:1;  transition-delay:0.35s; }
+/* the living room card: js/hero-product.js draws it and sets where it is */
+.hero-room{
+  position:absolute;
+  z-index:2;
+  left:var(--room-x, 0); top:var(--room-y, 0);
+  width:var(--room-w, 0); height:var(--room-h, 0);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none; /* drags go through to the bowl */
+  transition: opacity 0.15s ease, visibility 0s linear 0.15s;
+}
+.in-room .hero-room{ opacity:1; visibility:visible; transition: opacity 0.6s ease; }
+.hero-room__tag{
+  position:absolute; left:16px; top:16px;
+  padding:6px 12px;
+  border-radius:100px;
+  background: rgba(6,10,14,0.62);
+  font-size:12px;
+  color: var(--ink);
+}
+@media (max-width: 859px) and (max-height: 760px){ .hero-room__tag{ left:10px; top:10px; padding:4px 9px; font-size:11px; } }
+.hero-room__tag strong{ color: var(--cyan); font-weight:600; margin-right:4px; }
+.hero-room__go{
+  position:absolute; left:50%; bottom:0;
+  transform:translate(-50%, 50%);
+  white-space:nowrap;
+  pointer-events:auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+.hero-room__go.btn{ background:#0A1218; border-color: rgba(77,232,255,0.6); color:var(--ink); } /* the quote stays the one white button */
+.hero-room__go.btn:hover{ transform:translate(-50%, calc(50% - 2px)); }
+.hero-room__phone, .hero-room__go.is-phone .hero-room__desk{ display:none; }
+.hero-room__go.is-phone .hero-room__phone{ display:inline; }
+/* the code a computer shows, to carry on from a phone */
+.ar-dialog{
+  margin:auto;
+  width:min(380px, calc(100vw - 48px));
+  padding:32px 28px 26px;
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:#0B1218;
+  color:var(--ink);
+  text-align:center;
+}
+.ar-dialog::backdrop{ background: rgba(3,6,9,0.72); }
+.ar-dialog h2{ font-size:24px; font-weight:500; line-height:1.3; margin-bottom:22px; }
+.ar-dialog p{ font-size:15px; line-height:1.7; color:var(--ink-dim-hero); margin:20px 0 22px; }
+.ar-dialog__code{ width:200px; height:200px; margin:0 auto; padding:16px; box-sizing:border-box; border-radius:14px; background:#fff; }
+.ar-dialog__code svg{ display:block; width:100%; height:100%; }
 @media (max-width: 859px) and (max-height: 760px){ .hero-build{ display:none; } } /* no room under the product */
 .hero-still{
   display:none;
@@ -1879,7 +1928,7 @@ a.btn{ display:inline-block; text-decoration:none; }
 .v3-section h2, .v3-intro, .v3-proof figcaption{ text-wrap:balance; }
 .v3-page main{ line-break:strict; } /* no Japanese line starting with ー etc. */
 /* Japanese lines on the home page break at punctuation and at the <wbr> between phrases */
-html[lang="ja"] .v3-page main{ word-break:keep-all; overflow-wrap:anywhere; }
+html[lang="ja"] .v3-page main, html[lang="ja"] .ar-dialog{ word-break:keep-all; overflow-wrap:anywhere; }
 
 .v3-viewer{ width:100%; max-width:520px; margin:0 auto; }
 .v3-viewer model-viewer{
