@@ -22,6 +22,12 @@
 [functions]
   directory = "netlify/functions"
 
+# iPhones only open the AR file in the camera when it has this type.
+[[headers]]
+  for = "/assets/3d/*.usdz"
+  [headers.values]
+    Content-Type = "model/vnd.usdz+zip"
+
 # --- Redirects ---
 
 # Safety net only: English pages live under /en/, but Japanese lives at

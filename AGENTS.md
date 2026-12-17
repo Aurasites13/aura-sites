@@ -3,7 +3,7 @@
 Aura Sites is a 3D product studio in Tokyo: exact 3D models of real products, and the images, videos and AR made from them. Website design is the second service, on its own page (/websites). AI is a tool behind the scenes, never the sales pitch.
 
 ## Site structure (since December 2026)
-- `/` is the 3D studio. The hero flies into the orb, where the sample bowl builds itself (js/hero-product.js): mesh, then glaze, then drag to turn.
+- `/` is the 3D studio. The hero flies into the orb, where the sample bowl builds itself (js/hero-product.js): mesh, then glaze, then it lands on a table in a living room, as in AR. The room is a Blender render (assets/3d/bowl-hero-room.webp) whose camera is copied in ROOM in that file, so a new picture needs the same camera. Its button opens real AR on iPhones (bowl.usdz), goes to the viewer on other phones, and shows a QR code on computers (js/visuals.js).
 - `/websites` holds the website service, portfolio, packages and business cards.
 - `/restaurant-websites-tokyo` stays live for search and direct outreach, linked from /websites and the footers, never from the main menu.
 - `/3d` redirects to `/`.
