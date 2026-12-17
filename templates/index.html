@@ -33,6 +33,13 @@
 </head>
 <body class="v3-page home-3d" data-service="3d">
 
+<dialog class="ar-dialog" id="ar-dialog" aria-labelledby="ar-dialog-title">
+  <h2 class="display" id="ar-dialog-title" data-i18n="hero.arTitle">See it on your own table</h2>
+  <div class="ar-dialog__code" id="ar-dialog-code"></div>
+  <p data-i18n="hero.arBody">Scan this with your phone, then tap the button under the bowl.</p>
+  <form method="dialog"><button class="btn" data-i18n="hero.arClose">Close</button></form>
+</dialog>
+
 <!--__QUIZ_FORMS__-->
 
 <nav class="site-nav">
@@ -114,6 +121,15 @@
       <span data-for="done" data-i18n="hero.buildDone">Drag to turn</span>
     </div>
 
+    <!-- the living room the finished bowl lands in (drawn by js/hero-product.js), and the way into real AR -->
+    <div class="hero-room" id="hero-room">
+      <p class="hero-room__tag"><strong>AR</strong> <span data-i18n="hero.roomTag">Preview</span></p>
+      <button type="button" class="btn hero-room__go" id="hero-ar">
+        <span class="hero-room__phone" data-i18n="hero.arPhone">Place it in your room</span>
+        <span class="hero-room__desk" data-i18n="hero.arDesk">Try it in your room</span>
+      </button>
+    </div>
+
     <!-- stands in for the moving bowl when motion is reduced or 3D cannot run -->
     <img class="hero-still" src="/assets/3d/bowl-front-1000.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="A handmade ceramic bowl, rendered in 3D" data-i18n-alt="v3d.posterAlt">
 
@@ -193,6 +209,7 @@
           interaction-prompt="none"
           environment-image="neutral" tone-mapping="agx" exposure="1.55"
           shadow-intensity="0.9" shadow-softness="1"
+          ios-src="/assets/3d/bowl.usdz"
           ar ar-modes="webxr quick-look" ar-scale="fixed">
           <picture slot="poster">
             <source type="image/webp" srcset="/assets/3d/bowl-front-600.webp 600w, /assets/3d/bowl-front-1000.webp 1000w, /assets/3d/bowl-front-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 520px">
