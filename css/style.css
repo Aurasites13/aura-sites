@@ -1930,38 +1930,87 @@ a.btn{ display:inline-block; text-decoration:none; }
 /* Japanese lines on the home page break at punctuation and at the <wbr> between phrases */
 html[lang="ja"] .v3-page main, html[lang="ja"] .ar-dialog{ word-break:keep-all; overflow-wrap:anywhere; }
 
-.v3-viewer{ width:100%; max-width:520px; margin:0 auto; }
-.v3-viewer model-viewer{
+/* the bowl on a sample online shop, in a phone */
+.shop-phone{ width:min(330px, 100%); margin:0 auto; }
+.shop-phone__screen{
+  overflow:hidden;
+  border:8px solid #10181F;
+  border-radius:42px;
+  outline:1px solid rgba(77,232,255,0.35);
+  box-shadow: 0 0 46px rgba(77,232,255,0.12);
+  background:#FBF8F3;
+  color:#2B2622;
+}
+.shop-phone__bar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:20px 20px 14px;
+}
+.shop-phone__name{ font-size:16px; font-weight:500; letter-spacing:0.12em; }
+.shop-phone model-viewer{
   display:block;
   width:100%;
   height:auto; /* the component's own default is 150px */
   aspect-ratio:1;
-  border-radius:18px;
   overflow:hidden;
-  border:1px solid rgba(77,232,255,0.35);
-  box-shadow: 0 0 46px rgba(77,232,255,0.12);
   /* close to the studio backdrop of the renders (soft warm grey to near white), so the poster hands over cleanly */
   background: linear-gradient(135deg, #d4cec8 0%, #e9e4de 45%, #faf6f0 100%);
   --poster-color: transparent;
 }
-.v3-viewer model-viewer:focus-within{ outline:2px solid var(--cyan); outline-offset:3px; }
-.v3-viewer picture, .v3-viewer picture img{ display:block; width:100%; height:100%; object-fit:cover; }
-.v3-viewer model-viewer:not(:defined) > button{ display:none; }
-.v3-viewer__ar{
-  position:absolute;
-  left:50%; bottom:14px;
-  transform:translateX(-50%);
-  white-space:nowrap;
+.shop-phone model-viewer:focus-within{ outline:2px solid #1F8FE8; outline-offset:-2px; }
+.shop-phone picture, .shop-phone picture img{ display:block; width:100%; height:100%; object-fit:cover; }
+.shop-phone__info{ padding:18px 20px 24px; text-align:left; }
+.shop-phone__product{ font-size:18px; font-weight:500; line-height:1.4; }
+.shop-phone__size{ margin-top:2px; font-size:13px; color:#6B625A; }
+.shop-phone__ar, .shop-phone__cart{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  box-sizing:border-box;
+  width:100%;
+  min-height:46px;
+  padding:10px 14px;
+  border-radius:100px;
+  font-family:'Inter', sans-serif;
+  font-size:14px; font-weight:500;
 }
-.v3-viewer__ar.btn:hover{ transform:translateX(-50%); }
-.v3-viewer figcaption{
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:4px 16px;
-  margin-top:12px;
-  font-size:13px;
-  color: var(--ink-dim);
+/* the part Aura Sites adds, so it stands out from the rest of the shop */
+.shop-phone__ar{
+  margin:16px 0 10px;
+  border:1.5px solid #1272BD;
+  background:#E8F4FD;
+  color:#0D5A96;
+  cursor:pointer;
+  transition: background 0.3s ease;
+}
+.shop-phone__ar:hover{ background:#D6EBFB; }
+.shop-phone__ar:focus-visible{ outline:3px solid #1F8FE8; outline-offset:2px; }
+.shop-phone__ar:disabled{ border-color:#C9C1B8; background:#F1ECE5; color:#6B625A; cursor:default; }
+.shop-phone__cart{ background:#2B2622; color:#FBF8F3; }
+.shop-phone figcaption{ margin-top:14px; font-size:13px; line-height:1.6; text-align:center; text-wrap:balance; color: var(--ink-dim); }
+html[lang="ja"] .v3-row--shop h2{ font-size: clamp(24px, 2.9vw, 33px); } /* the title in two lines */
+.shop-steps{ list-style:none; margin:26px 0 0; padding:0; counter-reset:step; }
+.shop-steps li{
+  position:relative;
+  counter-increment:step;
+  padding:0 0 24px 50px;
+  font-size:17px; line-height:32px;
+  color:var(--ink);
+}
+.shop-steps li:last-child{ padding-bottom:0; }
+.shop-steps li::before{
+  content:counter(step);
+  position:absolute; left:0; top:0;
+  width:32px; height:32px;
+  border:1px solid rgba(77,232,255,0.5);
+  border-radius:50%;
+  box-sizing:border-box;
+  font-family:'Space Grotesk', sans-serif;
+  font-size:14px; line-height:30px; text-align:center;
+  color:var(--cyan);
+}
+.shop-steps li:not(:last-child)::after{ /* the line joining the steps */
+  content:'';
+  position:absolute; left:15.5px; top:36px; bottom:4px;
+  width:1px;
+  background:rgba(77,232,255,0.22);
 }
 
 .v3-section{
