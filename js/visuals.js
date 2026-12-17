@@ -87,5 +87,26 @@
     viewer.setAttribute('rotation-per-second', '18deg');
     reducedMotion.addEventListener('change', syncRotation);
     syncRotation();
+
+    // Google's <model-viewer>, for the drag-to-turn view with AR. It is large,
+    // so it is only fetched once its section is getting close; started with the
+    // page, it made the first scroll stutter on phones. The bowl is compressed
+    // with Draco, which the viewer decodes on its own (it fetches the decoder
+    // from Google's host). Models compressed with meshopt would need
+    // self.ModelViewerElement.meshoptDecoderLocation set first.
+    const loadViewer = () => {
+      const script = document.createElement('script');
+      script.type = 'module';
+      script.src = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js';
+      document.head.appendChild(script);
+    };
+    if ('IntersectionObserver' in window) {
+      const close = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        close.disconnect();
+        loadViewer();
+      }, { rootMargin: '1500px 0px' });
+      close.observe(viewer);
+    } else loadViewer();
   }
 })();

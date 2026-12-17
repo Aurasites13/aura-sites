@@ -23,6 +23,12 @@
   const LENGTH = 2.7;
   const TOP = 0.578; // height of the bowl in model units, its width is 1
 
+  // Phones and tablets get the same bowl with its light worked out by a short
+  // formula instead of shadow maps and reflection textures: the same look for a
+  // fraction of the work, with a 9,000 triangle model and smaller textures (the
+  // -small files).
+  const light = isLowEndDevice || window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
   const stage = document.getElementById('hero-stage');
   const caption = document.getElementById('hero-build-label');
   const phase = (v, [from, to]) => Math.min(1, Math.max(0, (v - from) / (to - from)));
@@ -38,10 +44,19 @@
   const glow = { value: 1 };      // light on the moving edge, gone once finished
   const shown = { value: 0 };     // fades everything when entering or leaving the orb
   let ready = false;
+  let solid; // see build()
 
   // A dark studio for the glaze to reflect: tall soft lights either side, as in a
   // product shoot. They reach below the bowl because its walls lean outwards, so
   // seen from above they mirror what is low down.
+  const SOFTBOXES = [ // width, height, colour, power, position
+    [2.6, 9, 0xfff3e2, 5.2, -6, -0.6, 2.2],  // main light, left
+    [0.8, 8, 0xd9f0ff, 8, 6, -0.6, 0.2],     // cool strip, right
+    [4, 3, 0xfffaf2, 4, -1.2, 7, -2]         // overhead, for the inside and the rim
+  ];
+  const WALLS = [0x9fb4bd, 0.22];
+  const KEY = { color: 0xffeed9, power: 1.7, at: [-2.6, 3.2, 2.2] };
+  const RIM = { color: 0x9ed8e6, power: 0.8, at: [3, 1.6, -3] };
   function studioLight() {
     const room = new THREE.Scene();
     const add = (geo, color, power, x, y, z) => {
@@ -50,10 +65,8 @@
       m.lookAt(0, 0, 0);
       room.add(m);
     };
-    add(new THREE.SphereGeometry(9, 24, 16), 0x9fb4bd, 0.22, 0, 0, 0.001);
-    add(new THREE.PlaneGeometry(2.6, 9), 0xfff3e2, 5.2, -6, -0.6, 2.2);   // main light, left
-    add(new THREE.PlaneGeometry(0.8, 8), 0xd9f0ff, 8, 6, -0.6, 0.2);    // cool strip, right
-    add(new THREE.PlaneGeometry(4, 3), 0xfffaf2, 4, -1.2, 7, -2);       // overhead, for the inside and the rim
+    add(new THREE.SphereGeometry(9, 24, 16), ...WALLS, 0, 0, 0.001);
+    for (const [w, h, ...rest] of SOFTBOXES) add(new THREE.PlaneGeometry(w, h), ...rest);
     const pmrem = new THREE.PMREMGenerator(renderer);
     const map = pmrem.fromScene(room, 0.02).texture;
     pmrem.dispose();
@@ -68,6 +81,140 @@
     float around = atan(vAt.z, vAt.x);
     float edge = uFill + 0.005 * sin(around * 5.0) + 0.003 * sin(around * 11.0 + 1.3);
     if (vAt.y > edge) discard;`;
+
+  const glsl = (v) => `vec3(${[...v].map((n) => n.toFixed(4)).join(', ')})`;
+  const shade = ([hex, power]) => glsl(new THREE.Color(hex).multiplyScalar(power).toArray());
+  // The same studio as above, as a formula. A soft light seen in a mirror is the
+  // point where the reflected ray meets its rectangle; a rougher surface blurs
+  // the rectangle's edge. What it adds to the body colour is nearly constant.
+  function lightGlaze(colour, detail) {
+    const up = new THREE.Vector3(0, 1, 0);
+    const boxes = SOFTBOXES.map(([w, h, hex, power, ...at]) => {
+      const c = new THREE.Vector3(...at);
+      const far = c.length();
+      const n = c.clone().negate().normalize();
+      const u = up.clone().cross(n).normalize();
+      const v = n.clone().cross(u);
+      const solid = w * h / (far * far + (w * w + h * h) / 12);
+      return {
+        seen: `room += ${shade([hex, power])} * softbox(r, ${glsl(n.toArray())}, ${glsl(u.toArray())}, ${glsl(v.toArray())}, vec2(${(w / 2 / far).toFixed(4)}, ${(h / 2 / far).toFixed(4)}), soft);`,
+        body: `body += ${shade([hex, power * solid / Math.PI])} * max(0.0, (dot(n, ${glsl(c.normalize().toArray())}) + 0.15) / 1.15);`
+      };
+    });
+    const sun = new THREE.Vector3(...KEY.at).normalize();
+    const back = new THREE.Vector3(...RIM.at).normalize();
+    return new THREE.ShaderMaterial({
+      uniforms: { uMap: { value: colour }, uDetail: { value: detail }, uFill: fill, uGlow: glow, uShown: shown },
+      extensions: { derivatives: true },
+      transparent: true,
+      vertexShader: `
+        attribute vec4 normalOpen;
+        varying vec2 vAtUv;
+        varying vec3 vAt;
+        varying vec3 vWorld;
+        varying vec3 vNormalW;
+        varying float vOpen;
+        void main() {
+          vAtUv = uv; vAt = position; vOpen = normalOpen.w;
+          vNormalW = mat3(modelMatrix) * normalOpen.xyz;
+          vec4 world = modelMatrix * vec4(position, 1.0);
+          vWorld = world.xyz;
+          gl_Position = projectionMatrix * viewMatrix * world;
+        }`,
+      fragmentShader: `
+        uniform sampler2D uMap;
+        uniform sampler2D uDetail;
+        uniform float uFill;
+        uniform float uGlow;
+        uniform float uShown;
+        varying vec2 vAtUv;
+        varying vec3 vAt;
+        varying vec3 vWorld;
+        varying vec3 vNormalW;
+        varying float vOpen;
+
+        float softbox(vec3 r, vec3 n, vec3 u, vec3 v, vec2 size, float soft) {
+          float toward = -dot(r, n);
+          if (toward < 0.05) return 0.0;
+          vec2 d = abs(vec2(dot(r, u), dot(r, v))) / toward;
+          vec2 s = vec2(soft) / toward;
+          vec2 e = smoothstep(-s, s, size - d);
+          return e.x * e.y * min(1.0, size.x / soft) * min(1.0, size.y / soft);
+        }
+        vec3 studio(vec3 r, float soft) {
+          vec3 room = ${shade(WALLS)};
+          ${boxes.map((b) => b.seen).join('\n          ')}
+          return room;
+        }
+        float gloss(vec3 n, vec3 v, vec3 l, float rough) {
+          float a = rough * rough;
+          float nh = max(dot(n, normalize(l + v)), 0.0);
+          float d = nh * nh * (a * a - 1.0) + 1.0;
+          return a * a / (d * d) * 0.25; // times the mirror strength, 0.04
+        }
+
+        void main() {
+          float edge = uFill;
+          if (uFill < 0.6) { // still being glazed, with a slightly uneven edge
+            float around = atan(vAt.z, vAt.x);
+            edge += 0.005 * sin(around * 5.0) + 0.003 * sin(around * 11.0 + 1.3);
+            if (vAt.y > edge) discard;
+          }
+          vec3 surface = texture2D(uDetail, vAtUv).rgb;
+          vec3 base = texture2D(uMap, vAtUv).rgb;
+          base = pow(base, vec3(2.2));
+          float rough = clamp(surface.b, 0.08, 1.0);
+
+          // relief from the detail picture
+          vec3 smoothN = normalize(vNormalW);
+          vec2 relief = (surface.rg * 2.0 - 1.0) * 0.24;
+          vec3 q0 = dFdx(vWorld), q1 = dFdy(vWorld);
+          vec2 st0 = dFdx(vAtUv), st1 = dFdy(vAtUv);
+          vec3 q1p = cross(q1, smoothN), q0p = cross(smoothN, q0);
+          vec3 T = q1p * st0.x + q0p * st1.x;
+          vec3 B = q1p * st0.y + q0p * st1.y;
+          float det = max(dot(T, T), dot(B, B));
+          vec3 n = normalize((T * relief.x + B * relief.y) * (det == 0.0 ? 0.0 : inversesqrt(det)) + smoothN);
+
+          vec3 v = normalize(cameraPosition - vWorld);
+          float nv = clamp(dot(n, v), 0.0, 1.0);
+          float coatNv = clamp(dot(smoothN, v), 0.0, 1.0);
+          float coat = 0.9 * (0.04 + 0.96 * pow(1.0 - coatNv, 5.0));
+
+          // the rim's shadow falling across the inside: does the way to the
+          // light pass through the bowl's mouth?
+          const vec3 sun = ${glsl(sun.toArray())};
+          const vec3 back = ${glsl(back.toArray())};
+          vec2 mouth = vWorld.xz + sun.xz * max(0.0, min(uFill, ${TOP.toFixed(3)}) - vAt.y) / sun.y;
+          float lit = vAtUv.y < 0.485 ? 1.0 - smoothstep(0.42, 0.50, length(mouth)) : 1.0;
+
+          vec3 sunColour = ${shade([KEY.color, KEY.power])} * max(dot(n, sun), 0.0) * lit;
+          vec3 backColour = ${shade([RIM.color, RIM.power])} * max(dot(n, back), 0.0);
+          vec3 body = ${shade(WALLS)};
+          ${boxes.map((b) => b.body).join('\n          ')}
+
+          // corners the light cannot reach stay dark, tinted by the glaze
+          float openness = clamp(vOpen, 0.0, 1.0);
+          vec3 c = base * body * pow(vec3(openness), 1.15 - 0.6 * base);
+          c += base * (sunColour + backColour);
+          float reach = mix(openness * openness, 1.0, 0.15);
+          float fresnel = 0.04 + 0.5 * (1.0 - rough) * pow(1.0 - nv, 5.0);
+          c += studio(reflect(-v, n), 0.1 + rough * 0.9) * fresnel * reach;
+          c += (sunColour * gloss(n, v, sun, rough) + backColour * gloss(n, v, back, rough)) * 0.04;
+          // the thin clear coat on top
+          c *= 1.0 - coat;
+          c += studio(reflect(-v, smoothN), 0.09) * coat * reach;
+          c += (sunColour * gloss(smoothN, v, sun, 0.16) + backColour * gloss(smoothN, v, back, 0.16)) * 0.036;
+
+          // bright areas roll off softly like film
+          vec3 over = max(c - 0.55, 0.0);
+          c = min(c, 0.55) + 0.45 * (1.0 - exp(-over / 0.45));
+          c = pow(c, vec3(1.0 / 2.2));
+          c += vec3(0.30, 0.91, 1.0) * uGlow * exp(-(edge - vAt.y) * 60.0);
+          gl_FragColor = vec4(c, uShown);
+        }`
+    });
+  }
 
   function build(buffer, colour, detail) {
     const [nv, ni, lv, li] = new Uint32Array(buffer, 0, 4);
@@ -90,14 +237,14 @@
     for (const map of [colour, detail]) {
       map.flipY = false;
       map.wrapS = THREE.RepeatWrapping;
-      map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      map.anisotropy = Math.min(light ? 2 : 8, renderer.capabilities.getMaxAnisotropy());
     }
     // Fired glaze: the coloured, slightly crackled body under a thin clear coat.
-    const glaze = new THREE.MeshPhysicalMaterial({
+    const glaze = light ? lightGlaze(colour, detail) : new THREE.MeshPhysicalMaterial({
       map: colour, normalMap: detail, metalness: 0, clearcoat: 0.9, clearcoatRoughness: 0.1,
       envMap: studioLight(), envMapIntensity: 1.0, side: THREE.DoubleSide, toneMapped: false, transparent: true
     });
-    glaze.onBeforeCompile = (shader) => {
+    if (!light) glaze.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, { uFill: fill, uGlow: glow, uShown: shown });
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', '#include <common>\nvarying vec3 vAt;\nvarying float vOpen;')
@@ -144,7 +291,7 @@
     };
     bowl.customDepthMaterial = cutToFill(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }));
     // Laid down first, so a half faded bowl never shows its own far side.
-    const solid = new THREE.Mesh(geo, cutToFill(new THREE.MeshBasicMaterial({ colorWrite: false })));
+    solid = new THREE.Mesh(geo, cutToFill(new THREE.MeshBasicMaterial({ colorWrite: false })));
     solid.renderOrder = 1;
 
     const lineGeo = new THREE.BufferGeometry();
@@ -252,19 +399,21 @@
     floor.renderOrder = -1;
     bowlScene.add(floor);
 
-    const key = new THREE.DirectionalLight(0xffeed9, 1.7);
-    key.position.set(-2.6, 3.2, 2.2);
-    key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
-    Object.assign(key.shadow.camera, { left: -1.1, right: 1.1, top: 1.1, bottom: -1.1, near: 1, far: 8 });
-    key.shadow.radius = 5;
-    key.shadow.normalBias = 0.012;
-    key.shadow.bias = -0.0008;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFShadowMap; // the soft type that widens with radius
-    const rim = new THREE.DirectionalLight(0x9ed8e6, 0.8);
-    rim.position.set(3, 1.6, -3);
-    bowlScene.add(key, rim);
+    if (!light) {
+      const key = new THREE.DirectionalLight(KEY.color, KEY.power);
+      key.position.set(...KEY.at);
+      key.castShadow = true;
+      key.shadow.mapSize.set(1024, 1024);
+      Object.assign(key.shadow.camera, { left: -1.1, right: 1.1, top: 1.1, bottom: -1.1, near: 1, far: 8 });
+      key.shadow.radius = 5;
+      key.shadow.normalBias = 0.012;
+      key.shadow.bias = -0.0008;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFShadowMap; // the soft type that widens with radius
+      const rim = new THREE.DirectionalLight(RIM.color, RIM.power);
+      rim.position.set(...RIM.at);
+      bowlScene.add(key, rim);
+    }
 
     layout();
     ready = true;
@@ -274,9 +423,9 @@
   const image = (url) => new Promise((ok, fail) => new THREE.TextureLoader().load(url, ok, undefined, fail));
   function load() {
     Promise.all([
-      fetch('/assets/3d/bowl-hero.bin').then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }),
-      image('/assets/3d/bowl-hero-color.webp'),
-      image('/assets/3d/bowl-hero-detail.webp')
+      fetch(`/assets/3d/bowl-hero${light ? '-small' : ''}.bin`).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }),
+      image(`/assets/3d/bowl-hero-color${light ? '-small' : ''}.webp`),
+      image(`/assets/3d/bowl-hero-detail${light ? '-small' : ''}.webp`)
     ]).then(([buffer, colour, detail]) => build(buffer, colour, detail))
       .catch(() => stage.classList.add('no-product')); // a still image takes its place
   }
@@ -361,7 +510,8 @@
     if (!ready || visible === 0) { clock = 0; started = ready ? 0 : seconds; }
     else clock = Math.min(LENGTH, seconds - started);
     shown.value = visible;
-    if (caption) caption.style.opacity = visible;
+    if (light && ready) solid.visible = visible < 1; // only a fading bowl needs it
+    if (caption && caption.style.opacity !== String(visible)) caption.style.opacity = visible;
     const mesh = phase(clock, MESH);
     const coat = phase(clock, GLAZE);
     const done = clock >= LENGTH;
