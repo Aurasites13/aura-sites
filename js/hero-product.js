@@ -3,7 +3,8 @@
 // into the drop, the sample bowl appears in the order the studio really works:
 // the 3D mesh draws in, then the glaze fills it from the foot to the rim. It
 // plays on its own in under three seconds, whatever the scrolling does.
-// When it is finished it turns slowly and can be dragged round. Leaving the
+// When it is finished it lands on a table in a living room, the way a customer
+// would see it through a phone in AR, and can be dragged round. Leaving the
 // orb fades it out (js/scene.js decides when); the build never runs backwards.
 //
 // The model is a light copy of assets/3d/bowl.glb (34,000 triangles, plus a
@@ -22,6 +23,14 @@
   const GLAZE = [1.1, 2.7];
   const LENGTH = 2.7;
   const TOP = 0.578; // height of the bowl in model units, its width is 1
+  // seconds after entering that the bowl moves into the room, and how long it takes
+  const ROOM_AT = 3.9;
+  const ROOM_MOVE = 1.3;
+  // The camera that bowl-hero-room.webp was rendered with (a Blender scene with
+  // the bowl's foot at its origin): how far from the bowl's middle, in bowl
+  // widths, how high, how far it looks down, and how tall its view is. The live
+  // camera ends up exactly there, which is why the bowl stands on the table.
+  const ROOM = { distance: 2.7, above: 17, down: 9, view: 44 };
 
   // Phones and tablets get the same bowl with its light worked out by a short
   // formula instead of shadow maps and reflection textures: the same look for a
@@ -43,8 +52,14 @@
   const drawn = { value: -0.05 }; // mesh lines are drawn below this height
   const glow = { value: 1 };      // light on the moving edge, gone once finished
   const shown = { value: 0 };     // fades everything when entering or leaving the orb
+  const inRoom = { value: 0 };    // 0 in the dark studio, 1 standing in the living room
+  const landing = { value: 0 };   // the ring that spreads on the table as it lands
+  const card = { uCentre: { value: new THREE.Vector2() }, uHalf: { value: new THREE.Vector2() }, uScreen: { value: new THREE.Vector2(1, 1) } };
   let ready = false;
   let solid; // see build()
+  let hasRoom = false;
+  let onlyStudio = []; // parts with nothing to draw once the bowl is in the room
+  let roomMesh = null;
 
   // A dark studio for the glaze to reflect: tall soft lights either side, as in a
   // product shoot. They reach below the bowl because its walls lean outwards, so
@@ -216,7 +231,7 @@
     });
   }
 
-  function build(buffer, colour, detail) {
+  function build(buffer, colour, detail, room) {
     const [nv, ni, lv, li] = new Uint32Array(buffer, 0, 4);
     let at = 16;
     const take = (Type, count) => { const a = new Type(buffer, at, count); at += a.byteLength; return a; };
@@ -326,7 +341,7 @@
     // Its reflection in the polished floor: the same bowl upside down, dim, and
     // gone a little way below the foot.
     const mirrored = new THREE.Mesh(geo, new THREE.ShaderMaterial({
-      uniforms: { uFill: fill, uShown: shown, uMap: { value: colour } },
+      uniforms: { uFill: fill, uShown: shown, uRoom: inRoom, uMap: { value: colour } },
       vertexShader: `
         attribute vec4 normalOpen;
         varying vec2 vAtUv;
@@ -340,6 +355,7 @@
         uniform sampler2D uMap;
         uniform float uFill;
         uniform float uShown;
+        uniform float uRoom;
         varying vec2 vAtUv;
         varying vec3 vAt;
         varying float vOpen;
@@ -348,7 +364,7 @@
           if (vAtUv.y < 0.485) discard; // the outside wall only
           vec3 c = pow(max(texture2D(uMap, vAtUv, 2.5).rgb, 0.001), vec3(0.75));
           float near = exp(-vAt.y * 9.0);
-          c *= (0.35 + vOpen) * near * 0.24 * uShown;
+          c *= (0.35 + vOpen) * near * 0.24 * uShown * (1.0 - uRoom);
           gl_FragColor = vec4(c, max(c.r, max(c.g, c.b)));
         }`,
       side: THREE.FrontSide, depthWrite: false
@@ -361,11 +377,12 @@
 
     for (const part of [bowl, solid, lines, mirrored]) part.position.y = -TOP / 2;
     turntable.add(bowl, solid, lines, mirrored);
+    onlyStudio = [lines, mirrored];
 
     // A faint pool of light on the floor, with the bowl's soft shadow falling
     // across it away from the window, and darkest right under the foot.
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.ShaderMaterial({
-      uniforms: { uFill: fill, uShown: shown },
+      uniforms: { uFill: fill, uShown: shown, uRoom: inRoom, uLanding: landing },
       vertexShader: `
         varying vec2 vFloor;
         void main() {
@@ -375,6 +392,8 @@
       fragmentShader: `
         uniform float uFill;
         uniform float uShown;
+        uniform float uRoom;
+        uniform float uLanding;
         varying vec2 vFloor;
         void main() {
           float r = length(vFloor);
@@ -389,7 +408,15 @@
           // a touch of noise, or so dark a gradient shows as bands
           light += (fract(sin(dot(gl_FragCoord.xy, vec2(12.99, 78.23))) * 43758.5) - 0.5) / 255.0;
           light = max(light, 0.0) * uShown * smoothstep(-0.05, 0.4, uFill);
-          gl_FragColor = vec4(light, max(light.r, max(light.g, light.b)));
+          light *= 1.0 - uRoom;
+          // in the room the table is already lit, so only the shadow is drawn
+          float dark = 1.0 - mix(0.58, 1.0, shade) * mix(0.35, 1.0, smoothstep(0.17, 0.36, r));
+          float a = mix(max(light.r, max(light.g, light.b)), dark * uShown, uRoom);
+          // and a ring spreads from the spot where it lands
+          float ring = r - mix(0.25, 0.80, uLanding);
+          float pulse = exp(-ring * ring * 2600.0) * uLanding * (1.0 - uLanding) * 3.2 * uShown;
+          light += vec3(0.72, 0.95, 1.0) * pulse;
+          gl_FragColor = vec4(light, max(a, pulse));
         }`,
       depthWrite: false
     }));
@@ -398,6 +425,7 @@
     floor.position.y = -TOP / 2 - 0.001;
     floor.renderOrder = -1;
     bowlScene.add(floor);
+    if (room) bowlScene.add(roomCard(room));
 
     if (!light) {
       const key = new THREE.DirectionalLight(KEY.color, KEY.power);
@@ -419,14 +447,56 @@
     ready = true;
   }
 
+  // The living room: a picture in a rounded card, drawn behind the bowl.
+  function roomCard(picture) {
+    picture.encoding = THREE.LinearEncoding; // shown as it is
+    const material = new THREE.ShaderMaterial({
+      uniforms: { ...card, uPicture: { value: picture }, uShown: shown, uRoom: inRoom },
+      vertexShader: `
+        uniform vec2 uCentre;
+        uniform vec2 uHalf;
+        uniform vec2 uScreen;
+        varying vec2 vPx;
+        void main() {
+          vPx = position.xy * (uHalf + 2.0);
+          gl_Position = vec4((uCentre + vPx) / uScreen * 2.0 - 1.0, 0.0, 1.0);
+        }`,
+      fragmentShader: `
+        uniform sampler2D uPicture;
+        uniform vec2 uHalf;
+        uniform float uShown;
+        uniform float uRoom;
+        varying vec2 vPx;
+        void main() {
+          vec2 d = abs(vPx) - uHalf + 26.0;
+          float outside = length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - 26.0;
+          float inside = 1.0 - smoothstep(-0.5, 0.5, outside);
+          // the picture is square and fills the card from the bottom up, so a
+          // shallow card loses some wall, never the table
+          vec3 c = texture2D(uPicture, vec2(vPx.x / (2.0 * max(uHalf.x, uHalf.y)) + 0.5, (vPx.y + uHalf.y) / (2.0 * max(uHalf.x, uHalf.y)))).rgb;
+          c = mix(c, vec3(0.85, 0.96, 1.0), 0.5 * smoothstep(-2.0, -1.0, outside));
+          float a = inside * uShown * smoothstep(0.0, 0.7, uRoom);
+          gl_FragColor = vec4(c * a, a);
+        }`,
+      depthTest: false, depthWrite: false
+    });
+    blendOverPage(material);
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+    mesh.frustumCulled = false;
+    mesh.renderOrder = -2;
+    hasRoom = true;
+    return (roomMesh = mesh);
+  }
+
   // Wait until the page has settled: the bowl is only seen after some scrolling.
   const image = (url) => new Promise((ok, fail) => new THREE.TextureLoader().load(url, ok, undefined, fail));
   function load() {
     Promise.all([
       fetch(`/assets/3d/bowl-hero${light ? '-small' : ''}.bin`).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }),
       image(`/assets/3d/bowl-hero-color${light ? '-small' : ''}.webp`),
-      image(`/assets/3d/bowl-hero-detail${light ? '-small' : ''}.webp`)
-    ]).then(([buffer, colour, detail]) => build(buffer, colour, detail))
+      image(`/assets/3d/bowl-hero-detail${light ? '-small' : ''}.webp`),
+      image(`/assets/3d/bowl-hero-room${light ? '-small' : ''}.webp`).catch(() => null) // without it the bowl stays in the dark studio
+    ]).then((files) => build(...files))
       .catch(() => stage.classList.add('no-product')); // a still image takes its place
   }
   if (document.readyState === 'complete') load();
@@ -439,29 +509,70 @@
     const wide = width >= 860;
     place.x = wide ? 0.44 : 0;
     place.y = wide ? 0.0 : 0.36;
-    bowlCamera.aspect = aspect;
     // fit the bowl (about 1.1 wide with room to turn) into its share of the screen
     const tan = Math.tan(THREE.MathUtils.degToRad(bowlCamera.fov / 2));
     const byWidth = 1.1 / (2 * tan * aspect * (wide ? 0.42 : 0.84));
     const byHeight = 0.86 / (2 * tan * (wide ? 0.62 : 0.36));
     place.distance = Math.max(byWidth, byHeight);
-    bowlCamera.updateProjectionMatrix();
+    layoutCard(wide);
+    aim(ease(inRoom.value));
+  }
+  // The card the living room is shown in, in page pixels: beside the headline,
+  // or between the menu and the headline on a phone.
+  const frame = { x: 0, y: 0, w: 0, h: 0 };
+  function layoutCard(wide) {
+    if (wide) {
+      frame.w = Math.min(width * 0.43, height * 0.72, 640);
+      frame.h = Math.min(frame.w * 1.02, height * 0.64);
+      frame.x = width * 0.72 - frame.w / 2;
+      frame.y = height * 0.5 - frame.h / 2;
+    } else {
+      const top = 84;
+      frame.w = Math.min(width - 48, 460);
+      frame.h = Math.max(150, Math.min(frame.w, heroContent.offsetTop - top - 44));
+      frame.x = (width - frame.w) / 2;
+      frame.y = top;
+    }
+    card.uScreen.value.set(width, height);
+    card.uCentre.value.set(frame.x + frame.w / 2, height - frame.y - frame.h / 2);
+    card.uHalf.value.set(frame.w / 2, frame.h / 2);
+    for (const side of ['x', 'y', 'w', 'h']) stage.style.setProperty('--room-' + side, frame[side] + 'px');
+  }
+  // Points the camera: t = 0 is the studio view, t = 1 the living room's camera.
+  function aim(t) {
+    const mix = (a, b) => a + (b - a) * t;
+    const rad = THREE.MathUtils.degToRad;
+    const picture = Math.max(frame.w, frame.h) || 1;
+    const studioTall = Math.tan(rad(bowlCamera.fov / 2));
+    const roomTall = Math.tan(rad(ROOM.view / 2)) * height / picture;
+    const tall = studioTall * Math.pow(roomTall / studioTall, t);
+    const far = place.distance * Math.pow(ROOM.distance / place.distance, t);
+    const x = mix(place.x, (frame.x + frame.w / 2) / width * 2 - 1);
+    const y = mix(place.y, 1 - (frame.y + frame.h - picture / 2) / height * 2);
+    const above = rad(mix(24, ROOM.above));
+    const { near, far: end } = bowlCamera;
+    bowlCamera.projectionMatrix.makePerspective(-tall * near * width / height, tall * near * width / height, tall * near, -tall * near, near, end);
     // shift the picture rather than the bowl, so it is not skewed at the side
-    bowlCamera.projectionMatrix.elements[8] = -place.x;
-    bowlCamera.projectionMatrix.elements[9] = -place.y;
+    bowlCamera.projectionMatrix.elements[8] = -x;
+    bowlCamera.projectionMatrix.elements[9] = -y;
     bowlCamera.projectionMatrixInverse.copy(bowlCamera.projectionMatrix).invert();
-    const tilt = THREE.MathUtils.degToRad(24);
-    bowlCamera.position.set(0, Math.sin(tilt) * place.distance, Math.cos(tilt) * place.distance);
-    bowlCamera.lookAt(0, 0, 0);
+    bowlCamera.position.set(0, Math.sin(above) * far, Math.cos(above) * far);
+    bowlCamera.rotation.set(-rad(mix(24, ROOM.down)), 0, 0);
   }
   layout();
   window.addEventListener('resize', layout);
+  if (document.fonts) document.fonts.ready.then(layout); // the headline's height sets the card's
 
   // --- drag to turn, once it is finished ---
   const spin = { angle: 0, speed: 0, id: null, x: 0 };
   let finished = false;
   function overBowl(e) {
     const r = canvas.getBoundingClientRect();
+    if (inRoom.value > 0) {
+      const px = e.clientX - r.left - frame.x;
+      const py = e.clientY - r.top - frame.y;
+      return px > 0 && px < frame.w && py > 0 && py < frame.h;
+    }
     const x = ((e.clientX - r.left) / r.width) * 2 - 1;
     const y = 1 - ((e.clientY - r.top) / r.height) * 2;
     return Math.abs(x - place.x) < (width >= 860 ? 0.45 : 1) && Math.abs(y - place.y) < (width >= 860 ? 0.65 : 0.45);
@@ -501,7 +612,9 @@
     renderer.clearDepth();
     const whole = renderer.getViewport(new THREE.Vector4());
     renderer.setViewport(0, 0, 40, 24);
+    inRoom.value = 0.01; // so the room's picture is loaded too
     renderer.render(bowlScene, bowlCamera);
+    inRoom.value = 0;
     renderer.setViewport(whole);
   }
   window.AuraHeroProduct = function (dt, visible, seconds) {
@@ -510,6 +623,17 @@
     if (!ready || visible === 0) { clock = 0; started = ready ? 0 : seconds; }
     else clock = Math.min(LENGTH, seconds - started);
     shown.value = visible;
+    // into the living room, a moment after it is finished (never mid-drag)
+    const before = inRoom.value;
+    if (clock < LENGTH) inRoom.value = landing.value = 0;
+    else if (hasRoom && seconds - started > ROOM_AT && (before > 0 || spin.id === null)) {
+      inRoom.value = Math.min(1, before + dt / ROOM_MOVE);
+      if (inRoom.value > 0.8) landing.value = Math.min(1, landing.value + dt / 1.1);
+    }
+    if (inRoom.value !== before) aim(ease(inRoom.value));
+    if (roomMesh) roomMesh.visible = inRoom.value > 0;
+    for (const part of onlyStudio) part.visible = inRoom.value < 1;
+    stage.classList.toggle('in-room', inRoom.value > 0.75 && visible > 0.5);
     if (light && ready) solid.visible = visible < 1; // only a fading bowl needs it
     if (caption && caption.style.opacity !== String(visible)) caption.style.opacity = visible;
     const mesh = phase(clock, MESH);
@@ -520,7 +644,7 @@
       // horizontal drags turn the bowl, vertical ones still scroll the page
       canvas.style.touchAction = done ? 'pan-y pinch-zoom' : '';
     }
-    const next = mesh <= 0 || visible < 1 ? '' : coat <= 0 ? 'mesh' : coat < 1 ? 'glaze' : 'done';
+    const next = mesh <= 0 || visible < 1 ? '' : coat <= 0 ? 'mesh' : coat < 1 ? 'glaze' : inRoom.value > 0 ? 'room' : 'done';
     if (caption && next !== label) {
       label = next;
       caption.dataset.phase = next;
@@ -531,7 +655,7 @@
     }
 
     if (done && spin.id === null) {
-      spin.angle += (spin.speed + 0.22) * dt;
+      spin.angle += (spin.speed + 0.22 * (1 - inRoom.value)) * dt; // in a room, things stay where they are put
       spin.speed *= Math.exp(-dt * 3.2);
     }
     drawn.value = -0.02 + ease(mesh) * (TOP + 0.06);

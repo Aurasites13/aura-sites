@@ -77,6 +77,45 @@
     syncTabStops();
   }
 
+  // The AR button under the bowl in the hero. iPhones and iPads open the bowl in
+  // the camera straight away. Other phones go to the viewer further down, which
+  // starts AR itself. A computer shows a code to carry on from a phone.
+  const arButton = document.getElementById('hero-ar');
+  if (arButton) {
+    const appleAr = document.createElement('a');
+    const opensAr = !!(appleAr.relList && appleAr.relList.supports && appleAr.relList.supports('ar'));
+    const phone = opensAr || /Android/i.test(navigator.userAgent);
+    arButton.classList.toggle('is-phone', phone);
+    arButton.addEventListener('click', () => {
+      if (opensAr) {
+        appleAr.rel = 'ar';
+        appleAr.href = '/assets/3d/bowl.usdz#allowsContentScaling=0'; // real size only
+        if (!appleAr.firstChild) appleAr.appendChild(document.createElement('img')); // Safari asks for one
+        appleAr.click();
+      } else if (phone) {
+        document.getElementById('what-3d-ar').scrollIntoView({ block: 'center' });
+      } else {
+        showCode();
+      }
+    });
+    const dialog = document.getElementById('ar-dialog');
+    const code = document.getElementById('ar-dialog-code');
+    const showCode = () => {
+      dialog.showModal();
+      if (code.firstChild) return;
+      const script = document.createElement('script');
+      script.src = '/js/qrcode.js';
+      script.onload = () => {
+        const qr = window.qrcode(0, 'M');
+        qr.addData(location.origin + location.pathname + '#what-3d-ar');
+        qr.make();
+        code.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+      };
+      document.head.appendChild(script);
+    };
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  }
+
   // The model turns slowly by itself unless reduced motion is asked for.
   const viewer = document.getElementById('product-viewer');
   if (viewer) {
