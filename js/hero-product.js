@@ -158,7 +158,7 @@
         void main() {
           vY = position.y;
           vec4 p = modelViewMatrix * vec4(position, 1.0);
-          vNear = smoothstep(0.55, -0.55, length(p.xyz) - length(modelViewMatrix[3].xyz));
+          vNear = 1.0 - smoothstep(-0.55, 0.55, length(p.xyz) - length(modelViewMatrix[3].xyz));
           gl_Position = projectionMatrix * p;
         }`,
       fragmentShader: `
@@ -227,11 +227,11 @@
         varying vec2 vFloor;
         void main() {
           float r = length(vFloor);
-          float pool = exp(-r * r * 2.2) * smoothstep(1.95, 0.9, r);
+          float pool = exp(-r * r * 2.2) * (1.0 - smoothstep(0.9, 1.95, r));
           vec2 away = normalize(vec2(2.6, -2.2));
           float along = clamp(dot(vFloor, away), 0.0, 0.62);
           float gap = length(vFloor - away * along);
-          float shade = 1.0 - (1.0 - 0.5 * along) * smoothstep(0.50 + 0.35 * along, 0.16, gap);
+          float shade = 1.0 - (1.0 - 0.5 * along) * (1.0 - smoothstep(0.16, 0.50 + 0.35 * along, gap));
           float contact = smoothstep(0.12, 0.42, r);
           float built = clamp(uFill * 2.2, 0.0, 1.0);
           vec3 light = vec3(0.135, 0.185, 0.205) * pool * mix(1.0, shade * contact, built);
@@ -261,16 +261,7 @@
     rim.position.set(3, 1.6, -3);
     bowlScene.add(key, rim);
 
-    // Draw it once, off screen and complete, while the visitor is still at the
-    // top. Otherwise the graphics card prepares it on the way in, as a pause.
     layout();
-    drawn.value = fill.value = shown.value = 1;
-    const warm = new THREE.WebGLRenderTarget(16, 16);
-    warm.texture.encoding = THREE.sRGBEncoding; // same as the screen, so the same shaders
-    renderer.setRenderTarget(warm);
-    renderer.render(bowlScene, bowlCamera);
-    renderer.setRenderTarget(null);
-    warm.dispose();
     ready = true;
   }
 
@@ -346,7 +337,21 @@
   let label = '';
   let clock = 0;
   let started = 0;
+  let prepared = false;
+  // The graphics card prepares a material the first time it is drawn to the
+  // screen, which shows as a pause. So the finished bowl is drawn once, into a
+  // single corner pixel, while the visitor is still looking at the orb.
+  function prepare() {
+    prepared = true;
+    drawn.value = fill.value = shown.value = 1;
+    renderer.clearDepth();
+    renderer.setScissor(0, 0, 1, 1);
+    renderer.setScissorTest(true);
+    renderer.render(bowlScene, bowlCamera);
+    renderer.setScissorTest(false);
+  }
   window.AuraHeroProduct = function (dt, visible, seconds) {
+    if (ready && !prepared && visible === 0) return prepare();
     // a bowl that arrives late (slow connection) still starts from the beginning
     if (!ready || visible === 0) { clock = 0; started = ready ? 0 : seconds; }
     else clock = Math.min(LENGTH, seconds - started);
