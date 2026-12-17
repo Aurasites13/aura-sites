@@ -3,41 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-i18n="meta.title">オーラサイト｜高品質でスピーディーなホームページ制作</title>
-<meta name="description" content="テンプレートを使わないオリジナルのホームページ制作。オーラサイトは日本国内外の事業者向けに、スピーディーで高品質なウェブサイトを制作します。" data-i18n-content="meta.description">
+<title data-i18n="meta.title">Aura Sites｜商品の3Dモデル・画像・AR制作（東京）</title>
+<meta name="description" content="Aura Sitesは、商品の写真から精密な3Dモデルを制作する東京のスタジオです。撮影なしで、スタジオ画像、360°動画、使用シーンの画像、ARまでお作りします。" data-i18n-content="meta.description">
 <link rel="canonical" href="https://aurasites.studio/">
 <link rel="alternate" hreflang="ja" href="https://aurasites.studio/">
 <link rel="alternate" hreflang="en" href="https://aurasites.studio/en/">
 <link rel="alternate" hreflang="x-default" href="https://aurasites.studio/">
 
-<!-- Favicon: temporary placeholder using the hero's aura/orb motif, simplified
-     for legibility at small sizes. Swap for the real logo mark once it exists. -->
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-180.png" sizes="180x180" type="image/png">
 <link rel="apple-touch-icon" href="/assets/favicon-180.png">
 
-<!-- Open Graph / Twitter Card. Each generated page is a real, separate
-     static file per language now (see scripts/build.mjs), so a crawler
-     reading the raw HTML sees exactly the language this page is for. -->
-<meta property="og:title" content="オーラサイト｜高品質でスピーディーなホームページ制作" data-i18n-content="meta.title">
-<meta property="og:description" content="テンプレートを使わないオリジナルのホームページ制作。オーラサイトは日本国内外の事業者向けに、スピーディーで高品質なウェブサイトを制作します。" data-i18n-content="meta.description">
+<meta property="og:title" content="Aura Sites｜商品の3Dモデル・画像・AR制作（東京）" data-i18n-content="meta.title">
+<meta property="og:description" content="Aura Sitesは、商品の写真から精密な3Dモデルを制作する東京のスタジオです。撮影なしで、スタジオ画像、360°動画、使用シーンの画像、ARまでお作りします。" data-i18n-content="meta.description">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://aurasites.studio/assets/og-image.jpg">
+<meta property="og:image" content="https://aurasites.studio/assets/3d/og-bowl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器" data-i18n-content="v3d.posterAlt">
 <meta property="og:url" content="https://aurasites.studio/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="オーラサイト｜高品質でスピーディーなホームページ制作" data-i18n-content="meta.title">
-<meta name="twitter:description" content="テンプレートを使わないオリジナルのホームページ制作。オーラサイトは日本国内外の事業者向けに、スピーディーで高品質なウェブサイトを制作します。" data-i18n-content="meta.description">
-<meta name="twitter:image" content="https://aurasites.studio/assets/og-image.jpg">
+<meta name="twitter:title" content="Aura Sites｜商品の3Dモデル・画像・AR制作（東京）" data-i18n-content="meta.title">
+<meta name="twitter:description" content="Aura Sitesは、商品の写真から精密な3Dモデルを制作する東京のスタジオです。撮影なしで、スタジオ画像、360°動画、使用シーンの画像、ARまでお作りします。" data-i18n-content="meta.description">
+<meta name="twitter:image" content="https://aurasites.studio/assets/3d/og-bowl.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
 
-<!-- Site identity for AI/search crawlers. sameAs is left out rather than
-     filled with placeholder strings, which would make the URLs invalid --
-     add real profile URLs here once they exist (TODO: Instagram, LinkedIn,
-     Google Business Profile). Generated per-language by scripts/build.mjs
-     (see buildProfessionalServiceJsonLd) -- not hand-edited here. -->
+<!-- Google's <model-viewer>, for the drag-to-turn view with AR further down this page. The bowl is compressed
+     with Draco, which the viewer decodes on its own (it fetches the decoder
+     from Google's host). Models compressed with meshopt would need
+     self.ModelViewerElement.meshoptDecoderLocation set before this script. -->
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,7 +44,8 @@
   "name": "Aura Sites",
   "url": "https://aurasites.studio/",
   "logo": "https://aurasites.studio/assets/logo/aura-sites-icon.svg",
-  "description": "テンプレートを使わないオリジナルのホームページ制作。オーラサイトは日本国内外の事業者向けに、スピーディーで高品質なウェブサイトを制作します。",
+  "image": "https://aurasites.studio/assets/3d/og-bowl.jpg",
+  "description": "Aura Sitesは、商品の写真から精密な3Dモデルを制作する東京のスタジオです。撮影なしで、スタジオ画像、360°動画、使用シーンの画像、ARまでお作りします。",
   "inLanguage": "ja",
   "areaServed": [
     {
@@ -68,8 +68,26 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "商品の3Dモデル・ビジュアル制作",
+  "serviceType": "3D product visualization",
+  "url": "https://aurasites.studio/",
+  "image": "https://aurasites.studio/assets/3d/og-bowl.jpg",
+  "description": "Aura Sitesは、商品の写真から精密な3Dモデルを制作する東京のスタジオです。撮影なしで、スタジオ画像、360°動画、使用シーンの画像、ARまでお作りします。",
+  "provider": {
+    "@type": "ProfessionalService",
+    "name": "Aura Sites",
+    "url": "https://aurasites.studio/"
+  },
+  "areaServed": "JP",
+  "inLanguage": "ja"
+}
+</script>
 </head>
-<body>
+<body class="v3-page home-3d" data-service="3d">
 
 <!--
   Static forms for Netlify Forms detection. Netlify's build step parses this
@@ -96,6 +114,7 @@
   <input type="text" name="program">
   <input type="text" name="description">
   <input type="text" name="has-logo">
+  <input type="text" name="product-count">
   <input type="text" name="size">
   <input type="text" name="pages">
   <input type="text" name="complexity">
@@ -130,6 +149,7 @@
   <input type="text" name="program">
   <input type="text" name="description">
   <input type="text" name="has-logo">
+  <input type="text" name="product-count">
   <input type="text" name="size">
   <input type="text" name="pages">
   <input type="text" name="complexity">
@@ -165,12 +185,11 @@
     <span></span><span></span><span></span>
   </button>
   <div class="nav-links" id="nav-links">
-    <a href="#work" data-i18n="nav.work">実績</a>
-    <a href="#process" data-i18n="nav.process">制作の流れ</a>
-    <a href="/restaurant-websites-tokyo" data-i18n="nav.forRestaurants">飲食店の方へ</a>
-    <a href="/3d" data-i18n="nav.visuals">3D制作</a>
-    <a href="#pricing" data-i18n="nav.pricing">料金</a>
-    <a href="#" class="js-open-quiz" data-i18n="nav.contact">はじめる</a>
+    <a href="#examples" data-i18n="nav.examples">できること</a>
+    <a href="#how" data-i18n="nav.how">ご依頼の流れ</a>
+    <a href="/websites" data-i18n="nav.websites">ホームページ制作</a>
+    <a href="/about" class="nav-about" data-i18n="nav.about">私たちについて</a>
+    <a href="#" class="js-open-quiz" data-i18n="nav.contact">見積もりを依頼</a>
     <div class="lang-toggle" role="group" aria-label="言語" data-i18n-aria-label="nav.langToggleAriaLabel">
     <a href="/en/" class="lang-btn">EN</a>
     <span class="lang-sep">/</span>
@@ -178,6 +197,8 @@
   </div>
   </div>
 </nav>
+
+<main>
 
 <section class="hero" id="hero">
   <div class="hero-stage" id="hero-stage">
@@ -222,14 +243,24 @@
     </div>
 
     <div class="hero-content" id="hero-content">
-      <h1 class="display" data-i18n="hero.h1">手仕事のような<br><em>丁寧さ</em>を、<br>驚くほどの速さで</h1>
-      <p class="sub" data-i18n="hero.sub">スタジオ品質のデザインを、数ヶ月ではなく数日で。</p>
+      <div class="eyebrow" data-i18n="v3d.eyebrow">商品の3D制作スタジオ（東京）</div>
+      <h1 class="display" data-i18n="hero.h1">商品を、<br><em>3Dで</em>。</h1>
+      <p class="sub" data-i18n="hero.sub">商品の<wbr>写真から、<wbr>本物<wbr>そっくりの<wbr>3Dモデルを<wbr>制作。<wbr>画像も<wbr>動画も<wbr>ARも、<wbr>撮影なしで<wbr>お届けします。</p>
       <div class="cta-row">
-        <button class="btn primary js-open-quiz" data-i18n="hero.ctaPrimary">プロジェクトを始める</button>
-        <button class="btn js-scroll-work" data-i18n="hero.ctaSecondary">実績を見る</button>
+        <button class="btn primary js-open-quiz" data-i18n="hero.ctaPrimary">見積もりを依頼</button>
+        <a class="btn" href="#examples" data-i18n="hero.ctaSecondary">できることを見る</a>
       </div>
-      <a class="hero-more-link" href="/3d" data-i18n="v3dHome.moreLink">商品の<wbr>3Dビジュアルも<wbr>お作りします →</a>
     </div>
+
+    <!-- names what js/hero-product.js is drawing at each moment -->
+    <div class="hero-build" id="hero-build-label" data-phase="" aria-hidden="true">
+      <span data-for="mesh" data-i18n="hero.buildMesh">3Dメッシュ</span>
+      <span data-for="glaze" data-i18n="hero.buildGlaze">色と釉薬</span>
+      <span data-for="done" data-i18n="hero.buildDone">ドラッグで回せます</span>
+    </div>
+
+    <!-- stands in for the moving bowl when motion is reduced or 3D cannot run -->
+    <img class="hero-still" src="/assets/3d/bowl-front-1000.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器" data-i18n-alt="v3d.posterAlt">
 
     <div class="scroll-cue" id="scroll-cue">
       <span data-i18n="hero.scrollCue">スクロールして進む</span>
@@ -238,461 +269,287 @@
   </div>
 </section>
 
-<section class="assembly" id="process">
-  <div class="assembly-head">
-    <h2 class="display" data-i18n="process.heading">サイトが形になっていく様子を</h2>
-    <p data-i18n="process.body">どのプロジェクトも、白紙の状態からあなたの目の前で形になっていきます。テンプレートも、使い回しのレイアウトもありません。</p>
-  </div>
-
-  <div class="tier-toggle" role="tablist" data-i18n-aria-label="process.tierToggleAriaLabel" aria-label="Pricing tier">
-    <button class="tier-tab" data-tier="launch" role="tab" aria-selected="false" data-i18n="process.tabLaunch">Launch</button>
-    <button class="tier-tab active" data-tier="grow" role="tab" aria-selected="true" data-i18n="process.tabGrow">Grow</button>
-    <button class="tier-tab" data-tier="studio" role="tab" aria-selected="false" data-i18n="process.tabStudio">Studio</button>
-  </div>
-
-  <div class="timeline">
-    <div class="timeline-step">
-      <span class="step-num">1</span>
-      <span class="step-label" data-i18n="process.stepDiscovery">ヒアリング</span>
-      <span class="step-day">Day 1</span>
+<section class="v3-section v3-twin" id="from-photos">
+  <h2 class="display"><span data-i18n="v3d.twinHeading">写真から、<wbr>デジタルツインへ⁠</span><button class="info-tap" type="button" aria-label="デジタルツインとは？" data-i18n-aria-label="v3d.twinAriaLabel" data-tooltip="実物の商品をそっくり再現した3Dモデルのことです。一度作れば、撮影なしで新しい画像や動画を作れます。" data-i18n-tooltip="v3d.twinTooltip"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></h2>
+  <p class="v3-intro" data-i18n="v3d.twinIntro">スマホで<wbr>撮った<wbr>写真から<wbr>3Dモデルを<wbr>作り、<wbr>実物と<wbr>見比べながら<wbr>色を<wbr>合わせます。</p>
+  <figure class="v3-process">
+    <!-- one wide strip on desktop, four cards on phones; the blank sources stop each from downloading the other -->
+    <div class="v3-process__scroll">
+      <picture>
+        <source media="(max-width: 600px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+        <source type="image/webp" srcset="/assets/3d/bowl-process-1200.webp 1200w, /assets/3d/bowl-process-2400.webp 2400w" sizes="(max-width: 700px) 1100px, 872px">
+        <img src="/assets/3d/bowl-process-2400.jpg" width="2400" height="716" loading="lazy" decoding="async" alt="スマホで撮った写真から完成レンダーまでの4つの段階：写真、3Dメッシュ、形状、完成レンダー" data-i18n-alt="v3d.processAlt">
+      </picture>
     </div>
-    <div class="timeline-step">
-      <span class="step-num">2</span>
-      <span class="step-label" data-i18n="process.stepFirstLook">初稿デザイン</span>
-      <span class="step-day">Day 5</span>
-    </div>
-    <div class="timeline-step">
-      <span class="step-num">3</span>
-      <span class="step-label" data-i18n="process.stepLive">公開</span>
-      <span class="step-day">Day 10–14</span>
-    </div>
-  </div>
+    <ul class="v3-gallery__grid v3-step-cards" aria-label="写真から完成レンダーまでの4ステップ" data-i18n-aria-label="v3d.stepsLabel">
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-step-1-photo-400.webp 400w, /assets/3d/bowl-step-1-photo-760.webp 760w" sizes="78vw">
+          <img src="/assets/3d/bowl-step-1-photo-760.jpg" width="760" height="760" loading="lazy" decoding="async" alt="4ステップのうち1つ目：スマホで撮った写真" data-i18n-alt="v3d.stepAlt1">
+        </picture>
+        <p class="v3-step-cards__label"><span class="v3-step-cards__num">01</span> <span data-i18n="v3d.stepTitle1">スマホで撮った写真</span><span class="v3-step-cards__sub" lang="ja">スマホで撮った写真</span></p>
+      </li>
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-step-2-mesh-400.webp 400w, /assets/3d/bowl-step-2-mesh-760.webp 760w" sizes="78vw">
+          <img src="/assets/3d/bowl-step-2-mesh-760.jpg" width="760" height="760" loading="lazy" decoding="async" alt="4ステップのうち2つ目：3Dメッシュ" data-i18n-alt="v3d.stepAlt2">
+        </picture>
+        <p class="v3-step-cards__label"><span class="v3-step-cards__num">02</span> <span data-i18n="v3d.stepTitle2">3Dメッシュ</span><span class="v3-step-cards__sub" lang="ja">3Dメッシュ</span></p>
+      </li>
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-step-3-shape-400.webp 400w, /assets/3d/bowl-step-3-shape-760.webp 760w" sizes="78vw">
+          <img src="/assets/3d/bowl-step-3-shape-760.jpg" width="760" height="760" loading="lazy" decoding="async" alt="4ステップのうち3つ目：器の形状" data-i18n-alt="v3d.stepAlt3">
+        </picture>
+        <p class="v3-step-cards__label"><span class="v3-step-cards__num">03</span> <span data-i18n="v3d.stepTitle3">形状</span><span class="v3-step-cards__sub" lang="ja">形状</span></p>
+      </li>
+      <li>
+        <picture>
+          <source media="(min-width: 600.02px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <source type="image/webp" srcset="/assets/3d/bowl-step-4-render-400.webp 400w, /assets/3d/bowl-step-4-render-760.webp 760w" sizes="78vw">
+          <img src="/assets/3d/bowl-step-4-render-760.jpg" width="760" height="760" loading="lazy" decoding="async" alt="4ステップのうち4つ目：完成レンダー" data-i18n-alt="v3d.stepAlt4">
+        </picture>
+        <p class="v3-step-cards__label"><span class="v3-step-cards__num">04</span> <span data-i18n="v3d.stepTitle4">完成レンダー</span><span class="v3-step-cards__sub" lang="ja">完成レンダー</span></p>
+      </li>
+    </ul>
+  </figure>
+  <figure class="v3-proof">
+    <img src="/assets/3d/bowl-photo-vs-render-1000.webp" width="1000" height="1339" loading="lazy" decoding="async" alt="左は実物の器を撮った写真4点、右は同じ角度の3Dレンダー" data-i18n-alt="v3d.proofAlt">
+    <figcaption data-i18n="v3d.proofCaption">左が<wbr>実物の<wbr>写真、<wbr>右が<wbr>3Dレンダー。<wbr>同じ<wbr>角度で<wbr>並べて、<wbr>色を<wbr>確かめています。</figcaption>
+  </figure>
 </section>
 
-<section class="work" id="work">
-  <div class="work-head">
-    <h2 class="display" data-i18n="work.heading">最近の実績</h2>
-    <p data-i18n="work.body">同じプロセスがどれほど幅広い表現に対応できるか、いくつかの実例でご紹介します。編集的で温かみのあるものから、クリーンで機能的なものまで。</p>
-  </div>
-  <div class="work-grid">
-
-    <div class="work-card">
-      <div class="mock">
-        <div class="mock-chrome"><span></span><span></span><span></span></div>
-        <picture class="mock-shot">
-          <source srcset="/assets/work/jingu.webp" type="image/webp">
-          <img src="/assets/work/jingu.jpg" alt="オーラサイトによるホームページ制作事例、JINGŪ（抹茶ブランド）。点てた抹茶が入った茶碗を写した、エディトリアルなトップページのヒーロー画像。" data-i18n-alt="work.jinguAlt" loading="lazy">
-        </picture>
-      </div>
-      <div class="work-meta">
-        <h3 data-i18n="work.jinguTitle">JINGŪ</h3>
-        <p data-i18n="work.jinguDesc">高級抹茶ブランド。和の美意識を活かしたエディトリアルデザイン、複数ページ構成。</p>
-        <div class="tags"><span data-i18n="work.jinguTag1">ブランド</span><span data-i18n="work.jinguTag2">EC</span></div>
-        <a class="work-link" href="https://jingumatcha.netlify.app" target="_blank" rel="noopener" data-i18n="work.jinguLinkText">jingumatcha.netlify.app ↗</a>
-      </div>
-    </div>
-
-    <div class="work-card">
-      <div class="mock">
-        <div class="mock-chrome"><span></span><span></span><span></span></div>
-        <picture class="mock-shot">
-          <source srcset="/assets/work/pec.webp" type="image/webp">
-          <img src="/assets/work/pec.jpg" alt="オーラサイトによるホームページ制作事例、PEC（東京のご家庭向けプライベート教育コンシェルジュ）。トップページのヒーロー画像。" data-i18n-alt="work.pecAlt" loading="lazy">
-        </picture>
-      </div>
-      <div class="work-meta">
-        <h3 data-i18n="work.pecTitle">PEC</h3>
-        <p data-i18n="work.pecDesc">家庭教師、IELTS・英検対策、留学まで対応する、プライベート教育コンシェルジュ。</p>
-        <div class="tags"><span data-i18n="work.pecTag1">教育</span><span data-i18n="work.pecTag2">コンシェルジュ</span></div>
-        <a class="work-link" href="https://pec-website.netlify.app/" target="_blank" rel="noopener" data-i18n="work.pecLinkText">サイトを見る ↗</a>
-      </div>
-    </div>
-
-    <div class="work-card">
-      <div class="mock">
-        <div class="mock-chrome"><span></span><span></span><span></span></div>
-        <picture class="mock-shot">
-          <source srcset="/assets/work/luxury-japan.webp" type="image/webp">
-          <img src="/assets/work/luxury-japan.jpg" alt="オーラサイトによるホームページ制作事例、Luxury Japan。しだれ桜と伝統的な土塀を配した、枯山水の庭園を写したトップページのヒーロー画像。" data-i18n-alt="work.ljAlt" loading="lazy">
-        </picture>
-      </div>
-      <div class="work-meta">
-        <h3 data-i18n="work.ljTitle">Luxury Japan</h3>
-        <p data-i18n="work.ljDesc">オーダーメイドのインバウンド旅行コンシェルジュ。チーム向けにAI/DXツールと業務自動化を構築。</p>
-        <div class="tags"><span data-i18n="work.ljTag1">旅行</span><span data-i18n="work.ljTag2">AI/DX</span></div>
-        <a class="work-link" href="https://luxuryjapan.tv" target="_blank" rel="noopener" data-i18n="work.ljLinkText">luxuryjapan.tv ↗</a>
-      </div>
-    </div>
-
-    <div class="work-card">
-      <div class="mock">
-        <div class="mock-chrome"><span></span><span></span><span></span></div>
-        <picture class="mock-shot">
-          <source srcset="/assets/work/asiatis.webp" type="image/webp">
-          <img src="/assets/work/asiatis.jpg" alt="オーラサイトによるホームページ制作事例、Asiatis（英語とフランス語に対応する認定翻訳会社）のトップページのヒーロー画像。" data-i18n-alt="work.asiatisAlt" loading="lazy">
-        </picture>
-      </div>
-      <div class="work-meta">
-        <h3 data-i18n="work.asiatisTitle">Asiatis</h3>
-        <p data-i18n="work.asiatisDesc">認定翻訳会社のサイト。英語とフランス語の2言語対応で、サービス紹介ページ、ブログ、見積りの流れを備えています。</p>
-        <div class="tags"><span data-i18n="work.asiatisTag1">翻訳</span><span data-i18n="work.asiatisTag2">2言語</span></div>
-        <a class="work-link" href="https://asiatis.ca/en" target="_blank" rel="noopener" data-i18n="work.asiatisLinkText">asiatis.ca ↗</a>
-      </div>
-    </div>
-
-  </div>
+<section class="v3-section v3-examples-head" id="examples">
+  <h2 class="display" data-i18n="v3d.examplesHeading">ひとつの3Dモデルから、<wbr>すべてを</h2>
+  <p class="v3-intro" data-i18n="v3d.examplesIntro">ここから<wbr>ご紹介するのは、<wbr>すべて<wbr>同じ<wbr>手づくりの<wbr>器の<wbr>3Dモデルから<wbr>作った<wbr>ものです。</p>
 </section>
 
-<section class="social-proof">
-  <div class="social-stats">
-    <div class="stat-item">
-      <div class="stat-number display" data-i18n="socialProof.stat1Number">3〜14</div>
-      <div class="stat-label" data-i18n="socialProof.stat1Label">キックオフから公開までの日数</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number display" data-i18n="socialProof.stat2Number">100%</div>
-      <div class="stat-label" data-i18n="socialProof.stat2Label">テンプレートを使わない完全オーダーメイド</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number display" data-i18n="socialProof.stat3Number">3</div>
-      <div class="stat-label" data-i18n="socialProof.stat3Label">追加費用のない、明確な3つの料金プラン</div>
-    </div>
+<section class="v3-row v3-row--model" id="what-3d-ar" tabindex="-1">
+  <div class="v3-row__media">
+      <figure class="v3-viewer">
+        <model-viewer id="product-viewer"
+          src="/assets/3d/bowl.glb"
+          alt="黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器" data-i18n-alt="v3d.modelAlt"
+          camera-controls disable-zoom disable-pan disable-tap touch-action="pan-y"
+          camera-orbit="30deg 64deg 150%" max-camera-orbit="Infinity auto 150%" field-of-view="28deg"
+          interaction-prompt="none"
+          environment-image="neutral" tone-mapping="agx" exposure="1.55"
+          shadow-intensity="0.9" shadow-softness="1"
+          ar ar-modes="webxr quick-look" ar-scale="fixed">
+          <picture slot="poster">
+            <source type="image/webp" srcset="/assets/3d/bowl-front-600.webp 600w, /assets/3d/bowl-front-1000.webp 1000w, /assets/3d/bowl-front-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 520px">
+            <img src="/assets/3d/bowl-front-1000.jpg" width="1000" height="1000" alt="黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器" data-i18n-alt="v3d.posterAlt" loading="lazy">
+          </picture>
+          <button type="button" slot="ar-button" class="btn primary v3-viewer__ar" data-i18n="v3d.arButton">お部屋に置いてみる</button>
+        </model-viewer>
+        <figcaption>
+          <span data-i18n="v3d.sample">制作サンプル：<wbr>手づくりの<wbr>陶器の<wbr>器</span>
+          <span class="v3-viewer__hint" data-i18n="v3d.dragHint">ドラッグで回転できます</span>
+        </figcaption>
+      </figure>
   </div>
+  <div class="v3-row__text">
+      <h2 class="display" data-i18n="v3d.explain.ar.title">3D表示とAR</h2>
+      <p data-i18n="v3d.explain.ar.what">ホームページ上で<wbr>商品を<wbr>ドラッグして<wbr>回せます。<wbr>スマートフォンでは、<wbr>自分の<wbr>テーブルの<wbr>上に<wbr>商品を<wbr>置いたように<wbr>表示できます。</p>
+      <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">役立つ点：</span><span data-i18n="v3d.explain.ar.why">サイズ感や<wbr>雰囲気を、<wbr>注文前に<wbr>確かめてもらえます。</span></p>
+    </div>
 </section>
 
-<section class="ai-search-feature">
-  <h2 class="display" data-i18n="aiSearch.heading">観光客に、<wbr>見つけてもらえる<wbr>サイトに</h2>
-  <p data-i18n="aiSearch.body">Google検索はもちろん、ChatGPTなどのAI検索でも紹介されやすいサイトを制作します。</p>
-  <p class="feature-term-tag"><span data-i18n="aiSearch.termLabel">AI検索対策</span> <button class="info-tap" type="button" aria-label="AI検索対策とは？" data-i18n-aria-label="tooltips.aiSearchGeneralAriaLabel" data-tooltip="ChatGPTなどのAIに『渋谷でおすすめのレストランは？』と聞かれたとき、あなたのお店が紹介されやすくなるようにサイトを整えることです。" data-i18n-tooltip="tooltips.aiSearchGeneral"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></p>
-  <p><a href="/restaurant-websites-tokyo" data-i18n="aiSearch.restaurantLink">飲食店向けの詳しい内容を見る</a></p>
+<section class="v3-row v3-row--model" id="what-3d-model" tabindex="-1">
+  <div class="v3-row__media">
+    <figure class="v3-behind">
+      <a href="/assets/3d/bowl-behind-the-scenes-2400.webp">
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-behind-the-scenes-1200.webp 1200w, /assets/3d/bowl-behind-the-scenes-2400.webp 2400w" sizes="(max-width: 860px) 92vw, 560px">
+          <img src="/assets/3d/bowl-behind-the-scenes-2400.jpg" width="2400" height="1380" loading="lazy" decoding="async" alt="Blenderの制作画面。陶器の器の3Dモデル、質感のノード、写真から作ったテクスチャ" data-i18n-alt="v3d.behindAlt">
+        </picture>
+      </a>
+      <figcaption data-i18n="v3d.behindCaption">実際の<wbr>制作画面です。<wbr>3Dソフト（Blender）で、<wbr>形・<wbr>釉薬の質感・<wbr>光を<wbr>一つずつ<wbr>調整しています。</figcaption>
+    </figure>
+  </div>
+  <div class="v3-row__text">
+      <h2 class="display" data-i18n="v3d.explain.model.title">3Dモデル</h2>
+      <p data-i18n="v3d.explain.model.what">商品を<wbr>デジタルで<wbr>再現した<wbr>データです。<wbr>回したり、<wbr>光を<wbr>変えて<wbr>撮り直したり<wbr>でき、<wbr>ほかの<wbr>すべての<wbr>元に<wbr>なります。</p>
+      <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">役立つ点：</span><span data-i18n="v3d.explain.model.why">新しい<wbr>撮影を<wbr>しなくても、<wbr>あとから<wbr>画像を<wbr>追加できます。</span></p>
+    </div>
 </section>
 
-<!-- 3D product visuals: a pointer to /3d, halfway down,
-     after the service and the work and before the offers and prices. -->
-<section class="v3-teaser" aria-labelledby="v3-teaser-title">
-  <div class="v3-teaser__inner">
-    <div class="v3-video v3-video--feature">
-      <video muted loop playsinline preload="none" width="720" height="720" data-poster="/assets/3d/bowl-turntable-poster.jpg" aria-label="制作サンプルの回転動画：陶器の器が360度回ります" data-i18n-aria-label="v3dHome.videoLabel">
+<section class="v3-row v3-row--flip v3-gallery" id="what-studio-images" tabindex="-1">
+  <div class="v3-row__media">
+    <ul class="v3-gallery__grid" aria-label="制作サンプルのスタジオ画像（器）" data-i18n-aria-label="v3d.galleryLabel">
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-front-600.webp 600w, /assets/3d/bowl-front-1000.webp 1000w, /assets/3d/bowl-front-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 270px">
+          <img src="/assets/3d/bowl-front-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="斜め前から見た器" data-i18n-alt="v3d.altFront">
+        </picture>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-inside-600.webp 600w, /assets/3d/bowl-inside-1000.webp 1000w, /assets/3d/bowl-inside-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 270px">
+          <img src="/assets/3d/bowl-inside-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="内側が見えるように傾けた器" data-i18n-alt="v3d.altInside">
+        </picture>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-top-600.webp 600w, /assets/3d/bowl-top-1000.webp 1000w, /assets/3d/bowl-top-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 270px">
+          <img src="/assets/3d/bowl-top-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="真上から見た器" data-i18n-alt="v3d.altTop">
+        </picture>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-side-600.webp 600w, /assets/3d/bowl-side-1000.webp 1000w, /assets/3d/bowl-side-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 270px">
+          <img src="/assets/3d/bowl-side-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="真横から見た器" data-i18n-alt="v3d.altSide">
+        </picture>
+      </li>
+    </ul>
+  </div>
+  <div class="v3-row__text">
+      <h2 class="display" data-i18n="v3d.galleryHeading">スタジオ画像</h2>
+      <p data-i18n="v3d.explain.images.what">無地の<wbr>背景で<wbr>商品だけを<wbr>見せる<wbr>画像です。<wbr>ネットショップや<wbr>通販サイトの<wbr>商品ページで<wbr>よく<wbr>使われる<wbr>形式です。</p>
+      <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">役立つ点：</span><span data-i18n="v3d.explain.images.why">ネットショップ、<wbr>メニュー、<wbr>チラシ、<wbr>広告まで、<wbr>同じ<wbr>雰囲気で<wbr>そろえられます。</span></p>
+    </div>
+</section>
+
+<section class="v3-row v3-row--360" id="what-360-video" tabindex="-1">
+  <div class="v3-row__media">
+    <div class="v3-video v3-video--turntable">
+      <video muted loop playsinline preload="none" width="720" height="720" data-poster="/assets/3d/bowl-turntable-poster.jpg" aria-label="制作サンプルの360°動画：陶器の器がぐるっと一周します" data-i18n-aria-label="v3d.video360Label">
         <source data-src="/assets/3d/bowl-turntable.mp4" type="video/mp4">
         <source data-src="/assets/3d/bowl-turntable.webm" type="video/webm">
       </video>
-      <noscript><img src="/assets/3d/bowl-turntable-poster.jpg" width="720" height="720" alt="制作サンプルの回転動画：陶器の器が360度回ります" data-i18n-alt="v3dHome.videoLabel"></noscript>
+      <noscript><img src="/assets/3d/bowl-turntable-poster.jpg" width="720" height="720" alt="制作サンプルの360°動画：陶器の器がぐるっと一周します" data-i18n-alt="v3d.video360Label"></noscript>
       <button type="button" class="v3-video__toggle" aria-label="動画を再生" data-i18n-aria-label="video.play"></button>
     </div>
-    <div class="v3-teaser__text">
-      <h2 class="display" id="v3-teaser-title" data-i18n="v3dHome.heading">どの角度からも、<wbr>商品の魅力を。</h2>
-      <p data-i18n="v3dHome.body">写真数枚から、<wbr>商品の<wbr>デジタルツインを。<wbr>スタジオ画像、<wbr>360°動画、<wbr>使用シーンの<wbr>画像まで。</p>
-      <a class="btn" href="/3d" data-i18n="v3dHome.button">詳しく見る</a>
+  </div>
+  <div class="v3-row__text">
+      <h2 class="display" data-i18n="v3d.video360Heading">360°商品動画</h2>
+      <p data-i18n="v3d.explain.video.what">商品を<wbr>ぐるっと<wbr>一周見せる<wbr>短い<wbr>動画です。</p>
+      <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">役立つ点：</span><span data-i18n="v3d.explain.video.why">買う前に、<wbr>あらゆる<wbr>角度から<wbr>確認してもらえます。</span></p>
     </div>
+</section>
+
+<section class="v3-row v3-row--wide v3-scenes" id="what-lifestyle" tabindex="-1">
+  <div class="v3-row__text">
+      <h2 class="display" data-i18n="v3d.scenesHeading">使用シーンの画像</h2>
+      <p data-i18n="v3d.explain.lifestyle.what">テーブルや<wbr>部屋など、<wbr>実際の<wbr>使用シーンに<wbr>商品を<wbr>置いた<wbr>画像です。</p>
+      <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">役立つ点：</span><span data-i18n="v3d.explain.lifestyle.why">使っている<wbr>イメージを、<wbr>SNSや<wbr>広告で<wbr>伝えられます。</span></p>
+    </div>
+  <div class="v3-row__media">
+    <ul class="v3-scenes__list">
+      <li>
+        <picture>
+          <source media="(max-width: 700px)" type="image/webp" srcset="/assets/3d/bowl-scene-plaster-portrait-800.webp 800w, /assets/3d/bowl-scene-plaster-portrait-1600.webp 1600w" sizes="92vw">
+          <source media="(max-width: 700px)" type="image/jpeg" srcset="/assets/3d/bowl-scene-plaster-portrait-800.jpg 800w, /assets/3d/bowl-scene-plaster-portrait-1600.jpg 1600w" sizes="92vw">
+          <source type="image/webp" srcset="/assets/3d/bowl-scene-plaster-1000.webp 1000w, /assets/3d/bowl-scene-plaster-1920.webp 1920w" sizes="(min-width: 960px) 920px, 92vw">
+          <img src="/assets/3d/bowl-scene-plaster-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="やわらかな窓の光が差す、白い羽目板の壁と白い台の上に置かれた器" data-i18n-alt="v3d.scenePlasterAlt">
+        </picture>
+      </li>
+      <li>
+        <picture>
+          <source media="(max-width: 700px)" type="image/webp" srcset="/assets/3d/bowl-scene-deck-portrait-800.webp 800w, /assets/3d/bowl-scene-deck-portrait-1600.webp 1600w" sizes="92vw">
+          <source media="(max-width: 700px)" type="image/jpeg" srcset="/assets/3d/bowl-scene-deck-portrait-800.jpg 800w, /assets/3d/bowl-scene-deck-portrait-1600.jpg 1600w" sizes="92vw">
+          <source type="image/webp" srcset="/assets/3d/bowl-scene-deck-1000.webp 1000w, /assets/3d/bowl-scene-deck-1920.webp 1920w" sizes="(min-width: 960px) 450px, 45vw">
+          <img src="/assets/3d/bowl-scene-deck-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="木漏れ日が落ちる、使い込まれた木のテーブルの上の器" data-i18n-alt="v3d.sceneDeckAlt">
+        </picture>
+      </li>
+      <li>
+        <picture>
+          <source media="(max-width: 700px)" type="image/webp" srcset="/assets/3d/bowl-scene-tile-portrait-800.webp 800w, /assets/3d/bowl-scene-tile-portrait-1600.webp 1600w" sizes="92vw">
+          <source media="(max-width: 700px)" type="image/jpeg" srcset="/assets/3d/bowl-scene-tile-portrait-800.jpg 800w, /assets/3d/bowl-scene-tile-portrait-1600.jpg 1600w" sizes="92vw">
+          <source type="image/webp" srcset="/assets/3d/bowl-scene-tile-1000.webp 1000w, /assets/3d/bowl-scene-tile-1920.webp 1920w" sizes="(min-width: 960px) 450px, 45vw">
+          <img src="/assets/3d/bowl-scene-tile-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="白いタイル壁の前の、明るいオーク材のカウンターに置かれた器" data-i18n-alt="v3d.sceneTileAlt">
+        </picture>
+      </li>
+    </ul>
   </div>
 </section>
 
-<section class="founding-clients">
-  <div class="founding-clients-head">
-    <div class="eyebrow" data-i18n="founding.eyebrow">モニター募集</div>
-    <h2 class="display" data-i18n="founding.heading">最初の5件、<wbr>モニター価格で<wbr>ご提供します。</h2>
-    <p data-i18n="founding.body">Aura Sitesは立ち上げ間もないスタジオです。実績づくりのため、少数のモニターのお客様を募集しています。モニター価格でのご提供に加え、制作を担当する代表が最初から最後まで直接対応します。その代わりに、公開後の短い感想（お客様の声）と、制作事例としての掲載許可をお願いしています。</p>
-  </div>
-  <div class="founding-points">
-    <div class="founding-point">
-      <h3 data-i18n="founding.point1Label">モニター価格</h3>
-      <p data-i18n="founding.point1Body">Launchプランは<span class="price-with-tax">¥120,000<span class="tax-note">（税込）</span></span>、通常価格<span class="price-with-tax">¥180,000<span class="tax-note">（税込）</span></span>。Growプランは<span class="price-with-tax">¥320,000<span class="tax-note">（税込）</span></span>、通常価格<span class="price-with-tax">¥480,000<span class="tax-note">（税込）</span></span>。どちらも先着5件限定です。</p>
+<section class="v3-row v3-row--wide v3-variants" id="what-colour-variants" tabindex="-1">
+  <div class="v3-row__text">
+      <h2 class="display" data-i18n="v3d.explain.colours.title">カラーバリエーション</h2>
+      <p data-i18n="v3d.explain.colours.what">同じ<wbr>商品を、<wbr>色や<wbr>釉薬を<wbr>変えて<wbr>見せる<wbr>画像です。</p>
+      <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">役立つ点：</span><span data-i18n="v3d.explain.colours.why">一つずつ<wbr>作らなくても、<wbr>選べる<wbr>種類を<wbr>すべて<wbr>見せられます。</span></p>
     </div>
-    <div class="founding-point">
-      <h3 data-i18n="founding.point2Label">代表が直接対応</h3>
-      <p data-i18n="founding.point2Body">最初のご相談から公開まで、担当者の引き継ぎはありません。</p>
-    </div>
-    <div class="founding-point">
-      <h3 data-i18n="founding.point3Label">制作事例として掲載</h3>
-      <p data-i18n="founding.point3Body">ご了承いただければ、ポートフォリオやSNSで貴店・貴社をご紹介します。</p>
-    </div>
-  </div>
-  <p class="founding-bonus" data-i18n="founding.meishiLine">先着5社限定：名刺デザイン無料</p>
-  <div class="founding-cta">
-    <button class="btn primary js-open-quiz" data-program="founding" data-i18n="founding.button">モニターに申し込む</button>
-    <div class="founding-note" data-i18n="founding.note">募集は先着5件までです。</div>
-  </div>
-  <!--
-    Deliberately empty and hidden until real founding-client testimonials
-    exist. js/main.js reveals this and fills it in only if
-    founding.quotes (js/i18n-strings.js) has entries -- add real quotes
-    there when they exist; no HTML/CSS changes needed to bring this row in.
-  -->
-  <div class="founding-quotes" id="founding-quotes" hidden>
-    <h3 class="founding-quotes-heading" data-i18n="founding.quotesHeading">モニターのお客様の声</h3>
-    <div class="founding-quotes-grid" id="founding-quotes-grid"></div>
+  <div class="v3-row__media">
+    <ul class="v3-variants__grid">
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-front-600.webp 600w, /assets/3d/bowl-front-1000.webp 1000w, /assets/3d/bowl-front-1600.webp 1600w" sizes="(max-width: 700px) 45vw, 215px">
+          <img src="/assets/3d/bowl-front-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="実物の釉薬の、サンプルの器" data-i18n-alt="v3d.altVariantOriginal">
+        </picture>
+        <span class="v3-variants__label" data-i18n="v3d.variantOriginal">実物</span>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-variant-celadon-600.webp 600w, /assets/3d/bowl-variant-celadon-1000.webp 1000w, /assets/3d/bowl-variant-celadon-1600.webp 1600w" sizes="(max-width: 700px) 45vw, 215px">
+          <img src="/assets/3d/bowl-variant-celadon-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="青磁の釉薬をかけた器（色違いのイメージ）" data-i18n-alt="v3d.altVariantCeladon">
+        </picture>
+        <span class="v3-variants__label" data-i18n="v3d.variantCeladon">青磁</span>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-variant-indigo-600.webp 600w, /assets/3d/bowl-variant-indigo-1000.webp 1000w, /assets/3d/bowl-variant-indigo-1600.webp 1600w" sizes="(max-width: 700px) 45vw, 215px">
+          <img src="/assets/3d/bowl-variant-indigo-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="藍色の釉薬をかけた器（色違いのイメージ）" data-i18n-alt="v3d.altVariantIndigo">
+        </picture>
+        <span class="v3-variants__label" data-i18n="v3d.variantIndigo">藍</span>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="/assets/3d/bowl-variant-white-600.webp 600w, /assets/3d/bowl-variant-white-1000.webp 1000w, /assets/3d/bowl-variant-white-1600.webp 1600w" sizes="(max-width: 700px) 45vw, 215px">
+          <img src="/assets/3d/bowl-variant-white-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="白い釉薬をかけた器（色違いのイメージ）" data-i18n-alt="v3d.altVariantWhite">
+        </picture>
+        <span class="v3-variants__label" data-i18n="v3d.variantWhite">白</span>
+      </li>
+    </ul>
+    <p class="v3-variants__note" data-i18n="v3d.variantsCaption">同じ<wbr>3Dモデルから<wbr>作った、<wbr>色違いの<wbr>イメージです。</p>
   </div>
 </section>
 
-<section class="pricing" id="pricing">
-  <div class="pricing-head">
-    <h2 class="display" data-i18n="pricing.heading">料金</h2>
-    <p data-i18n="pricing.body">料金は固定パッケージ制。青天井の見積もりではないので、始める前に内容をしっかりご確認いただけます。</p>
-  </div>
-  <div class="pricing-grid">
-
-    <div class="price-card">
-      <div class="price-name" data-i18n="pricing.launch.name">Launch</div>
-      <div class="price-desc" data-i18n="pricing.launch.desc">1ページ、または小規模なブランドサイトを、確かな品質で。</div>
-      <div class="price-amount">
-        <div class="price-group"><span class="price-founding" data-i18n="pricing.launch.foundingPrice">¥120,000<span>〜</span></span><span class="tax-note" data-i18n="pricing.taxIncluded">（税込）</span></div>
-        <div class="price-group"><span class="price-regular" data-i18n="pricing.launch.price">¥180,000<span>〜</span></span><span class="tax-note" data-i18n="pricing.taxIncluded">（税込）</span></div>
-      </div>
-      <div class="price-founding-label" data-i18n="pricing.foundingLabel">モニター価格・先着5件</div>
-      <div class="price-turnaround" data-i18n="pricing.launch.turnaround">約3日で納品</div>
-      <ul class="price-features">
-        <li data-i18n="pricing.launch.feature1">最大3ページ</li>
-        <li data-i18n="pricing.launch.feature2">テンプレートを使わないオーダーメイドデザイン</li>
-        <li data-i18n="pricing.launch.feature3">モバイル最適化</li>
-        <li data-i18n="pricing.launch.feature4">修正1回</li>
-        <li data-i18n="pricing.launch.feature5">プロによる翻訳込み（英語ほか対応）</li>
-        <li data-i18n="pricing.launch.feature6">AI検索対策（基本）</li>
-      </ul>
-      <button class="btn price-btn js-open-quiz" data-tier="launch" data-i18n="pricing.launch.cta">はじめる</button>
-    </div>
-
-    <div class="price-card featured">
-      <div class="price-badge" data-i18n="pricing.grow.badge">人気No.1</div>
-      <div class="price-name" data-i18n="pricing.grow.name">Grow</div>
-      <div class="price-desc" data-i18n="pricing.grow.desc">成長するビジネスのための、本格的な複数ページサイト。</div>
-      <div class="price-amount">
-        <div class="price-group"><span class="price-founding" data-i18n="pricing.grow.foundingPrice">¥320,000<span>〜</span></span><span class="tax-note" data-i18n="pricing.taxIncluded">（税込）</span></div>
-        <div class="price-group"><span class="price-regular" data-i18n="pricing.grow.price">¥480,000<span>〜</span></span><span class="tax-note" data-i18n="pricing.taxIncluded">（税込）</span></div>
-      </div>
-      <div class="price-founding-label" data-i18n="pricing.foundingLabel">モニター価格・先着5件</div>
-      <div class="price-turnaround" data-i18n="pricing.grow.turnaround">約1〜2週間で納品</div>
-      <ul class="price-features">
-        <li data-i18n="pricing.grow.feature1">最大8ページ</li>
-        <li data-i18n="pricing.grow.feature2">テンプレートを使わないオーダーメイドデザイン</li>
-        <li><span data-i18n="pricing.grow.feature3Pre">CMS</span> <button class="info-tap" type="button" aria-label="CMSとは？" data-i18n-aria-label="tooltips.cmsAriaLabel" data-tooltip="コーディング不要で、あとから自分でテキストや写真を編集できるシンプルな管理画面です。" data-i18n-tooltip="tooltips.cms"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button> <span data-i18n="pricing.grow.feature3Post">で簡単に更新</span></li>
-        <li data-i18n="pricing.grow.feature4">コピーライティングサポート</li>
-        <li data-i18n="pricing.grow.feature5">修正3回</li>
-        <li data-i18n="pricing.grow.feature6">プロによる翻訳込み（英語ほか対応）</li>
-        <li><span data-i18n="pricing.grow.feature7">AI検索対策（本格）</span> <button class="info-tap" type="button" aria-label="AI検索対策（本格）には何が含まれますか？" data-i18n-aria-label="tooltips.aiSearchProAriaLabel" data-tooltip="AIに実際に聞かれそうな質問の調査、その質問に答えるFAQ文章の作成、AIが読み取りやすい日英バイリンガル対応を含みます。" data-i18n-tooltip="tooltips.aiSearchPro"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></li>
-      </ul>
-      <button class="btn primary price-btn js-open-quiz" data-tier="grow" data-i18n="pricing.grow.cta">はじめる</button>
-    </div>
-
-    <div class="price-card">
-      <div class="price-name" data-i18n="pricing.studio.name">Studio</div>
-      <div class="price-desc" data-i18n="pricing.studio.desc">複雑な構築、ECサイト、オーダーメイドのインタラクションまで。</div>
-      <div class="price-amount" data-i18n="pricing.studio.price">個別見積もり</div>
-      <div class="price-turnaround" data-i18n="pricing.studio.turnaround">案件ごとに個別対応</div>
-      <ul class="price-features">
-        <li data-i18n="pricing.studio.feature1">ページ数無制限</li>
-        <li data-i18n="pricing.studio.feature2">ECサイト・外部連携</li>
-        <li data-i18n="pricing.studio.feature3">オーダーメイドのインタラクション・モーション</li>
-        <li data-i18n="pricing.studio.feature4">専任サポート</li>
-        <li data-i18n="pricing.studio.feature5">プロによる翻訳込み（英語ほか対応）</li>
-        <li><span data-i18n="pricing.studio.feature6">AI検索対策（本格）</span> <button class="info-tap" type="button" aria-label="AI検索対策（本格）には何が含まれますか？" data-i18n-aria-label="tooltips.aiSearchProAriaLabel" data-tooltip="AIに実際に聞かれそうな質問の調査、その質問に答えるFAQ文章の作成、AIが読み取りやすい日英バイリンガル対応を含みます。" data-i18n-tooltip="tooltips.aiSearchPro"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></li>
-      </ul>
-      <button class="btn price-btn js-open-quiz" data-tier="studio" data-i18n="pricing.studio.cta">ご相談ください</button>
-    </div>
-
-  </div>
-
-  <p class="pricing-payment-note" data-i18n="pricing.paymentNote">制作費は2回に分けて、着手時に50％、完成後のご承認をいただいてから残り50％をお支払いいただきます。ホスティング（任意）は別途月額です。</p>
-
-  <div class="hosting-addon">
-    <div class="hosting-addon-text">
-      <h3 class="hosting-addon-title"><span data-i18n="hosting.title">ホスティング</span> <button class="info-tap" type="button" aria-label="ホスティングとは？" data-i18n-aria-label="tooltips.hostingAriaLabel" data-tooltip="あなたのウェブサイトが実際に置かれている場所のことです。これがないと、サイトを公開できません。" data-i18n-tooltip="tooltips.hosting"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></h3>
-      <p><span data-i18n="hosting.bodyPre">プランとは別のオプションアイテムです。今すぐでも後からでも有効にできます。サイトを公開するには、ドメイン</span> <button class="info-tap" type="button" aria-label="ドメインとは？" data-i18n-aria-label="tooltips.domainAriaLabel" data-tooltip="ウェブサイトの住所のようなものです。aurasites.comのように、人々があなたを見つけるために入力するものです。" data-i18n-tooltip="tooltips.domain"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button> <span data-i18n="hosting.bodyPost">を指定する必要もあります。</span></p>
-    </div>
-    <div class="hosting-addon-price">
-      <span class="hosting-amount" data-i18n="hosting.amount">月額¥4,000</span><span class="tax-note" data-i18n="pricing.taxIncluded">（税込）</span>
-      <span class="hosting-period" data-i18n="hosting.period"></span>
-    </div>
-  </div>
-
-  <div class="meishi-addon" id="business-cards">
-    <div class="meishi-addon-head">
-      <h3 class="meishi-addon-title" data-i18n="meishi.heading">名刺デザイン</h3>
-      <p data-i18n="meishi.lead">Webサイトと統一したデザインで、日英バイリンガルの名刺をお作りします。デザインのみ、または印刷・お届けまでまとめてご依頼いただけます。</p>
-    </div>
-    <div class="meishi-cards">
-      <div class="meishi-card">
-        <div class="meishi-card-name" data-i18n="meishi.card1Name">名刺デザイン</div>
-        <div class="meishi-card-price"><span data-i18n="pricing.cardDesign">¥15,000</span><span class="tax-note" data-i18n="pricing.taxIncluded">（税込）</span></div>
-        <p class="meishi-card-body" data-i18n="meishi.card1Body">表面日本語・裏面英語のデザイン／修正2回まで／入稿用データ一式</p>
-      </div>
-      <div class="meishi-card">
-        <div class="meishi-card-name" data-i18n="meishi.card2Name">デザイン＋印刷100枚</div>
-        <div class="meishi-card-price"><span data-i18n="pricing.cardDesignPrint">¥19,800</span><span class="tax-note" data-i18n="pricing.taxIncluded">（税込）</span></div>
-        <p class="meishi-card-body" data-i18n="meishi.card2Body">上記に加え、標準用紙で印刷し、ご自宅またはオフィスへお届けします</p>
-      </div>
-      <div class="meishi-card meishi-card-highlight">
-        <span class="meishi-card-tag" data-i18n="meishi.highlightTag">サイトと一緒がお得</span>
-        <div class="meishi-card-name" data-i18n="meishi.card3Name">サイト制作と同時にご依頼</div>
-        <div class="meishi-card-price"><span data-i18n="pricing.cardAddonDesign">¥8,000</span><span class="tax-note" data-i18n="pricing.taxIncluded">（税込）</span></div>
-        <p class="meishi-card-body"><span data-i18n="meishi.card3BodyPrefix">サイトのロゴ・配色・フォントを使用／サイトへのQRコード付き／印刷100枚込みは</span><span class="price-with-tax"><span data-i18n="pricing.cardAddonPrint">¥11,800</span><span class="tax-note" data-i18n="pricing.taxIncluded">（税込）</span></span><span data-i18n="meishi.card3BodySuffix"></span></p>
-      </div>
-    </div>
-    <div class="meishi-extras">
-      <div class="meishi-extras-heading" data-i18n="meishi.extrasHeading">オプション</div>
-      <ul>
-        <li><span data-i18n="meishi.extra1Prefix">追加スタッフ分（同じデザイン）：100枚・1名につき</span><span class="price-with-tax"><span data-i18n="pricing.extraStaff">¥3,000</span><span class="tax-note" data-i18n="pricing.taxIncluded">（税込）</span></span><span data-i18n="meishi.extra1Suffix"></span></li>
-        <li><span data-i18n="meishi.extra2Prefix">高級紙・箔押しなど：印刷実費＋</span><span class="price-with-tax"><span data-i18n="pricing.premiumHandling">¥2,000</span><span class="tax-note" data-i18n="pricing.taxIncluded">（税込）</span></span></li>
-        <li><span data-i18n="meishi.extra3Prefix">増刷：印刷実費＋</span><span class="price-with-tax"><span data-i18n="pricing.reprintHandling">¥1,500</span><span class="tax-note" data-i18n="pricing.taxIncluded">（税込）</span></span></li>
-      </ul>
-    </div>
-    <p class="meishi-note" data-i18n="meishi.note">注記：英語表記はプロの翻訳者が確認します。</p>
-  </div>
-
-  <!-- Covers every price on this page (website tiers, hosting, and the
-       meishi section above), so it sits after all of them, not scoped
-       to any one block. Same pricing.taxNote key is reused verbatim on
-       the quiz's recommendation screen -- see #recommend-tax-note. -->
-  <p class="pricing-tax-note" data-i18n="pricing.taxNote">表示価格はすべて税込のお支払い総額です。</p>
-
-  <!-- Structured data for the business card design service above.
-       Generated per-language by scripts/build.js (see
-       buildCardDesignJsonLd) -- not hand-edited here. -->
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "serviceType": "名刺デザイン",
-  "provider": {
-    "@type": "ProfessionalService",
-    "name": "Aura Sites"
-  },
-  "areaServed": "JP",
-  "inLanguage": "ja",
-  "description": "Webサイトと統一したデザインで、日英バイリンガルの名刺をお作りします。デザインのみ、または印刷・お届けまでまとめてご依頼いただけます。",
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "名刺デザイン",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "name": "名刺デザイン",
-        "price": "15000",
-        "priceCurrency": "JPY",
-        "priceSpecification": {
-          "@type": "PriceSpecification",
-          "price": "15000",
-          "priceCurrency": "JPY",
-          "valueAddedTaxIncluded": true
-        }
-      },
-      {
-        "@type": "Offer",
-        "name": "デザイン＋印刷100枚",
-        "price": "19800",
-        "priceCurrency": "JPY",
-        "priceSpecification": {
-          "@type": "PriceSpecification",
-          "price": "19800",
-          "priceCurrency": "JPY",
-          "valueAddedTaxIncluded": true
-        }
-      },
-      {
-        "@type": "Offer",
-        "name": "サイト制作と同時にご依頼",
-        "price": "8000",
-        "priceCurrency": "JPY",
-        "priceSpecification": {
-          "@type": "PriceSpecification",
-          "price": "8000",
-          "priceCurrency": "JPY",
-          "valueAddedTaxIncluded": true
-        }
-      },
-      {
-        "@type": "Offer",
-        "name": "サイト制作と同時にご依頼（印刷100枚込み）",
-        "price": "11800",
-        "priceCurrency": "JPY",
-        "priceSpecification": {
-          "@type": "PriceSpecification",
-          "price": "11800",
-          "priceCurrency": "JPY",
-          "valueAddedTaxIncluded": true
-        }
-      }
-    ]
-  }
-}
-</script>
-
-  <!-- TODO: re-enable once a price is set for the "Monthly AI visibility
-       report" add-on. Hidden (not deleted) on request since it had no real
-       price yet. To bring it back: uncomment this block and set
-       aiReport.note (js/i18n-strings.js, both en and ja) to the real price
-       instead of "Pricing coming soon" / "価格は近日公開".
-  <div class="hosting-addon">
-    <div class="hosting-addon-text">
-      <h3 class="hosting-addon-title"><span data-i18n="aiReport.title">月次AI検索レポート</span></h3>
-      <p><span data-i18n="aiSearch.termLabel">AI検索対策</span> <button class="info-tap" type="button" aria-label="AI検索対策とは？" data-i18n-aria-label="tooltips.aiSearchGeneralAriaLabel" data-tooltip="ChatGPTなどのAIに『渋谷でおすすめのレストランは？』と聞かれたとき、あなたのお店が紹介されやすくなるようにサイトを整えることです。" data-i18n-tooltip="tooltips.aiSearchGeneral"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></p>
-    </div>
-    <div class="hosting-addon-price">
-      <span class="hosting-amount" data-i18n="aiReport.note">価格は近日公開</span>
-    </div>
-  </div>
-  -->
+<section class="v3-section v3-how" id="how">
+  <h2 class="display" data-i18n="v3d.howHeading">ご依頼の流れ</h2>
+  <ol class="v3-steps">
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">1</span>
+      <h3 class="step-label" data-i18n="v3d.step1Title">写真を送る</h3>
+      <p data-i18n="v3d.step1">商品の<wbr>写真を<wbr>4⁠〜⁠5枚、<wbr>または<wbr>商品そのものを<wbr>お送りください。</p>
+    </li>
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">2</span>
+      <h3 class="step-label" data-i18n="v3d.step2Title">形を確認する</h3>
+      <p data-i18n="v3d.step2">3Dモデルを<wbr>お作りし、<wbr>形を<wbr>ご確認<wbr>いただきます。</p>
+    </li>
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">3</span>
+      <h3 class="step-label" data-i18n="v3d.step3Title">細部を整える</h3>
+      <p data-i18n="v3d.step3">色や<wbr>質感、<wbr>細かな<wbr>部分を<wbr>丁寧に<wbr>仕上げます。</p>
+    </li>
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">4</span>
+      <h3 class="step-label" data-i18n="v3d.step4Title">受け取る</h3>
+      <p data-i18n="v3d.step4">画像、<wbr>動画、<wbr>3Dビューを、<wbr>すぐに<wbr>使える形で<wbr>お渡しします。</p>
+    </li>
+  </ol>
 </section>
 
-<!-- Structured data for the pricing section above. Prices here are the
-     regular (standing) price shown struck through on Launch/Grow, not the
-     limited-time founding rate, so this doesn't go stale once the founding
-     promotion ends. Studio has no fixed price, so it's described without
-     one rather than inventing a number. Generated per-language by
-     scripts/build.mjs (see buildServiceJsonLd) -- not hand-edited here. -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "serviceType": "Custom website design",
-  "provider": {
-    "@type": "ProfessionalService",
-    "name": "Aura Sites"
-  },
-  "areaServed": "JP",
-  "inLanguage": "ja",
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Aura Sites pricing",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "name": "Launch",
-        "description": "1ページ、または小規模なブランドサイトを、確かな品質で。",
-        "price": "180000",
-        "priceCurrency": "JPY",
-        "priceSpecification": {
-          "@type": "PriceSpecification",
-          "price": "180000",
-          "priceCurrency": "JPY",
-          "valueAddedTaxIncluded": true
-        }
-      },
-      {
-        "@type": "Offer",
-        "name": "Grow",
-        "description": "成長するビジネスのための、本格的な複数ページサイト。",
-        "price": "480000",
-        "priceCurrency": "JPY",
-        "priceSpecification": {
-          "@type": "PriceSpecification",
-          "price": "480000",
-          "priceCurrency": "JPY",
-          "valueAddedTaxIncluded": true
-        }
-      },
-      {
-        "@type": "Offer",
-        "name": "Studio",
-        "description": "複雑な構築、ECサイト、オーダーメイドのインタラクションまで。"
-      }
-    ]
-  }
-}
-</script>
+<section class="v3-section v3-quote" id="quote">
+  <h2 class="display" data-i18n="v3d.quoteHeading">商品に<wbr>合わせて、<wbr>お見積もりします</h2>
+  <p class="v3-intro" data-i18n="v3d.quoteIntro">商品は<wbr>一つひとつ<wbr>違います。<wbr>お見積もりは、<wbr>次の<wbr>3つを<wbr>もとに<wbr>お出しします。</p>
+  <ul class="v3-quote__grid">
+    <li><h3 data-i18n="v3d.quote1Title">商品の数</h3><p data-i18n="v3d.quote1">まずは<wbr>1点から<wbr>どうぞ。<wbr>点数が<wbr>増えるほど、<wbr>1点あたりの<wbr>価格は<wbr>下がります。</p></li>
+    <li><h3 data-i18n="v3d.quote2Title">素材と形</h3><p data-i18n="v3d.quote2">ガラスや<wbr>金属、<wbr>細かな<wbr>ラベルは、<wbr>陶器や<wbr>木よりも<wbr>手間が<wbr>かかります。</p></li>
+    <li><h3 data-i18n="v3d.quote3Title">必要なもの</h3><p data-i18n="v3d.quote3">スタジオ画像、<wbr>360°動画、<wbr>AR、<wbr>使用シーンの<wbr>画像、<wbr>色違いなど。</p></li>
+  </ul>
+  <button type="button" class="btn primary js-open-quiz" data-i18n="v3d.quoteCta">見積もりを依頼</button>
+  <p class="v3-quote__note" data-i18n="v3d.quoteNote">入力は<wbr>2分ほどです。<wbr>着手前に、<wbr>必ず<wbr>総額を<wbr>お伝えします。</p>
+</section>
 
-<section class="global-reach">
-  <h2 class="display" data-i18n="globalReach.heading">お客様の言葉で、話そう。</h2>
-  <p data-i18n="globalReach.body">お客様は、いくつもの言語を話します。あなたのサイトは、それに応えられていますか？Aura Sitesのすべてのプロジェクトには、プロフェッショナルな翻訳が含まれています。日本語・英語をはじめ25年以上の実績を持つ翻訳会社、Asiatisとの提携によるものです。見た目が美しいだけでなく、訪れるすべての方に正しく伝わるサイトをお届けします。</p>
+<section class="v3-section v3-websites">
+  <h2 class="display" data-i18n="v3d.websitesHeading">見せる<wbr>場所も、<wbr>作れます</h2>
+  <p class="v3-intro" data-i18n="v3d.websitesBody">日本語と<wbr>英語の<wbr>ホームページも<wbr>制作しています。<wbr>3Dの<wbr>商品を<wbr>組み込んだ<wbr>状態で<wbr>お届けします。</p>
+  <a class="btn" href="/websites" data-i18n="v3d.websitesCta">ホームページ制作を見る</a>
 </section>
 
 <section class="faq" id="faq">
@@ -702,83 +559,49 @@
   <div class="faq-list">
     <div class="faq-item">
       <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="faq.q1">実際のところ、どのくらいのスピードで対応できますか？</span>
-        <span class="faq-chevron">⌄</span>
+        <span data-i18n="v3d.faq.q1">商品を<wbr>送る<wbr>必要は<wbr>ありますか？</span>
+        <span class="faq-chevron" aria-hidden="true">⌄</span>
       </button>
-      <div class="faq-answer">
-        <p data-i18n="faq.a1">納期はプランによって異なります。Launchサイトは通常3日以内に公開、Growサイトは1〜2週間以内に公開となります。Studioのビルドは案件ごとに幅が大きいため、個別にご相談のうえ決定します。</p>
-      </div>
+      <div class="faq-answer"><p data-i18n="v3d.faq.a1">いいえ。<wbr>はっきり<wbr>写った<wbr>写真が<wbr>4⁠〜⁠5枚あれば、<wbr>足りることが<wbr>ほとんどです。<wbr>形が<wbr>複雑な<wbr>場合は、<wbr>商品を<wbr>お預かりすることがあります。</p></div>
     </div>
     <div class="faq-item">
       <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="faq.q2">修正は何回までお願いできますか？</span>
-        <span class="faq-chevron">⌄</span>
+        <span data-i18n="v3d.faq.q2">どのくらいの<wbr>期間が<wbr>かかりますか？</span>
+        <span class="faq-chevron" aria-hidden="true">⌄</span>
       </button>
-      <div class="faq-answer">
-        <p data-i18n="faq.a2">Launchプランには修正1回、Growプランには修正3回が含まれています。Studioは案件の内容に応じて個別に設定します。必要であれば、追加の修正回数をご用意することも可能です。</p>
-      </div>
+      <div class="faq-answer"><p data-i18n="v3d.faq.a2">1商品あたり、<wbr>通常<wbr>5⁠〜⁠10営業日です。</p></div>
     </div>
     <div class="faq-item">
       <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="faq.q3">始めるにあたって、何を用意すればいいですか？</span>
-        <span class="faq-chevron">⌄</span>
+        <span data-i18n="v3d.faq.q3">画像は<wbr>どこでも<wbr>使えますか？</span>
+        <span class="faq-chevron" aria-hidden="true">⌄</span>
       </button>
-      <div class="faq-answer">
-        <p data-i18n="faq.a3">まずは短いヒアリングを行い、ご要望を伺うところから始めます。そのうえで、ロゴ、写真、ブランドカラー、既存のテキスト、可能であればドメインやホスティングアカウントへのアクセス情報などがあるとスムーズです。まだお持ちでない場合も、私たちがサポートしますのでご安心ください。</p>
-      </div>
+      <div class="faq-answer"><p data-i18n="v3d.faq.a3">はい。<wbr>ホームページ、<wbr>ネットショップ、<wbr>SNS、<wbr>印刷物に<wbr>お使いいただけます。</p></div>
     </div>
     <div class="faq-item">
       <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="faq.q4">お支払いはどのようになりますか？</span>
-        <span class="faq-chevron">⌄</span>
+        <span data-i18n="v3d.faq.q4">他社が<wbr>制作した<wbr>ホームページにも、<wbr>3Dビューを<wbr>追加できますか？</span>
+        <span class="faq-chevron" aria-hidden="true">⌄</span>
       </button>
-      <div class="faq-answer">
-        <p data-i18n="faq.a4">制作費は2回に分けてお支払いいただきます。制作開始時に50％、完成したサイトをご確認・ご承認いただいた後に残りの50％です。最初のデザイン案をお渡しする前にキャンセルされた場合は、全額を返金いたします。ホスティング（任意）は、別途月額でのお支払いです。ご入金と、必要な素材（文章・写真・ロゴ）を確認できた時点から、制作期間が始まります。</p>
-      </div>
+      <div class="faq-answer"><p data-i18n="v3d.faq.a4">はい。<wbr>必要な<wbr>ファイルと、<wbr>貼り付けて<wbr>使える<wbr>コードを<wbr>お渡しします。</p></div>
     </div>
     <div class="faq-item">
       <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="faq.q5">返金についてのポリシーを教えてください。</span>
-        <span class="faq-chevron">⌄</span>
+        <span data-i18n="v3d.faq.q5">3Dの形が<wbr>イメージと<wbr>違う場合は<wbr>どうなりますか？</span>
+        <span class="faq-chevron" aria-hidden="true">⌄</span>
       </button>
-      <div class="faq-answer">
-        <p data-i18n="faq.a5">最初のデザイン案(初稿デザイン)をお渡しする前にキャンセルされた場合、作業はほとんど発生していないため、全額返金いたします。初稿デザインの提出後は、それまでのデザイン・開発にかかった時間を完了した業務とみなすため、以降キャンセルされた場合でも返金の対象外となります。</p>
-      </div>
+      <div class="faq-answer"><p data-i18n="v3d.faq.a5">最終的な<wbr>画像を<wbr>制作する前に、<wbr>形を<wbr>ご確認・<wbr>ご承認いただきます。</p></div>
     </div>
     <div class="faq-item">
       <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="faq.q6">他の言語にも対応してもらえますか？</span>
-        <span class="faq-chevron">⌄</span>
+        <span data-i18n="v3d.faq.q6">費用は<wbr>どのくらいですか？</span>
+        <span class="faq-chevron" aria-hidden="true">⌄</span>
       </button>
-      <div class="faq-answer">
-        <p data-i18n="faq.a6">はい、追加費用なしですべてのプロジェクトに含まれています。25年以上の実績を持つ翻訳会社Asiatisと提携し、機械翻訳ではない、海外のお客様にも自然かつ正確に伝わるサイトに仕上げます。</p>
-      </div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="faq.q7">自分のお店がChatGPTに表示されることを保証してもらえますか？</span>
-        <span class="faq-chevron">⌄</span>
-      </button>
-      <div class="faq-answer">
-        <p data-i18n="faq.a7">それを保証できる人はいません。AIの回答は、聞く人や日によって変わるからです。私たちができるのは、AIがあなたのサイトをできるだけ見つけやすく、理解しやすく、紹介しやすい状態に整えることです。毎月、どのように紹介されているかをお見せすることもできます。</p>
-      </div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="faq.q8">名刺だけの依頼もできますか？</span>
-        <span class="faq-chevron">⌄</span>
-      </button>
-      <div class="faq-answer">
-        <p data-i18n="faq.a8">はい。サイト制作なしでもご依頼いただけます。サイトと同時にご依頼いただくと、割引価格でお作りします。</p>
-      </div>
+      <div class="faq-answer"><p data-i18n="v3d.faq.a6">商品の<wbr>数、<wbr>素材、<wbr>必要な<wbr>ものに<wbr>よって<wbr>変わります。<wbr>写真を<wbr>何枚か<wbr>お送り<wbr>いただければ、<wbr>総額の<wbr>お見積もりを<wbr>お返しします。<wbr>ご依頼の<wbr>義務は<wbr>ありません。</p></div>
     </div>
   </div>
 </section>
 
-<!-- FAQPage structured data for the FAQ section above, generated
-     per-language by scripts/build.mjs (see buildFaqJsonLd) from the
-     same faq.q1..q7/a1..a7 i18n keys the visible FAQ uses, so the two
-     can not drift apart. Not hand-edited here. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -787,76 +610,63 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "実際のところ、どのくらいのスピードで対応できますか？",
+      "name": "商品を送る必要はありますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "納期はプランによって異なります。Launchサイトは通常3日以内に公開、Growサイトは1〜2週間以内に公開となります。Studioのビルドは案件ごとに幅が大きいため、個別にご相談のうえ決定します。"
+        "text": "いいえ。はっきり写った写真が4〜5枚あれば、足りることがほとんどです。形が複雑な場合は、商品をお預かりすることがあります。"
       }
     },
     {
       "@type": "Question",
-      "name": "修正は何回までお願いできますか？",
+      "name": "どのくらいの期間がかかりますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Launchプランには修正1回、Growプランには修正3回が含まれています。Studioは案件の内容に応じて個別に設定します。必要であれば、追加の修正回数をご用意することも可能です。"
+        "text": "1商品あたり、通常5〜10営業日です。"
       }
     },
     {
       "@type": "Question",
-      "name": "始めるにあたって、何を用意すればいいですか？",
+      "name": "画像はどこでも使えますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "まずは短いヒアリングを行い、ご要望を伺うところから始めます。そのうえで、ロゴ、写真、ブランドカラー、既存のテキスト、可能であればドメインやホスティングアカウントへのアクセス情報などがあるとスムーズです。まだお持ちでない場合も、私たちがサポートしますのでご安心ください。"
+        "text": "はい。ホームページ、ネットショップ、SNS、印刷物にお使いいただけます。"
       }
     },
     {
       "@type": "Question",
-      "name": "お支払いはどのようになりますか？",
+      "name": "他社が制作したホームページにも、3Dビューを追加できますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "制作費は2回に分けてお支払いいただきます。制作開始時に50％、完成したサイトをご確認・ご承認いただいた後に残りの50％です。最初のデザイン案をお渡しする前にキャンセルされた場合は、全額を返金いたします。ホスティング（任意）は、別途月額でのお支払いです。ご入金と、必要な素材（文章・写真・ロゴ）を確認できた時点から、制作期間が始まります。"
+        "text": "はい。必要なファイルと、貼り付けて使えるコードをお渡しします。"
       }
     },
     {
       "@type": "Question",
-      "name": "返金についてのポリシーを教えてください。",
+      "name": "3Dの形がイメージと違う場合はどうなりますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "最初のデザイン案(初稿デザイン)をお渡しする前にキャンセルされた場合、作業はほとんど発生していないため、全額返金いたします。初稿デザインの提出後は、それまでのデザイン・開発にかかった時間を完了した業務とみなすため、以降キャンセルされた場合でも返金の対象外となります。"
+        "text": "最終的な画像を制作する前に、形をご確認・ご承認いただきます。"
       }
     },
     {
       "@type": "Question",
-      "name": "他の言語にも対応してもらえますか？",
+      "name": "費用はどのくらいですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい、追加費用なしですべてのプロジェクトに含まれています。25年以上の実績を持つ翻訳会社Asiatisと提携し、機械翻訳ではない、海外のお客様にも自然かつ正確に伝わるサイトに仕上げます。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "自分のお店がChatGPTに表示されることを保証してもらえますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "それを保証できる人はいません。AIの回答は、聞く人や日によって変わるからです。私たちができるのは、AIがあなたのサイトをできるだけ見つけやすく、理解しやすく、紹介しやすい状態に整えることです。毎月、どのように紹介されているかをお見せすることもできます。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "名刺だけの依頼もできますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "はい。サイト制作なしでもご依頼いただけます。サイトと同時にご依頼いただくと、割引価格でお作りします。"
+        "text": "商品の数、素材、必要なものによって変わります。写真を何枚かお送りいただければ、総額のお見積もりをお返しします。ご依頼の義務はありません。"
       }
     }
   ]
 }
 </script>
 
-<section class="why-not-template">
-  <h2 class="display" data-i18n="whyNotTemplate.heading">テンプレートは、使わない</h2>
-  <p data-i18n="whyNotTemplate.body">テンプレートは、すでに他人の判断で組み立てられています。私たちはあなたの意思から出発し、借り物のテーマではなく、あなたのビジネスのためだけに設計されたサイトを、逆算しながら形にしていきます。</p>
+<section class="v3-section v3-cta">
+  <h2 class="display" data-i18n="v3d.ctaHeading">まずは、1商品から。</h2>
+  <button type="button" class="btn primary js-open-quiz" data-i18n="v3d.ctaButton">見積もりを依頼</button>
+  <p class="v3-updated" data-i18n="v3d.lastUpdated">最終更新日：2026年12月16日</p>
 </section>
+
+</main>
 
 <footer id="site-footer">
   <div class="footer-top">
@@ -865,13 +675,14 @@
         <img src="/assets/logo/aura-sites-icon.svg" alt="" width="32" height="32" class="aura-logo__mark">
         <span class="aura-logo__word aura-font-display">AURA <span class="aura-logo__word--dim">SITES</span></span>
       </a>
-      <p class="footer-tagline" data-i18n="footer.tagline">手仕事のような丁寧さを、驚くほどの速さで届けるウェブサイト。</p>
+      <p class="footer-tagline" data-i18n="footer.tagline">商品を、3Dで。東京から。</p>
     </div>
     <div class="footer-links">
-      <a href="#work" data-i18n="nav.work">実績</a>
-      <a href="#process" data-i18n="nav.process">制作の流れ</a>
-      <a href="#pricing" data-i18n="nav.pricing">料金</a>
-      <a href="#" class="js-open-quiz" data-i18n="nav.contact">はじめる</a>
+      <a href="#examples" data-i18n="nav.examples">できること</a>
+      <a href="#how" data-i18n="nav.how">ご依頼の流れ</a>
+      <a href="/websites" data-i18n="nav.websites">ホームページ制作</a>
+      <a href="/about" data-i18n="nav.about">私たちについて</a>
+      <a href="#" class="js-open-quiz" data-i18n="nav.contact">見積もりを依頼</a>
     </div>
     <a class="footer-email" href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a>
   </div>
@@ -880,7 +691,7 @@
     <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
     <a class="footer-bottom-link" href="/about" data-i18n="footer.aboutLink">Aura Sitesについて</a>
     <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
-    <a class="footer-bottom-link" href="/3d" data-i18n="footer.visualsLink">3D商品ビジュアル</a>
+    <a class="footer-bottom-link" href="/websites" data-i18n="footer.websitesLink">ホームページ制作</a>
     <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
     <a class="footer-bottom-link" href="/restaurant-websites-tokyo" data-i18n="footer.restaurantPageLink">東京の飲食店向け英語ホームページ制作</a>
     <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
@@ -916,6 +727,18 @@
         <div class="quiz-question" data-i18n="quiz.email.question">ご連絡先のメールアドレスを教えてください</div>
         <input type="email" class="quiz-input" id="quiz-email" data-field="email" placeholder="you@example.com" data-i18n-placeholder="quiz.email.placeholder" autocomplete="email">
         <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">戻る</button><button class="btn primary quiz-next" data-i18n="quiz.common.next">次へ</button></div>
+      </div>
+
+      <div class="quiz-step" data-step="product-count">
+        <div class="quiz-question" data-i18n="quiz.visuals.countQuestion">3Dにしたい商品は何点ありますか？</div>
+        <div class="quiz-options quiz-options-stack" data-field="productCount">
+          <button class="option-card" data-value="1" data-i18n="quiz.visuals.count1">まずは1点</button>
+          <button class="option-card" data-value="2-5" data-i18n="quiz.visuals.count2">2〜5点</button>
+          <button class="option-card" data-value="6-20" data-i18n="quiz.visuals.count3">6〜20点</button>
+          <button class="option-card" data-value="21+" data-i18n="quiz.visuals.count4">21点以上</button>
+          <button class="option-card" data-value="notsure" data-i18n="quiz.common.notSure">未定</button>
+        </div>
+        <div class="quiz-nav"><button class="btn quiz-back" data-i18n="quiz.common.back">戻る</button><span></span></div>
       </div>
 
       <div class="quiz-step" data-step="size">
@@ -976,9 +799,6 @@
         <div class="quiz-question" id="quiz-recommend-question" data-i18n="quiz.recommendation.question">こちらのプランをご提案します</div>
         <div class="recommend-card" id="recommend-card">
           <div class="recommend-tier" id="recommend-tier">Grow</div>
-          <div class="recommend-price" id="recommend-price">¥480,000〜</div>
-          <div class="price-founding-label" id="recommend-founding-label" hidden>Founding rate, first five projects</div>
-          <p class="recommend-tax-note" id="recommend-tax-note" data-i18n="pricing.taxNote">表示価格はすべて税込のお支払い総額です。</p>
           <div class="recommend-turnaround" id="recommend-turnaround">~1–2 week turnaround</div>
           <p class="recommend-blurb" id="recommend-blurb">A multi-page site with room to grow fits the Grow tier well.</p>
         </div>
@@ -1074,6 +894,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="/js/scene.js"></script>
+<script src="/js/hero-product.js"></script>
 <script src="/js/i18n-strings.js"></script>
 <script src="/js/i18n.js"></script>
 <script src="/js/main.js"></script>

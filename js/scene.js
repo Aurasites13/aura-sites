@@ -12,7 +12,11 @@ const USE_REFRACTION = !isLowEndDevice;
 
 // --- Aura 3D object ---
 const canvas = document.getElementById('aura-canvas');
-let width = window.innerWidth, height = window.innerHeight;
+const heroStage = document.getElementById('hero-stage');
+// The stage's own height, not the window's: a phone's window changes height
+// every time its address bar slides away, and rebuilding the canvas in the
+// middle of a scroll is a visible stutter.
+let width = window.innerWidth, height = heroStage.clientHeight;
 
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
 let pixelRatio = Math.min(window.devicePixelRatio, isLowEndDevice ? 1.5 : 2);
@@ -466,7 +470,53 @@ innerMaterial.depthWrite = false;
 const innerWater = new THREE.Mesh(waterGeometry, innerMaterial);
 innerWater.frustumCulled = false;
 innerWater.visible = false;
-scene.add(innerWater);
+
+// Low tier: this light fills the whole screen but is very soft, so it is drawn
+// at a quarter of the size and spread back over the page.
+const INNER_SCALE = 0.25;
+const innerScene = isLowEndDevice ? new THREE.Scene() : null;
+const innerTarget = innerScene ? new THREE.WebGLRenderTarget(1, 1, { depthBuffer: false, stencilBuffer: false }) : null;
+(innerScene || scene).add(innerWater);
+
+// Draws one shader over the whole canvas (or the bottom part of it).
+const flatCamera = new THREE.Camera();
+function screenLayer(fragmentShader, uniforms, top = 1) {
+  const material = new THREE.ShaderMaterial({
+    uniforms,
+    vertexShader: `
+      varying vec2 vScreen;
+      void main() {
+        vScreen = vec2(uv.x, uv.y * ${top.toFixed(3)});
+        gl_Position = vec4(vScreen * 2.0 - 1.0, 0.0, 1.0);
+      }`,
+    fragmentShader, depthTest: false, depthWrite: false
+  });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+  mesh.frustumCulled = false;
+  const layer = new THREE.Scene();
+  layer.add(mesh);
+  return { layer, material };
+}
+const innerSpread = innerScene && screenLayer(`
+  uniform sampler2D uLight;
+  varying vec2 vScreen;
+  void main() {
+    vec4 c = texture2D(uLight, vScreen);
+    c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.99, 78.23))) * 43758.5) - 0.5) / 255.0 * step(0.002, c.a);
+    gl_FragColor = max(c, 0.0);
+  }`, { uLight: { value: innerTarget.texture } });
+if (innerSpread) blendOverPage(innerSpread.material);
+
+// The picture dissolves into the page at the bottom, so the hero leaves no edge
+// behind as it scrolls away. Done here because a CSS mask on a moving canvas
+// makes phones composite the whole screen an extra time every frame.
+const bottomFade = screenLayer(`
+  varying vec2 vScreen;
+  void main() { gl_FragColor = vec4(0.0, 0.0, 0.0, clamp(vScreen.y / 0.16, 0.0, 1.0)); }`, {}, 0.16);
+Object.assign(bottomFade.material, {
+  transparent: true, blending: THREE.CustomBlending,
+  blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcAlphaFactor
+});
 
 // The wireframe stays as a faint trace of the brand signature, riding the
 // same height field as the water so the two never separate.
@@ -548,6 +598,7 @@ function syncBufferSizes() {
   waterUniforms.uResolution.value.copy(bufferSize);
   particleMat.uniforms.uScale.value = bufferSize.y / 2;
   if (refractionTarget) refractionTarget.setSize(width, height);
+  if (innerTarget) innerTarget.setSize(Math.ceil(bufferSize.x * INNER_SCALE), Math.ceil(bufferSize.y * INNER_SCALE));
 }
 syncBufferSizes();
 
@@ -781,14 +832,13 @@ const SPARK_ORB_SURFACE_RADIUS = 2.05; // matches the wireframe's own radius
 const SPARK_THROUGH_DIM = 0.4;      // dimmed, not hidden, while inside the orb's volume
 
 // Visibility is tied directly to rawScrollProgress -- the same un-eased
-// value that drives heroContent's own reveal (contentReveal kicks in past
-// 0.78 there). Fading out over the same window and fully retiring at that
-// exact threshold means the spark is always gone by the time the headline
-// starts appearing, with no separate scroll math to keep in sync. This is
+// value that decides when the headline and the product inside the orb
+// (js/hero-product.js) start, from 0.6. Retiring just before that
+// means the spark is always gone by the time the product appears. This is
 // the hard rule and takes priority over everything below: once retired,
 // gone for good, regardless of where the on/off cycle happened to be.
-const SPARK_FADE_START = 0.42;
-const SPARK_FADE_END = 0.78;
+const SPARK_FADE_START = 0.34;
+const SPARK_FADE_END = 0.56;
 
 // Recurring presence cycle, independent of scroll speed: visible for 30s,
 // hidden for 2 minutes, repeating for as long as someone lingers before
@@ -812,7 +862,7 @@ const SPARK_BURST_LEG_RANGE = [0.28, 0.55];
 // scrolling through the fly-through), so through-passes are triggered by
 // scroll position, not a long random real-world interval that might not
 // fire in time -- guarantees at least one, likely two, actually happen.
-const SPARK_THROUGH_SCROLL_THRESHOLDS = [0.14, 0.34];
+const SPARK_THROUGH_SCROLL_THRESHOLDS = [0.1, 0.27];
 
 const sparkTrailPositions = new Float32Array(SPARK_TRAIL_MAX * 3);
 const sparkTrailAlphas = new Float32Array(SPARK_TRAIL_MAX);
@@ -1038,29 +1088,55 @@ function easeInOutCubic(x) {
 }
 
 let flyProgress = 0;
+// Scrolling only flies the camera into the drop. Once inside, the headline and
+// the product (js/hero-product.js) play by themselves, on a clock.
+const FLY_END = 0.8;
+const ENTER_AT = 0.6, LEAVE_AT = 0.56;
+let insideOrb = false;
+// They belong to the inside of the drop and must never share the screen with
+// its outline, however fast someone scrolls. So what counts is where the camera
+// really is (it trails the scroll a little): nothing shows until it is through
+// the surface, and everything is gone before it is back out. Leaving is a quick
+// fade, never the build played backwards.
+const INSIDE_Z = 1.45, OUTSIDE_Z = 1.95; // the drop's surface is at about 2
+const insideView = { shown: 0, seconds: 0 };
+function updateInsideView(dt) {
+  const through = 1 - THREE.MathUtils.smoothstep(camera.position.z, INSIDE_Z, OUTSIDE_Z);
+  const fade = insideView.shown + (insideOrb ? dt / 0.12 : -dt / 0.16);
+  insideView.shown = Math.max(0, Math.min(1, fade, through));
+  if (insideView.shown === 0) insideView.seconds = 0;
+  else if (insideOrb) insideView.seconds += dt;
+
+  const arrive = 1 - Math.pow(1 - THREE.MathUtils.clamp((insideView.seconds - 0.35) / 0.9, 0, 1), 3);
+  const visible = arrive * insideView.shown;
+  if (visible === insideView.headline) return; // settled: leave the page alone
+  insideView.headline = visible;
+  heroContent.style.opacity = visible;
+  heroContent.style.visibility = visible > 0.01 ? 'visible' : 'hidden';
+  heroContent.style.pointerEvents = visible > 0.5 ? 'auto' : 'none';
+  heroContent.style.transform = `translateY(${(1 - arrive) * 28}px)`;
+}
 // Raw (un-eased) scroll fraction through the hero, exposed at module level
 // so the data-spark can tie its own visibility to the exact same value
-// that drives the headline/CTA reveal below (contentReveal), rather than
+// that starts the headline and product below, rather than
 // duplicating scroll math or guessing at an equivalent threshold.
 let rawScrollProgress = 0;
 function updateScrollProgress() {
   if (prefersReducedMotion) { flyProgress = 0; return; }
   const rect = heroSection.getBoundingClientRect();
-  const scrollable = heroSection.offsetHeight - window.innerHeight;
+  const scrollable = heroSection.offsetHeight - height;
   let raw = scrollable > 0 ? -rect.top / scrollable : 0;
   raw = Math.max(0, Math.min(1, raw));
   rawScrollProgress = raw;
-  flyProgress = easeInOutCubic(raw);
+  flyProgress = easeInOutCubic(Math.min(1, raw / FLY_END));
 
   lightWash.style.opacity = Math.min(1, flyProgress * 1.6) * (flyProgress > 0.92 ? Math.max(0, 1 - (flyProgress - 0.92) / 0.08) : 1);
 
   // fade the centered hero logo out as the camera flies into the aura
   introCaption.style.opacity = Math.max(0, 1 - flyProgress / 0.5);
 
-  const contentReveal = raw > 0.78 ? Math.min(1, (raw - 0.78) / 0.22) : 0;
-  heroContent.style.opacity = contentReveal;
-  heroContent.style.transform = `translateY(${14 * (1 - contentReveal)}px)`;
-  heroContent.style.pointerEvents = contentReveal > 0.9 ? 'all' : 'none';
+  if (raw >= ENTER_AT) insideOrb = true;
+  else if (raw < LEAVE_AT) insideOrb = false;
 
   scrollCue.style.opacity = raw < 0.04 ? 1 : 0;
 }
@@ -1103,6 +1179,8 @@ function renderFrame(dt) {
   waterUniforms.uImmersion.value = immersion;
   wireMaterial.uniforms.uOpacity.value = WIREFRAME_OPACITY * (1 - 0.8 * immersion);
   innerWater.visible = distance < ORB_RADIUS * 1.3;
+  // well inside, the drop's outer layers are all behind the camera or faded out
+  water.visible = wire.visible = halo.visible = distance > ORB_RADIUS * 0.8;
 
   // on-screen radius of the orb, as a fraction of the viewport
   const lensY = Math.min(0.6, ORB_RADIUS / (2 * distance * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2)));
@@ -1117,9 +1195,23 @@ function renderFrame(dt) {
     particles.visible = true;
     renderer.setRenderTarget(null);
   }
+  if (innerScene && innerWater.visible) {
+    waterUniforms.uResolution.value.set(innerTarget.width, innerTarget.height);
+    renderer.setRenderTarget(innerTarget);
+    renderer.clear();
+    renderer.render(innerScene, camera);
+    renderer.setRenderTarget(null);
+    waterUniforms.uResolution.value.copy(bufferSize);
+  }
   renderer.clear();
   renderer.render(bgScene, camera);
+  if (innerScene && innerWater.visible) renderer.render(innerSpread.layer, flatCamera);
   renderer.render(scene, camera);
+  if (!prefersReducedMotion) {
+    updateInsideView(dt);
+    if (window.AuraHeroProduct) window.AuraHeroProduct(dt, insideView.shown, insideView.seconds);
+  }
+  renderer.render(bottomFade.layer, flatCamera);
 
   // Signal that a real, fully set-up frame has actually been drawn (not
   // just that this script finished downloading), so the static HTML loader
@@ -1130,20 +1222,32 @@ function renderFrame(dt) {
   }
 }
 
-// If frames stay slow for a while, trade resolution for smoothness.
-let slowSum = 0, slowCount = 0;
+// If frames stay slow for a while, trade resolution for smoothness. When that
+// does not help (a phone in low power mode is held at 30 frames a second
+// whatever is drawn), the picture goes back to sharp and stays there.
+const SLOW_SAMPLE = isLowEndDevice ? 45 : 120;
+let slowSum = 0, slowCount = 0, slowBefore = 0, adapting = true;
+function setPixelRatio(ratio) {
+  pixelRatio = ratio;
+  renderer.setPixelRatio(pixelRatio);
+  renderer.setSize(width, height);
+  syncBufferSizes();
+}
 function adaptResolution(ms) {
-  if (pixelRatio <= 1 || ms > 200) return;
+  if (!adapting || ms > 200) return;
   slowSum += ms;
-  if (++slowCount < 120) return;
-  if (slowSum / slowCount > 22) {
-    pixelRatio = Math.max(1, pixelRatio - 0.25);
-    renderer.setPixelRatio(pixelRatio);
-    renderer.setSize(width, height);
-    syncBufferSizes();
+  if (++slowCount < SLOW_SAMPLE) return;
+  const average = slowSum / slowCount;
+  slowSum = slowCount = 0;
+  if (slowBefore && average > slowBefore * 0.93) {
+    adapting = false;
+    setPixelRatio(pixelRatio + 0.25);
+  } else if (average > 22 && pixelRatio > 1) {
+    slowBefore = average;
+    setPixelRatio(Math.max(1, pixelRatio - 0.25));
+  } else {
+    slowBefore = 0;
   }
-  slowSum = 0;
-  slowCount = 0;
 }
 
 // The loop only runs while the hero is on screen and the tab is visible.
@@ -1187,8 +1291,9 @@ if ('IntersectionObserver' in window) {
 syncLoop();
 
 window.addEventListener('resize', () => {
+  if (window.innerWidth === width && heroStage.clientHeight === height) return;
   width = window.innerWidth;
-  height = window.innerHeight;
+  height = heroStage.clientHeight;
   applyResponsiveCamera();
   renderer.setSize(width, height);
   syncBufferSizes();

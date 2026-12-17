@@ -39,8 +39,8 @@ const PAGES = [
   { slug: '', templateFile: 'index.html', breadcrumbKey: null, changefreq: 'weekly', priority: '1.0' },
   { slug: 'privacy', templateFile: 'privacy.html', breadcrumbKey: null, changefreq: 'yearly', priority: '0.2' },
   { slug: 'about', templateFile: 'about.html', breadcrumbKey: 'aboutPage.breadcrumbCurrent', changefreq: 'monthly', priority: '0.7' },
-  { slug: '3d', templateFile: '3d.html', breadcrumbKey: 'v3d.breadcrumbCurrent', changefreq: 'monthly', priority: '0.9' },
-  { slug: 'restaurant-websites-tokyo', templateFile: 'restaurant-websites-tokyo.html', breadcrumbKey: 'restaurantPage.breadcrumbCurrent', changefreq: 'monthly', priority: '0.9' },
+  { slug: 'websites', templateFile: 'websites.html', breadcrumbKey: 'webPage.breadcrumbCurrent', changefreq: 'monthly', priority: '0.9' },
+  { slug: 'restaurant-websites-tokyo', templateFile: 'restaurant-websites-tokyo.html', breadcrumbKey: 'restaurantPage.breadcrumbCurrent', changefreq: 'monthly', priority: '0.7' },
   { slug: 'case-study-asiatis', templateFile: 'case-study-asiatis.html', breadcrumbKey: 'caseStudyAsiatis.breadcrumbCurrent', changefreq: 'monthly', priority: '0.6' }
 ];
 
@@ -53,16 +53,9 @@ function translate(lang, key) {
   let v = getPath(dict, key);
   if (v === undefined) v = getPath(AURA_I18N.en, key);
   if (v === undefined) v = key;
-  // A handful of pricing keys (the meishi prices) are stored as plain
-  // numbers, not formatted strings -- see the AuraFormatYen comment in
-  // js/i18n-strings.js. Format here so the single numeric source of
-  // truth reaches the page the same way whether it's resolved at build
-  // time (here) or at runtime (js/i18n.js's own t()).
-  if (typeof v === 'number') v = sandbox.window.AuraFormatYen(v);
   return v;
 }
-// Raw (unformatted) lookup for JSON-LD, which wants the bare number for
-// an Offer's price, not the ¥-formatted display string.
+// Raw lookup, for whole sections such as the FAQ.
 function rawValue(lang, key) {
   const dict = AURA_I18N[lang] || AURA_I18N.en;
   let v = getPath(dict, key);
@@ -106,6 +99,7 @@ function buildProfessionalServiceJsonLd(lang) {
     name: 'Aura Sites',
     url: absoluteUrl('', lang),
     logo: `${SITE_ORIGIN}/assets/logo/aura-sites-icon.svg`,
+    image: `${SITE_ORIGIN}/assets/3d/og-bowl.jpg`,
     description: translate(lang, 'meta.description'),
     inLanguage: lang,
     areaServed: [
@@ -119,71 +113,31 @@ function buildProfessionalServiceJsonLd(lang) {
     founder: { '@type': 'Person', name: 'Maximilien' }
   });
 }
+// None of the services below carry a price: each project is quoted.
 function buildServiceJsonLd(lang) {
-  const tierOffer = (tier, price) => {
-    const offer = {
-      '@type': 'Offer',
-      name: translate(lang, `pricing.${tier}.name`),
-      description: stripHtml(translate(lang, `pricing.${tier}.desc`))
-    };
-    if (price) {
-      offer.price = price;
-      offer.priceCurrency = 'JPY';
-      // Additive alongside the price/priceCurrency shorthand above, not a
-      // replacement for it -- the listed price already includes
-      // consumption tax and is the final total (see pricing.taxNote on
-      // the page itself).
-      offer.priceSpecification = {
-        '@type': 'PriceSpecification',
-        price,
-        priceCurrency: 'JPY',
-        valueAddedTaxIncluded: true
-      };
-    }
-    return offer;
-  };
+  const tierOffer = (tier) => ({
+    '@type': 'Offer',
+    name: translate(lang, `pricing.${tier}.name`),
+    description: stripHtml(translate(lang, `pricing.${tier}.desc`))
+  });
   return wrapJsonLd({
     '@context': 'https://schema.org',
     '@type': 'Service',
     serviceType: 'Custom website design',
-    provider: { '@type': 'ProfessionalService', name: 'Aura Sites' },
+    url: absoluteUrl('websites', lang),
+    provider: { '@type': 'ProfessionalService', name: 'Aura Sites', url: absoluteUrl('', lang) },
     areaServed: 'JP',
     inLanguage: lang,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Aura Sites pricing',
-      itemListElement: [
-        tierOffer('launch', '180000'),
-        tierOffer('grow', '480000'),
-        tierOffer('studio', null)
-      ]
+      name: translate(lang, 'pricing.heading'),
+      itemListElement: ['launch', 'grow', 'studio'].map(tierOffer)
     }
   });
 }
-// Business card (meishi) design, modeled as its own Service rather than
-// folded into the website OfferCatalog above, since it's a distinct
-// service a client can buy with or without a website. The three
-// per-unit surcharges (extra staff, premium paper, reprints) describe
-// modifiers on an order rather than standalone purchasable offers, so
-// they're left out of structured data and only appear in the visible
-// copy. No @id fields, matching the rest of this file's JSON-LD.
+// Business card (meishi) design is its own Service, since a client can buy
+// it with or without a website.
 function buildCardDesignJsonLd(lang) {
-  const cardOffer = (priceKey, nameKey) => {
-    const price = String(rawValue(lang, `pricing.${priceKey}`));
-    return {
-      '@type': 'Offer',
-      name: translate(lang, nameKey),
-      price,
-      priceCurrency: 'JPY',
-      // See the matching comment in buildServiceJsonLd's tierOffer.
-      priceSpecification: {
-        '@type': 'PriceSpecification',
-        price,
-        priceCurrency: 'JPY',
-        valueAddedTaxIncluded: true
-      }
-    };
-  };
   return wrapJsonLd({
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -191,72 +145,22 @@ function buildCardDesignJsonLd(lang) {
     provider: { '@type': 'ProfessionalService', name: 'Aura Sites' },
     areaServed: 'JP',
     inLanguage: lang,
-    description: stripHtml(translate(lang, 'meishi.lead')),
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: translate(lang, 'meishi.heading'),
-      itemListElement: [
-        cardOffer('cardDesign', 'meishi.card1Name'),
-        cardOffer('cardDesignPrint', 'meishi.card2Name'),
-        cardOffer('cardAddonDesign', 'meishi.card3Name'),
-        cardOffer('cardAddonPrint', 'meishi.card3AddonPrintName')
-      ]
-    }
+    description: stripHtml(translate(lang, 'meishi.lead'))
   });
 }
-// 3D product visuals (/3d): one Service with its three plans, each one yen
-// price per product, from the same numbers the page shows. Add-ons
-// modify an order, so they stay in the visible copy only (as with meishi).
+// 3D product models and visuals: the main service, on the home page.
 function buildVisualsJsonLd(lang) {
-  const yen = (key) => rawValue(lang, `pricing.${key}`);
-  const features = (...keys) => keys.map(k => translate(lang, `v3d.${k}`)).join(', ');
-  const plan = (name, key, description) => ({
-    '@type': 'Offer',
-    name: translate(lang, `v3d.${name}`),
-    description,
-    price: yen(`v3d${key}`),
-    priceCurrency: 'JPY',
-    priceSpecification: {
-      '@type': 'PriceSpecification',
-      price: yen(`v3d${key}`),
-      priceCurrency: 'JPY',
-      valueAddedTaxIncluded: true
-    }
-  });
   return wrapJsonLd({
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: translate(lang, 'v3d.breadcrumbCurrent'),
+    name: translate(lang, 'v3d.serviceName'),
     serviceType: '3D product visualization',
-    url: absoluteUrl('3d', lang),
+    url: absoluteUrl('', lang),
     image: `${SITE_ORIGIN}/assets/3d/og-bowl.jpg`,
-    description: translate(lang, 'v3d.metaDescription'),
+    description: translate(lang, 'meta.description'),
     provider: { '@type': 'ProfessionalService', name: 'Aura Sites', url: absoluteUrl('', lang) },
     areaServed: 'JP',
-    inLanguage: lang,
-    offers: {
-      '@type': 'AggregateOffer',
-      lowPrice: yen('v3dBasic'),
-      highPrice: yen('v3dPremium'),
-      priceCurrency: 'JPY',
-      offerCount: 3,
-      priceSpecification: {
-        '@type': 'PriceSpecification',
-        minPrice: yen('v3dBasic'),
-        maxPrice: yen('v3dPremium'),
-        priceCurrency: 'JPY',
-        valueAddedTaxIncluded: true
-      }
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: translate(lang, 'v3d.plansHeading'),
-      itemListElement: [
-        plan('basicName', 'Basic', features('basicF1', 'basicF2')),
-        plan('standardName', 'Standard', features('standardF1', 'standardF2', 'standardF3')),
-        plan('premiumName', 'Premium', features('premiumF1', 'premiumF2', 'premiumF3'))
-      ]
-    }
+    inLanguage: lang
   });
 }
 function buildFaqJsonLd(lang, section) {
@@ -382,7 +286,7 @@ function replaceAttrI18n(html, lang, i18nAttr, realAttr) {
 function buildPage(page, lang) {
   let html = fs.readFileSync(path.join(TEMPLATES_DIR, page.templateFile), 'utf8');
 
-  // 0. shared pieces (the questionnaire is on the home page and /3d), put in
+  // 0. shared pieces (the questionnaire is on the home page and /websites), put in
   // first so everything below treats them like the rest of the template
   html = html.replace(/<!--__QUIZ_(FORMS|MODAL|SCRIPTS)__-->/g, (m, part) =>
     fs.readFileSync(path.join(TEMPLATES_DIR, 'partials', `quiz-${part.toLowerCase()}.html`), 'utf8').replace(/\n$/, ''));
@@ -507,7 +411,7 @@ const PUBLIC_FOLDERS = [
   { dir: 'assets/logo', types: ['.svg'] },
   { dir: 'assets/work', types: ['.jpg', '.webp'] },
   // not assets/3d/source/: the full-size originals are never uploaded
-  { dir: 'assets/3d', types: ['.jpg', '.webp', '.mp4', '.webm', '.glb'] }
+  { dir: 'assets/3d', types: ['.jpg', '.webp', '.mp4', '.webm', '.glb', '.usdz', '.bin'] }
 ];
 function publish(pagePaths) {
   const files = pagePaths.map(p => path.relative(ROOT, p)).concat(PUBLIC_FILES);
@@ -529,7 +433,7 @@ function publish(pagePaths) {
     const html = fs.readFileSync(page, 'utf8');
     // any root-relative file path after a quote, space or comma, so lists such
     // as srcset and attributes such as data-src and data-poster count too
-    const refs = html.matchAll(/(?<=["\s,])\/((?:assets|css|js)\/[^"'\s,?#()<>]+\.(?:css|js|svg|png|jpe?g|webp|mp4|webm|glb))/g);
+    const refs = html.matchAll(/(?<=["\s,])\/((?:assets|css|js)\/[^"'\s,?#()<>]+\.(?:css|js|svg|png|jpe?g|webp|mp4|webm|glb|usdz|bin))/g);
     for (const [, ref] of refs) {
       if (!fs.existsSync(path.join(DIST, ref))) missing.push(`${path.relative(ROOT, page)} -> /${ref}`);
     }

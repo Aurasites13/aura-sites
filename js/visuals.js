@@ -77,6 +77,56 @@
     syncTabStops();
   }
 
+  // The AR buttons: under the bowl in the hero, and on the sample shop page.
+  // iPhones and iPads open the bowl in the camera straight away. On other phones
+  // the viewer on the shop page starts AR, so the hero's button leads there. A
+  // computer shows a code to carry on from a phone.
+  const arButton = document.getElementById('hero-ar');
+  const shopButton = document.getElementById('shop-ar');
+  if (arButton && shopButton) {
+    const appleAr = document.createElement('a');
+    const opensAr = !!(appleAr.relList && appleAr.relList.supports && appleAr.relList.supports('ar'));
+    const phone = opensAr || /Android/i.test(navigator.userAgent);
+    arButton.classList.toggle('is-phone', phone);
+    const startAr = (e) => {
+      const model = document.getElementById('product-viewer');
+      if (opensAr) {
+        appleAr.rel = 'ar';
+        appleAr.href = '/assets/3d/bowl.usdz#allowsContentScaling=0'; // real size only
+        if (!appleAr.firstChild) appleAr.appendChild(document.createElement('img')); // Safari asks for one
+        appleAr.click();
+      } else if (phone && e.currentTarget === arButton) {
+        document.getElementById('what-3d-ar').scrollIntoView({ block: 'start' });
+      } else if (phone && model.canActivateAR) {
+        model.activateAR();
+      } else if (phone) {
+        if (!model.loaded) return; // still arriving, so it cannot tell yet
+        shopButton.querySelector('span').textContent = label('v3d.noAr');
+        shopButton.disabled = true;
+      } else {
+        showCode();
+      }
+    };
+    arButton.addEventListener('click', startAr);
+    shopButton.addEventListener('click', startAr);
+    const dialog = document.getElementById('ar-dialog');
+    const code = document.getElementById('ar-dialog-code');
+    const showCode = () => {
+      dialog.showModal();
+      if (code.firstChild) return;
+      const script = document.createElement('script');
+      script.src = '/js/qrcode.js';
+      script.onload = () => {
+        const qr = window.qrcode(0, 'M');
+        qr.addData(location.origin + location.pathname + '#what-3d-ar');
+        qr.make();
+        code.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+      };
+      document.head.appendChild(script);
+    };
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  }
+
   // The model turns slowly by itself unless reduced motion is asked for.
   const viewer = document.getElementById('product-viewer');
   if (viewer) {
@@ -87,5 +137,26 @@
     viewer.setAttribute('rotation-per-second', '18deg');
     reducedMotion.addEventListener('change', syncRotation);
     syncRotation();
+
+    // Google's <model-viewer>, for the drag-to-turn view with AR. It is large,
+    // so it is only fetched once its section is getting close; started with the
+    // page, it made the first scroll stutter on phones. The bowl is compressed
+    // with Draco, which the viewer decodes on its own (it fetches the decoder
+    // from Google's host). Models compressed with meshopt would need
+    // self.ModelViewerElement.meshoptDecoderLocation set first.
+    const loadViewer = () => {
+      const script = document.createElement('script');
+      script.type = 'module';
+      script.src = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js';
+      document.head.appendChild(script);
+    };
+    if ('IntersectionObserver' in window) {
+      const close = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        close.disconnect();
+        loadViewer();
+      }, { rootMargin: '1500px 0px' });
+      close.observe(viewer);
+    } else loadViewer();
   }
 })();

@@ -167,6 +167,15 @@ body{
   -webkit-mask-image: linear-gradient(to bottom, #000 64%, transparent 97%);
   mask-image: linear-gradient(to bottom, #000 64%, transparent 97%);
 }
+/* phones: blurring the moving 3D behind the bar costs frames, the shade is enough */
+@media (max-width: 760px), (hover: none) and (pointer: coarse){
+  .site-nav::before{
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+    -webkit-mask-image:none;
+    mask-image:none;
+  }
+}
 /* 28px, was 36px: with the 5th link ("For restaurants") added, 36px
    wrapped the nav to two lines in the 761-799px band just above the
    mobile breakpoint below. Verified clear of wrapping at every width
@@ -225,10 +234,12 @@ body{
   .site-nav{ padding-left:28px; padding-right:28px; }
   .nav-links{ gap:21px; }
 }
-/* six links: tighten further just above the menu-button breakpoint */
-@media (min-width: 761px) and (max-width: 810px){
-  .nav-links{ gap:16px; }
-  .nav-links a{ white-space:nowrap; }
+/* "About" is also in the footer, so it gives way first, just above the
+   menu-button breakpoint */
+.nav-links a{ white-space:nowrap; }
+@media (min-width: 761px) and (max-width: 940px){
+  .nav-links{ gap:18px; }
+  .nav-links .nav-about{ display:none; }
   .nav-links .lang-toggle{ margin-left:0; padding-left:14px; }
 }
 
@@ -243,8 +254,6 @@ body{
     gap:22px;
     padding: 28px 24px 32px;
     background: rgba(6,10,14,0.97);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
     opacity:0;
     transform: translateY(-8px);
@@ -260,10 +269,10 @@ body{
 }
 .lang-sep{ color: rgba(234,246,255,0.32); font-size:12px; }
 
-/* ---- hero: fly through the aura ---- */
+/* ---- hero: fly through the aura, then a product builds itself inside ---- */
 .hero{
   position:relative;
-  height: 240vh;
+  height: 260vh;
 }
 .hero-stage{
   position:sticky;
@@ -289,9 +298,9 @@ body{
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
-/* the 3D layers dissolve into the page at the bottom, so the hero leaves no
-   edge behind as it scrolls away */
-#aura-canvas, .light-wash{
+/* dissolves into the page at the bottom, so the hero leaves no edge behind as
+   it scrolls away (js/scene.js does the same inside the canvas) */
+.light-wash{
   -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
 }
@@ -313,6 +322,118 @@ body{
   opacity:0;
   transform: translateY(14px);
   pointer-events:none;
+}
+
+/* the headline sits beside the product on wide screens, under it on phones */
+.home-3d .hero-content{
+  position:absolute;
+  left:24px; right:24px; bottom:max(7vh, 40px);
+  max-width:none;
+  padding:0;
+}
+.home-3d .hero-content .eyebrow{ margin-bottom:14px; }
+.home-3d .hero-content h1{ font-size: clamp(38px, 5.6vw, 80px); margin-bottom:18px; }
+.home-3d .hero-content .sub{ font-size:16px; margin-bottom:26px; }
+/* the Japanese headline is about 7 characters wide and stays on one line */
+html[lang="ja"] .home-3d .hero-content h1{
+  line-height:1.2;
+  white-space:nowrap;
+  font-size: clamp(34px, 11.4vw, 60px);
+}
+.home-3d .hero-content .cta-row{ flex-wrap:wrap; justify-content:center; }
+/* small label under the product: 3D mesh, then colour, then "drag to turn" */
+.hero-build{
+  position:absolute;
+  z-index:2;
+  left:0; right:0; top:53%;
+  text-align:center;
+  pointer-events:none;
+}
+.hero-build span{
+  position:absolute; left:0; right:0;
+  font-size:13px;
+  color: var(--ink-dim-hero);
+  opacity:0;
+  transition: opacity 0.5s ease;
+}
+.hero-build[data-phase="mesh"] [data-for="mesh"],
+.hero-build[data-phase="glaze"] [data-for="glaze"],
+.hero-build[data-phase="done"] [data-for="done"]{ opacity:1;  transition-delay:0.35s; }
+/* the living room card: js/hero-product.js draws it and sets where it is */
+.hero-room{
+  position:absolute;
+  z-index:2;
+  left:var(--room-x, 0); top:var(--room-y, 0);
+  width:var(--room-w, 0); height:var(--room-h, 0);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none; /* drags go through to the bowl */
+  transition: opacity 0.15s ease, visibility 0s linear 0.15s;
+}
+.in-room .hero-room{ opacity:1; visibility:visible; transition: opacity 0.6s ease; }
+.hero-room__tag{
+  position:absolute; left:16px; top:16px;
+  padding:6px 12px;
+  border-radius:100px;
+  background: rgba(6,10,14,0.62);
+  font-size:12px;
+  color: var(--ink);
+}
+@media (max-width: 859px) and (max-height: 760px){ .hero-room__tag{ left:10px; top:10px; padding:4px 9px; font-size:11px; } }
+.hero-room__tag strong{ color: var(--cyan); font-weight:600; margin-right:4px; }
+.hero-room__go{
+  position:absolute; left:50%; bottom:0;
+  transform:translate(-50%, 50%);
+  white-space:nowrap;
+  pointer-events:auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+.hero-room__go.btn{ background:#0A1218; border-color: rgba(77,232,255,0.6); color:var(--ink); } /* the quote stays the one white button */
+.hero-room__go.btn:hover{ transform:translate(-50%, calc(50% - 2px)); }
+.hero-room__phone, .hero-room__go.is-phone .hero-room__desk{ display:none; }
+.hero-room__go.is-phone .hero-room__phone{ display:inline; }
+/* the code a computer shows, to carry on from a phone */
+.ar-dialog{
+  margin:auto;
+  width:min(380px, calc(100vw - 48px));
+  padding:32px 28px 26px;
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:#0B1218;
+  color:var(--ink);
+  text-align:center;
+}
+.ar-dialog::backdrop{ background: rgba(3,6,9,0.72); }
+.ar-dialog h2{ font-size:24px; font-weight:500; line-height:1.3; margin-bottom:22px; }
+.ar-dialog p{ font-size:15px; line-height:1.7; color:var(--ink-dim-hero); margin:20px 0 22px; }
+.ar-dialog__code{ width:200px; height:200px; margin:0 auto; padding:16px; box-sizing:border-box; border-radius:14px; background:#fff; }
+.ar-dialog__code svg{ display:block; width:100%; height:100%; }
+@media (max-width: 859px) and (max-height: 760px){ .hero-build{ display:none; } } /* no room under the product */
+.hero-still{
+  display:none;
+  position:absolute;
+  z-index:1;
+  left:50%; top:88px;
+  width:min(78vw, 36vh); height:auto;
+  transform:translateX(-50%);
+  border-radius:18px;
+}
+.hero-stage.no-product .hero-still{ display:block; }
+@media (min-width: 860px){
+  .home-3d .hero-content{
+    left:max(48px, calc(50vw - 560px)); right:auto; bottom:auto;
+    top:50%;
+    margin-top:-170px;
+    width:min(44vw, 520px);
+    align-items:flex-start;
+    text-align:left;
+  }
+  html[lang="ja"] .home-3d .hero-content{ margin-top:-140px; }
+  html[lang="ja"] .home-3d .hero-content h1{ font-size: clamp(48px, 5.6vw, 70px); }
+  .home-3d .hero-content .sub{ font-size:18px; margin-bottom:34px; }
+  .home-3d .hero-content .cta-row{ justify-content:flex-start; }
+  .hero-build{ top:auto; bottom:15%; left:50%; right:auto; width:44%; }
+  .hero-still{ left:auto; right:max(48px, calc(50vw - 540px)); top:50%; width:min(38vw, 62vh); transform:translateY(-50%); }
 }
 
 /* ---- hero: loading state, shown until the 3D scene draws its first frame ---- */
@@ -348,10 +469,12 @@ body{
 /* ---- hero: fallback when the 3D scene never becomes ready in time ---- */
 html.no-3d-scene .hero{ height:100vh; }
 html.no-3d-scene .hero-stage{ position:relative; }
-html.no-3d-scene .hero-content{ opacity:1; transform:none; pointer-events:all; }
+html.no-3d-scene .hero-content{ visibility:visible; opacity:1; transform:none; pointer-events:all; }
 html.no-3d-scene .light-wash,
 html.no-3d-scene #intro-caption,
+html.no-3d-scene .hero-build,
 html.no-3d-scene #aura-canvas{ display:none; }
+html.no-3d-scene .hero-still{ display:block; }
 h1{
   font-size: clamp(40px, 6.4vw, 84px);
   font-weight:500;
@@ -366,6 +489,9 @@ h1 em{
   -webkit-background-clip:text;
   background-clip:text;
   -webkit-text-fill-color: transparent;
+  /* tight letter spacing would otherwise cut the edge off the last letter */
+  padding-right:0.08em;
+  margin-right:-0.08em;
 }
 .intro-caption .word{ text-shadow: 0 0 24px rgba(77,232,255,0.4); }
 .sub{
@@ -380,17 +506,6 @@ h1 em{
   display:flex;
   gap:14px;
 }
-/* quiet pointer to the 3D page under the hero buttons: a text link, same look as the other secondary links */
-.hero-more-link{
-  margin-top:26px;
-  font-size:14px;
-  color: var(--cyan);
-  text-decoration:none;
-  border-bottom:1px solid rgba(77,232,255,0.3);
-  text-shadow: 0 2px 14px rgba(0,0,0,0.65);
-  transition: border-color 0.3s ease;
-}
-.hero-more-link:hover, .hero-more-link:focus-visible{ border-color: rgba(77,232,255,0.7); }
 .btn{
   font-family:'Inter', sans-serif;
   font-size:14px;
@@ -750,35 +865,6 @@ h1 em{
   margin-bottom:24px;
   min-height:42px;
 }
-.price-amount{
-  display:flex;
-  align-items:baseline;
-  flex-wrap:wrap;
-  gap:4px 10px;
-  font-family:'Space Grotesk', sans-serif;
-  font-size:30px;
-  font-weight:600;
-  margin-bottom:4px;
-}
-/* Scoped to the tilde span nested inside a price string (either the plain
-   price or, on Launch/Grow, the .price-founding/.price-regular wrapper
-   spans below) -- not to those wrapper spans themselves. */
-.price-amount span span{ font-size:16px; color: var(--ink-dim); font-weight:400; }
-.price-founding{ color: var(--cyan); }
-.price-founding span{ color: rgba(77,232,255,0.7); }
-.price-regular{
-  font-size:17px;
-  font-weight:500;
-  color: var(--ink-dim);
-  text-decoration: line-through;
-  text-decoration-color: rgba(110,130,145,0.6);
-}
-.price-founding-label{
-  font-size:11px;
-  color: var(--ink-dim);
-  letter-spacing:0.02em;
-  margin-bottom:14px;
-}
 .price-turnaround{
   font-size:13px;
   color: var(--cyan);
@@ -838,21 +924,6 @@ h1 em{
   font-size:14px;
   line-height:1.6;
   max-width:520px;
-}
-.hosting-addon-price{
-  text-align:right;
-  white-space:nowrap;
-}
-.hosting-amount{
-  font-family:'Space Grotesk', sans-serif;
-  font-size:22px;
-  font-weight:600;
-  color: var(--ink);
-}
-.hosting-period{
-  font-size:13px;
-  color: var(--ink-dim);
-  margin-left:4px;
 }
 @media (max-width:640px){
   .hosting-addon{ flex-direction:column; align-items:flex-start; }
@@ -917,13 +988,6 @@ h1 em{
   font-weight:600;
   margin-bottom:6px;
 }
-.meishi-card-price{
-  font-family:'Space Grotesk', sans-serif;
-  font-size:20px;
-  font-weight:600;
-  color: var(--cyan);
-  margin-bottom:10px;
-}
 .meishi-card-body{
   font-size:13px;
   line-height:1.6;
@@ -951,14 +1015,6 @@ h1 em{
 .meishi-note{
   font-size:12px;
   color: var(--ink-dim);
-}
-.pricing-tax-note{
-  width:100%;
-  max-width:1000px;
-  margin-top:20px;
-  font-size:12px;
-  color: var(--ink-dim);
-  text-align:center;
 }
 
 /* ---- info-tap tooltips ---- */
@@ -1596,26 +1652,6 @@ textarea.quiz-input{ resize:vertical; min-height:88px; line-height:1.5; }
   font-weight:600;
   margin-bottom:4px;
 }
-.recommend-price{
-  display:flex;
-  align-items:baseline;
-  flex-wrap:wrap;
-  gap:4px 10px;
-  font-family:'Space Grotesk', sans-serif;
-  font-size:22px;
-  font-weight:600;
-  color: var(--cyan);
-  margin-bottom:2px;
-}
-/* On Launch/Grow, recommend-price holds the same .price-founding/.price-regular
-   pair the pricing cards use (and #recommend-founding-label reuses the
-   pricing cards' own .price-founding-label class), so no separate styling
-   is needed here beyond this flex layout. */
-.recommend-tax-note{
-  font-size:11px;
-  color: var(--ink-dim);
-  margin-bottom:10px;
-}
 .recommend-turnaround{
   font-size:13px;
   color: var(--ink-dim);
@@ -1722,8 +1758,9 @@ html[lang="ja"] :is(.quiz-followup, .quiz-hint, .quiz-error){ word-break:keep-al
 @media (prefers-reduced-motion: reduce){
   .hero{ height:100vh; }
   .hero-stage{ position:relative; }
-  .hero-content{ opacity:1; transform:none; pointer-events:all; }
-  .light-wash{ display:none; }
+  .hero-content{ visibility:visible; opacity:1; transform:none; pointer-events:all; transition:none; }
+  .light-wash, .hero-build{ display:none; }
+  .hero-still{ display:block; }
   .build-el{ opacity:1 !important; transform:none !important; transition:none !important; }
   #intro-caption{ display:none; }
 }
@@ -1854,9 +1891,9 @@ html[lang="ja"] :is(.quiz-followup, .quiz-hint, .quiz-error){ word-break:keep-al
 }
 
 /* ---- 3D product visuals -------------------------------------------------
-   The homepage teaser (.v3-teaser) and the /3d page (.v3-*). Plans, FAQ,
-   steps and add-ons reuse the pricing, faq, timeline and hosting styles. */
-.v3-teaser a.btn, .v3-hero a.btn{ display:inline-block; text-decoration:none; }
+   The home page (.v3-*), below the hero. The FAQ and the steps reuse the
+   faq and timeline styles. */
+a.btn{ display:inline-block; text-decoration:none; }
 
 /* silent loop video with its own quiet play/pause control */
 .v3-video{ position:relative; }
@@ -1888,119 +1925,155 @@ html[lang="ja"] :is(.quiz-followup, .quiz-hint, .quiz-error){ word-break:keep-al
 }
 .v3-video__toggle:focus-visible{ border-radius:50%; }
 
-/* homepage teaser: one small card halfway down. The space around it (200px each
-   side, counting the neighbours' padding) is a little more than between other
-   sections, so it reads as its own moment. */
-.v3-teaser{
-  position:relative;
-  z-index:3;
-  padding: 30px 24px 140px;
-}
-.v3-teaser__inner{
-  max-width:1040px;
-  margin:0 auto;
-  display:grid;
-  gap:20px;
-  align-items:center;
-  padding:16px;
-  border:1px solid var(--line);
-  border-radius:18px;
-  background: var(--surface);
-  text-align:center;
-}
-.v3-teaser__inner > *{ min-width:0; }
-.v3-video--feature video, .v3-video--feature img{
-  aspect-ratio:1;
-  object-fit:cover;
-  border-radius:12px;
-  background:#c9c8c6;
-}
-.v3-video--feature{ width:100%; max-width:560px; margin:0 auto; }
-.v3-teaser h2{
-  font-size: clamp(26px, 3.4vw, 40px);
-  font-weight:500;
-  line-height:1.25;
-  margin-bottom:14px;
-  text-wrap:balance;
-}
-html[lang="ja"] .v3-teaser :is(h2, p){ word-break:keep-all; } /* breaks only at <wbr> */
-.v3-teaser__text{ padding:0 8px 12px; }
-.v3-teaser__text > p{
-  color: var(--ink-dim);
-  font-size:16px;
-  line-height:1.65;
-  margin-bottom:24px;
-  max-width:440px;
-  margin-inline:auto;
-}
-@media (min-width: 860px){
-  .v3-teaser__inner{ grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap:48px; text-align:left; padding:20px 48px 20px 20px; }
-  .v3-video--feature{ margin:0; }
-  .v3-teaser__text{ padding:0; }
-  .v3-teaser__text > p{ margin-inline:0; }
-}
-.v3-teaser h2, .v3-hero h1, .v3-section h2, .v3-intro, .v3-proof figcaption{ text-wrap:balance; }
-.v3-teaser, .v3-page main{ line-break:strict; } /* no Japanese line starting with ー etc. */
-html[lang="ja"] .v3-hero h1{ font-size: clamp(34px, 4.4vw, 52px); line-height:1.25; }
-/* Japanese lines on /3d break at punctuation and at the <wbr> between phrases */
-html[lang="ja"] .v3-page main{ word-break:keep-all; overflow-wrap:anywhere; }
+.v3-section h2, .v3-intro, .v3-proof figcaption{ text-wrap:balance; }
+.v3-page main{ line-break:strict; } /* no Japanese line starting with ー etc. */
+/* Japanese lines on the home page break at punctuation and at the <wbr> between phrases */
+html[lang="ja"] .v3-page main, html[lang="ja"] .ar-dialog{ word-break:keep-all; overflow-wrap:anywhere; }
 
-/* /3d page */
-.v3-hero{
+/* the bowl on a sample online shop, in a phone */
+.shop-phone{ width:min(336px, 100%); margin:0 auto; }
+/* the phone's body: a brushed metal rim, a black bezel, then the screen */
+.shop-phone__body{
   position:relative;
-  z-index:3;
-  max-width:1080px;
-  margin:0 auto;
-  padding: 120px 24px 40px;
+  padding:11px;
+  border-radius:56px;
+  background:
+    linear-gradient(#050607, #050607) content-box,
+    linear-gradient(100deg, #6d6a66 0%, #d9d5cf 5%, #8d8984 11%, #5c5955 50%, #8b8782 88%, #e3dfd9 95%, #77736e 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.30),
+    inset 0 0 0 3px rgba(20,19,18,0.55),
+    0 2px 3px rgba(0,0,0,0.5),
+    0 34px 60px -12px rgba(0,0,0,0.75),
+    0 70px 110px -30px rgba(0,0,0,0.65);
 }
-.v3-breadcrumb{ margin-bottom:28px; }
-.v3-breadcrumb a{ text-decoration:none; }
-.v3-hero__grid{ display:grid; gap:36px; align-items:center; }
-.v3-hero__grid > *{ min-width:0; }
-.v3-hero h1{ font-size: clamp(38px, 5.4vw, 64px); margin-bottom:20px; }
-.v3-hero .sub{ margin-bottom:30px; }
-.v3-hero .cta-row{ flex-wrap:wrap; }
-@media (min-width: 860px){
-  .v3-hero{ padding-top:140px; }
-  .v3-hero__grid{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:0 56px; }
-  /* the text is centred against the viewer only; the AR note hangs below it */
-  .v3-hero__viewer{ display:contents; }
-  .v3-hero__text{ grid-column:1; grid-row:1; }
-  .v3-hero__viewer .v3-viewer{ grid-column:2; grid-row:1; }
-  .v3-hero__viewer .v3-viewer__explain{ grid-column:2; grid-row:2; width:100%; max-width:520px; margin-inline:auto; }
+/* the black bezel, inside the rim */
+.shop-phone__body::before{
+  content:'';
+  position:absolute; inset:5px;
+  border-radius:51px;
+  background:#050607;
+  box-shadow: inset 0 0 2px 1px rgba(255,255,255,0.10);
 }
-.v3-viewer{ width:100%; max-width:520px; margin:0 auto; }
-.v3-viewer model-viewer{
+/* side buttons: two on the left, one on the right */
+.shop-phone__body::after{
+  content:'';
+  position:absolute; z-index:-1;
+  left:-2.5px; right:-2.5px; top:0; bottom:0;
+  background:
+    linear-gradient(90deg, #4f4c49, #b9b5af) left 118px / 4px 50px,
+    linear-gradient(90deg, #4f4c49, #b9b5af) left 182px / 4px 50px,
+    linear-gradient(270deg, #4f4c49, #b9b5af) right 148px / 4px 78px;
+  background-repeat:no-repeat;
+  background-position: left 0 top 118px, left 0 top 182px, right 0 top 148px;
+}
+.shop-phone__body{ z-index:0; }
+.shop-phone__screen{
+  position:relative;
+  overflow:hidden;
+  border-radius:45px;
+  background:#FBF8F3;
+  color:#2B2622;
+}
+/* light falling across the glass */
+.shop-phone__screen::after{
+  content:'';
+  position:absolute; inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background: linear-gradient(118deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.12) 24%, rgba(255,255,255,0) 24.3%);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.35);
+}
+.shop-phone__status{
+  position:relative;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:15px 26px 0 32px;
+  font-size:14px; font-weight:600; line-height:18px;
+  font-variant-numeric:tabular-nums;
+}
+.shop-phone__camera{
+  position:absolute; left:50%; top:17px;
+  width:14px; height:14px; margin-left:-7px;
+  border-radius:50%;
+  background: radial-gradient(circle at 38% 34%, #5d7fa8 0 6%, #16243a 16%, #070a10 42%, #000 62%);
+}
+.shop-phone__home{
+  display:block;
+  width:112px; height:4px;
+  margin:0 auto 9px;
+  border-radius:4px;
+  background:#2B2622;
+}
+.shop-phone__bar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 22px 13px;
+}
+.shop-phone__name, .shop-phone__product{ font-family:'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Noto Serif CJK JP', Georgia, serif; }
+.shop-phone__name{ font-size:18px; font-weight:600; letter-spacing:0.16em; }
+.shop-phone model-viewer{
   display:block;
   width:100%;
   height:auto; /* the component's own default is 150px */
   aspect-ratio:1;
-  border-radius:18px;
   overflow:hidden;
-  border:1px solid rgba(77,232,255,0.35);
-  box-shadow: 0 0 46px rgba(77,232,255,0.12);
   /* close to the studio backdrop of the renders (soft warm grey to near white), so the poster hands over cleanly */
   background: linear-gradient(135deg, #d4cec8 0%, #e9e4de 45%, #faf6f0 100%);
   --poster-color: transparent;
 }
-.v3-viewer model-viewer:focus-within{ outline:2px solid var(--cyan); outline-offset:3px; }
-.v3-viewer picture, .v3-viewer picture img{ display:block; width:100%; height:100%; object-fit:cover; }
-.v3-viewer model-viewer:not(:defined) > button{ display:none; }
-.v3-viewer__ar{
-  position:absolute;
-  left:50%; bottom:14px;
-  transform:translateX(-50%);
-  white-space:nowrap;
+.shop-phone model-viewer:focus-within{ outline:2px solid #1F8FE8; outline-offset:-2px; }
+.shop-phone picture, .shop-phone picture img{ display:block; width:100%; height:100%; object-fit:cover; }
+.shop-phone__info{ padding:20px 22px 20px; text-align:left; }
+.shop-phone__product{ font-size:20px; font-weight:600; line-height:1.4; letter-spacing:0.04em; }
+.shop-phone__size{ margin-top:4px; font-size:13px; color:#6B625A; }
+.shop-phone__ar, .shop-phone__cart{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  box-sizing:border-box;
+  width:100%;
+  min-height:48px;
+  padding:10px 14px;
+  border-radius:100px;
+  font-family:'Inter', sans-serif;
+  font-size:14px; font-weight:500;
 }
-.v3-viewer__ar.btn:hover{ transform:translateX(-50%); }
-.v3-viewer figcaption{
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:4px 16px;
-  margin-top:12px;
-  font-size:13px;
-  color: var(--ink-dim);
+.shop-phone__ar{
+  margin:16px 0 10px;
+  border:1.5px solid #2B2622;
+  background:#fff;
+  color:#2B2622;
+  cursor:pointer;
+  transition: background 0.3s ease;
+}
+.shop-phone__ar:hover{ background:#F1ECE5; }
+.shop-phone__ar:focus-visible{ outline:3px solid #1F8FE8; outline-offset:2px; }
+.shop-phone__ar:disabled{ border-color:#C9C1B8; background:#F1ECE5; color:#6B625A; cursor:default; }
+.shop-phone__cart{ background:#2B2622; color:#FBF8F3; }
+.shop-phone figcaption{ margin-top:30px; font-size:13px; line-height:1.6; text-align:center; text-wrap:balance; color: var(--ink-dim); position:relative; z-index:1; } /* above the phone's shadow */
+html[lang="ja"] .v3-row--shop h2{ font-size: clamp(24px, 2.9vw, 33px); } /* the title in two lines */
+.shop-steps{ list-style:none; margin:26px 0 0; padding:0; counter-reset:step; }
+.shop-steps li{
+  position:relative;
+  counter-increment:step;
+  padding:0 0 24px 50px;
+  font-size:17px; line-height:32px;
+  color:var(--ink);
+}
+.shop-steps li:last-child{ padding-bottom:0; }
+.shop-steps li::before{
+  content:counter(step);
+  position:absolute; left:0; top:0;
+  width:32px; height:32px;
+  border:1px solid rgba(77,232,255,0.5);
+  border-radius:50%;
+  box-sizing:border-box;
+  font-family:'Space Grotesk', sans-serif;
+  font-size:14px; line-height:30px; text-align:center;
+  color:var(--cyan);
+}
+.shop-steps li:not(:last-child)::after{ /* the line joining the steps */
+  content:'';
+  position:absolute; left:15.5px; top:36px; bottom:4px;
+  width:1px;
+  background:rgba(77,232,255,0.22);
 }
 
 .v3-section{
@@ -2241,27 +2314,51 @@ html[lang="ja"] .v3-page main{ word-break:keep-all; overflow-wrap:anywhere; }
 @media (min-width: 600px){ .v3-steps{ grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 900px){ .v3-steps{ grid-template-columns: repeat(4, 1fr); } }
 
-.v3-plans{ padding-top:100px; padding-bottom:0; scroll-margin-top:20px; }
-.v3-plans .pricing-head{ margin-bottom:48px; }
-.v3-plans .price-name{ margin-bottom:18px; }
-/* "tax included": small and quiet, the same style as "per product" */
-.tax-note{ font-family:'Inter', sans-serif; font-size:13px; font-weight:400; letter-spacing:0; color: var(--cyan); white-space:nowrap; }
-.tax-note--wraps{ white-space:normal; }
-.price-with-tax{ white-space:nowrap; }
-.v3-price, .price-group{ column-gap:6px; }
-html[lang="ja"] :is(.v3-price, .price-group){ column-gap:0; }
-/* a price and its tax note stay together; groups wrap as a whole */
-.price-group{ display:flex; align-items:baseline; flex-wrap:wrap; }
-/* the struck-through regular price gets the quieter grey note */
-.price-regular + .tax-note{ color: var(--ink-dim); }
-.hosting-amount + .tax-note{ margin-left:6px; }
-html[lang="ja"] .hosting-amount + .tax-note{ margin-left:0; }
-.v3-addon-detail{ display:block; }
-.v3-addons .hosting-addon-title{ margin-bottom:12px; }
-.v3-addons ul{ list-style:none; display:flex; flex-direction:column; gap:8px; }
-.v3-addons li{ font-size:14px; line-height:1.6; color: var(--ink-dim); }
+/* what a quote depends on: three plain points, no prices */
+.v3-quote{ padding-top:110px; }
+.v3-quote__grid{ list-style:none; display:grid; gap:14px; margin:40px 0 36px; text-align:left; }
+.v3-quote__grid li{ border:1px solid var(--line); border-radius:14px; background: var(--surface); padding:22px 22px 24px; }
+.v3-quote__grid h3{ font-family:'Space Grotesk', sans-serif; font-size:17px; font-weight:600; margin-bottom:8px; }
+.v3-quote__grid p{ font-size:14px; line-height:1.6; color: var(--ink-dim); }
+@media (min-width: 760px){ .v3-quote__grid{ grid-template-columns: repeat(3, 1fr); } }
+.v3-quote__note{ margin-top:16px; font-size:13px; line-height:1.6; color: var(--ink-dim); }
+.v3-websites{ padding-top:120px; }
+.v3-examples-head{ padding-top:120px; }
+.v3-examples-head h2, .v3-quote h2, .v3-websites h2{ margin-bottom:16px; }
+
+/* ---- /websites ---- */
+.web-hero{
+  position:relative;
+  z-index:3;
+  max-width:860px;
+  margin:0 auto;
+  padding: 140px 24px 90px;
+  display:flex; flex-direction:column; align-items:center;
+  text-align:center;
+}
+.web-hero .legal-breadcrumb{ margin-bottom:34px; }
+.web-hero h1{ font-size: clamp(38px, 5.6vw, 68px); }
+html[lang="ja"] .web-hero h1{ line-height:1.2; }
+.web-hero .cta-row{ flex-wrap:wrap; justify-content:center; }
+.web-page .work{ padding-top:20px; }
+.web-page .price-name + .price-desc{ margin-bottom:14px; }
+.web-3d-link{
+  position:relative;
+  z-index:3;
+  max-width:640px;
+  margin:0 auto;
+  padding: 30px 24px 160px;
+  text-align:center;
+}
+.web-3d-link h2{ font-size: clamp(26px, 3.4vw, 40px); font-weight:500; line-height:1.25; margin-bottom:14px; text-wrap:balance; }
+html[lang="ja"] .web-3d-link h2{ word-break:keep-all; }
+.web-3d-link p{ color: var(--ink-dim); font-size:16px; line-height:1.65; margin-bottom:24px; }
 
 .v3-page .faq{ padding-top:100px; padding-bottom:0; }
 .v3-cta{ padding-top:110px; padding-bottom:120px; }
 .v3-cta h2{ margin-bottom:28px; }
 .v3-updated{ margin-top:36px; font-size:12px; color: var(--ink-dim); }
+
+/* footer links wrap as whole words, never inside one */
+.footer-links{ flex-wrap:wrap; }
+.footer-links a{ white-space:nowrap; }

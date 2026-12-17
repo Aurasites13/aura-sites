@@ -22,6 +22,12 @@
 [functions]
   directory = "netlify/functions"
 
+# iPhones only open the AR file in the camera when it has this type.
+[[headers]]
+  for = "/assets/3d/*.usdz"
+  [headers.values]
+    Content-Type = "model/vnd.usdz+zip"
+
 # --- Redirects ---
 
 # Safety net only: English pages live under /en/, but Japanese lives at
@@ -32,4 +38,23 @@
 [[redirects]]
   from = "/ja/*"
   to = "/:splat"
+  status = 301
+
+# The 3D studio moved from /3d to the home page in December 2026. Keeps old
+# links and search results working.
+[[redirects]]
+  from = "/3d"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/3d.html"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/en/3d"
+  to = "/en/"
+  status = 301
+[[redirects]]
+  from = "/en/3d.html"
+  to = "/en/"
   status = 301
