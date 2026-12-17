@@ -167,6 +167,15 @@ body{
   -webkit-mask-image: linear-gradient(to bottom, #000 64%, transparent 97%);
   mask-image: linear-gradient(to bottom, #000 64%, transparent 97%);
 }
+/* phones: blurring the moving 3D behind the bar costs frames, the shade is enough */
+@media (max-width: 760px), (hover: none) and (pointer: coarse){
+  .site-nav::before{
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+    -webkit-mask-image:none;
+    mask-image:none;
+  }
+}
 /* 28px, was 36px: with the 5th link ("For restaurants") added, 36px
    wrapped the nav to two lines in the 761-799px band just above the
    mobile breakpoint below. Verified clear of wrapping at every width
@@ -245,8 +254,6 @@ body{
     gap:22px;
     padding: 28px 24px 32px;
     background: rgba(6,10,14,0.97);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
     opacity:0;
     transform: translateY(-8px);
@@ -291,9 +298,9 @@ body{
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
-/* the 3D layers dissolve into the page at the bottom, so the hero leaves no
-   edge behind as it scrolls away */
-#aura-canvas, .light-wash{
+/* dissolves into the page at the bottom, so the hero leaves no edge behind as
+   it scrolls away (js/scene.js does the same inside the canvas) */
+.light-wash{
   -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
 }
