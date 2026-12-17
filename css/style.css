@@ -373,13 +373,6 @@ html[lang="ja"] .home-3d .hero-content h1{ line-height:1.2; }
   .hero-still{ left:auto; right:max(48px, calc(50vw - 540px)); top:50%; width:min(38vw, 62vh); transform:translateY(-50%); }
 }
 
-/* once inside the orb the text comes in on its own */
-.hero-content{ visibility:hidden; transition: visibility 0s linear 0.3s, opacity 0.3s ease, transform 0.3s ease; }
-.hero-content.is-in{
-  opacity:1; transform:none; visibility:visible; pointer-events:all;
-  transition: opacity 0.9s ease 0.45s, transform 0.9s cubic-bezier(0.19,1,0.22,1) 0.45s;
-}
-
 /* ---- hero: loading state, shown until the 3D scene draws its first frame ---- */
 .hero-loader{
   position:absolute;
