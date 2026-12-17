@@ -1038,11 +1038,31 @@ function easeInOutCubic(x) {
 
 let flyProgress = 0;
 // Scrolling only flies the camera into the drop. Once inside, the headline and
-// the product (js/hero-product.js) play by themselves, on a clock. Scrolling
-// back out past the lower value resets them, so they play again next time.
+// the product (js/hero-product.js) play by themselves, on a clock.
 const FLY_END = 0.8;
-const ENTER_AT = 0.6, LEAVE_AT = 0.5;
+const ENTER_AT = 0.6, LEAVE_AT = 0.56;
 let insideOrb = false;
+// They belong to the inside of the drop and must never share the screen with
+// its outline, however fast someone scrolls. So what counts is where the camera
+// really is (it trails the scroll a little): nothing shows until it is through
+// the surface, and everything is gone before it is back out. Leaving is a quick
+// fade, never the build played backwards.
+const INSIDE_Z = 1.45, OUTSIDE_Z = 1.95; // the drop's surface is at about 2
+const insideView = { shown: 0, seconds: 0 };
+function updateInsideView(dt) {
+  const through = 1 - THREE.MathUtils.smoothstep(camera.position.z, INSIDE_Z, OUTSIDE_Z);
+  const fade = insideView.shown + (insideOrb ? dt / 0.12 : -dt / 0.16);
+  insideView.shown = Math.max(0, Math.min(1, fade, through));
+  if (insideView.shown === 0) insideView.seconds = 0;
+  else if (insideOrb) insideView.seconds += dt;
+
+  const arrive = 1 - Math.pow(1 - THREE.MathUtils.clamp((insideView.seconds - 0.35) / 0.9, 0, 1), 3);
+  const visible = arrive * insideView.shown;
+  heroContent.style.opacity = visible;
+  heroContent.style.visibility = visible > 0.01 ? 'visible' : 'hidden';
+  heroContent.style.pointerEvents = visible > 0.5 ? 'auto' : 'none';
+  heroContent.style.transform = `translateY(${(1 - arrive) * 28}px)`;
+}
 // Raw (un-eased) scroll fraction through the hero, exposed at module level
 // so the data-spark can tie its own visibility to the exact same value
 // that starts the headline and product below, rather than
@@ -1064,7 +1084,6 @@ function updateScrollProgress() {
 
   if (raw >= ENTER_AT) insideOrb = true;
   else if (raw < LEAVE_AT) insideOrb = false;
-  heroContent.classList.toggle('is-in', insideOrb);
 
   scrollCue.style.opacity = raw < 0.04 ? 1 : 0;
 }
@@ -1124,7 +1143,10 @@ function renderFrame(dt) {
   renderer.clear();
   renderer.render(bgScene, camera);
   renderer.render(scene, camera);
-  if (window.AuraHeroProduct) window.AuraHeroProduct(dt, insideOrb);
+  if (!prefersReducedMotion) {
+    updateInsideView(dt);
+    if (window.AuraHeroProduct) window.AuraHeroProduct(dt, insideView.shown, insideView.seconds);
+  }
 
   // Signal that a real, fully set-up frame has actually been drawn (not
   // just that this script finished downloading), so the static HTML loader
