@@ -198,13 +198,17 @@
         varying float vOpen;
         void main() {
           ${EDGE}
-          vec3 c = pow(texture2D(uMap, vAtUv, 2.5).rgb, vec3(0.75));
-          float near = exp(-vAt.y * 7.0);
-          gl_FragColor = vec4(c * (0.35 + vOpen) * near * 0.30 * uShown, 0.0);
+          if (vAtUv.y < 0.485) discard; // the outside wall only
+          vec3 c = pow(max(texture2D(uMap, vAtUv, 2.5).rgb, 0.001), vec3(0.75));
+          float near = exp(-vAt.y * 9.0);
+          c *= (0.35 + vOpen) * near * 0.24 * uShown;
+          gl_FragColor = vec4(c, max(c.r, max(c.g, c.b)));
         }`,
-      side: THREE.DoubleSide, blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation,
-      blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, transparent: true, depthWrite: false
+      side: THREE.FrontSide, depthWrite: false
     }));
+    // same premultiplied blending as the water (js/scene.js): light over the
+    // page, with an alpha to match, which every browser draws the same way
+    blendOverPage(mirrored.material);
     mirrored.scale.y = -1;
     mirrored.renderOrder = 0;
 
@@ -237,11 +241,12 @@
           vec3 light = vec3(0.135, 0.185, 0.205) * pool * mix(1.0, shade * contact, built);
           // a touch of noise, or so dark a gradient shows as bands
           light += (fract(sin(dot(gl_FragCoord.xy, vec2(12.99, 78.23))) * 43758.5) - 0.5) / 255.0;
-          gl_FragColor = vec4(max(light, 0.0) * uShown * smoothstep(-0.05, 0.4, uFill), 0.0);
+          light = max(light, 0.0) * uShown * smoothstep(-0.05, 0.4, uFill);
+          gl_FragColor = vec4(light, max(light.r, max(light.g, light.b)));
         }`,
-      blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
-      transparent: true, depthWrite: false
+      depthWrite: false
     }));
+    blendOverPage(floor.material);
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -TOP / 2 - 0.001;
     floor.renderOrder = -1;
@@ -339,16 +344,16 @@
   let started = 0;
   let prepared = false;
   // The graphics card prepares a material the first time it is drawn to the
-  // screen, which shows as a pause. So the finished bowl is drawn once, into a
-  // single corner pixel, while the visitor is still looking at the orb.
+  // screen, which shows as a pause. So the finished bowl is drawn once, tiny, in
+  // the bottom corner that the hero's fade hides, while the orb is on show.
   function prepare() {
     prepared = true;
     drawn.value = fill.value = shown.value = 1;
     renderer.clearDepth();
-    renderer.setScissor(0, 0, 1, 1);
-    renderer.setScissorTest(true);
+    const whole = renderer.getViewport(new THREE.Vector4());
+    renderer.setViewport(0, 0, 40, 24);
     renderer.render(bowlScene, bowlCamera);
-    renderer.setScissorTest(false);
+    renderer.setViewport(whole);
   }
   window.AuraHeroProduct = function (dt, visible, seconds) {
     if (ready && !prepared && visible === 0) return prepare();
