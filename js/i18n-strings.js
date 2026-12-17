@@ -606,7 +606,7 @@ window.AURA_I18N = {
       buildGlaze: "色と釉薬",
       buildDone: "ドラッグで回せます",
       introCaption: "Aura Sites",
-      h1: "商品を、<br><em>3Dで</em>。",
+      h1: "商品を、<em>3Dで</em>。",
       sub: "商品の<wbr>写真から、<wbr>本物<wbr>そっくりの<wbr>3Dモデルを<wbr>制作。<wbr>画像も<wbr>動画も<wbr>ARも、<wbr>撮影なしで<wbr>お届けします。",
       ctaPrimary: "見積もりを依頼",
       ctaSecondary: "できることを見る",
