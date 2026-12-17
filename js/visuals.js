@@ -77,27 +77,38 @@
     syncTabStops();
   }
 
-  // The AR button under the bowl in the hero. iPhones and iPads open the bowl in
-  // the camera straight away. Other phones go to the viewer further down, which
-  // starts AR itself. A computer shows a code to carry on from a phone.
+  // The AR buttons: under the bowl in the hero, and on the sample shop page.
+  // iPhones and iPads open the bowl in the camera straight away. On other phones
+  // the viewer on the shop page starts AR, so the hero's button leads there. A
+  // computer shows a code to carry on from a phone.
   const arButton = document.getElementById('hero-ar');
-  if (arButton) {
+  const shopButton = document.getElementById('shop-ar');
+  if (arButton && shopButton) {
     const appleAr = document.createElement('a');
     const opensAr = !!(appleAr.relList && appleAr.relList.supports && appleAr.relList.supports('ar'));
     const phone = opensAr || /Android/i.test(navigator.userAgent);
     arButton.classList.toggle('is-phone', phone);
-    arButton.addEventListener('click', () => {
+    const startAr = (e) => {
+      const model = document.getElementById('product-viewer');
       if (opensAr) {
         appleAr.rel = 'ar';
         appleAr.href = '/assets/3d/bowl.usdz#allowsContentScaling=0'; // real size only
         if (!appleAr.firstChild) appleAr.appendChild(document.createElement('img')); // Safari asks for one
         appleAr.click();
+      } else if (phone && e.currentTarget === arButton) {
+        document.getElementById('what-3d-ar').scrollIntoView({ block: 'start' });
+      } else if (phone && model.canActivateAR) {
+        model.activateAR();
       } else if (phone) {
-        document.getElementById('what-3d-ar').scrollIntoView({ block: 'center' });
+        if (!model.loaded) return; // still arriving, so it cannot tell yet
+        shopButton.querySelector('span').textContent = label('v3d.noAr');
+        shopButton.disabled = true;
       } else {
         showCode();
       }
-    });
+    };
+    arButton.addEventListener('click', startAr);
+    shopButton.addEventListener('click', startAr);
     const dialog = document.getElementById('ar-dialog');
     const code = document.getElementById('ar-dialog-code');
     const showCode = () => {

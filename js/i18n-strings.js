@@ -358,6 +358,18 @@ window.AURA_I18N = {
       dragHint: "Drag to rotate",
       sample: "Sample: a handmade ceramic bowl",
       arButton: "View in your room",
+      noAr: "AR isn't available on this phone",
+      shop: {
+        name: "Tsuchinohi",
+        product: "Handmade bowl",
+        size: "12 cm wide, 7 cm tall",
+        cart: "Add to cart",
+        note: "Drag the bowl to turn it. This shop is a made-up example.",
+        title: "Right on your own online shop",
+        step1: "Tap the button on the product page",
+        step2: "Point the camera at the table",
+        step3: "See it there, at its real size"
+      },
       modelAlt: "A handmade ceramic bowl with a tan and dark brown glaze",
       posterAlt: "A handmade ceramic bowl with a tan and dark brown glaze",
       explain: {
@@ -374,11 +386,6 @@ window.AURA_I18N = {
         video: {
           what: "A short video that turns your product all the way around.",
           why: "Customers can see every side before they buy."
-        },
-        ar: {
-          title: "Interactive 3D with AR",
-          what: "Visitors drag to turn the product on your website. On a phone, they can place it on their own table.",
-          why: "They can judge size and look before ordering."
         },
         lifestyle: {
           what: "Your product in a styled setting, such as on a table or in a room.",
@@ -931,6 +938,18 @@ window.AURA_I18N = {
       dragHint: "ドラッグで回転できます",
       sample: "制作サンプル：<wbr>手づくりの<wbr>陶器の<wbr>器",
       arButton: "お部屋に置いてみる",
+      noAr: "この端末はARに対応していません",
+      shop: {
+        name: "つちのひ",
+        product: "手づくりの器",
+        size: "直径12cm・高さ7cm",
+        cart: "カートに入れる",
+        note: "器は<wbr>ドラッグで<wbr>回せます。<wbr>このショップは<wbr>架空の<wbr>見本です。",
+        title: "あなたの<wbr>ネットショップに、<wbr>そのまま。",
+        step1: "商品ページの<wbr>ボタンを<wbr>押す",
+        step2: "カメラを<wbr>テーブルに<wbr>向ける",
+        step3: "実物大で、<wbr>置いた<wbr>様子が<wbr>わかる"
+      },
       modelAlt: "黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器",
       posterAlt: "黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器",
       explain: {
@@ -947,11 +966,6 @@ window.AURA_I18N = {
         video: {
           what: "商品を<wbr>ぐるっと<wbr>一周見せる<wbr>短い<wbr>動画です。",
           why: "買う前に、<wbr>あらゆる<wbr>角度から<wbr>確認してもらえます。"
-        },
-        ar: {
-          title: "3D表示とAR",
-          what: "ホームページ上で<wbr>商品を<wbr>ドラッグして<wbr>回せます。<wbr>スマートフォンでは、<wbr>自分の<wbr>テーブルの<wbr>上に<wbr>商品を<wbr>置いたように<wbr>表示できます。",
-          why: "サイズ感や<wbr>雰囲気を、<wbr>注文前に<wbr>確かめてもらえます。"
         },
         lifestyle: {
           what: "テーブルや<wbr>部屋など、<wbr>実際の<wbr>使用シーンに<wbr>商品を<wbr>置いた<wbr>画像です。",
