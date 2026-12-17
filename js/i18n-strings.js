@@ -287,9 +287,7 @@ window.AURA_I18N = {
       whatHeading: "What was built",
       whatBody: "A full bilingual site in English and French, with dedicated service pages, a blog, and a quote request flow for new clients. The site visit is available at",
       whatLinkText: "asiatis.ca",
-      whatEnd: ".",
-      resultsHeading: "Results",
-      resultsTodo: "TODO: add real results once available (for example, quote requests or search visibility, with the client's permission to share them)."
+      whatEnd: "."
     },
     privacy: {
       pageTitle: "Privacy policy | Aura Sites",
@@ -866,9 +864,7 @@ window.AURA_I18N = {
       whatHeading: "制作した内容",
       whatBody: "英語・フランス語によるフルバイリンガルサイトで、サービス紹介ページ、ブログ、新規のお客様向けの見積り依頼フローを備えています。サイトは",
       whatLinkText: "asiatis.ca",
-      whatEnd: "。",
-      resultsHeading: "成果",
-      resultsTodo: "TODO：具体的な成果（見積り依頼数や検索での見え方など）が確認でき、かつお客様の許可が得られ次第、ここに追加します。"
+      whatEnd: "。"
     },
     privacy: {
       pageTitle: "プライバシーポリシー | Aura Sites",
