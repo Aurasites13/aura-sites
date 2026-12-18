@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Ring try-on · Aura Sites demo</title>
+<style>
+  :root { --ink:#1c1c1e; --mute:#6b6b70; --line:#e4e2dd; --bg:#f6f5f2; }
+  * { box-sizing:border-box; margin:0; }
+  html, body { height:100%; background:var(--bg); color:var(--ink); font:15px/1.4 -apple-system, "Helvetica Neue", "Hiragino Sans", sans-serif; }
+  body { display:flex; flex-direction:column; height:100dvh; }
+  header { padding:14px 18px 8px; display:flex; justify-content:space-between; align-items:baseline; }
+  header b { font-weight:600; letter-spacing:.02em; } header span { color:var(--mute); font-size:13px; }
+  #view { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:0 12px; }
+  #stage { position:relative; background:#ddd; border-radius:14px; overflow:hidden; max-width:100%; }
+  #stage.mirror { transform:scaleX(-1); }
+  #stage video, #stage img, #stage canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; }
+  #debug { pointer-events:none; }
+  #empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; color:var(--mute); }
+  #status { text-align:center; color:var(--mute); font-size:13px; padding:8px 16px 0; min-height:26px; }
+  .panel { padding:10px 14px calc(14px + env(safe-area-inset-bottom)); display:grid; gap:10px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; align-items:center; }
+  button, label.btn { appearance:none; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:9px 15px; font:inherit; font-size:14px; cursor:pointer; }
+  button.main, label.main { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .chip { width:30px; height:30px; padding:0; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px var(--line); }
+  .chip.on { box-shadow:0 0 0 2px var(--ink); }
+  .lbl { font-size:12px; color:var(--mute); width:44px; text-align:right; }
+  input[type=range] { width:min(260px, 60vw); accent-color:var(--ink); }
+  input[type=file] { display:none; }
+</style>
+<script>
+  // local test hooks (unused on the real site)
+</script>
+</head>
+<body>
+<header><b>AURA SITES</b><span>Ring try-on · demo</span></header>
+<div id="view">
+  <div id="stage" style="width:min(92vw,520px);height:min(60vh,520px)">
+    <div id="empty">Use your camera, or upload a photo of the back of your hand.</div>
+    <video id="video" playsinline muted hidden></video>
+    <img id="photo" alt="" hidden>
+    <canvas id="gl"></canvas>
+    <canvas id="debug"></canvas>
+  </div>
+</div>
+<p id="status">Loading the ring…</p>
+<div class="panel">
+  <div class="row">
+    <button class="main" id="btnCam">Use camera</button>
+    <button id="btnSelfie">Front camera</button>
+    <label class="btn" for="file">Upload photo</label><input type="file" id="file" accept="image/*">
+  </div>
+  <div class="row">
+    <span class="lbl">Stone</span>
+    <button class="chip on" data-stone="yellow" style="background:#ffd23a" aria-label="Yellow"></button>
+    <button class="chip" data-stone="white" style="background:#f4f7ff" aria-label="White"></button>
+    <button class="chip" data-stone="pink" style="background:#ff9fc2" aria-label="Pink"></button>
+    <button class="chip" data-stone="blue" style="background:#6f9cff" aria-label="Blue"></button>
+    <span class="lbl">Metal</span>
+    <button class="chip on" data-metal="platinum" style="background:#dedee0" aria-label="Platinum"></button>
+    <button class="chip" data-metal="yellow" style="background:#f2c46b" aria-label="Yellow gold"></button>
+    <button class="chip" data-metal="rose" style="background:#eaa48c" aria-label="Rose gold"></button>
+  </div>
+  <div class="row"><span class="lbl">Size</span><input type="range" id="size" min="0.8" max="1.25" step="0.01" value="1"></div>
+</div>
+<script>document.addEventListener('click', e => { if (e.target.closest('#btnCam,#btnSelfie,label.btn')) document.getElementById('empty').hidden = true; });
+document.getElementById('file').addEventListener('change', () => document.getElementById('empty').hidden = true);</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

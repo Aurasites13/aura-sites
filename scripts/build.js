@@ -411,7 +411,8 @@ const PUBLIC_FOLDERS = [
   { dir: 'assets/logo', types: ['.svg'] },
   { dir: 'assets/work', types: ['.jpg', '.webp'] },
   // not assets/3d/source/: the full-size originals are never uploaded
-  { dir: 'assets/3d', types: ['.jpg', '.webp', '.mp4', '.webm', '.glb', '.usdz', '.bin'] }
+  { dir: 'assets/3d', types: ['.jpg', '.webp', '.mp4', '.webm', '.glb', '.usdz', '.bin'] },
+  { dir: 'demo/ring-ys4m', types: ['.html', '.js', '.glb'] }
 ];
 function publish(pagePaths) {
   const files = pagePaths.map(p => path.relative(ROOT, p)).concat(PUBLIC_FILES);

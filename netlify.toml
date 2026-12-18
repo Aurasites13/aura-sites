@@ -58,3 +58,8 @@
   from = "/en/3d.html"
   to = "/en/"
   status = 301
+
+[[headers]]
+  for = "/demo/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
