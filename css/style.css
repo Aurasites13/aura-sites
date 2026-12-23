@@ -2062,11 +2062,18 @@ html[lang="ja"] .web-3d-link h2{ word-break:keep-all; }
 .pk[data-mode="splash"] .pk__frame{ opacity:1; }
 .pk[data-mode="fly-out"] .pk__frame{ opacity:1; }
 /* one scene per flavour (plate, glow, bottle, front lip), stacked: a switch cross-fades whole scenes */
-.pk__scene{ position:absolute; inset:0; opacity:0; transition:opacity .6s ease; }
+.pk__scene{ position:absolute; inset:0; opacity:0; transition:opacity .6s cubic-bezier(0.1, 0.6, 0.3, 1); }
 .pk__scene.was-on{ opacity:1; z-index:1; transition:none; }
 .pk__scene.is-on{ opacity:1; z-index:2; }
 .pk__plate{ position:absolute; inset:0; }
 .pk__plate img{ display:block; width:100%; height:100%; }
+/* phones load only the strip of the plate they can see (rows 400 to 1360 and the middle 960 of its 2560 pixels) */
+@media (max-width:460px){ .pk__plate img:not(.is-whole){ position:absolute; left:29.648%; top:27.778%; width:37.5%; height:66.667%; } }
+/* a 32 px copy of each plate, inside the style sheet: the new flavour is on screen at once even before its plate has arrived */
+.pk__scene[data-flavour="yuzu"]{ background:url("data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwBACdASogABIAPrVKn0snJCKhsBgIAOAWiUAWI+Yt/8A9E/9eaIk1UCGB5Iwwy0AA/uc5/HAKhmSEzjdQRjq7zoaOO79Cpv8K25zB1ceKApgHLC+s4XBolGqazQz9vt7uAof5MnrPGLFjog3VEr8n2HEUxFlRgYWfXJg3lrIuBigmCogND5N4AAA=") center / 100% 100% no-repeat; }
+.pk__scene[data-flavour="ume"]{ background:url("data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABwBQCdASogABIAPrVKnUmnJCKhMBgMAOAWiUAWnz/8A9E/9TVMExfzEW+KMFomZ5iqxkDgAP7es7+IuX7LWz8OWXLh4/Q8UZmrt8Ku6Ogh7smntBU0DvLF7oHaZ64+YbWeJMjb/6Y3RRgbWBKrhEV1P95CjnFZZkJzVxodbkteCmRO2kjnzEFozgg1TgAA") center / 100% 100% no-repeat; }
+.pk__scene[data-flavour="kyoho"]{ background:url("data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAwBQCdASogABIAPqU+mkmmIyKhN/qoAMAUiWUAuwAh4fx3mwxxM4UqVZ5VxLpJK2tHAAD+5zoUXy33fJGvVROaoFHEdpL96CPdPoBwkMwhtlZbJlysPVO5mgq2u+NlSz4zxQU0k/L9VYLd8/uli/dP5TOPuTrKd2x6r7RMJ+J/+2aBEWzswhPv2dgQE+NyOoAAAA==") center / 100% 100% no-repeat; }
+.pk__scene[data-flavour="muscat"]{ background:url("data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACwBACdASogABIAPqVAm0mmI6KhN/qoAMAUiWMAuwAh4Zgtwh7+EwBCBvo9vIrgAP7x1MxM7HRqNuvwFCIitZbg8CnF67oOIfhwnw04fojBypBPMj7agJyn3KAWdWz16nBcNdPXrxVtgaMpqRJ0sqrq+LB2Tg/h4ygSWumbZlu5AURAAAA=") center / 100% 100% no-repeat; }
 .pk__glow{
   position:absolute; left:48.4%; top:85.5%; width:24%; height:7%; translate:-50% 0;
   background:radial-gradient(closest-side, var(--pk-glow), transparent 74%);
@@ -2080,10 +2087,16 @@ html[lang="ja"] .web-3d-link h2{ word-break:keep-all; }
 .pk__video, .pk__nojs{
   position:absolute; left:0; top:28.310%; width:100%; height:65.370%; display:block; object-fit:fill; background:none; pointer-events:none;
 }
-.pk__nojs img{ display:block; width:100%; height:100%; }
-@media (max-width:460px){ .pk__video, .pk__nojs{ left:29.648%; top:28.056%; width:37.5%; height:66.173%; } }
+.pk__nojs img, .pk__still img{ display:block; width:100%; height:100%; }
+/* the video's first frame as a picture, under the video: what shows until the video is running, so a switch never waits for it */
+.pk__still{ position:absolute; left:0; top:28.310%; width:100%; height:65.370%; pointer-events:none; }
+@media (max-width:460px){ .pk__video, .pk__nojs, .pk__still{ left:29.648%; top:28.056%; width:37.5%; height:66.173%; } }
+.pk__video{ opacity:0.001; }
+.pk__video.is-live{ opacity:1; transition:opacity .25s ease; }
+/* while the bottle is in the air the picture below must be the empty plate */
+.pk[data-mode="fly-in"] .pk__still, .pk[data-mode="fly-out"] .pk__still{ opacity:0; }
 /* all but invisible in the air, not hidden: its first frame is then already painted when the bottle hands over to it */
-.pk[data-mode="fly-in"] .pk__video, .pk[data-mode="fly-out"] .pk__video{ opacity:0.001; }
+.pk[data-mode="fly-in"] .pk__video, .pk[data-mode="fly-out"] .pk__video{ opacity:0.001; transition:none; }
 .pk[data-mode="lineup"] .pk__scene{ transition:none; }
 /* what the jump lands on: the video's first frame taken apart into its bottle and the splash's front lip, placed where the video has them */
 .pk__land{ position:absolute; display:block; left:43.75%; top:33.495%; width:12.5%; height:57.778%; max-width:none; opacity:0; pointer-events:none; }

@@ -43,6 +43,7 @@
   const phone = window.matchMedia('(max-width: 460px)');
   const size = () => (phone.matches ? 'sm' : 'lg');
   const FADE_MS = 600;
+  const QUICK = 'cubic-bezier(0.1, 0.6, 0.3, 1)';          // a fade that shows from its first frame
   // GSAP and its MotionPathPlugin come from cdnjs; if they did not arrive, choosing a bottle simply switches view
   const gsap = window.gsap && window.MotionPathPlugin ? window.gsap : null;
   if (gsap) gsap.registerPlugin(window.MotionPathPlugin);
@@ -93,7 +94,7 @@
     tint.getAnimations().forEach((a) => a.cancel());
     change();
     tint.style.backgroundImage = before;
-    tint.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: 'ease' });
+    tint.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: QUICK });
   }
 
   // --- one scene per flavour: the plain plate (the flying bottle lands on it), a glow, the landing box and the video, which is the whole
@@ -101,7 +102,7 @@
   const scenes = { yuzu: frame.querySelector('.pk__scene') };
   // a plate that fails to arrive (a dropped connection) falls back to the small JPEG, so the background never goes missing
   const guard = (img, flavour) => {
-    const retry = () => { if (!img.dataset.retried) { img.dataset.retried = '1'; img.parentElement.querySelectorAll('source').forEach((s) => s.remove()); img.src = `${plateBase(flavour)}-1000.jpg`; } };
+    const retry = () => { if (!img.dataset.retried) { img.dataset.retried = '1'; img.parentElement.querySelectorAll('source').forEach((s) => s.remove()); img.classList.add('is-whole'); img.src = `${plateBase(flavour)}-1000.jpg`; } };
     img.addEventListener('error', retry);
     if (img.complete && img.naturalWidth === 0) retry();
   };
@@ -125,6 +126,10 @@
     const picture = document.createElement('picture');
     picture.className = 'pk__plate';
     picture.setAttribute('aria-hidden', 'true');
+    const narrow = document.createElement('source');
+    narrow.media = '(max-width: 460px)';
+    narrow.type = 'image/webp';
+    narrow.srcset = `${base}-phone.webp`;
     const source = document.createElement('source');
     source.type = 'image/webp';
     source.srcset = `${base}-800.webp 800w, ${base}-1600.webp 1600w, ${base}-2560.webp 2560w`;
@@ -132,7 +137,7 @@
     const img = document.createElement('img');
     img.src = `${base}-1000.jpg`;
     img.width = 1000; img.height = 563; img.alt = ''; img.decoding = 'async';
-    picture.append(source, img);
+    picture.append(narrow, source, img);
     guard(img, flavour);
 
     const glow = document.createElement('div');
@@ -159,6 +164,13 @@
     video.disablePictureInPicture = true; video.disableRemotePlayback = true;
     video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('aria-hidden', 'false');
     video.setAttribute('tabindex', '-1'); video.preload = 'none';
+    if (video.dataset.tuned) return;
+    video.dataset.tuned = '1';
+    video.addEventListener('playing', () => {
+      const show = () => { if (!video.paused) video.classList.add('is-live'); };
+      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(show); else show();
+      preloadAfter(video);
+    });
   }
   tuneVideo(videoOf('yuzu'));
 
@@ -175,6 +187,26 @@
     }
     return arrived[src];
   }
+  // the video's first frame as a picture, lying under the video: on screen from the moment the scene is, whatever the video is doing
+  function firstFrame(flavour) {
+    const scene = ensureScene(flavour);
+    let img = scene.querySelector('.pk__still img');
+    if (img) return img;
+    const holder = document.createElement('picture');
+    holder.className = 'pk__still';
+    holder.setAttribute('aria-hidden', 'true');
+    const narrow = document.createElement('source');
+    narrow.media = '(max-width: 460px)';
+    narrow.srcset = `/assets/3d/puku/puku_poster_${flavour}-sm.webp`;
+    img = document.createElement('img');
+    img.alt = ''; img.decoding = 'async';
+    holder.append(narrow, img);
+    scene.insertBefore(holder, videoOf(flavour));
+    img.src = `/assets/3d/puku/puku_poster_${flavour}-lg.webp`;
+    return img;
+  }
+  // all four plates and first frames, as soon as the splash view opens, so that a switch never waits for a picture
+  const loadStills = () => FLAVOURS.forEach((flavour) => { sceneReady(flavour); });
   const readyScenes = {};
   function sceneReady(flavour) {
     if (readyScenes[flavour]) return readyScenes[flavour];
@@ -182,13 +214,14 @@
     const video = videoOf(flavour);
     tuneVideo(video);
     if (video.getAttribute('poster') !== posterUrl(flavour)) video.setAttribute('poster', posterUrl(flavour));
+    const first = firstFrame(flavour);
     // the first scene is in the page's HTML with lazy images: ask for them now
     scene.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
     const plate = scene.querySelector('.pk__plate img');
     const plateDone = plate.complete && plate.naturalWidth
       ? (plate.decode ? plate.decode().catch(() => {}) : Promise.resolve())
       : new Promise((resolve) => { plate.addEventListener('load', resolve, { once: true }); plate.addEventListener('error', resolve, { once: true }); });
-    readyScenes[flavour] = Promise.all([plateDone, picture(posterUrl(flavour))]);
+    readyScenes[flavour] = Promise.all([plateDone, decoded(first)]);
     return readyScenes[flavour];
   }
 
@@ -222,11 +255,14 @@
     return [land, lip];
   }
 
-  // --- the videos: a file is only asked for when its flavour is chosen (or is the next one and the browser is idle), and let go of afterwards ---
+  // --- the videos: the chosen flavour's file streams; once it plays, the next and previous are fetched whole, so a switch starts at once ---
   const videoReady = {};
+  const fetching = {};
+  const wanted = () => !(reduced.matches || saveData);
   function prepareVideo(flavour) {
-    if (reduced.matches || saveData) return Promise.resolve(false);
+    if (!wanted()) return Promise.resolve(false);
     if (videoReady[flavour]) return videoReady[flavour];
+    if (fetching[flavour]) { fetching[flavour].abort(); delete fetching[flavour]; }     // needed now: stream it instead
     ensureScene(flavour);
     const video = videoOf(flavour);
     tuneVideo(video);
@@ -241,6 +277,39 @@
       video.load();
     });
     return videoReady[flavour];
+  }
+  function preloadVideo(flavour) {
+    if (!wanted() || videoReady[flavour] || fetching[flavour] || !window.fetch || !window.AbortController) return Promise.resolve();
+    const control = new AbortController();
+    fetching[flavour] = control;
+    return fetch(videoUrl(flavour), { signal: control.signal })
+      .then((response) => (response.ok ? response.blob() : Promise.reject(new Error(response.status))))
+      .then((file) => {
+        delete fetching[flavour];
+        if (mode !== 'splash' || videoReady[flavour]) return;
+        ensureScene(flavour);
+        const video = videoOf(flavour);
+        tuneVideo(video);
+        video.dataset.blob = URL.createObjectURL(file);
+        video.preload = 'auto';
+        video.src = video.dataset.blob;
+        video.load();
+        videoReady[flavour] = Promise.resolve(true);
+      })
+      .catch(() => { if (fetching[flavour] === control) delete fetching[flavour]; });
+  }
+  // once the flavour on show is running and has enough in hand, fetch its two neighbours
+  function preloadAfter(video) {
+    const flavour = FLAVOURS[index];
+    if (mode !== 'splash' || video !== videoOf(flavour)) return;
+    let done = false;
+    const go = () => {
+      if (done || mode !== 'splash' || FLAVOURS[index] !== flavour) return;
+      done = true;
+      // one after the other: the one in the direction of travel gets the whole line first
+      preloadVideo(neighbour(index, direction)).then(() => { if (FLAVOURS[index] === flavour && mode === 'splash') preloadVideo(neighbour(index, -direction)); });
+    };
+    if (video.readyState >= 4) go(); else { video.addEventListener('canplaythrough', go, { once: true }); setTimeout(go, 4000); }
   }
   function playWhenReady(flavour) {
     const video = videoOf(flavour);
@@ -263,30 +332,22 @@
       const video = videoOf(flavour);
       if (!video || !video.getAttribute('src')) return;
       const shown = flavour === FLAVOURS[index] || (scenes[flavour] && scenes[flavour].classList.contains('was-on'));
-      if (!shown) return;
+      if (!shown) { if (!video.paused) video.pause(); video.classList.remove('is-live'); return; }
       if (mode === 'splash' && !holding && visible && !document.hidden) { if (video.paused) { const attempt = video.play(); if (attempt && attempt.catch) attempt.catch(() => {}); } } else if (!video.paused) video.pause();
     });
   }
   function release(flavour) {
     const video = videoOf(flavour);
     delete videoReady[flavour];
+    if (fetching[flavour]) { fetching[flavour].abort(); delete fetching[flavour]; }
     if (!video || !video.getAttribute('src')) return;
     video.pause();
+    video.classList.remove('is-live');
     video.removeAttribute('src');
     video.load();                      // lets go of the decoder and the buffered file
+    if (video.dataset.blob) { URL.revokeObjectURL(video.dataset.blob); delete video.dataset.blob; }
   }
   const neighbour = (from, step) => FLAVOURS[(from + step + FLAVOURS.length) % FLAVOURS.length];
-  // the next flavour, in the direction of travel, only when the browser has nothing better to do
-  function idleNext() {
-    if (reduced.matches || saveData) return;
-    const run = () => {
-      if (mode !== 'splash') return;
-      const next = neighbour(index, direction);
-      ensureScene(next); sceneReady(next); prepareVideo(next);
-    };
-    if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 5000 }); else setTimeout(run, 1500);
-  }
-
   // --- the flavour label and the proof thumbnails follow the flavour ---
   function writeMeta(flavour) {
     const n = FLAVOURS.indexOf(flavour);
@@ -329,32 +390,29 @@
   let showToken = 0;
   function show(next, step) {
     const flavour = FLAVOURS[next];
-    const previous = FLAVOURS.find((f) => scenes[f] && scenes[f].classList.contains('is-on'));
     const token = ++showToken;
     direction = step || direction;
     retheme(() => { root.dataset.flavour = flavour; });
     setMeta(flavour, true);
     setProof(flavour);
-    // everything for the new flavour changes together, once it is here (at most about two seconds later); its video is already running from
-    // frame 0 when the cross-fade begins
-    Promise.race([Promise.all([sceneReady(flavour), prepareVideo(flavour)]), wait(2000)]).then(() => {
+    // the new scene fades in now, with its first frame as a picture (or, on a very slow line, a blurred stand-in until that arrives);
+    // its video fades in over it as soon as it can play
+    sceneReady(flavour);
+    markScenes(flavour);
+    prepareVideo(flavour);
+    startVideo(flavour);
+    syncPlayback();
+    // the scene left behind keeps playing while it fades; after that only this flavour and its two neighbours keep their files
+    setTimeout(() => {
       if (token !== showToken) return;
-      ensureScene(flavour);
-      startVideo(flavour);
-      const lead = reduced.matches || saveData ? 0 : 140;
-      setTimeout(() => {
-        if (token !== showToken) return;
-        markScenes(flavour);
-        syncPlayback();
-        // the old video keeps playing while it fades out, and then lets go of its file
-        if (previous && previous !== flavour) {
-          const leaving = previous;
-          setTimeout(() => { if (FLAVOURS[index] !== leaving) release(leaving); }, FADE_MS + 150);
-        }
-        setTimeout(() => { if (token === showToken) idleNext(); }, 400);
-        setTimeout(() => { if (token === showToken) FLAVOURS.forEach((f) => scenes[f] && scenes[f].classList.remove('was-on')); }, FADE_MS + 100);
-      }, lead);
-    });
+      FLAVOURS.forEach((f) => scenes[f] && scenes[f].classList.remove('was-on'));
+      syncPlayback();
+      const keep = [flavour, neighbour(next, 1), neighbour(next, -1)];
+      FLAVOURS.forEach((f) => { if (!keep.includes(f)) release(f); });
+    }, FADE_MS + 150);
+    // if it was already running (switching straight back), 'playing' does not fire again
+    const video = videoOf(flavour);
+    if (video && !video.paused) preloadAfter(video);
   }
   function go(step) {
     if (mode !== 'splash' || holding || busy) return;
@@ -588,6 +646,9 @@
       sceneReady(flavour);
       root.dataset.flavour = flavour;
       setMode('splash');
+      loadStills();
+      prepareVideo(flavour);
+      startVideo(flavour);
       if (viaKey) backButton.focus({ preventScroll: true });
       return;
     }
@@ -625,8 +686,9 @@
         busy = false; holding = false;
         if (viaKey) backButton.focus({ preventScroll: true });
         if (token !== showToken || mode !== 'splash') return;
+        loadStills();
+        prepareVideo(flavour);
         startVideo(flavour);
-        prepareVideo(flavour).then(() => { if (mode === 'splash') idleNext(); });
       }
     });
   }
@@ -811,7 +873,7 @@
   // a phone turned sideways (or a window resized across the 460 px line) changes which video and poster belong, so they are asked for again
   const resized = () => {
     FLAVOURS.forEach((f) => { const v = videoOf(f); if (v && v.getAttribute('poster') && v.getAttribute('poster') !== posterUrl(f)) { v.setAttribute('poster', posterUrl(f)); release(f); } });
-    if (mode === 'splash') { prepareVideo(FLAVOURS[index]).then(() => { startVideo(FLAVOURS[index]); }); idleNext(); }
+    if (mode === 'splash') { prepareVideo(FLAVOURS[index]); startVideo(FLAVOURS[index]); }
   };
   if (phone.addEventListener) phone.addEventListener('change', resized);
 })();
