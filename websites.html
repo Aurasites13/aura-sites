@@ -83,6 +83,8 @@
   <input type="text" name="description">
   <input type="text" name="has-logo">
   <input type="text" name="product-count">
+  <input type="text" name="product-category">
+  <input type="text" name="needs">
   <input type="text" name="size">
   <input type="text" name="pages">
   <input type="text" name="complexity">
@@ -118,6 +120,8 @@
   <input type="text" name="description">
   <input type="text" name="has-logo">
   <input type="text" name="product-count">
+  <input type="text" name="product-category">
+  <input type="text" name="needs">
   <input type="text" name="size">
   <input type="text" name="pages">
   <input type="text" name="complexity">
@@ -153,11 +157,11 @@
     <span></span><span></span><span></span>
   </button>
   <div class="nav-links" id="nav-links">
-    <a href="/#examples" data-i18n="nav.examples">できること</a>
+    <a href="/#examples" data-i18n="nav.examples">サンプル</a>
     <a href="/#how" data-i18n="nav.how">ご依頼の流れ</a>
     <a href="/websites" aria-current="page" data-i18n="nav.websites">ホームページ制作</a>
     <a href="/about" class="nav-about" data-i18n="nav.about">私たちについて</a>
-    <a href="#" class="js-open-quiz" data-i18n="nav.contact">見積もりを依頼</a>
+    <a href="#" class="js-open-quiz" data-i18n="nav.contact">商品について相談する</a>
     <div class="lang-toggle" role="group" aria-label="言語" data-i18n-aria-label="nav.langToggleAriaLabel">
     <a href="/en/websites" class="lang-btn">EN</a>
     <span class="lang-sep">/</span>
@@ -369,7 +373,7 @@
         <li data-i18n="pricing.launch.feature5">プロによる翻訳込み（英語ほか対応）</li>
         <li data-i18n="pricing.launch.feature6">AI検索対策（基本）</li>
       </ul>
-      <button class="btn price-btn js-open-quiz" data-tier="launch" data-i18n="pricing.launch.cta">見積もりを依頼</button>
+      <button class="btn price-btn js-open-quiz" data-tier="launch" data-i18n="pricing.launch.cta">商品について相談する</button>
     </div>
 
     <div class="price-card featured">
@@ -386,7 +390,7 @@
         <li data-i18n="pricing.grow.feature6">プロによる翻訳込み（英語ほか対応）</li>
         <li><span data-i18n="pricing.grow.feature7">AI検索対策（本格）</span> <button class="info-tap" type="button" aria-label="AI検索対策（本格）には何が含まれますか？" data-i18n-aria-label="tooltips.aiSearchProAriaLabel" data-tooltip="AIに実際に聞かれそうな質問の調査、その質問に答えるFAQ文章の作成、AIが読み取りやすい日英バイリンガル対応を含みます。" data-i18n-tooltip="tooltips.aiSearchPro"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></li>
       </ul>
-      <button class="btn primary price-btn js-open-quiz" data-tier="grow" data-i18n="pricing.grow.cta">見積もりを依頼</button>
+      <button class="btn primary price-btn js-open-quiz" data-tier="grow" data-i18n="pricing.grow.cta">商品について相談する</button>
     </div>
 
     <div class="price-card">
@@ -683,11 +687,11 @@
       <p class="footer-tagline" data-i18n="footer.tagline">商品を、3Dで。東京から。</p>
     </div>
     <div class="footer-links">
-      <a href="/#examples" data-i18n="nav.examples">できること</a>
+      <a href="/#examples" data-i18n="nav.examples">サンプル</a>
       <a href="/#how" data-i18n="nav.how">ご依頼の流れ</a>
       <a href="/websites" data-i18n="nav.websites">ホームページ制作</a>
       <a href="/about" data-i18n="nav.about">私たちについて</a>
-      <a href="#" class="js-open-quiz" data-i18n="nav.contact">見積もりを依頼</a>
+      <a href="#" class="js-open-quiz" data-i18n="nav.contact">商品について相談する</a>
     </div>
     <a class="footer-email" href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a>
   </div>
@@ -803,9 +807,9 @@
       <div class="quiz-step" data-step="recommendation">
         <div class="quiz-question" id="quiz-recommend-question" data-i18n="quiz.recommendation.question">こちらのプランをご提案します</div>
         <div class="recommend-card" id="recommend-card">
-          <div class="recommend-tier" id="recommend-tier">Grow</div>
-          <div class="recommend-turnaround" id="recommend-turnaround">~1–2 week turnaround</div>
-          <p class="recommend-blurb" id="recommend-blurb">A multi-page site with room to grow fits the Grow tier well.</p>
+          <div class="recommend-tier" id="recommend-tier"></div>
+          <div class="recommend-turnaround" id="recommend-turnaround"></div>
+          <p class="recommend-blurb" id="recommend-blurb"></p>
         </div>
         <input type="text" class="quiz-input" id="quiz-name" placeholder="お名前" data-i18n-placeholder="quiz.recommendation.namePlaceholder" autocomplete="name" style="margin-top:24px;">
         <p class="quiz-consent" data-i18n="quiz.recommendation.consent">送信すると、<a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したものとみなされます。</p>
@@ -935,6 +939,7 @@
   Cal("init", "discovery-call", { origin: "https://cal.com" });
 </script>
 
+<script src="/js/form-send.js"></script>
 <script src="/js/quiz.js"></script>
 
 </body>

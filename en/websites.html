@@ -83,6 +83,8 @@
   <input type="text" name="description">
   <input type="text" name="has-logo">
   <input type="text" name="product-count">
+  <input type="text" name="product-category">
+  <input type="text" name="needs">
   <input type="text" name="size">
   <input type="text" name="pages">
   <input type="text" name="complexity">
@@ -118,6 +120,8 @@
   <input type="text" name="description">
   <input type="text" name="has-logo">
   <input type="text" name="product-count">
+  <input type="text" name="product-category">
+  <input type="text" name="needs">
   <input type="text" name="size">
   <input type="text" name="pages">
   <input type="text" name="complexity">
@@ -153,11 +157,11 @@
     <span></span><span></span><span></span>
   </button>
   <div class="nav-links" id="nav-links">
-    <a href="/en/#examples" data-i18n="nav.examples">What you get</a>
+    <a href="/en/#examples" data-i18n="nav.examples">Samples</a>
     <a href="/en/#how" data-i18n="nav.how">How it works</a>
     <a href="/en/websites" aria-current="page" data-i18n="nav.websites">Websites</a>
     <a href="/en/about" class="nav-about" data-i18n="nav.about">About</a>
-    <a href="#" class="js-open-quiz" data-i18n="nav.contact">Get a quote</a>
+    <a href="#" class="js-open-quiz" data-i18n="nav.contact">Let's talk about your product</a>
     <div class="lang-toggle" role="group" aria-label="Language" data-i18n-aria-label="nav.langToggleAriaLabel">
     <span class="lang-btn active" aria-current="page">EN</span>
     <span class="lang-sep">/</span>
@@ -369,7 +373,7 @@
         <li data-i18n="pricing.launch.feature5">Professional translation included (English + more)</li>
         <li data-i18n="pricing.launch.feature6">AI search ready (basic setup)</li>
       </ul>
-      <button class="btn price-btn js-open-quiz" data-tier="launch" data-i18n="pricing.launch.cta">Get a quote</button>
+      <button class="btn price-btn js-open-quiz" data-tier="launch" data-i18n="pricing.launch.cta">Let's talk about your product</button>
     </div>
 
     <div class="price-card featured">
@@ -386,7 +390,7 @@
         <li data-i18n="pricing.grow.feature6">Professional translation included (English + more)</li>
         <li><span data-i18n="pricing.grow.feature7">AI search optimization</span> <button class="info-tap" type="button" aria-label="What's included in AI search optimization?" data-i18n-aria-label="tooltips.aiSearchProAriaLabel" data-tooltip="Includes research into what people actually ask AI assistants, FAQ content written to answer those questions, and bilingual setup so both languages are easy for AI to read and recommend." data-i18n-tooltip="tooltips.aiSearchPro"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></li>
       </ul>
-      <button class="btn primary price-btn js-open-quiz" data-tier="grow" data-i18n="pricing.grow.cta">Get a quote</button>
+      <button class="btn primary price-btn js-open-quiz" data-tier="grow" data-i18n="pricing.grow.cta">Let's talk about your product</button>
     </div>
 
     <div class="price-card">
@@ -683,11 +687,11 @@
       <p class="footer-tagline" data-i18n="footer.tagline">Your product, in 3D. Made in Tokyo.</p>
     </div>
     <div class="footer-links">
-      <a href="/en/#examples" data-i18n="nav.examples">What you get</a>
+      <a href="/en/#examples" data-i18n="nav.examples">Samples</a>
       <a href="/en/#how" data-i18n="nav.how">How it works</a>
       <a href="/en/websites" data-i18n="nav.websites">Websites</a>
       <a href="/en/about" data-i18n="nav.about">About</a>
-      <a href="#" class="js-open-quiz" data-i18n="nav.contact">Get a quote</a>
+      <a href="#" class="js-open-quiz" data-i18n="nav.contact">Let's talk about your product</a>
     </div>
     <a class="footer-email" href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a>
   </div>
@@ -803,9 +807,9 @@
       <div class="quiz-step" data-step="recommendation">
         <div class="quiz-question" id="quiz-recommend-question" data-i18n="quiz.recommendation.question">Here's what we'd suggest</div>
         <div class="recommend-card" id="recommend-card">
-          <div class="recommend-tier" id="recommend-tier">Grow</div>
-          <div class="recommend-turnaround" id="recommend-turnaround">~1–2 week turnaround</div>
-          <p class="recommend-blurb" id="recommend-blurb">A multi-page site with room to grow fits the Grow tier well.</p>
+          <div class="recommend-tier" id="recommend-tier"></div>
+          <div class="recommend-turnaround" id="recommend-turnaround"></div>
+          <p class="recommend-blurb" id="recommend-blurb"></p>
         </div>
         <input type="text" class="quiz-input" id="quiz-name" placeholder="Your name" data-i18n-placeholder="quiz.recommendation.namePlaceholder" autocomplete="name" style="margin-top:24px;">
         <p class="quiz-consent" data-i18n="quiz.recommendation.consent">By submitting, you agree to our <a href="/en/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
@@ -935,6 +939,7 @@
   Cal("init", "discovery-call", { origin: "https://cal.com" });
 </script>
 
+<script src="/js/form-send.js"></script>
 <script src="/js/quiz.js"></script>
 
 </body>
