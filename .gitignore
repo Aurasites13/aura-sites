@@ -13,3 +13,6 @@ assets/video-2-exports/
 # user originals and files waiting to be deleted: never publish (repo is public)
 assets/3d/source/
 assets/3d/_to_delete/
+
+# spare sample files kept on this computer only (repo is public)
+assets/3d/_extra/

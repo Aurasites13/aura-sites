@@ -411,7 +411,11 @@ const PUBLIC_FOLDERS = [
   { dir: 'assets/logo', types: ['.svg'] },
   { dir: 'assets/work', types: ['.jpg', '.webp'] },
   // not assets/3d/source/: the full-size originals are never uploaded
-  { dir: 'assets/3d', types: ['.jpg', '.webp', '.mp4', '.webm', '.glb', '.usdz', '.bin'] }
+  { dir: 'assets/3d', types: ['.jpg', '.webp', '.mp4', '.webm', '.glb', '.usdz', '.bin'] },
+  // the studio light maps the 3D viewer reflects
+  { dir: 'assets/3d/env', types: ['.hdr'] },
+  // one folder per sample product
+  ...['puku', 'sake', 'vase', 'tin', 'serum'].map(name => ({ dir: `assets/3d/${name}`, types: ['.jpg', '.webp', '.mp4', '.glb', '.usdz'] }))
 ];
 function publish(pagePaths) {
   const files = pagePaths.map(p => path.relative(ROOT, p)).concat(PUBLIC_FILES);
