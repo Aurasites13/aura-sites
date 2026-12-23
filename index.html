@@ -225,8 +225,11 @@
       // "is the 3D scene up yet", so the loading dot can't get stuck forever
       // if that script never arrives (network failure, ad blocker, etc).
       (function () {
+        // a phone gets a plain hero (words, a video of the bowl, the AR button): no 3D scene to wait for
+        window.__auraPhoneHero = window.matchMedia('(max-width: 599px), (max-height: 500px) and (max-width: 959px) and (pointer: coarse)');
         var FALLBACK_MS = 9000;
         var loader = document.getElementById('hero-loader');
+        if (window.__auraPhoneHero.matches) return;
         var settled = false;
 
         function settle(sceneReady) {
@@ -274,6 +277,11 @@
 
     <!-- the living room the finished bowl lands in (drawn by js/hero-product.js), and the way into real AR -->
     <div class="hero-room" id="hero-room">
+      <!-- phones only: the bowl turning, on the page's own background. Its first frame first, the video once the page has loaded -->
+      <div class="hero-turn" id="hero-turn" role="img" aria-label="黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器" data-i18n-aria-label="v3d.posterAlt">
+        <picture aria-hidden="true"><source media="(max-width: 599px), (max-height: 500px) and (max-width: 959px) and (pointer: coarse)" srcset="/assets/3d/bowl-turntable-phone.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1080" height="810" alt="" decoding="async"></picture>
+        <video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback aria-hidden="true" data-hevc="/assets/3d/bowl-turntable-phone.mov" data-vp9="/assets/3d/bowl-turntable-phone.webm"></video>
+      </div>
       <p class="hero-room__tag"><strong>AR</strong> <span data-i18n="hero.roomTag">イメージ</span></p>
       <button type="button" class="btn hero-room__go" id="hero-ar">
         <span class="hero-room__phone" data-i18n="hero.arPhone">お部屋に置いてみる</span>
@@ -316,7 +324,7 @@
     <div class="pk__world">
       <div class="pk__frame">
         <div class="pk__scene is-on" data-flavour="yuzu">
-          <picture class="pk__plate" aria-hidden="true"><source type="image/webp" srcset="/assets/3d/puku/splash_yuzu-800.webp 800w, /assets/3d/puku/splash_yuzu-1600.webp 1600w, /assets/3d/puku/splash_yuzu-2560.webp 2560w" sizes="(max-width: 699px) 1240px, clamp(1180px, 100vw, 1500px)"><img src="/assets/3d/puku/splash_yuzu-1000.jpg" width="1000" height="563" alt="" loading="lazy" decoding="async"></picture>
+          <picture class="pk__plate" aria-hidden="true"><source media="(max-width: 460px)" type="image/webp" srcset="/assets/3d/puku/splash_yuzu-phone.webp"><source type="image/webp" srcset="/assets/3d/puku/splash_yuzu-800.webp 800w, /assets/3d/puku/splash_yuzu-1600.webp 1600w, /assets/3d/puku/splash_yuzu-2560.webp 2560w" sizes="(max-width: 699px) 1240px, clamp(1180px, 100vw, 1500px)"><img src="/assets/3d/puku/splash_yuzu-1000.jpg" width="1000" height="563" alt="" loading="lazy" decoding="async"></picture>
           <div class="pk__glow" aria-hidden="true"></div>
           <div class="pk__bottle" aria-hidden="true"></div>
           <video class="pk__video" role="img" aria-label="しぶきの中に立つ、3Dモデルから作ったPUKUコンブチャのボトル。味：ゆず" data-i18n-aria-label="om.altBottleYuzu" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
@@ -369,15 +377,15 @@
   <h2 class="display proof__title" data-i18n="proof.heading">本物と<wbr>見分けが<wbr>つかない<wbr>精度。</h2>
   <div class="proof__row">
     <figure class="proof__media">
-      <img src="/assets/3d/bowl-photo-vs-render-1000.webp" width="1000" height="1339" loading="lazy" decoding="async" alt="左は実物の器を撮った写真4点、右は同じ角度の3Dレンダー" data-i18n-alt="v3d.proofAlt">
+      <img src="/assets/3d/bowl-photo-vs-render-720.webp" srcset="/assets/3d/bowl-photo-vs-render-360.webp 360w, /assets/3d/bowl-photo-vs-render-720.webp 720w, /assets/3d/bowl-photo-vs-render-1080.webp 1080w" sizes="(min-width: 760px) min(340px, 30vw), min(360px, calc(100vw - 40px))" width="1000" height="1339" loading="lazy" decoding="async" alt="左は実物の器を撮った写真4点、右は同じ角度の3Dレンダー" data-i18n-alt="v3d.proofAlt">
       <figcaption data-i18n="proof.capBowl">手づくりの器：写真と3Dレンダー</figcaption>
     </figure>
     <figure class="proof__media">
-      <img src="/assets/3d/serum/serum-proof-studio-1000.webp" width="1000" height="1339" loading="lazy" decoding="async" alt="スポイト付きのガラス美容液ボトルの3Dレンダー。MIZUHAは架空のブランドです" data-i18n-alt="proof.altStudio">
+      <img src="/assets/3d/serum/serum-proof-studio-720.webp" srcset="/assets/3d/serum/serum-proof-studio-360.webp 360w, /assets/3d/serum/serum-proof-studio-720.webp 720w, /assets/3d/serum/serum-proof-studio-1080.webp 1080w" sizes="(min-width: 760px) min(340px, 30vw), min(360px, calc(100vw - 40px))" width="1000" height="1339" loading="lazy" decoding="async" alt="スポイト付きのガラス美容液ボトルの3Dレンダー。MIZUHAは架空のブランドです" data-i18n-alt="proof.altStudio">
       <figcaption data-i18n="proof.capStudio">美容液MIZUHA：スタジオ写真（3Dレンダー）</figcaption>
     </figure>
     <figure class="proof__media">
-      <img src="/assets/3d/serum/serum-proof-deck-1000.webp" width="1000" height="1339" loading="lazy" decoding="async" alt="日の低いウッドデッキに置かれた、同じ美容液ボトルの3Dレンダー" data-i18n-alt="proof.altDeck">
+      <img src="/assets/3d/serum/serum-proof-deck-720.webp" srcset="/assets/3d/serum/serum-proof-deck-360.webp 360w, /assets/3d/serum/serum-proof-deck-720.webp 720w, /assets/3d/serum/serum-proof-deck-1080.webp 1080w" sizes="(min-width: 760px) min(340px, 30vw), min(360px, calc(100vw - 40px))" width="1000" height="1339" loading="lazy" decoding="async" alt="日の低いウッドデッキに置かれた、同じ美容液ボトルの3Dレンダー" data-i18n-alt="proof.altDeck">
       <figcaption data-i18n="proof.capDeck">美容液MIZUHA：デッキの上（3Dレンダー）</figcaption>
     </figure>
   </div>
@@ -881,9 +889,25 @@
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="/js/scene.js"></script>
-<script src="/js/hero-product.js"></script>
+<script>
+  // the 3D scene behind the hero is only fetched for screens that show it
+  (function () {
+    var phone = window.__auraPhoneHero;
+    var asked = false;
+    function load() {
+      if (asked || phone.matches) return;
+      asked = true;
+      ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', '/js/scene.js', '/js/hero-product.js'].forEach(function (src) {
+        var script = document.createElement('script');
+        script.src = src;
+        script.async = false;            // in this order
+        document.body.appendChild(script);
+      });
+    }
+    load();
+    if (phone.addEventListener) phone.addEventListener('change', load);
+  })();
+</script>
 <script src="/js/i18n-strings.js"></script>
 <script src="/js/i18n.js"></script>
 <script src="/js/main.js"></script>

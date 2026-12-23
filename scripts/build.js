@@ -414,7 +414,7 @@ const PUBLIC_FOLDERS = [
   { dir: 'assets/logo', types: ['.svg'] },
   { dir: 'assets/work', types: ['.jpg', '.webp'] },
   // not assets/3d/source/: the full-size originals are never uploaded
-  { dir: 'assets/3d', types: ['.jpg', '.webp', '.mp4', '.webm', '.glb', '.usdz', '.bin'] },
+  { dir: 'assets/3d', types: ['.jpg', '.webp', '.mp4', '.webm', '.mov', '.glb', '.usdz', '.bin'] },
   // the studio light maps the 3D viewer reflects
   { dir: 'assets/3d/env', types: ['.hdr'] },
   // one folder per sample product

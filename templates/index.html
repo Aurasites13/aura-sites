@@ -77,8 +77,11 @@
       // "is the 3D scene up yet", so the loading dot can't get stuck forever
       // if that script never arrives (network failure, ad blocker, etc).
       (function () {
+        // a phone gets a plain hero (words, a video of the bowl, the AR button): no 3D scene to wait for
+        window.__auraPhoneHero = window.matchMedia('(max-width: 599px), (max-height: 500px) and (max-width: 959px) and (pointer: coarse)');
         var FALLBACK_MS = 9000;
         var loader = document.getElementById('hero-loader');
+        if (window.__auraPhoneHero.matches) return;
         var settled = false;
 
         function settle(sceneReady) {
@@ -126,6 +129,11 @@
 
     <!-- the living room the finished bowl lands in (drawn by js/hero-product.js), and the way into real AR -->
     <div class="hero-room" id="hero-room">
+      <!-- phones only: the bowl turning, on the page's own background. Its first frame first, the video once the page has loaded -->
+      <div class="hero-turn" id="hero-turn" role="img" aria-label="A handmade ceramic bowl with a tan and dark brown glaze" data-i18n-aria-label="v3d.posterAlt">
+        <picture aria-hidden="true"><source media="(max-width: 599px), (max-height: 500px) and (max-width: 959px) and (pointer: coarse)" srcset="/assets/3d/bowl-turntable-phone.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1080" height="810" alt="" decoding="async"></picture>
+        <video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback aria-hidden="true" data-hevc="/assets/3d/bowl-turntable-phone.mov" data-vp9="/assets/3d/bowl-turntable-phone.webm"></video>
+      </div>
       <p class="hero-room__tag"><strong>AR</strong> <span data-i18n="hero.roomTag">Preview</span></p>
       <button type="button" class="btn hero-room__go" id="hero-ar">
         <span class="hero-room__phone" data-i18n="hero.arPhone">Place it in your room</span>
@@ -677,9 +685,25 @@
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="/js/scene.js"></script>
-<script src="/js/hero-product.js"></script>
+<script>
+  // the 3D scene behind the hero is only fetched for screens that show it
+  (function () {
+    var phone = window.__auraPhoneHero;
+    var asked = false;
+    function load() {
+      if (asked || phone.matches) return;
+      asked = true;
+      ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', '/js/scene.js', '/js/hero-product.js'].forEach(function (src) {
+        var script = document.createElement('script');
+        script.src = src;
+        script.async = false;            // in this order
+        document.body.appendChild(script);
+      });
+    }
+    load();
+    if (phone.addEventListener) phone.addEventListener('change', load);
+  })();
+</script>
 <script src="/js/i18n-strings.js"></script>
 <script src="/js/i18n.js"></script>
 <script src="/js/main.js"></script>

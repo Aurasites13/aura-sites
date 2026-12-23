@@ -392,6 +392,36 @@
     });
   }
 
+  // --- phones: the bowl turning in the hero ---
+  // The video has a see-through background, which needs a different file per browser: HEVC for Apple's, VP9 for the rest.
+  // It starts once the page has loaded; until it runs (or if it may not: less motion, Data Saver, Low Power Mode) its first frame stands.
+  const turn = document.getElementById('hero-turn');
+  if (turn) {
+    const video = turn.querySelector('video');
+    const narrow = window.__auraPhoneHero || window.matchMedia('(max-width: 599px)');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let seen = true;
+    const run = () => {
+      if (!narrow.matches || calm.matches || (navigator.connection && navigator.connection.saveData)) return;
+      if (!video.getAttribute('src')) {
+        video.muted = true;
+        video.addEventListener('playing', () => {
+          const show = () => turn.classList.add('is-live');
+          if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(show); else show();
+        }, { once: true });
+        video.src = /^Apple/.test(navigator.vendor) ? video.dataset.hevc : video.dataset.vp9;
+      }
+      if (seen && !document.hidden) { const attempt = video.play(); if (attempt && attempt.catch) attempt.catch(() => {}); } else video.pause();
+    };
+    const begin = () => {
+      run();
+      if ('IntersectionObserver' in window) new IntersectionObserver((entries) => { seen = entries[entries.length - 1].isIntersecting; if (video.getAttribute('src')) run(); }).observe(turn);
+      document.addEventListener('visibilitychange', () => { if (video.getAttribute('src')) run(); });
+      if (narrow.addEventListener) narrow.addEventListener('change', run);
+    };
+    if (document.readyState === 'complete') begin(); else window.addEventListener('load', begin, { once: true });
+  }
+
   // --- the hero's AR button ---
   // iPhones and iPads open the bowl in the camera straight away. Other phones
   // open the bowl's product page, whose viewer starts AR. A computer shows a
