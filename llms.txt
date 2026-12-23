@@ -10,7 +10,7 @@
 
 ## Key pages
 
-- Homepage: the 3D product service, with examples, the process and an FAQ.
+- Homepage: the 3D product service, with samples by industry, the process, a quote form and an FAQ.
   [Japanese](https://aurasites.studio/) / [English](https://aurasites.studio/en/)
 - Website design: portfolio, packages, process and FAQ.
   [Japanese](https://aurasites.studio/websites.html) / [English](https://aurasites.studio/en/websites.html)
@@ -22,6 +22,12 @@
   [Japanese](https://aurasites.studio/case-study-asiatis.html) / [English](https://aurasites.studio/en/case-study-asiatis.html)
 - Privacy policy.
   [Japanese](https://aurasites.studio/privacy.html) / [English](https://aurasites.studio/en/privacy.html)
+
+## Samples
+
+- PUKU: a kombucha brand Aura Sites invented to show what one 3D model can become
+  (shop page, social, poster and lifestyle images). It is a sample brand, not a client.
+- A handmade ceramic bowl of our own.
 
 ## Contact
 

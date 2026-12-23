@@ -51,11 +51,11 @@
     <span></span><span></span><span></span>
   </button>
   <div class="nav-links" id="nav-links">
-    <a href="#examples" data-i18n="nav.examples">What you get</a>
+    <a href="#examples" data-i18n="nav.examples">Samples</a>
     <a href="#how" data-i18n="nav.how">How it works</a>
     <a href="/websites" data-i18n="nav.websites">Websites</a>
     <a href="/about" class="nav-about" data-i18n="nav.about">About</a>
-    <a href="#" class="js-open-quiz" data-i18n="nav.contact">Get a quote</a>
+    <a href="#quote" data-i18n="nav.contact">Let's talk about your product</a>
     <!--__LANG_TOGGLE__-->
   </div>
 </nav>
@@ -100,17 +100,20 @@
     </script>
 
     <div class="intro-caption" id="intro-caption">
-      <img src="/assets/logo/aura-sites-icon.svg" alt="" class="intro-caption__mark">
+      <img src="/assets/logo/aura-sites-icon.svg" alt="" width="68" height="68" class="intro-caption__mark">
       <div class="word display" data-i18n="hero.introCaption">Aura Sites</div>
     </div>
 
     <div class="hero-content" id="hero-content">
       <div class="eyebrow" data-i18n="v3d.eyebrow">3D product studio, Tokyo</div>
-      <h1 class="display" data-i18n="hero.h1">Your product, in 3D.</h1>
-      <p class="sub" data-i18n="hero.sub">We turn your real product into an exact 3D copy.</p>
+      <h1 class="display" data-i18n="hero.h1">Every product image, without another photoshoot.</h1>
+      <p class="sub" data-i18n="hero.sub">We turn your product photos into an exact 3D model, then make your shop, social, ad and print images from it.</p>
       <div class="cta-row">
-        <button class="btn primary js-open-quiz" data-i18n="hero.ctaPrimary">Get a quote</button>
-        <a class="btn" href="#examples" data-i18n="hero.ctaSecondary">See what you get</a>
+        <div class="cta-main">
+          <a class="btn primary" href="#quote" data-i18n="hero.ctaPrimary">Let's talk about your product</a>
+          <p class="cta-note" data-i18n="hero.ctaNote">Free, no obligation.</p>
+        </div>
+        <a class="btn" href="#one-model" data-i18n="hero.ctaSecondary">See samples</a>
       </div>
     </div>
 
@@ -214,59 +217,30 @@
   </div>
 </section>
 
-<section class="v3-row v3-row--model" id="what-3d-model" tabindex="-1">
-  <div class="v3-row__media">
-    <figure class="v3-behind">
-      <a href="/assets/3d/bowl-behind-the-scenes-2400.webp">
-        <picture>
-          <source type="image/webp" srcset="/assets/3d/bowl-behind-the-scenes-1200.webp 1200w, /assets/3d/bowl-behind-the-scenes-2400.webp 2400w" sizes="(max-width: 860px) 92vw, 560px">
-          <img src="/assets/3d/bowl-behind-the-scenes-2400.jpg" width="2400" height="1380" loading="lazy" decoding="async" alt="The Blender working file: the bowl's 3D model, its material nodes and the texture made from photos" data-i18n-alt="v3d.behindAlt">
-        </picture>
-      </a>
-      <figcaption data-i18n="v3d.behindCaption">This is the real working file. We adjust the shape, the glaze and the lighting by hand in Blender.</figcaption>
+<section class="v3-section proof" id="from-photos">
+  <h2 class="display proof__title" data-i18n="proof.heading">Accurate enough to replace the photo.</h2>
+  <div class="proof__row">
+    <figure class="proof__media">
+      <img src="/assets/3d/bowl-photo-vs-render-1000.webp" width="1000" height="1339" loading="lazy" decoding="async" alt="Four angles of the real bowl in photos on the left, and the 3D render at the same angles on the right" data-i18n-alt="v3d.proofAlt">
+      <figcaption data-i18n="proof.capBowl">Handmade bowl: photos and 3D render</figcaption>
+    </figure>
+    <figure class="proof__media">
+      <img src="/assets/3d/serum/serum-proof-studio-1000.webp" width="1000" height="1339" loading="lazy" decoding="async" alt="A glass serum bottle with a dropper, rendered in 3D. The brand, MIZUHA, is one we invented" data-i18n-alt="proof.altStudio">
+      <figcaption data-i18n="proof.capStudio">MIZUHA serum: studio shot, 3D render</figcaption>
+    </figure>
+    <figure class="proof__media">
+      <img src="/assets/3d/serum/serum-proof-deck-1000.webp" width="1000" height="1339" loading="lazy" decoding="async" alt="The same serum bottle standing on a weathered wooden deck in low sun, rendered in 3D" data-i18n-alt="proof.altDeck">
+      <figcaption data-i18n="proof.capDeck">MIZUHA serum: on a deck, 3D render</figcaption>
     </figure>
   </div>
-  <div class="v3-row__text">
-      <h2 class="display" data-i18n="v3d.explain.model.title">3D model</h2>
-      <p data-i18n="v3d.explain.model.what">A digital copy of your product that can be turned, lit and photographed again and again. Everything else is made from it.</p>
-      <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.model.why">Add new images later without a new photo shoot.</span></p>
-    </div>
-</section>
-
-<section class="v3-row v3-row--flip v3-gallery" id="what-studio-images" tabindex="-1">
-  <div class="v3-row__media">
-    <ul class="v3-gallery__grid" aria-label="Studio images of the sample bowl" data-i18n-aria-label="v3d.galleryLabel">
-      <li>
-        <picture>
-          <source type="image/webp" srcset="/assets/3d/bowl-front-600.webp 600w, /assets/3d/bowl-front-1000.webp 1000w, /assets/3d/bowl-front-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 270px">
-          <img src="/assets/3d/bowl-front-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample bowl from a three-quarter angle" data-i18n-alt="v3d.altFront">
-        </picture>
-      </li>
-      <li>
-        <picture>
-          <source type="image/webp" srcset="/assets/3d/bowl-inside-600.webp 600w, /assets/3d/bowl-inside-1000.webp 1000w, /assets/3d/bowl-inside-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 270px">
-          <img src="/assets/3d/bowl-inside-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample bowl tilted to show the inside" data-i18n-alt="v3d.altInside">
-        </picture>
-      </li>
-      <li>
-        <picture>
-          <source type="image/webp" srcset="/assets/3d/bowl-top-600.webp 600w, /assets/3d/bowl-top-1000.webp 1000w, /assets/3d/bowl-top-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 270px">
-          <img src="/assets/3d/bowl-top-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample bowl from directly above" data-i18n-alt="v3d.altTop">
-        </picture>
-      </li>
-      <li>
-        <picture>
-          <source type="image/webp" srcset="/assets/3d/bowl-side-600.webp 600w, /assets/3d/bowl-side-1000.webp 1000w, /assets/3d/bowl-side-1600.webp 1600w" sizes="(max-width: 600px) 78vw, 270px">
-          <img src="/assets/3d/bowl-side-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="The sample bowl from the side" data-i18n-alt="v3d.altSide">
-        </picture>
-      </li>
+  <div class="proof__body">
+    <ul class="proof__checks">
+      <li data-i18n="proof.check1">Label text</li>
+      <li data-i18n="proof.check2">Shape and size</li>
+      <li data-i18n="proof.check3">Material and finish</li>
     </ul>
+    <p data-i18n="v3d.proofCaption">For the real bowl, photos are on the left and the 3D render on the right, at the same angles. We check the colours side by side. MIZUHA is a brand we invented, so its pictures are renders only.</p>
   </div>
-  <div class="v3-row__text">
-      <h2 class="display" data-i18n="v3d.galleryHeading">Studio images</h2>
-      <p data-i18n="v3d.explain.images.what">Clean pictures of your product on a plain background, the kind used on online shop pages and marketplaces.</p>
-      <p class="v3-row__why"><span data-i18n="v3d.explain.whyLabel">Why it helps: </span><span data-i18n="v3d.explain.images.why">Ready for your online shop, menus, flyers and ads, all with the same look.</span></p>
-    </div>
 </section>
 
 <section class="v3-section shopsec" id="examples">
@@ -504,25 +478,29 @@
   <ol class="v3-steps">
     <li class="timeline-step">
       <span class="step-num" aria-hidden="true">1</span>
-      <h3 class="step-label" data-i18n="v3d.step1Title">Send photos</h3>
-      <p data-i18n="v3d.step1">Send us 4 to 5 photos of your product, or the product itself.</p>
+      <h3 class="step-label" data-i18n="v3d.step1Title">Send 4 to 5 photos</h3>
+      <p data-i18n="v3d.step1">Or send us the product itself.</p>
     </li>
     <li class="timeline-step">
       <span class="step-num" aria-hidden="true">2</span>
-      <h3 class="step-label" data-i18n="v3d.step2Title">Approve the shape</h3>
-      <p data-i18n="v3d.step2">We build the 3D model and you approve the shape.</p>
+      <h3 class="step-label" data-i18n="v3d.step2Title">Approve the 3D shape</h3>
+      <p data-i18n="v3d.step2">We build the model and you check the shape.</p>
     </li>
     <li class="timeline-step">
       <span class="step-num" aria-hidden="true">3</span>
-      <h3 class="step-label" data-i18n="v3d.step3Title">Refine</h3>
-      <p data-i18n="v3d.step3">We refine colours, materials and details.</p>
-    </li>
-    <li class="timeline-step">
-      <span class="step-num" aria-hidden="true">4</span>
-      <h3 class="step-label" data-i18n="v3d.step4Title">Receive your files</h3>
-      <p data-i18n="v3d.step4">You receive images, video and the 3D view, ready to use.</p>
+      <h3 class="step-label"><span data-i18n="v3d.step3Title">Receive images, video and the 3D viewer</span><button class="info-tap" type="button" aria-label="What's a 3D viewer?" data-i18n-aria-label="v3d.viewerAria" data-tooltip="It lets visitors turn your product on your site. With AR, they can see it on their own table through their phone camera." data-i18n-tooltip="v3d.viewerTooltip"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></h3>
+      <p data-i18n="v3d.step3">Ready for your shop, social media and print.</p>
     </li>
   </ol>
+  <figure class="v3-behind">
+    <a href="/assets/3d/bowl-behind-the-scenes-2400.webp">
+      <picture>
+        <source type="image/webp" srcset="/assets/3d/bowl-behind-the-scenes-1200.webp 1200w, /assets/3d/bowl-behind-the-scenes-2400.webp 2400w" sizes="(max-width: 600px) 92vw, 520px">
+        <img src="/assets/3d/bowl-behind-the-scenes-2400.jpg" width="2400" height="1380" loading="lazy" decoding="async" alt="The Blender working file: the bowl's 3D model, its material nodes and the texture made from photos" data-i18n-alt="v3d.behindAlt">
+      </picture>
+    </a>
+    <figcaption data-i18n="v3d.behindCaption">This is the real working file. We adjust the shape, the glaze and the lighting by hand in Blender.</figcaption>
+  </figure>
 </section>
 
 <section class="v3-section qf" id="quote">
@@ -660,7 +638,7 @@
 
 <section class="v3-section v3-cta">
   <h2 class="display" data-i18n="v3d.ctaHeading">Start with one product</h2>
-  <button type="button" class="btn primary js-open-quiz" data-i18n="v3d.ctaButton">Get started</button>
+  <a class="btn primary" href="#quote" data-i18n="v3d.ctaButton">Let's talk about your product</a>
   <p class="v3-updated" data-i18n="v3d.lastUpdated">Last updated: December 15, 2026</p>
 </section>
 
@@ -676,11 +654,11 @@
       <p class="footer-tagline" data-i18n="footer.tagline">Websites that feel handcrafted. At a pace that isn't.</p>
     </div>
     <div class="footer-links">
-      <a href="#examples" data-i18n="nav.examples">What you get</a>
+      <a href="#examples" data-i18n="nav.examples">Samples</a>
       <a href="#how" data-i18n="nav.how">How it works</a>
       <a href="/websites" data-i18n="nav.websites">Websites</a>
       <a href="/about" data-i18n="nav.about">About</a>
-      <a href="#" class="js-open-quiz" data-i18n="nav.contact">Get a quote</a>
+      <a href="#quote" data-i18n="nav.contact">Let's talk about your product</a>
     </div>
     <a class="footer-email" href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a>
   </div>

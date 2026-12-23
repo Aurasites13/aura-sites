@@ -160,7 +160,9 @@ function buildVisualsJsonLd(lang) {
     description: translate(lang, 'meta.description'),
     provider: { '@type': 'ProfessionalService', name: 'Aura Sites', url: absoluteUrl('', lang) },
     areaServed: 'JP',
-    inLanguage: lang
+    inLanguage: lang,
+    // our invented brand only: samples of other companies' products are not listed here
+    subjectOf: { '@type': 'CreativeWork', name: 'PUKU', description: translate(lang, 'v3d.sampleDescription') }
   });
 }
 function buildFaqJsonLd(lang, section) {

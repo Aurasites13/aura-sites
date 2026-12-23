@@ -12,11 +12,11 @@ window.AURA_I18N = {
       description: "Aura Sites is a Tokyo studio that turns real products into exact 3D models, then makes studio images, 360° video, lifestyle scenes and AR from them, with no photo shoot."
     },
     nav: {
-      examples: "What you get",
+      examples: "Samples",
       how: "How it works",
       websites: "Websites",
       about: "About",
-      contact: "Get a quote",
+      contact: "Let's talk about your product",
       langToggleAriaLabel: "Language"
     },
     webPage: {
@@ -42,10 +42,11 @@ window.AURA_I18N = {
       arBody: "Scan this with your phone, then tap “View in your room”. The bowl appears at its real size.",
       arClose: "Close",
       introCaption: "Aura Sites",
-      h1: "Your product,<br><em>in 3D</em>.",
-      sub: "We build an exact 3D copy from photos of your product. With AR, customers can place it in their own room before they buy.",
-      ctaPrimary: "Get a quote",
-      ctaSecondary: "See what you get",
+      h1: "Every product image,<br>without another <em>photoshoot</em>.",
+      sub: "We turn your product photos into an exact 3D model, then make your shop, social, ad and print images from it.",
+      ctaPrimary: "Let's talk about your product",
+      ctaNote: "Free, no obligation.",
+      ctaSecondary: "See samples",
       scrollCue: "scroll to enter"
     },
     process: {
@@ -131,7 +132,7 @@ window.AURA_I18N = {
         feature4: "1 revision round",
         feature5: "Professional translation included (English + more)",
         feature6: "AI search ready (basic setup)",
-        cta: "Get a quote"
+        cta: "Let's talk about your product"
       },
       grow: {
         badge: "Most popular",
@@ -146,7 +147,7 @@ window.AURA_I18N = {
         feature5: "3 revision rounds",
         feature6: "Professional translation included (English + more)",
         feature7: "AI search optimization",
-        cta: "Get a quote"
+        cta: "Let's talk about your product"
       },
       studio: {
         name: "Studio",
@@ -370,6 +371,17 @@ window.AURA_I18N = {
       altPosterYuzu: "Poster with a large PUKU kombucha bottle, flavour: Yuzu",
       altLife: "The four PUKU bottles standing in a sunny meadow"
     },
+    proof: {
+      capBowl: "Handmade bowl: photos and 3D render",
+      capStudio: "MIZUHA serum: studio shot, 3D render",
+      capDeck: "MIZUHA serum: on a deck, 3D render",
+      altStudio: "A glass serum bottle with a dropper, rendered in 3D. The brand, MIZUHA, is one we invented",
+      altDeck: "The same serum bottle standing on a weathered wooden deck in low sun, rendered in 3D",
+      heading: "Accurate enough to replace the photo.",
+      check1: "Label text",
+      check2: "Shape and size",
+      check3: "Material and finish"
+    },
     smp: {
       heading: "Your shop, in 3D.",
       sub: "Tap a product and turn it, just as your customers would.",
@@ -468,113 +480,28 @@ window.AURA_I18N = {
     },
     v3d: {
       serviceName: "3D product models and visuals",
-      examplesHeading: "One 3D model, everything you need",
-      examplesIntro: "Every example below comes from the same model of the same handmade bowl.",
-      quoteHeading: "A quote made for your products",
-      quoteIntro: "Every product is different, so we price each project on three things.",
-      quote1Title: "How many products",
-      quote1: "One is fine to start. The price per product goes down as the number goes up.",
-      quote2Title: "What they are made of",
-      quote2: "Glass, metal and detailed labels take more work than matte ceramic or wood.",
-      quote3Title: "What you need",
-      quote3: "Studio images, 360° video, AR, lifestyle scenes or colour variants.",
-      quoteCta: "Get a quote",
-      quoteNote: "It takes about two minutes. You see the full price before any work starts.",
       websitesHeading: "Need somewhere to show it?",
       websitesBody: "We also design and build websites in Japanese and English, with your 3D products already in place.",
       websitesCta: "See our website work",
       breadcrumbHome: "Home",
       eyebrow: "3D product studio, Tokyo",
-      dragHint: "Drag to rotate",
-      sample: "Sample: a handmade ceramic bowl",
-      arButton: "View in your room",
-      noAr: "AR isn't available on this phone",
-      shop: {
-        name: "Tsuchinohi",
-        product: "Handmade bowl",
-        size: "12 cm wide, 7 cm tall",
-        cart: "Add to cart",
-        note: "Drag the bowl to turn it. This shop is a made-up example.",
-        title: "Right on your own online shop",
-        step1: "Tap the button on the product page",
-        step2: "Point the camera at the table",
-        step3: "See it there, at its real size"
-      },
       modelAlt: "A handmade ceramic bowl with a tan and dark brown glaze",
       posterAlt: "A handmade ceramic bowl with a tan and dark brown glaze",
-      explain: {
-        whyLabel: "Why it helps: ",
-        model: {
-          title: "3D model",
-          what: "A digital copy of your product that can be turned, lit and photographed again and again. Everything else is made from it.",
-          why: "Add new images later without a new photo shoot."
-        },
-        images: {
-          what: "Clean pictures of your product on a plain background, the kind used on online shop pages and marketplaces.",
-          why: "Ready for your online shop, menus, flyers and ads, all with the same look."
-        },
-        video: {
-          what: "A short video that turns your product all the way around.",
-          why: "Customers can see every side before they buy."
-        },
-        lifestyle: {
-          what: "Your product in a styled setting, such as on a table or in a room.",
-          why: "Shows how it looks in real life, for social media and ads."
-        },
-        colours: {
-          title: "Colour variants",
-          what: "The same product shown in other colours or glazes.",
-          why: "Show every option without producing each one."
-        }
-      },
-      twinHeading: "From your photos to a digital twin\u2060",
-      twinIntro: "We build a 3D model from phone photos, then compare it with the real product until the colours match.",
-      twinAriaLabel: "What's a digital twin?",
-      twinTooltip: "An exact 3D copy of your real product. Once it exists, new images and videos need no photo shoot.",
-      processAlt: "From phone photos to the finished render: your photos, the 3D mesh, the shape and the final render",
-      stepsLabel: "From your photos to the final render, in 4 steps",
-      stepTitle1: "Your photos",
-      stepAlt1: "Step 1 of 4: the phone photos",
-      stepTitle2: "3D mesh",
-      stepAlt2: "Step 2 of 4: the 3D mesh",
-      stepTitle3: "Shape",
-      stepAlt3: "Step 3 of 4: the shape of the bowl",
-      stepTitle4: "Final render",
-      stepAlt4: "Step 4 of 4: the final render",
       proofAlt: "Four angles of the real bowl in photos on the left, and the 3D render at the same angles on the right",
-      proofCaption: "Left: photos of the real bowl. Right: the 3D render at the same angles. We check the colours side by side.",
-      galleryHeading: "Studio images",
-      galleryLabel: "Studio images of the sample bowl",
-      altFront: "The sample bowl from a three-quarter angle",
-      altInside: "The sample bowl tilted to show the inside",
-      altTop: "The sample bowl from directly above",
-      altSide: "The sample bowl from the side",
-      video360Heading: "360° product video",
-      video360Label: "Sample 360° video: the ceramic bowl turning all the way around",
-      scenesHeading: "Lifestyle images",
-      scenePlasterAlt: "The sample bowl on a white plinth against a white panelled wall in soft window light",
-      sceneDeckAlt: "The sample bowl on a weathered wood table in the sun, with leaf shadows",
-      sceneTileAlt: "The sample bowl on a light oak counter in front of a white tile wall",
+      proofCaption: "For the real bowl, photos are on the left and the 3D render on the right, at the same angles. We check the colours side by side. MIZUHA is a brand we invented, so its pictures are renders only.",
       behindAlt: "The Blender working file: the bowl's 3D model, its material nodes and the texture made from photos",
       behindCaption: "This is the real working file. We adjust the shape, the glaze and the lighting by hand in Blender.",
-      variantOriginal: "Original",
-      variantCeladon: "Celadon",
-      variantIndigo: "Indigo",
-      variantWhite: "White",
-      altVariantOriginal: "The sample bowl in its original glaze",
-      altVariantCeladon: "The sample bowl in a celadon glaze (example colour version)",
-      altVariantIndigo: "The sample bowl in an indigo glaze (example colour version)",
-      altVariantWhite: "The sample bowl in a white glaze (example colour version)",
-      variantsCaption: "Example colour versions, made from the same 3D model.",
+      video360Label: "Sample 360° video: the ceramic bowl turning all the way around",
       howHeading: "How it works",
-      step1Title: "Send photos",
-      step1: "Send us 4 to 5 photos of your product, or the product itself.",
-      step2Title: "Approve the shape",
-      step2: "We build the 3D model and you approve the shape.",
-      step3Title: "Refine",
-      step3: "We refine colours, materials and details.",
-      step4Title: "Receive your files",
-      step4: "You receive images, video and the 3D view, ready to use.",
+      step1Title: "Send 4 to 5 photos",
+      step1: "Or send us the product itself.",
+      step2Title: "Approve the 3D shape",
+      step2: "We build the model and you check the shape.",
+      step3Title: "Receive images, video and the 3D viewer",
+      step3: "Ready for your shop, social media and print.",
+      viewerAria: "What's a 3D viewer?",
+      viewerTooltip: "It lets visitors turn your product on your site. With AR, they can see it on their own table through their phone camera.",
+      sampleDescription: "PUKU, a kombucha brand Aura Sites invented to show what one 3D model can become. It is not a client.",
       faq: {
         q1: "Do I need to send the product?",
         a1: "No, 4 to 5 clear photos are often enough. For complex shapes we may ask for the product.",
@@ -590,8 +517,8 @@ window.AURA_I18N = {
         a6: "It depends on how many products you have, what they are made of and what you need from them. Send us a few photos and we reply with a full price, with no obligation."
       },
       ctaHeading: "Start with one product",
-      ctaButton: "Get a quote",
-      lastUpdated: "Last updated: December 16, 2026"
+      ctaButton: "Let's talk about your product",
+      lastUpdated: "Last updated: December 20, 2026"
     },
     quiz: {
       modalAriaLabel: "Start a project",
@@ -725,11 +652,11 @@ window.AURA_I18N = {
       description: "Aura Sitesは、商品の写真から精密な3Dモデルを制作する東京のスタジオです。撮影なしで、スタジオ画像、360°動画、使用シーンの画像、ARまでお作りします。"
     },
     nav: {
-      examples: "できること",
+      examples: "サンプル",
       how: "ご依頼の流れ",
       websites: "ホームページ制作",
       about: "私たちについて",
-      contact: "見積もりを依頼",
+      contact: "商品について相談する",
       langToggleAriaLabel: "言語"
     },
     webPage: {
@@ -755,10 +682,11 @@ window.AURA_I18N = {
       arBody: "スマートフォンで<wbr>読み取り、<wbr>「お部屋に<wbr>置いてみる」を<wbr>押してください。<wbr>器が<wbr>実物大で<wbr>表示されます。",
       arClose: "閉じる",
       introCaption: "Aura Sites",
-      h1: "商品を、<em>3Dで</em>。",
-      sub: "商品の<wbr>写真から、<wbr>本物<wbr>そっくりの<wbr>3Dモデルを<wbr>制作。<wbr>お客様は<wbr>買う前に、<wbr>ARで<wbr>自分の<wbr>部屋に<wbr>置いて<wbr>試せます。",
-      ctaPrimary: "見積もりを依頼",
-      ctaSecondary: "できることを見る",
+      h1: "撮影なしで、<br>すべての<wbr><em>商品写真</em>を。",
+      sub: "商品の<wbr>写真から<wbr>正確な<wbr>3Dモデルを<wbr>作り、<wbr>ネットショップ、<wbr>SNS、<wbr>広告、<wbr>ポスターの<wbr>画像を<wbr>すべて<wbr>そこから<wbr>作ります。",
+      ctaPrimary: "商品について相談する",
+      ctaNote: "お見積もりは無料です",
+      ctaSecondary: "サンプルを見る",
       scrollCue: "スクロールして進む"
     },
     process: {
@@ -841,7 +769,7 @@ window.AURA_I18N = {
         feature4: "修正1回",
         feature5: "プロによる翻訳込み（英語ほか対応）",
         feature6: "AI検索対策（基本）",
-        cta: "見積もりを依頼"
+        cta: "商品について相談する"
       },
       grow: {
         badge: "人気No.1",
@@ -856,7 +784,7 @@ window.AURA_I18N = {
         feature5: "修正3回",
         feature6: "プロによる翻訳込み（英語ほか対応）",
         feature7: "AI検索対策（本格）",
-        cta: "見積もりを依頼"
+        cta: "商品について相談する"
       },
       studio: {
         name: "Studio",
@@ -1080,6 +1008,17 @@ window.AURA_I18N = {
       altPosterYuzu: "大きなPUKUコンブチャのボトルを使ったポスター。味：ゆず",
       altLife: "日差しの中の草原に並ぶ、PUKUの4本のボトル"
     },
+    proof: {
+      capBowl: "手づくりの器：写真と3Dレンダー",
+      capStudio: "美容液MIZUHA：スタジオ写真（3Dレンダー）",
+      capDeck: "美容液MIZUHA：デッキの上（3Dレンダー）",
+      altStudio: "スポイト付きのガラス美容液ボトルの3Dレンダー。MIZUHAは架空のブランドです",
+      altDeck: "日の低いウッドデッキに置かれた、同じ美容液ボトルの3Dレンダー",
+      heading: "本物と<wbr>見分けが<wbr>つかない<wbr>精度。",
+      check1: "ラベルの文字",
+      check2: "形とサイズ",
+      check3: "素材と質感"
+    },
     smp: {
       heading: "あなたの<wbr>ショップに、<wbr>3Dを。",
       sub: "商品を<wbr>タップして、<wbr>お客様のように<wbr>回して<wbr>みてください。",
@@ -1178,113 +1117,28 @@ window.AURA_I18N = {
     },
     v3d: {
       serviceName: "商品の3Dモデル・ビジュアル制作",
-      examplesHeading: "ひとつの3Dモデルから、<wbr>すべてを",
-      examplesIntro: "ここから<wbr>ご紹介するのは、<wbr>すべて<wbr>同じ<wbr>手づくりの<wbr>器の<wbr>3Dモデルから<wbr>作った<wbr>ものです。",
-      quoteHeading: "商品に<wbr>合わせて、<wbr>お見積もりします",
-      quoteIntro: "商品は<wbr>一つひとつ<wbr>違います。<wbr>お見積もりは、<wbr>次の<wbr>3つを<wbr>もとに<wbr>お出しします。",
-      quote1Title: "商品の数",
-      quote1: "まずは<wbr>1点から<wbr>どうぞ。<wbr>点数が<wbr>増えるほど、<wbr>1点あたりの<wbr>価格は<wbr>下がります。",
-      quote2Title: "素材と形",
-      quote2: "ガラスや<wbr>金属、<wbr>細かな<wbr>ラベルは、<wbr>陶器や<wbr>木よりも<wbr>手間が<wbr>かかります。",
-      quote3Title: "必要なもの",
-      quote3: "スタジオ画像、<wbr>360°動画、<wbr>AR、<wbr>使用シーンの<wbr>画像、<wbr>色違いなど。",
-      quoteCta: "見積もりを依頼",
-      quoteNote: "入力は<wbr>2分ほどです。<wbr>着手前に、<wbr>必ず<wbr>総額を<wbr>お伝えします。",
       websitesHeading: "見せる<wbr>場所も、<wbr>作れます",
       websitesBody: "日本語と<wbr>英語の<wbr>ホームページも<wbr>制作しています。<wbr>3Dの<wbr>商品を<wbr>組み込んだ<wbr>状態で<wbr>お届けします。",
       websitesCta: "ホームページ制作を見る",
       breadcrumbHome: "ホーム",
       eyebrow: "商品の3D制作スタジオ（東京）",
-      dragHint: "ドラッグで回転できます",
-      sample: "制作サンプル：<wbr>手づくりの<wbr>陶器の<wbr>器",
-      arButton: "お部屋に置いてみる",
-      noAr: "この端末はARに対応していません",
-      shop: {
-        name: "つちのひ",
-        product: "手づくりの器",
-        size: "直径12cm・高さ7cm",
-        cart: "カートに入れる",
-        note: "器は<wbr>ドラッグで<wbr>回せます。<wbr>このショップは<wbr>架空の<wbr>見本です。",
-        title: "あなたの<wbr>ネットショップに、<wbr>そのまま。",
-        step1: "商品ページの<wbr>ボタンを<wbr>押す",
-        step2: "カメラを<wbr>テーブルに<wbr>向ける",
-        step3: "実物大で、<wbr>置いた<wbr>様子が<wbr>わかる"
-      },
       modelAlt: "黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器",
       posterAlt: "黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器",
-      explain: {
-        whyLabel: "役立つ点：",
-        model: {
-          title: "3Dモデル",
-          what: "商品を<wbr>デジタルで<wbr>再現した<wbr>データです。<wbr>回したり、<wbr>光を<wbr>変えて<wbr>撮り直したり<wbr>でき、<wbr>ほかの<wbr>すべての<wbr>元に<wbr>なります。",
-          why: "新しい<wbr>撮影を<wbr>しなくても、<wbr>あとから<wbr>画像を<wbr>追加できます。"
-        },
-        images: {
-          what: "無地の<wbr>背景で<wbr>商品だけを<wbr>見せる<wbr>画像です。<wbr>ネットショップや<wbr>通販サイトの<wbr>商品ページで<wbr>よく<wbr>使われる<wbr>形式です。",
-          why: "ネットショップ、<wbr>メニュー、<wbr>チラシ、<wbr>広告まで、<wbr>同じ<wbr>雰囲気で<wbr>そろえられます。"
-        },
-        video: {
-          what: "商品を<wbr>ぐるっと<wbr>一周見せる<wbr>短い<wbr>動画です。",
-          why: "買う前に、<wbr>あらゆる<wbr>角度から<wbr>確認してもらえます。"
-        },
-        lifestyle: {
-          what: "テーブルや<wbr>部屋など、<wbr>実際の<wbr>使用シーンに<wbr>商品を<wbr>置いた<wbr>画像です。",
-          why: "使っている<wbr>イメージを、<wbr>SNSや<wbr>広告で<wbr>伝えられます。"
-        },
-        colours: {
-          title: "カラーバリエーション",
-          what: "同じ<wbr>商品を、<wbr>色や<wbr>釉薬を<wbr>変えて<wbr>見せる<wbr>画像です。",
-          why: "一つずつ<wbr>作らなくても、<wbr>選べる<wbr>種類を<wbr>すべて<wbr>見せられます。"
-        }
-      },
-      twinHeading: "写真から、<wbr>デジタルツインへ\u2060",
-      twinIntro: "スマホで<wbr>撮った<wbr>写真から<wbr>3Dモデルを<wbr>作り、<wbr>実物と<wbr>見比べながら<wbr>色を<wbr>合わせます。",
-      twinAriaLabel: "デジタルツインとは？",
-      twinTooltip: "実物の商品をそっくり再現した3Dモデルのことです。一度作れば、撮影なしで新しい画像や動画を作れます。",
-      processAlt: "スマホで撮った写真から完成レンダーまでの4つの段階：写真、3Dメッシュ、形状、完成レンダー",
-      stepsLabel: "写真から完成レンダーまでの4ステップ",
-      stepTitle1: "スマホで撮った写真",
-      stepAlt1: "4ステップのうち1つ目：スマホで撮った写真",
-      stepTitle2: "3Dメッシュ",
-      stepAlt2: "4ステップのうち2つ目：3Dメッシュ",
-      stepTitle3: "形状",
-      stepAlt3: "4ステップのうち3つ目：器の形状",
-      stepTitle4: "完成レンダー",
-      stepAlt4: "4ステップのうち4つ目：完成レンダー",
       proofAlt: "左は実物の器を撮った写真4点、右は同じ角度の3Dレンダー",
-      proofCaption: "左が<wbr>実物の<wbr>写真、<wbr>右が<wbr>3Dレンダー。<wbr>同じ<wbr>角度で<wbr>並べて、<wbr>色を<wbr>確かめています。",
-      galleryHeading: "スタジオ画像",
-      galleryLabel: "制作サンプルのスタジオ画像（器）",
-      altFront: "斜め前から見た器",
-      altInside: "内側が見えるように傾けた器",
-      altTop: "真上から見た器",
-      altSide: "真横から見た器",
-      video360Heading: "360°商品動画",
-      video360Label: "制作サンプルの360°動画：陶器の器がぐるっと一周します",
-      scenesHeading: "使用シーンの画像",
-      scenePlasterAlt: "やわらかな窓の光が差す、白い羽目板の壁と白い台の上に置かれた器",
-      sceneDeckAlt: "木漏れ日が落ちる、使い込まれた木のテーブルの上の器",
-      sceneTileAlt: "白いタイル壁の前の、明るいオーク材のカウンターに置かれた器",
+      proofCaption: "実物の器は、<wbr>左が<wbr>写真、<wbr>右が<wbr>同じ<wbr>角度の<wbr>3Dレンダー。<wbr>色を<wbr>並べて<wbr>確かめています。<wbr>MIZUHAは<wbr>架空の<wbr>ブランドなので、<wbr>画像は<wbr>すべて<wbr>レンダーです。",
       behindAlt: "Blenderの制作画面。陶器の器の3Dモデル、質感のノード、写真から作ったテクスチャ",
       behindCaption: "実際の<wbr>制作画面です。<wbr>3Dソフト（Blender）で、<wbr>形・<wbr>釉薬の質感・<wbr>光を<wbr>一つずつ<wbr>調整しています。",
-      variantOriginal: "実物",
-      variantCeladon: "青磁",
-      variantIndigo: "藍",
-      variantWhite: "白",
-      altVariantOriginal: "実物の釉薬の、サンプルの器",
-      altVariantCeladon: "青磁の釉薬をかけた器（色違いのイメージ）",
-      altVariantIndigo: "藍色の釉薬をかけた器（色違いのイメージ）",
-      altVariantWhite: "白い釉薬をかけた器（色違いのイメージ）",
-      variantsCaption: "同じ<wbr>3Dモデルから<wbr>作った、<wbr>色違いの<wbr>イメージです。",
+      video360Label: "制作サンプルの360°動画：陶器の器がぐるっと一周します",
       howHeading: "ご依頼の流れ",
-      step1Title: "写真を送る",
-      step1: "商品の<wbr>写真を<wbr>4\u2060〜\u20605枚、<wbr>または<wbr>商品そのものを<wbr>お送りください。",
-      step2Title: "形を確認する",
-      step2: "3Dモデルを<wbr>お作りし、<wbr>形を<wbr>ご確認<wbr>いただきます。",
-      step3Title: "細部を整える",
-      step3: "色や<wbr>質感、<wbr>細かな<wbr>部分を<wbr>丁寧に<wbr>仕上げます。",
-      step4Title: "受け取る",
-      step4: "画像、<wbr>動画、<wbr>3Dビューを、<wbr>すぐに<wbr>使える形で<wbr>お渡しします。",
+      step1Title: "写真を4\u2060〜\u20605枚送る",
+      step1: "または<wbr>商品を<wbr>送る",
+      step2Title: "3Dの形を<wbr>確認して<wbr>承認",
+      step2: "3Dモデルを<wbr>作るので、<wbr>形を<wbr>ご確認<wbr>ください。",
+      step3Title: "画像・<wbr>動画・<wbr>3Dビューアーを<wbr>受け取る",
+      step3: "ネットショップ、<wbr>SNS、<wbr>印刷物に<wbr>そのまま<wbr>使えます。",
+      viewerAria: "3Dビューアーとは？",
+      viewerTooltip: "サイト上で商品を回して見られる仕組みです。ARなら、スマホのカメラで自分のテーブルに置いた様子が見られます。",
+      sampleDescription: "PUKUは、1つの3Dモデルから何が作れるかを見せるために、Aura Sitesが考えた架空のコンブチャブランドです。実在の顧客ではありません。",
       faq: {
         q1: "商品を<wbr>送る<wbr>必要は<wbr>ありますか？",
         a1: "いいえ。<wbr>はっきり<wbr>写った<wbr>写真が<wbr>4\u2060〜\u20605枚あれば、<wbr>足りることが<wbr>ほとんどです。<wbr>形が<wbr>複雑な<wbr>場合は、<wbr>商品を<wbr>お預かりすることがあります。",
@@ -1300,8 +1154,8 @@ window.AURA_I18N = {
         a6: "商品の<wbr>数、<wbr>素材、<wbr>必要な<wbr>ものに<wbr>よって<wbr>変わります。<wbr>写真を<wbr>何枚か<wbr>お送り<wbr>いただければ、<wbr>総額の<wbr>お見積もりを<wbr>お返しします。<wbr>ご依頼の<wbr>義務は<wbr>ありません。"
       },
       ctaHeading: "まずは、1商品から。",
-      ctaButton: "見積もりを依頼",
-      lastUpdated: "最終更新日：2026年12月16日"
+      ctaButton: "商品について相談する",
+      lastUpdated: "最終更新日：2026年12月20日"
     },
     quiz: {
       modalAriaLabel: "プロジェクトを始める",
