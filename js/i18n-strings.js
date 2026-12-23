@@ -334,6 +334,27 @@ window.AURA_I18N = {
       play: "Play video",
       pause: "Pause video"
     },
+    cmp: {
+      heading: "<span>AI can make the scene.</span> <span>It can't get your product right.</span>",
+      intro: "AI image tools redraw your bottle and garble the label. We place your exact 3D product into any AI-made scene.",
+      left: "AI alone",
+      right: "AI scene + our 3D model",
+      cropOurs: "Our 3D model",
+      slider: "Compare the two pictures: how much of the AI-only one to show",
+      altAi: "An AI-made version of the bottle: a plastic bottle instead of glass, with a different logo and label",
+      altOurs: "Our 3D model of the PUKU yuzu bottle placed in an AI-made scene",
+      altCropAi: "Close-up of the AI-made label: KOMBUCHA is misspelled and the Japanese line has wrong characters",
+      altCropOurs: "Close-up of the label on our 3D model: every character is correct",
+    },
+    // The Chinese label text is baked into market-cn-*.webp. A native speaker must check it before publishing.
+    mkt: {
+      heading: "One model, every market.",
+      intro: "Change the label for each country without a new photoshoot.",
+      tabs: "Label language",
+      alt_jp: "PUKU yuzu bottle with the Japanese label",
+      alt_en: "PUKU yuzu bottle with the English export label",
+      alt_cn: "PUKU yuzu bottle with the Simplified Chinese label"
+    },
     om: {
       close: "Close",
       heading: "One 3D model, every image you need.",
@@ -466,17 +487,35 @@ window.AURA_I18N = {
       need4: "360° video",
       need5: "AR and 3D viewer",
       need6: "Colour options",
-      photos: "Product photos (optional)",
-      photosButton: "Choose photos",
+      photos: "Product photos, sketches or packaging files (optional)",
+      photosButton: "Choose files",
+      uploadHint: "Up to 5 files. We make photos smaller before sending. PDFs are sent as they are, up to 7.5 MB in total.",
+      tooLarge: "These files are {size} MB together, and we can receive up to 7.5 MB. Please choose fewer or smaller files, or email them to <a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a>.",
+      unmade: "My product isn't made yet",
       company: "Company name",
       email: "Email",
       about: "One line about your brand (optional)",
       submit: "Send request",
       reply: "We reply within 2 business days.",
+      promise: "If you're not happy with the 3D model, you don't pay.",
       talkFirst: "Prefer to talk first? Book a free call",
       done: "Thanks, we have your request.",
       bookCall: "Book a discovery call (optional)",
       required: "Please add your company name and a valid email address."
+    },
+    unmade: {
+      heading: "Not made yet? We can still show it.",
+      text: "Send us your packaging file, sketch or CAD drawing. We build the product in 3D, so your launch images are ready before production is.",
+      altFile: "Flat label design for PUKU yuzu kombucha, laid out as a packaging file",
+      altRender: "Finished 3D render of the PUKU yuzu bottle wearing that label",
+      capFile: "Label file",
+      capRender: "Finished render",
+      goodFor: "Good for:",
+      for1: "New flavours",
+      for2: "Limited editions",
+      for3: "Crowdfunding",
+      for4: "Pre-orders",
+      button: "Show us your idea"
     },
     v3d: {
       serviceName: "3D product models and visuals",
@@ -514,11 +553,17 @@ window.AURA_I18N = {
         q5: "What if the 3D shape isn't right?",
         a5: "You approve the shape before we create the final images.",
         q6: "How much does it cost?",
-        a6: "It depends on how many products you have, what they are made of and what you need from them. Send us a few photos and we reply with a full price, with no obligation."
+        a6: "It depends on how many products you have, what they are made of and what you need from them. Send us a few photos and we reply with a full price, with no obligation. You can start with one product: if you're not happy with the 3D model, you don't pay.",
+        q7: "Can you work from a product that doesn't exist yet?",
+        a7: "Yes. Send a packaging file, sketch or CAD drawing. You approve the 3D shape before we make the final images."
       },
-      ctaHeading: "Start with one product",
+      ctaHeading: "Start with one product.",
+      ctaPromise: "If you're not happy with the 3D model, you don't pay.",
+      ctaPoint1: "4–5 photos are enough",
+      ctaPoint2: "Ready in 5–10 business days",
+      ctaPoint3: "Reply within 2 business days",
       ctaButton: "Let's talk about your product",
-      lastUpdated: "Last updated: December 20, 2026"
+      lastUpdated: "Last updated: December 24, 2026"
     },
     quiz: {
       modalAriaLabel: "Start a project",
@@ -601,7 +646,7 @@ window.AURA_I18N = {
         question: "Here's what we'd suggest",
         questionConfirm: "Great choice, here's a quick recap",
         namePlaceholder: "Your name",
-        consent: "By submitting, you agree to our <a href=\"/privacy\" target=\"_blank\" rel=\"noopener\">privacy policy</a>.",
+        consent: "By submitting, you agree to our <a href=\"/en/privacy\" target=\"_blank\" rel=\"noopener\">privacy policy</a>.",
         submit: "Submit",
         blurbComplex: "Payments, bookings, or logins need some custom scoping, so Studio is the right fit.",
         blurbStudio: "A full site like this benefits from Studio’s flexibility and unlimited pages.",
@@ -971,6 +1016,26 @@ window.AURA_I18N = {
       play: "動画を再生",
       pause: "動画を一時停止"
     },
+    cmp: {
+      heading: "背景はAIで。<wbr>商品は、<wbr>正確に。",
+      intro: "AIの画像生成ツールは、ボトルの形を描き変え、ラベルの文字を崩してしまいます。私たちは、正確な3Dモデルを、AIで作ったどんな背景にも配置します。",
+      left: "AIのみ",
+      right: "AIの背景＋<wbr>当社の3Dモデル",
+      cropOurs: "当社の3Dモデル",
+      slider: "2枚の画像を比べる：AIのみの画像を表示する割合",
+      altAi: "AIが作ったボトル。ガラスではなくペットボトルで、ロゴもラベルも違います",
+      altOurs: "AIで作った背景に配置した、PUKUゆずボトルの3Dモデル",
+      altCropAi: "AIが作ったラベルの拡大。「KOMBUCHA」の綴りと日本語の文字が間違っています",
+      altCropOurs: "当社の3Dモデルのラベルの拡大。すべての文字が正確です",
+    },
+    mkt: {
+      heading: "ひとつのモデルで、<wbr>どの国にも。",
+      intro: "撮り直しをせずに、国ごとにラベルを差し替えられます。",
+      tabs: "ラベルの言語",
+      alt_jp: "日本向けラベルのPUKUゆずボトル",
+      alt_en: "英語の輸出向けラベルのPUKUゆずボトル",
+      alt_cn: "簡体字中国語ラベルのPUKUゆずボトル"
+    },
     om: {
       close: "閉じる",
       heading: "1つの<wbr>3Dモデルから、<wbr>すべての<wbr>画像を。",
@@ -1103,17 +1168,35 @@ window.AURA_I18N = {
       need4: "360°動画",
       need5: "ARと3Dビューアー",
       need6: "色違い",
-      photos: "商品の写真（任意）",
-      photosButton: "写真を選ぶ",
+      photos: "商品写真、スケッチ、パッケージデータ（任意）",
+      photosButton: "ファイルを選ぶ",
+      uploadHint: "ファイルは<wbr>5件まで。<wbr>写真は<wbr>送信前に<wbr>自動で<wbr>軽くします。<wbr>PDFは<wbr>そのまま<wbr>送ります（合計<wbr>7.5MBまで）。",
+      tooLarge: "ファイルの<wbr>合計が<wbr>{size}MBです。<wbr>受け取れるのは<wbr>7.5MBまでです。<wbr>数かサイズを<wbr>減らすか、<wbr><a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a>へ<wbr>お送りください。",
+      unmade: "まだ<wbr>商品が<wbr>完成していない",
       company: "会社名・ブランド名",
       email: "メールアドレス",
       about: "ブランドをひとことで（任意）",
       submit: "依頼を送る",
       reply: "2営業日以内にお返事します。",
+      promise: "3Dモデルにご満足いただけなければ、お支払いは不要です。",
       talkFirst: "先に話したい方は、無料の打ち合わせを予約",
       done: "ありがとうございます。依頼を受け付けました。",
       bookCall: "打ち合わせを予約する（任意）",
       required: "会社名と正しいメールアドレスを入力してください。"
+    },
+    unmade: {
+      heading: "発売前の<wbr>商品も、<wbr>画像にできます。",
+      text: "パッケージデータ、<wbr>スケッチ、<wbr>CAD図面を<wbr>お送りください。<wbr>商品を<wbr>3Dで<wbr>制作し、<wbr>量産前に<wbr>発売用の<wbr>画像を<wbr>ご用意します。",
+      altFile: "PUKUゆずのラベルを平面に開いたパッケージデータ",
+      altRender: "そのラベルを貼ったPUKUゆずのボトルの3D完成画像",
+      capFile: "ラベルデータ",
+      capRender: "完成画像",
+      goodFor: "こんなときに：",
+      for1: "新フレーバー",
+      for2: "限定品",
+      for3: "クラウドファンディング",
+      for4: "予約販売",
+      button: "アイデアを相談する"
     },
     v3d: {
       serviceName: "商品の3Dモデル・ビジュアル制作",
@@ -1151,11 +1234,17 @@ window.AURA_I18N = {
         q5: "3Dの形が<wbr>イメージと<wbr>違う場合は<wbr>どうなりますか？",
         a5: "最終的な<wbr>画像を<wbr>制作する前に、<wbr>形を<wbr>ご確認・<wbr>ご承認いただきます。",
         q6: "費用は<wbr>どのくらいですか？",
-        a6: "商品の<wbr>数、<wbr>素材、<wbr>必要な<wbr>ものに<wbr>よって<wbr>変わります。<wbr>写真を<wbr>何枚か<wbr>お送り<wbr>いただければ、<wbr>総額の<wbr>お見積もりを<wbr>お返しします。<wbr>ご依頼の<wbr>義務は<wbr>ありません。"
+        a6: "商品の<wbr>数、<wbr>素材、<wbr>必要な<wbr>ものに<wbr>よって<wbr>変わります。<wbr>写真を<wbr>何枚か<wbr>お送り<wbr>いただければ、<wbr>総額の<wbr>お見積もりを<wbr>お返しします。<wbr>ご依頼の<wbr>義務は<wbr>ありません。<wbr>まずは<wbr>1商品から<wbr>どうぞ。<wbr>3Dモデルに<wbr>ご満足<wbr>いただけなければ、<wbr>お支払いは<wbr>不要です。",
+        q7: "まだ<wbr>完成していない<wbr>商品でも<wbr>依頼できますか？",
+        a7: "はい。<wbr>パッケージデータ、<wbr>スケッチ、<wbr>CAD図面から<wbr>制作できます。<wbr>最終画像の<wbr>制作前に、<wbr>3Dの形状を<wbr>ご確認いただきます。"
       },
-      ctaHeading: "まずは、1商品から。",
+      ctaHeading: "まずは<wbr>1商品から。",
+      ctaPromise: "3Dモデルに<wbr>ご満足いただけなければ、<wbr>お支払いは<wbr>不要です。",
+      ctaPoint1: "写真は4〜5枚で十分です",
+      ctaPoint2: "5〜10営業日で仕上がります",
+      ctaPoint3: "2営業日以内にお返事します",
       ctaButton: "商品について相談する",
-      lastUpdated: "最終更新日：2026年12月20日"
+      lastUpdated: "最終更新日：2026年12月24日"
     },
     quiz: {
       modalAriaLabel: "プロジェクトを始める",

@@ -74,6 +74,7 @@ const FIELD_DEFS = [
   { key: 'has-logo', label: 'Has a logo already', enum: true },
   { key: 'product-category', label: 'Product category', enum: true },
   { key: 'product-count', label: 'Number of products', enum: true },
+  { key: 'not-made-yet', label: 'Product not made yet', enum: true },
   { key: 'needs', label: 'What they need' },
   { key: 'size', label: 'Scope', enum: true },
   { key: 'pages', label: 'Pages needed' },

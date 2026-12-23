@@ -2580,3 +2580,66 @@ html[lang="ja"] .web-3d-link h2{ word-break:keep-all; }
 @media (max-width: 420px){
   .home-3d .hero-content .cta-row{ flex-wrap:wrap; justify-content:center; }
 }
+
+/* ---- "AI can make the scene": two pictures of one scene under a drag slider ---- */
+.cmp h2, .mkt h2{ margin-bottom:16px; text-wrap:balance; }
+html[lang="ja"] .cmp h2, html[lang="ja"] .mkt h2, html[lang="ja"] .v3-cta h2, html[lang="ja"] .offer__promise{ word-break:keep-all; overflow-wrap:anywhere; }
+.cmp .v3-intro, .mkt .v3-intro{ text-wrap:balance; }
+.cmp__stage{ --cut:50%; position:relative; max-width:480px; aspect-ratio:4/5; margin:0 auto; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#d8d0c2; touch-action:pan-y; cursor:ew-resize; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+.cmp__layer{ position:absolute; inset:0; }
+.cmp__layer img{ display:block; width:100%; height:100%; object-fit:cover; -webkit-user-drag:none; }
+.cmp__layer--ours{ clip-path:inset(0 0 0 var(--cut)); }
+.cmp__layer--ai{ clip-path:inset(0 calc(100% - var(--cut)) 0 0); }
+.cmp__tag{ position:absolute; top:12px; padding:7px 12px; background:rgba(6,9,13,0.74); color:var(--ink); font-size:12px; line-height:1.3; }
+.cmp__tag--left{ left:12px; }
+.cmp__tag--right{ right:12px; }
+/* each name stays on its own side of the divider's starting place, on two lines if it must */
+.cmp__tag{ max-width:calc(50% - 18px); white-space:normal; border-radius:18px; text-wrap:balance; }
+.cmp__tag--right{ text-align:right; max-width:calc(38% - 12px); }
+html[lang="ja"] .cmp__tag{ word-break:keep-all; overflow-wrap:anywhere; }
+.cmp h2 span{ display:inline-block; }
+.cmp__divider{ position:absolute; top:0; bottom:0; left:var(--cut); width:2px; margin-left:-1px; background:#fff; box-shadow:0 0 0 1px rgba(6,9,13,0.18); pointer-events:none; }
+.cmp__knob{ position:absolute; top:88%; left:50%; display:flex; align-items:center; justify-content:center; width:44px; height:44px; margin:-22px 0 0 -22px; border-radius:50%; background:#fff; color:#06090D; font:500 17px/1 'Inter', sans-serif; letter-spacing:0.12em; text-indent:0.12em; box-shadow:0 2px 12px rgba(6,9,13,0.35); }
+.cmp__range{ position:absolute; left:0; bottom:0; width:100%; height:1px; margin:0; opacity:0; pointer-events:none; }
+.cmp__range:focus-visible ~ .cmp__divider .cmp__knob{ outline:3px solid var(--cyan); outline-offset:3px; }
+.cmp__crops{ display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:480px; margin:14px auto 0; }
+.cmp__crops figure{ margin:0; }
+.cmp__crops img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:10px; }
+.cmp__crops figcaption{ margin-top:8px; color:var(--ink); font:500 13.5px/1.4 'Shippori Mincho', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', serif; letter-spacing:0.04em; }
+
+/* ---- one model, every market: three labels, one pose, a quick cross-fade ---- */
+.mkt__tabs{ display:inline-flex; gap:4px; margin-bottom:18px; padding:4px; border:1px solid var(--line); border-radius:100px; background:var(--surface); }
+.mkt__tabs button{ min-width:88px; min-height:42px; padding:8px 16px; border:0; border-radius:100px; background:transparent; color:var(--ink); font:400 14px 'Inter', sans-serif; cursor:pointer; transition:background .2s ease, color .2s ease; }
+.mkt__tabs button[aria-selected="true"]{ background:var(--cyan); color:#06090D; }
+.mkt__tabs button:focus-visible{ outline:2px solid var(--cyan); outline-offset:2px; }
+.mkt__stage{ position:relative; max-width:420px; aspect-ratio:3/4; margin:0 auto; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#e6e1da; }
+/* the picture being left stays solid underneath until the new one has faded in over it: only the label seems to change */
+.mkt__shot{ position:absolute; inset:0; z-index:1; display:block; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 0s linear .35s; }
+.mkt__shot.is-on{ z-index:2; opacity:1; transition:opacity .35s ease; }
+
+/* ---- the closing offer ---- */
+.offer__promise{ max-width:520px; margin:-12px auto 24px; font:500 clamp(18px, 2.2vw, 22px)/1.55 'Shippori Mincho', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', serif; letter-spacing:0.02em; text-wrap:balance; }
+.offer__points{ list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:0 0 30px; }
+.offer__points li{ display:flex; align-items:center; gap:8px; padding:9px 14px; border:1px solid var(--line); border-radius:100px; background:var(--surface); font-size:14px; }
+.offer__points li::before{ content:""; width:10px; height:6px; border-left:2px solid var(--cyan); border-bottom:2px solid var(--cyan); transform:translateY(-2px) rotate(-45deg); }
+.offer .btn{ display:inline-block; }
+@media (prefers-reduced-motion: reduce){ .mkt__shot, .mkt__shot.is-on{ transition:none; } }
+
+/* ---- not made yet: the packaging file becomes the product picture ---- */
+.unmade h2{ margin-bottom:16px; }
+.unmade__pair{ display:grid; grid-template-columns:minmax(0, 1.75fr) auto minmax(0, 1fr); align-items:center; gap:18px; }
+.unmade__pair figure{ margin:0; }
+.unmade__pair img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:14px; }
+.unmade__pair figcaption{ margin-top:10px; color:var(--ink); font:500 13.5px/1.4 'Shippori Mincho', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', serif; letter-spacing:0.04em; }
+.unmade__arrow{ color:var(--cyan); font-size:24px; line-height:1; }
+.unmade__for{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; margin:30px 0; }
+.unmade__for p{ font-size:14px; color:var(--ink-dim); }
+.unmade__for ul{ display:contents; list-style:none; }
+.unmade__for li{ padding:9px 14px; border:1px solid var(--line); border-radius:100px; background:var(--surface); font-size:14px; }
+.unmade .btn{ display:inline-block; }
+@media (max-width: 759px){
+  .unmade__pair{ grid-template-columns:minmax(0, 1fr); justify-items:center; gap:12px; }
+  .unmade__shot{ max-width:300px; }
+  .unmade__arrow{ transform:rotate(90deg); }
+  .unmade__for p{ flex:0 0 100%; }
+}

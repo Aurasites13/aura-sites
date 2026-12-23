@@ -23,7 +23,7 @@
   function photoProblem(chosenCount) {
     if (chosenCount > MAX_FILES) return t('quiz.upload.tooMany').replace('{count}', chosenCount);
     const total = photos.reduce((sum, f) => sum + f.size, 0);
-    return total > UPLOAD_MAX_BYTES ? t('quiz.upload.tooLarge').replace('{size}', (total / 1e6).toFixed(1)) : '';
+    return total > UPLOAD_MAX_BYTES ? t('qf.tooLarge').replace('{size}', (total / 1e6).toFixed(1)) : '';
   }
 
   function refresh() {
@@ -81,6 +81,7 @@
       'description': fields.description.value.trim(),
       'product-category': fields['product-category'].value,
       'product-count': (form.querySelector('input[name="product-count"]:checked') || {}).value || '',
+      'not-made-yet': fields['not-made-yet'].checked ? 'yes' : '',
       'needs': Array.from(form.querySelectorAll('input[name="needs"]:checked'), (i) => i.value).join(', '),
       ...numberedFields('photo', photos),
       'file-count': photos.length ? String(photos.length) : ''
@@ -92,6 +93,11 @@
     done.hidden = false;
     done.focus();
   });
+
+  // "Show us your idea" (the section about products that are not made yet) ticks the box on the way down
+  document.querySelectorAll('[data-quote-unmade]').forEach((link) => link.addEventListener('click', () => {
+    form.elements['not-made-yet'].checked = true;
+  }));
 
   // --- optional discovery call (Cal.com), loaded only when asked for ---
   function loadCal() {

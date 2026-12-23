@@ -121,6 +121,7 @@
   <input type="text" name="description">
   <input type="text" name="has-logo">
   <input type="text" name="product-count">
+  <input type="text" name="not-made-yet">
   <input type="text" name="product-category">
   <input type="text" name="needs">
   <input type="text" name="size">
@@ -158,6 +159,7 @@
   <input type="text" name="description">
   <input type="text" name="has-logo">
   <input type="text" name="product-count">
+  <input type="text" name="not-made-yet">
   <input type="text" name="product-category">
   <input type="text" name="needs">
   <input type="text" name="size">
@@ -403,6 +405,44 @@
   </div>
 </section>
 
+<!-- the slider: both pictures share one AI-made scene, only the bottle differs -->
+<section class="v3-section cmp" id="ai-scene" aria-labelledby="cmp-heading">
+  <h2 class="display" id="cmp-heading" data-i18n="cmp.heading"><span>AI can make the scene.</span> <span>It can't get your product right.</span></h2>
+  <p class="v3-intro" data-i18n="cmp.intro">AI image tools redraw your bottle and garble the label. We place your exact 3D product into any AI-made scene.</p>
+  <div class="cmp__stage" id="cmp-stage">
+    <div class="cmp__layer cmp__layer--ours">
+      <img src="/assets/3d/puku/compare-ours-800.webp" srcset="/assets/3d/puku/compare-ours-540.webp 540w, /assets/3d/puku/compare-ours-800.webp 800w, /assets/3d/puku/compare-ours-1080.webp 1080w" sizes="(min-width: 540px) 480px, calc(100vw - 48px)" width="800" height="1000" loading="lazy" decoding="async" draggable="false" alt="Our 3D model of the PUKU yuzu bottle placed in an AI-made scene" data-i18n-alt="cmp.altOurs">
+      <span class="cmp__tag cmp__tag--right" data-i18n="cmp.right">AI scene + our 3D model</span>
+    </div>
+    <div class="cmp__layer cmp__layer--ai">
+      <img src="/assets/3d/puku/compare-ai-896.webp" srcset="/assets/3d/puku/compare-ai-540.webp 540w, /assets/3d/puku/compare-ai-896.webp 896w" sizes="(min-width: 540px) 480px, calc(100vw - 48px)" width="896" height="1120" loading="lazy" decoding="async" draggable="false" alt="An AI-made version of the bottle: a plastic bottle instead of glass, with a different logo and label" data-i18n-alt="cmp.altAi">
+      <span class="cmp__tag cmp__tag--left" data-i18n="cmp.left">AI alone</span>
+    </div>
+    <input type="range" class="cmp__range" id="cmp-range" min="0" max="100" step="1" value="50" aria-label="Compare the two pictures: how much of the AI-only one to show" data-i18n-aria-label="cmp.slider">
+    <span class="cmp__divider" aria-hidden="true"><span class="cmp__knob">‹ ›</span></span>
+  </div>
+  <div class="cmp__crops">
+    <figure><img src="/assets/3d/puku/compare-crop-ai.webp" width="448" height="200" loading="lazy" decoding="async" alt="Close-up of the AI-made label: KOMBUCHA is misspelled and the Japanese line has wrong characters" data-i18n-alt="cmp.altCropAi"><figcaption data-i18n="cmp.left">AI alone</figcaption></figure>
+    <figure><img src="/assets/3d/puku/compare-crop-ours.webp" width="448" height="200" loading="lazy" decoding="async" alt="Close-up of the label on our 3D model: every character is correct" data-i18n-alt="cmp.altCropOurs"><figcaption data-i18n="cmp.cropOurs">Our 3D model</figcaption></figure>
+  </div>
+</section>
+
+<!-- one bottle, three labels. TODO before publishing: a native speaker checks the Chinese label (康普茶 / 日本柚子发酵茶 / 柚子 / 330毫升) -->
+<section class="v3-section mkt" id="markets" aria-labelledby="mkt-heading">
+  <h2 class="display" id="mkt-heading" data-i18n="mkt.heading">One model, every market.</h2>
+  <p class="v3-intro" data-i18n="mkt.intro">Change the label for each country without a new photoshoot.</p>
+  <div class="mkt__tabs" role="tablist" aria-label="Label language" data-i18n-aria-label="mkt.tabs">
+    <button type="button" role="tab" id="mkt-tab-jp" data-market="jp" aria-selected="true" aria-controls="mkt-stage" lang="ja">日本</button>
+    <button type="button" role="tab" id="mkt-tab-en" data-market="en" aria-selected="false" aria-controls="mkt-stage" tabindex="-1" lang="en">English</button>
+    <button type="button" role="tab" id="mkt-tab-cn" data-market="cn" aria-selected="false" aria-controls="mkt-stage" tabindex="-1" lang="zh-Hans">中文</button>
+  </div>
+  <div class="mkt__stage" id="mkt-stage" role="tabpanel" aria-labelledby="mkt-tab-jp">
+      <img class="mkt__shot is-on" id="mkt-shot-jp" src="/assets/3d/puku/market-jp-840.webp" srcset="/assets/3d/puku/market-jp-480.webp 480w, /assets/3d/puku/market-jp-840.webp 840w, /assets/3d/puku/market-jp-1080.webp 1080w" sizes="(min-width: 540px) 420px, calc(100vw - 48px)" width="840" height="1120" loading="lazy" decoding="async" alt="PUKU yuzu bottle with the Japanese label" data-i18n-alt="mkt.alt_jp">
+      <img class="mkt__shot" id="mkt-shot-en" src="/assets/3d/puku/market-en-840.webp" srcset="/assets/3d/puku/market-en-480.webp 480w, /assets/3d/puku/market-en-840.webp 840w, /assets/3d/puku/market-en-1080.webp 1080w" sizes="(min-width: 540px) 420px, calc(100vw - 48px)" width="840" height="1120" loading="lazy" decoding="async" alt="PUKU yuzu bottle with the English export label" data-i18n-alt="mkt.alt_en">
+      <img class="mkt__shot" id="mkt-shot-cn" src="/assets/3d/puku/market-cn-840.webp" srcset="/assets/3d/puku/market-cn-480.webp 480w, /assets/3d/puku/market-cn-840.webp 840w, /assets/3d/puku/market-cn-1080.webp 1080w" sizes="(min-width: 540px) 420px, calc(100vw - 48px)" width="840" height="1120" loading="lazy" decoding="async" alt="PUKU yuzu bottle with the Simplified Chinese label" data-i18n-alt="mkt.alt_cn">
+  </div>
+</section>
+
 <section class="v3-section shopsec" id="examples">
   <h2 class="display" data-i18n="smp.heading">Your shop, in 3D.</h2>
   <p class="shopsec__sub" data-i18n="smp.sub">Tap a product and turn it, just as your customers would.</p>
@@ -573,12 +613,6 @@
         <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/bowl-scene-deck-portrait-800.webp 800w, /assets/3d/bowl-scene-deck-portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/bowl-scene-deck-1000.webp 1000w, /assets/3d/bowl-scene-deck-1920.webp 1920w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/bowl-scene-deck-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.deck">Scene: wooden deck</figcaption></figure>
         <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/bowl-scene-tile-portrait-800.webp 800w, /assets/3d/bowl-scene-tile-portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/bowl-scene-tile-1000.webp 1000w, /assets/3d/bowl-scene-tile-1920.webp 1920w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/bowl-scene-tile-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.tile">Scene: tile</figcaption></figure>
       </div>
-      <h4 class="pp__heading" data-i18n="smp.tag_colours">Colour options</h4>
-      <div class="pp__grid">
-        <figure><picture><source type="image/webp" srcset="/assets/3d/bowl-variant-celadon-600.webp 600w, /assets/3d/bowl-variant-celadon-1000.webp 1000w, /assets/3d/bowl-variant-celadon-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/bowl-variant-celadon-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.celadon">Colour option: celadon</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/bowl-variant-indigo-600.webp 600w, /assets/3d/bowl-variant-indigo-1000.webp 1000w, /assets/3d/bowl-variant-indigo-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/bowl-variant-indigo-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.indigo">Colour option: indigo</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/bowl-variant-white-600.webp 600w, /assets/3d/bowl-variant-white-1000.webp 1000w, /assets/3d/bowl-variant-white-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/bowl-variant-white-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.white">Colour option: white</figcaption></figure>
-      </div>
     </div>
   </article>
 </template>
@@ -663,6 +697,33 @@
   </figure>
 </section>
 
+<!-- products that are not made yet: the packaging file on the left, the finished render on the right -->
+<section class="v3-section unmade" id="not-made-yet" aria-labelledby="unmade-heading">
+  <h2 class="display" id="unmade-heading" data-i18n="unmade.heading">Not made yet? We can still show it.</h2>
+  <p class="v3-intro" data-i18n="unmade.text">Send us your packaging file, sketch or CAD drawing. We build the product in 3D, so your launch images are ready before production is.</p>
+  <div class="unmade__pair">
+    <figure class="unmade__file">
+      <img src="/assets/3d/puku/puku_label_flat-1320.webp" srcset="/assets/3d/puku/puku_label_flat-660.webp 660w, /assets/3d/puku/puku_label_flat-1320.webp 1320w" sizes="(min-width: 760px) 520px, calc(100vw - 48px)" width="1320" height="569" loading="lazy" decoding="async" alt="Flat label design for PUKU yuzu kombucha, laid out as a packaging file" data-i18n-alt="unmade.altFile">
+      <figcaption data-i18n="unmade.capFile">Label file</figcaption>
+    </figure>
+    <span class="unmade__arrow" aria-hidden="true">→</span>
+    <figure class="unmade__shot">
+      <img src="/assets/3d/puku/puku_hero_yuzu-800.webp" srcset="/assets/3d/puku/puku_hero_yuzu-800.webp 800w, /assets/3d/puku/puku_hero_yuzu-1600.webp 1600w" sizes="(min-width: 760px) 300px, min(300px, calc(100vw - 48px))" width="800" height="1000" loading="lazy" decoding="async" alt="Finished 3D render of the PUKU yuzu bottle wearing that label" data-i18n-alt="unmade.altRender">
+      <figcaption data-i18n="unmade.capRender">Finished render</figcaption>
+    </figure>
+  </div>
+  <div class="unmade__for">
+    <p data-i18n="unmade.goodFor">Good for:</p>
+    <ul>
+      <li data-i18n="unmade.for1">New flavours</li>
+      <li data-i18n="unmade.for2">Limited editions</li>
+      <li data-i18n="unmade.for3">Crowdfunding</li>
+      <li data-i18n="unmade.for4">Pre-orders</li>
+    </ul>
+  </div>
+  <a class="btn primary" href="#quote" data-quote-unmade data-i18n="unmade.button">Show us your idea</a>
+</section>
+
 <section class="v3-section qf" id="quote">
   <h2 class="display" data-i18n="qf.heading">Let's talk about your product</h2>
   <p class="v3-intro" data-i18n="qf.intro">Tell us about your product. You see the full price before any work starts.</p>
@@ -681,6 +742,11 @@
         <option value="other" data-i18n="qf.cat_other">Other</option>
       </select>
     </label>
+    <div class="qf__field">
+      <div class="qf__chips">
+        <label class="qf__chip"><input type="checkbox" name="not-made-yet" value="yes"><span data-i18n="qf.unmade">My product isn't made yet</span></label>
+      </div>
+    </div>
     <fieldset class="qf__field">
       <legend data-i18n="qf.count">How many products?</legend>
       <div class="qf__chips">
@@ -703,13 +769,13 @@
       </div>
     </fieldset>
     <div class="qf__field">
-      <span data-i18n="qf.photos">Product photos (optional)</span>
+      <span data-i18n="qf.photos">Product photos, sketches or packaging files (optional)</span>
       <label class="qf__upload">
-        <input type="file" id="qf-photos" accept="image/*" multiple>
-        <span data-i18n="qf.photosButton">Choose photos</span>
+        <input type="file" id="qf-photos" accept="image/*,application/pdf,.pdf" multiple>
+        <span data-i18n="qf.photosButton">Choose files</span>
       </label>
       <p class="qf__files" id="qf-files" aria-live="polite"></p>
-      <p class="qf__hint" data-i18n="quiz.upload.hint">Up to 5 photos. We make them smaller before sending.</p>
+      <p class="qf__hint" data-i18n="qf.uploadHint">Up to 5 files. We make photos smaller before sending. PDFs are sent as they are, up to 7.5 MB in total.</p>
     </div>
     <label class="qf__field">
       <span data-i18n="qf.company">Company name</span>
@@ -725,6 +791,7 @@
     </label>
     <p class="qf__error" id="qf-error" role="alert" hidden></p>
     <button type="submit" class="btn primary" id="qf-submit" data-i18n="qf.submit">Send request</button>
+    <p class="qf__hint" data-i18n="qf.promise">If you're not happy with the 3D model, you don't pay.</p>
     <p class="qf__hint" data-i18n="qf.reply">We reply within 2 business days.</p>
     <p class="qf__hint" data-i18n="quiz.recommendation.consent">By submitting, you agree to our <a href="/en/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
     <button type="button" class="qf__link js-book-call" data-i18n="qf.talkFirst">Prefer to talk first? Book a free call</button>
@@ -789,7 +856,14 @@
         <span data-i18n="v3d.faq.q6">How much does it cost?</span>
         <span class="faq-chevron" aria-hidden="true">⌄</span>
       </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a6">It depends on how many products you have, what they are made of and what you need from them. Send us a few photos and we reply with a full price, with no obligation.</p></div>
+      <div class="faq-answer"><p data-i18n="v3d.faq.a6">It depends on how many products you have, what they are made of and what you need from them. Send us a few photos and we reply with a full price, with no obligation. You can start with one product: if you're not happy with the 3D model, you don't pay.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span data-i18n="v3d.faq.q7">Can you work from a product that doesn't exist yet?</span>
+        <span class="faq-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="faq-answer"><p data-i18n="v3d.faq.a7">Yes. Send a packaging file, sketch or CAD drawing. You approve the 3D shape before we make the final images.</p></div>
     </div>
   </div>
 </section>
@@ -845,17 +919,31 @@
       "name": "How much does it cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends on how many products you have, what they are made of and what you need from them. Send us a few photos and we reply with a full price, with no obligation."
+        "text": "It depends on how many products you have, what they are made of and what you need from them. Send us a few photos and we reply with a full price, with no obligation. You can start with one product: if you're not happy with the 3D model, you don't pay."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you work from a product that doesn't exist yet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Send a packaging file, sketch or CAD drawing. You approve the 3D shape before we make the final images."
       }
     }
   ]
 }
 </script>
 
-<section class="v3-section v3-cta">
-  <h2 class="display" data-i18n="v3d.ctaHeading">Start with one product</h2>
-  <a class="btn primary" href="#quote" data-i18n="v3d.ctaButton">Let's talk about your product</a>
-  <p class="v3-updated" data-i18n="v3d.lastUpdated">Last updated: December 20, 2026</p>
+<section class="v3-section v3-cta offer">
+  <h2 class="display" data-i18n="v3d.ctaHeading">Start with one product.</h2>
+  <p class="offer__promise" data-i18n="v3d.ctaPromise">If you're not happy with the 3D model, you don't pay.</p>
+  <ul class="offer__points">
+    <li data-i18n="v3d.ctaPoint1">4–5 photos are enough</li>
+    <li data-i18n="v3d.ctaPoint2">Ready in 5–10 business days</li>
+    <li data-i18n="v3d.ctaPoint3">Reply within 2 business days</li>
+  </ul>
+  <a class="btn primary" href="#quote" data-quote-count="1" data-i18n="v3d.ctaButton">Let's talk about your product</a>
+  <p class="v3-updated" data-i18n="v3d.lastUpdated">Last updated: December 24, 2026</p>
 </section>
 
 </main>
@@ -924,6 +1012,7 @@
 <script src="/js/puku-showcase.js"></script>
 <script src="/js/form-send.js"></script>
 <script src="/js/quote.js"></script>
+<script src="/js/home-compare.js"></script>
 <script src="/js/reveal.js"></script>
 
 </body>
