@@ -225,11 +225,10 @@
       // "is the 3D scene up yet", so the loading dot can't get stuck forever
       // if that script never arrives (network failure, ad blocker, etc).
       (function () {
-        // a phone gets a plain hero (words, a video of the bowl, the AR button): no 3D scene to wait for
+        // on a phone the hero is a short fly into the orb to the headline; the bowl comes further down, as a video
         window.__auraPhoneHero = window.matchMedia('(max-width: 599px), (max-height: 500px) and (max-width: 959px) and (pointer: coarse)');
         var FALLBACK_MS = 9000;
         var loader = document.getElementById('hero-loader');
-        if (window.__auraPhoneHero.matches) return;
         var settled = false;
 
         function settle(sceneReady) {
@@ -277,11 +276,6 @@
 
     <!-- the living room the finished bowl lands in (drawn by js/hero-product.js), and the way into real AR -->
     <div class="hero-room" id="hero-room">
-      <!-- phones only: the bowl turning, on the page's own background. Its first frame first, the video once the page has loaded -->
-      <div class="hero-turn" id="hero-turn" role="img" aria-label="A handmade ceramic bowl with a tan and dark brown glaze" data-i18n-aria-label="v3d.posterAlt">
-        <picture aria-hidden="true"><source media="(max-width: 599px), (max-height: 500px) and (max-width: 959px) and (pointer: coarse)" srcset="/assets/3d/bowl-turntable-phone.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1080" height="810" alt="" decoding="async"></picture>
-        <video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback aria-hidden="true" data-hevc="/assets/3d/bowl-turntable-phone.mov" data-vp9="/assets/3d/bowl-turntable-phone.webm"></video>
-      </div>
       <p class="hero-room__tag"><strong>AR</strong> <span data-i18n="hero.roomTag">Preview</span></p>
       <button type="button" class="btn hero-room__go" id="hero-ar">
         <span class="hero-room__phone" data-i18n="hero.arPhone">Place it in your room</span>
@@ -299,11 +293,21 @@
   </div>
 </section>
 
+<!-- Phones only: the bowl turning, on the page's own background, and the way into AR.
+     Nothing here is fetched until it is nearly on screen (js/visuals.js). -->
+<div class="phone-bowl">
+  <div class="hero-turn" id="hero-turn" role="img" aria-label="A handmade ceramic bowl with a tan and dark brown glaze" data-i18n-aria-label="v3d.posterAlt">
+    <picture aria-hidden="true"><img data-src="/assets/3d/bowl-turntable-phone.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="896" height="672" alt="" decoding="async"></picture>
+    <video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback aria-hidden="true" data-hevc="/assets/3d/bowl-turntable-phone.mov" data-vp9="/assets/3d/bowl-turntable-phone.webm"></video>
+  </div>
+  <button type="button" class="btn phone-bowl__go" id="phone-ar" data-i18n="hero.arPhone">Place it in your room</button>
+</div>
+
 <!-- Flavour showcase. It opens as a line-up of the four bottles; choosing one flies it
      into its own splash view (js/puku-showcase.js, frames rendered in Blender). Without JavaScript the line-up is replaced by the yuzu splash view. -->
 <section class="v3-section pk" id="one-model" data-flavour="yuzu" data-mode="lineup" aria-labelledby="pk-heading">
   <noscript><style>#one-model .pk__frame{opacity:1}#one-model .pk__video{opacity:1}#one-model .pk__lineup,#one-model .pk__hint,#one-model .pk__wall{display:none}#one-model{--pk-top:#e3c983;--pk-floor:#d9ae3f;--pk-ink:#4a3200;--pk-ink-floor:#3b2800}</style></noscript>
-  <div class="pk__wall" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/3d/puku/puku_wall-1344.webp 1344w, /assets/3d/puku/puku_wall-2016.webp 2016w, /assets/3d/puku/puku_wall-2688.webp 2688w" sizes="(max-width: 699px) 1240px, 100vw"><img src="/assets/3d/puku/puku_wall-1344.jpg" width="1344" height="756" alt="" loading="lazy" decoding="async"></picture></div>
+  <div class="pk__wall" aria-hidden="true"><picture><source type="image/webp" data-srcset="/assets/3d/puku/puku_wall-1344.webp 1344w, /assets/3d/puku/puku_wall-2016.webp 2016w, /assets/3d/puku/puku_wall-2688.webp 2688w" sizes="(max-width: 699px) 1240px, 100vw"><img data-src="/assets/3d/puku/puku_wall-1344.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1344" height="756" alt="" decoding="async"></picture></div>
   <div class="pk__head">
     <h2 class="display" id="pk-heading" data-i18n="om.heading">One 3D model, every image you need.</h2>
     <p class="v3-intro" data-i18n="om.sub">No photoshoot. Colour options and seasonal ads all come from the same model.</p>
@@ -890,22 +894,25 @@
 </footer>
 
 <script>
-  // the 3D scene behind the hero is only fetched for screens that show it
+  // the orb, on every screen. The bowl that builds itself inside it only where there is room for it, not on phones
   (function () {
     var phone = window.__auraPhoneHero;
-    var asked = false;
-    function load() {
-      if (asked || phone.matches) return;
-      asked = true;
-      ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', '/js/scene.js', '/js/hero-product.js'].forEach(function (src) {
-        var script = document.createElement('script');
-        script.src = src;
-        script.async = false;            // in this order
-        document.body.appendChild(script);
-      });
+    function add(src) {
+      var script = document.createElement('script');
+      script.src = src;
+      script.async = false;              // in this order
+      document.body.appendChild(script);
     }
-    load();
-    if (phone.addEventListener) phone.addEventListener('change', load);
+    add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');
+    add('/js/scene.js');
+    var built = false;
+    function build() {
+      if (built || phone.matches) return;
+      built = true;
+      add('/js/hero-product.js');
+    }
+    build();
+    if (phone.addEventListener) phone.addEventListener('change', build);
   })();
 </script>
 <script src="/js/i18n-strings.js"></script>

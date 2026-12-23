@@ -392,18 +392,21 @@
     });
   }
 
-  // --- phones: the bowl turning in the hero ---
-  // The video has a see-through background, which needs a different file per browser: HEVC for Apple's, VP9 for the rest.
-  // It starts once the page has loaded; until it runs (or if it may not: less motion, Data Saver, Low Power Mode) its first frame stands.
+  // --- phones: the bowl turning, under the hero ---
+  // Nothing is fetched up front: the first frame once it is nearly on screen, then the video, and never before the page
+  // itself has loaded. The video has a see-through background, which needs a different file per browser: HEVC for Apple's,
+  // VP9 for the rest. Where it may not run (less motion, Data Saver, Low Power Mode) the first frame stands.
   const turn = document.getElementById('hero-turn');
-  if (turn) {
+  if (turn && 'IntersectionObserver' in window) {
     const video = turn.querySelector('video');
+    const still = turn.querySelector('img');
     const narrow = window.__auraPhoneHero || window.matchMedia('(max-width: 599px)');
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let seen = true;
+    let near = false, seen = false;
     const run = () => {
       if (!narrow.matches || calm.matches || (navigator.connection && navigator.connection.saveData)) return;
       if (!video.getAttribute('src')) {
+        if (!near || document.readyState !== 'complete') return;
         video.muted = true;
         video.addEventListener('playing', () => {
           const show = () => turn.classList.add('is-live');
@@ -413,13 +416,13 @@
       }
       if (seen && !document.hidden) { const attempt = video.play(); if (attempt && attempt.catch) attempt.catch(() => {}); } else video.pause();
     };
-    const begin = () => {
-      run();
-      if ('IntersectionObserver' in window) new IntersectionObserver((entries) => { seen = entries[entries.length - 1].isIntersecting; if (video.getAttribute('src')) run(); }).observe(turn);
-      document.addEventListener('visibilitychange', () => { if (video.getAttribute('src')) run(); });
-      if (narrow.addEventListener) narrow.addEventListener('change', run);
-    };
-    if (document.readyState === 'complete') begin(); else window.addEventListener('load', begin, { once: true });
+    // calls back with whether the bowl is within `screens` screen heights of the window
+    const watch = (screens, then) => new IntersectionObserver((entries) => then(entries[entries.length - 1].isIntersecting), { rootMargin: `${Math.round(window.innerHeight * screens)}px 0px` }).observe(turn);
+    watch(0.6, (close) => { if (close && narrow.matches && still.dataset.src) { still.src = still.dataset.src; delete still.dataset.src; } });
+    watch(0.4, (close) => { if (close) { near = true; run(); } });
+    watch(0, (on) => { seen = on; run(); });
+    window.addEventListener('load', run, { once: true });
+    document.addEventListener('visibilitychange', run);
   }
 
   // --- the hero's AR button ---
@@ -427,6 +430,7 @@
   // open the bowl's product page, whose viewer starts AR. A computer shows a
   // code to carry on from a phone.
   const arButton = document.getElementById('hero-ar');
+  const phoneArButton = document.getElementById('phone-ar'); // the same, under the bowl on a phone
   if (arButton && tablet) {
     const appleAr = document.createElement('a');
     const opensAr = !!(appleAr.relList && appleAr.relList.supports && appleAr.relList.supports('ar'));
@@ -447,7 +451,7 @@
       };
       document.head.appendChild(script);
     };
-    arButton.addEventListener('click', () => {
+    const startAr = () => {
       if (opensAr) {
         appleAr.rel = 'ar';
         appleAr.href = '/assets/3d/bowl.usdz#allowsContentScaling=0'; // real size only
@@ -459,7 +463,8 @@
       } else {
         showCode();
       }
-    });
+    };
+    [arButton, phoneArButton].forEach((button) => { if (button) button.addEventListener('click', startAr); });
     codeDialog.addEventListener('click', (e) => { if (e.target === codeDialog) codeDialog.close(); });
   }
 

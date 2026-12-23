@@ -72,6 +72,21 @@
   const decoded = (img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve());
 
   const wall = $('.pk__wall');
+  // its photo is a large one, a long way down the page: fetched when the section is about a screen away
+  const hangWall = () => wall.querySelectorAll('[data-srcset], [data-src]').forEach((el) => {
+    if (el.dataset.srcset) el.srcset = el.dataset.srcset;
+    if (el.dataset.src) el.src = el.dataset.src;
+    delete el.dataset.srcset;
+    delete el.dataset.src;
+  });
+  if ('IntersectionObserver' in window) {
+    const coming = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      coming.disconnect();
+      hangWall();
+    }, { rootMargin: `${window.innerHeight}px 0px` });
+    coming.observe(root);
+  } else hangWall();
   const meta = $('#pk-meta');
   const hint = $('.pk__hint');
   const arrows = Array.from(root.querySelectorAll('.pk__arrow'));
