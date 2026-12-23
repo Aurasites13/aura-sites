@@ -431,16 +431,79 @@
   </ol>
 </section>
 
-<section class="v3-section v3-quote" id="quote">
-  <h2 class="display" data-i18n="v3d.quoteHeading">A quote made for your products</h2>
-  <p class="v3-intro" data-i18n="v3d.quoteIntro">Every product is different, so we price each project individually.</p>
-  <ul class="v3-quote__grid">
-    <li><h3 data-i18n="v3d.quote1Title">How many products</h3><p data-i18n="v3d.quote1">One product is fine to start.</p></li>
-    <li><h3 data-i18n="v3d.quote2Title">What they are made of</h3><p data-i18n="v3d.quote2">Glass and metal take more work than matte ceramic.</p></li>
-    <li><h3 data-i18n="v3d.quote3Title">What you need from them</h3><p data-i18n="v3d.quote3">Images, video, AR or colour variants.</p></li>
-  </ul>
-  <button type="button" class="btn primary js-open-quiz" data-i18n="v3d.quoteCta">Get a quote</button>
-  <p class="v3-quote__note" data-i18n="v3d.quoteNote">You see the full price before any work starts.</p>
+<section class="v3-section qf" id="quote">
+  <h2 class="display" data-i18n="qf.heading">Let's talk about your product</h2>
+  <p class="v3-intro" data-i18n="qf.intro">Tell us about your product. You see the full price before any work starts.</p>
+
+  <form class="qf__form" id="quote-form" novalidate>
+    <p hidden><label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <label class="qf__field">
+      <span data-i18n="qf.category">What is your product?</span>
+      <select name="product-category">
+        <option value="" data-i18n="qf.choose">Choose one</option>
+        <option value="cosmetics" data-i18n="qf.cat_cosmetics">Cosmetics and fragrance</option>
+        <option value="drinks" data-i18n="qf.cat_drinks">Drinks</option>
+        <option value="food" data-i18n="qf.cat_food">Food</option>
+        <option value="homeware" data-i18n="qf.cat_homeware">Ceramics and interiors</option>
+        <option value="jewellery" data-i18n="qf.cat_jewellery">Jewellery</option>
+        <option value="other" data-i18n="qf.cat_other">Other</option>
+      </select>
+    </label>
+    <fieldset class="qf__field">
+      <legend data-i18n="qf.count">How many products?</legend>
+      <div class="qf__chips">
+        <label class="qf__chip"><input type="radio" name="product-count" value="1"><span data-i18n="qf.count1">1</span></label>
+        <label class="qf__chip"><input type="radio" name="product-count" value="2-5"><span data-i18n="qf.count2">2 to 5</span></label>
+        <label class="qf__chip"><input type="radio" name="product-count" value="6-20"><span data-i18n="qf.count3">6 to 20</span></label>
+        <label class="qf__chip"><input type="radio" name="product-count" value="21+"><span data-i18n="qf.count4">21 or more</span></label>
+        <label class="qf__chip"><input type="radio" name="product-count" value="notsure"><span data-i18n="qf.count5">Not sure yet</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="qf__field">
+      <legend data-i18n="qf.needs">What do you need?</legend>
+      <div class="qf__chips">
+        <label class="qf__chip"><input type="checkbox" name="needs" value="Studio images"><span data-i18n="qf.need1">Studio images</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="Lifestyle images"><span data-i18n="qf.need2">Lifestyle images</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="Social media images and video"><span data-i18n="qf.need3">Social images and video</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="360° video"><span data-i18n="qf.need4">360° video</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="AR and 3D viewer"><span data-i18n="qf.need5">AR and 3D viewer</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="Colour options"><span data-i18n="qf.need6">Colour options</span></label>
+      </div>
+    </fieldset>
+    <div class="qf__field">
+      <span data-i18n="qf.photos">Product photos (optional)</span>
+      <label class="qf__upload">
+        <input type="file" id="qf-photos" accept="image/*" multiple>
+        <span data-i18n="qf.photosButton">Choose photos</span>
+      </label>
+      <p class="qf__files" id="qf-files" aria-live="polite"></p>
+      <p class="qf__hint" data-i18n="quiz.upload.hint">Up to 5 photos. We make them smaller before sending.</p>
+    </div>
+    <label class="qf__field">
+      <span data-i18n="qf.company">Company name</span>
+      <input type="text" name="business-name" autocomplete="organization" required>
+    </label>
+    <label class="qf__field">
+      <span data-i18n="qf.email">Email</span>
+      <input type="email" name="email" autocomplete="email" required>
+    </label>
+    <label class="qf__field">
+      <span data-i18n="qf.about">One line about your brand</span>
+      <input type="text" name="description" autocomplete="off">
+    </label>
+    <p class="qf__error" id="qf-error" role="alert" hidden></p>
+    <button type="submit" class="btn primary" id="qf-submit" data-i18n="qf.submit">Send request</button>
+    <p class="qf__hint" data-i18n="qf.reply">We reply within 2 business days.</p>
+    <p class="qf__hint" data-i18n="quiz.recommendation.consent">By submitting, you agree to our <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
+    <button type="button" class="qf__link js-book-call" data-i18n="qf.talkFirst">Prefer to talk first? Book a free call</button>
+  </form>
+
+  <div class="qf__done" id="qf-done" hidden tabindex="-1">
+    <h3 data-i18n="qf.done">Thanks, we have your request.</h3>
+    <p data-i18n="quiz.followUp">If you have not heard back within 2 business days, write to us at <a href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a>.</p>
+    <button type="button" class="btn js-book-call" data-i18n="qf.bookCall">Book a discovery call (optional)</button>
+  </div>
+  <div class="qf__cal" id="qf-cal" hidden></div>
 </section>
 
 <section class="v3-section v3-websites">
@@ -542,8 +605,6 @@
   </div>
 </footer>
 
-<!--__QUIZ_MODAL__-->
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="/js/scene.js"></script>
 <script src="/js/hero-product.js"></script>
@@ -551,9 +612,9 @@
 <script src="/js/i18n.js"></script>
 <script src="/js/main.js"></script>
 <script src="/js/visuals.js"></script>
+<script src="/js/form-send.js"></script>
+<script src="/js/quote.js"></script>
 <script src="/js/reveal.js"></script>
-
-<!--__QUIZ_SCRIPTS__-->
 
 </body>
 </html>

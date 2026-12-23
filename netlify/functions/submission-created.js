@@ -72,7 +72,9 @@ const FIELD_DEFS = [
   { key: 'program', label: 'Program', enum: true },
   { key: 'description', label: 'One-line description' },
   { key: 'has-logo', label: 'Has a logo already', enum: true },
+  { key: 'product-category', label: 'Product category', enum: true },
   { key: 'product-count', label: 'Number of products', enum: true },
+  { key: 'needs', label: 'What they need' },
   { key: 'size', label: 'Scope', enum: true },
   { key: 'pages', label: 'Pages needed' },
   { key: 'complexity', label: 'Needs payments, bookings, or logins', enum: true },
@@ -137,7 +139,16 @@ const VALUE_LABELS = {
   stock: 'Use stock photos',
   ai: 'Use AI-generated',
   founding: 'Founding client',
-  '3d-visuals': '3D product visuals'
+  '3d-visuals': '3D product visuals',
+  cosmetics: 'Cosmetics and fragrance',
+  drinks: 'Drinks',
+  food: 'Food',
+  homeware: 'Ceramics and interiors',
+  jewellery: 'Jewellery',
+  '1': '1',
+  '2-5': '2 to 5',
+  '6-20': '6 to 20',
+  '21+': '21 or more'
 };
 
 function humanizeEnum(value) {
