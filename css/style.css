@@ -2188,6 +2188,284 @@ html[lang="ja"] .web-3d-link h2{ word-break:keep-all; }
 /* footer links wrap as whole words, never inside one */
 .footer-links{ flex-wrap:wrap; }
 .footer-links a{ white-space:nowrap; }
+
+/* ---- home: PUKU flavour showcase -------------------------------------------
+   One fixed-size stage that is first a line-up of the four bottles and then, once one is chosen, that bottle's splash view (the
+   section never changes height). The splash plate is 2560 x 1440 and is cropped to the rows 408..1348, crown centred; every length
+   below is in "plate pixels" (--u). The colours change with data-flavour / data-mode on the section (js/puku-showcase.js). */
+.pk{
+  --pk-pad:max(28px, 3.6vw);                /* the section's side padding: the label block on the left and the proof row on the right use the same */
+  --pk-top:#e3c983; --pk-floor:#d9ae3f; --pk-ink:#4a3200; --pk-ink-floor:#3b2800; --pk-pastel:#fbeab8; --pk-glow:rgba(255,214,92,0.9);
+  --pw:clamp(1180px, 104vw, 1560px);        /* the plate's width on screen; its crown sits 48.4% in from the left */
+  --u:calc(var(--pw) / 2560);               /* one plate pixel in CSS pixels */
+  --sh:calc(var(--u) * 940);                /* the stage: plate rows 408 to 1348 (cap of the bottle at row 488, its foot at row 1280) */
+  --headh:112px; --metah:0px;
+  /* the bottle's picture box (430 x 1016 px of the 3072 px render frame) as fractions of the frame's width, and its foot inside it */
+  --bwf:0.13997; --bhf:0.33073; --bpxf:0.3879; --bpyf:0.9508;
+  --bpx:calc(var(--bpxf) * 100%); --bpy:calc(var(--bpyf) * 100%);
+  --lk:0.76;                                /* the line-up's bottles, as a share of the splash view's size */
+  --lw:calc(var(--pw) * var(--bwf) * var(--lk)); --lh:calc(var(--pw) * var(--bhf) * var(--lk));
+  --lsp:calc(min(100vw, 1500px) * 0.095);     /* distance between two line-up bottles */
+  /* the plaster wall covers the whole section, bottom aligned (16:9). The bottles' feet stand 250 of its 1512 rows above the bottom,
+     on the travertine ledge. */
+  --wallh:max(calc(var(--headh) + var(--metah) + var(--sh)), 56.25vw);
+  --lfoot:calc(var(--sh) - var(--wallh) * 0.1653);   /* that line, from the top of the stage */
+  max-width:none; margin:0; padding:0;
+  position:relative; overflow:hidden; overflow:clip; isolation:isolate;   /* clip, not hidden: focus must never scroll the section sideways */
+  text-align:center;
+  background:linear-gradient(to bottom, var(--pk-top) 0, var(--pk-top) calc(var(--headh) + var(--metah) + var(--u) * 40), var(--pk-floor) calc(var(--headh) + var(--metah) + var(--u) * 700), var(--pk-floor) 100%);
+}
+/* a change of colours is not animated as colours (that would repaint the whole section every frame): the old background is laid over
+   the new one and only its opacity fades (js/puku-showcase.js) */
+.pk__tint{ position:absolute; inset:0; z-index:-1; opacity:0; pointer-events:none; }
+.pk[data-flavour="ume"]{ --pk-top:#e6b3b6; --pk-floor:#c04e55; --pk-ink:#5e1626; --pk-ink-floor:#ffffff; --pk-pastel:#f9d5da; --pk-glow:rgba(255,150,165,0.9); }
+.pk[data-flavour="kyoho"]{ --pk-top:#cbbcd7; --pk-floor:#5f3a69; --pk-ink:#35204f; --pk-ink-floor:#ffffff; --pk-pastel:#e4d8f0; --pk-glow:rgba(200,160,255,0.9); }
+.pk[data-flavour="muscat"]{ --pk-top:#cee0c5; --pk-floor:#6a9a4a; --pk-ink:#1f4519; --pk-ink-floor:#10290c; --pk-pastel:#e1f0d6; --pk-glow:rgba(200,255,150,0.9); }
+.pk[data-mode="lineup"]{ --pk-top:#e9e3da; --pk-floor:#d9cfc0; --pk-ink:#2c2926; --pk-ink-floor:#2c2926; --pk-pastel:#ece6dc; }
+
+.pk__head{ position:relative; z-index:2; box-sizing:border-box; height:var(--headh); max-width:980px; margin:0 auto; padding:26px 24px 0; }
+.pk__head h2{ margin:0 0 6px; font-size:clamp(25px, 2.9vw, 40px); line-height:1.15; color:var(--pk-ink); }
+.pk__head .v3-intro{ margin:0 auto; max-width:720px; font-size:14px; line-height:1.5; color:var(--pk-ink); opacity:0.86; }
+
+.pk__stage{ position:relative; z-index:1; height:var(--sh); margin-top:var(--metah); overflow:hidden; overflow:clip; outline-offset:-6px; }
+/* the splash plate, cropped (a mask melts its top and bottom edge into the section colour) */
+.pk__world{
+  position:absolute; inset:0;
+  /* top and bottom melt into the section colour (at the bottom only below the bottle's base, which ends 40 plate px above the edge); on screens wider than the plate its left and right edges do too (--el: where the plate starts) */
+  --el:calc(50% - var(--pw) * 0.484); --er:calc(50% - var(--pw) * 0.516);
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 64px, #000 calc(100% - var(--u) * 32), transparent 100%), linear-gradient(to right, transparent max(0px, var(--el)), #000 calc(max(0px, var(--el)) + clamp(0px, var(--el) * 4, 320px)), #000 calc(100% - max(0px, var(--er)) - clamp(0px, var(--er) * 4, 320px)), transparent calc(100% - max(0px, var(--er))));
+  -webkit-mask-composite:source-in;
+          mask-image:linear-gradient(to bottom, transparent 0, #000 64px, #000 calc(100% - var(--u) * 32), transparent 100%), linear-gradient(to right, transparent max(0px, var(--el)), #000 calc(max(0px, var(--el)) + clamp(0px, var(--el) * 4, 320px)), #000 calc(100% - max(0px, var(--er)) - clamp(0px, var(--er) * 4, 320px)), transparent calc(100% - max(0px, var(--er))));
+          mask-composite:intersect;
+}
+/* the splash's front lip, above the flying bottle (which is at 6): same box as the plate under it */
+.pk__world--front{
+  z-index:7; pointer-events:none;
+  /* its copy of the plate ends where the plate starts to fade, or the two faded copies would stack up */
+  -webkit-mask-image:linear-gradient(to bottom, #000 calc(100% - var(--u) * 36), transparent calc(100% - var(--u) * 32)); mask-image:linear-gradient(to bottom, #000 calc(100% - var(--u) * 36), transparent calc(100% - var(--u) * 32));
+  -webkit-mask-composite:source-over; mask-composite:add;
+}
+.pk__frame, .pk__front{
+  position:absolute; top:calc(var(--u) * -408); left:50%; width:var(--pw); margin-left:calc(var(--pw) * -0.484); aspect-ratio:16 / 9;
+}
+.pk__frame{ opacity:0; will-change:opacity; }
+.pk[data-mode="splash"] .pk__frame{ opacity:1; }
+.pk[data-mode="fly-out"] .pk__frame{ opacity:1; }
+/* one scene per flavour (plate, glow, bottle, front lip), stacked: a switch cross-fades whole scenes */
+.pk__scene{ position:absolute; inset:0; opacity:0; transition:opacity .6s ease; }
+.pk__scene.was-on{ opacity:1; z-index:1; transition:none; }
+.pk__scene.is-on{ opacity:1; z-index:2; }
+.pk__plate{ position:absolute; inset:0; }
+.pk__plate img{ display:block; width:100%; height:100%; }
+.pk__glow{
+  position:absolute; left:48.4%; top:85.5%; width:24%; height:7%; translate:-50% 0;
+  background:radial-gradient(closest-side, var(--pk-glow), transparent 74%);
+  filter:blur(6px); opacity:0.5; mix-blend-mode:screen; pointer-events:none;
+}
+/* The splash view's bottle is a looping video of the bottle turning in front of this very plate (glow, front lip and all), so the video is the
+   whole picture, laid exactly over the plain plate: a 12 s back-and-forth at 30 fps, 1920 px wide (a 960 px strip round the crown on a phone).
+   Its first frame is the poster, which is also what reduced motion and Data Saver keep. The empty .pk__bottle box is only where the flying
+   bottle lands. */
+.pk__bottle{ position:absolute; left:42.969%; top:32.986%; width:13.997%; height:58.796%; pointer-events:none; }
+.pk__video, .pk__nojs{
+  position:absolute; left:0; top:28.310%; width:100%; height:65.370%; display:block; object-fit:fill; background:none; pointer-events:none;
+}
+.pk__nojs img{ display:block; width:100%; height:100%; }
+@media (max-width:460px){ .pk__video, .pk__nojs{ left:29.648%; top:28.056%; width:37.5%; height:66.173%; } }
+/* all but invisible in the air, not hidden: its first frame is then already painted when the bottle hands over to it */
+.pk[data-mode="fly-in"] .pk__video, .pk[data-mode="fly-out"] .pk__video{ opacity:0.001; }
+.pk[data-mode="lineup"] .pk__scene{ transition:none; }
+/* what the jump lands on: the video's first frame taken apart into its bottle and the splash's front lip, placed where the video has them */
+.pk__land{ position:absolute; display:block; left:43.75%; top:33.495%; width:12.5%; height:57.778%; max-width:none; opacity:0; pointer-events:none; }
+/* the plate and glow again, showing only where the front lip is (its picture is used as a stencil, at the place the video has it) */
+.pk__lip{
+  position:absolute; inset:0; opacity:0; will-change:opacity; pointer-events:none;
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+  -webkit-mask-size:18.125% 20.185%; mask-size:18.125% 20.185%;
+  -webkit-mask-position:48.601% 92.081%; mask-position:48.601% 92.081%;
+}
+@media (max-width:460px){
+  .pk__land{ left:43.815%; top:33.488%; width:12.222%; }
+  .pk__lip{ -webkit-mask-size:18.194% 20.741%; mask-size:18.194% 20.741%; -webkit-mask-position:48.636% 92.719%; mask-position:48.636% 92.719%; }
+}
+
+/* ---- the line-up: four bottles standing on the ledge ---- */
+.pk__wall{
+  position:absolute; z-index:0; left:50%; bottom:0; width:calc(var(--wallh) * 16 / 9); height:var(--wallh); translate:-50% 0; pointer-events:none;
+  background:#e4ddd3;
+}
+.pk__wall img{ display:block; width:100%; height:100%; }
+.pk[data-mode="splash"] .pk__wall{ opacity:0; }
+.pk__lineup{ position:absolute; inset:0; z-index:3; }
+.pk__pick{
+  position:absolute; width:var(--lw); height:var(--lh); padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  left:calc(50% + var(--lx) * var(--lsp) - var(--bpxf) * var(--lw)); top:calc(var(--lfoot) - var(--bpyf) * var(--lh));
+}
+.pk__pick:nth-child(1){ --lx:-1.5; --wash:255,184,36; }
+.pk__pick:nth-child(2){ --lx:-0.5; --wash:226,62,96; }
+.pk__pick:nth-child(3){ --lx:0.5; --wash:128,62,160; }
+.pk__pick:nth-child(4){ --lx:1.5; --wash:104,164,48; }
+.pk__pick picture{ display:contents; }
+.pk__pimg{
+  position:absolute; z-index:1; inset:0; width:100%; height:100%; display:block; pointer-events:none;
+  translate:0 0; transition:translate .5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+/* a light tint of the flavour on the wall behind the bottle; it fades out above the ledge */
+.pk__wash{
+  position:absolute; left:-80%; width:260%; top:calc(var(--lh) * -0.1); height:calc(var(--lh) * 1.04 - var(--wallh) * 0.069); pointer-events:none;
+  background:radial-gradient(closest-side, rgba(var(--wash), 0.24), rgba(var(--wash), 0.13) 50%, rgba(var(--wash), 0));
+  opacity:0; transition:opacity .6s ease;
+}
+/* the shadow the bottle throws to the right (rendered), and the dark line where it touches the stone */
+.pk__shade{ position:absolute; left:-30.98%; top:69.49%; width:209.3%; max-width:none; height:41.34%; pointer-events:none; transition:opacity .5s ease; }
+.pk__contact{
+  position:absolute; left:calc(var(--bpx) - 36%); width:76%; top:calc(var(--bpy) - 1.5%); height:3.4%; border-radius:50%; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(66,42,22,0.55), rgba(66,42,22,0.28) 55%, rgba(66,42,22,0)); transition:opacity .5s ease;
+}
+.pk__pick:focus-visible{ outline:none; }
+.pk__pick:focus-visible::after{ content:""; position:absolute; left:50%; bottom:-10px; width:44px; height:3px; margin-left:-22px; border-radius:3px; background:var(--pk-ink); }
+.pk__pick:hover .pk__pimg, .pk__pick.is-armed .pk__pimg, .pk__pick:focus-visible .pk__pimg{ translate:0 -20px; }
+.pk__pick:hover .pk__wash, .pk__pick.is-armed .pk__wash, .pk__pick:focus-visible .pk__wash{ opacity:1; }
+.pk__pick:hover .pk__shade, .pk__pick.is-armed .pk__shade, .pk__pick:focus-visible .pk__shade{ opacity:0.62; }
+.pk__pick:hover .pk__contact, .pk__pick.is-armed .pk__contact, .pk__pick:focus-visible .pk__contact{ opacity:0.32; }
+.pk--pre .pk__pick{ opacity:0; }
+.pk--pre .pk__pick .pk__pimg{ translate:0 18px; }
+.pk--rise .pk__pick{ transition:opacity .35s ease; }
+.pk[data-mode="splash"] .pk__pick{ opacity:0; visibility:hidden; }          /* also out of the Tab order */
+.pk:not([data-mode="lineup"]) .pk__pick{ pointer-events:none; }
+/* the flying bottle: one canvas (the line-up picture and the splash picture, mixed), moved by GSAP inside a zero-size carrier */
+.pk__flyer{ position:absolute; z-index:6; left:0; top:0; width:0; height:0; pointer-events:none; visibility:hidden; }
+.pk__fly{ position:absolute; display:block; max-width:none; }
+/* while GSAP runs the jump, nothing else may animate */
+.pk.is-jumping :is(.pk__pick, .pk__pimg, .pk__wash, .pk__shade, .pk__contact, .pk__meta, .pk__arrow, .pk__hint){ transition:none !important; }
+.pk.is-jumping .pk__pick::after{ display:none; }                           /* the keyboard's underline does not stay behind on the ledge */
+/* debug frame counter, only with #debug in the address */
+.pk-fps{ position:fixed; z-index:9999; left:10px; bottom:10px; padding:8px 11px; border-radius:8px; background:rgba(0,0,0,0.82); color:#9ff5ff; font:12px/1.5 ui-monospace, Menlo, monospace; white-space:pre; pointer-events:none; text-align:left; }
+.pk__hint{
+  position:absolute; z-index:3; left:0; right:0; bottom:20px; margin:0; text-align:center;
+  font:500 11px/1 'Space Grotesk', sans-serif; letter-spacing:0.24em; text-transform:uppercase; color:var(--pk-ink); opacity:0.62; transition:opacity .4s ease;
+}
+.pk[data-mode="fly-in"] .pk__hint, .pk[data-mode="splash"] .pk__hint, .pk[data-mode="fly-out"] .pk__hint{ opacity:0; }
+
+/* ---- the splash view's controls ---- */
+.pk__arrow{
+  position:absolute; z-index:3; top:calc(var(--u) * 560 - 24px);
+  width:48px; height:48px; border-radius:50%;
+  display:grid; place-items:center; cursor:pointer;
+  color:var(--pk-ink); background:rgba(255,255,255,0.66); border:1px solid rgba(255,255,255,0.7);
+  opacity:0; visibility:hidden; transition:opacity .3s ease, visibility 0s .3s, background .2s ease, transform .2s ease;
+}
+.pk[data-mode="splash"] .pk__arrow{ opacity:1; visibility:visible; transition:opacity .5s ease .25s, background .2s ease, transform .2s ease; }
+.pk__arrow:hover{ background:rgba(255,255,255,0.9); }
+.pk__arrow:active{ transform:scale(0.94); }
+.pk__arrow:focus-visible, .pk__seg:focus-visible, .pk__back:focus-visible{ outline:2px solid var(--pk-ink); outline-offset:2px; }
+/* the arrows are round, so their ring is too (the page-wide ring squares every button's corners), and a mouse click leaves no ring at all */
+.pk__arrow:focus-visible{ border-radius:50%; outline-offset:3px; }
+.pk__arrow:focus:not(:focus-visible){ outline:none; }
+.pk__arrow--prev{ left:calc(50% - var(--pw) * 0.145 - 48px); }
+.pk__arrow--next{ right:calc(50% - var(--pw) * 0.145 - 48px); }
+/* narrower desktops: the arrows come in a little, clear of the thumbnail row's heading */
+@media (min-width:1100px) and (max-width:1365px){ .pk__arrow--prev{ left:calc(50% - var(--pw) * 0.145 - 34px); } .pk__arrow--next{ right:calc(50% - var(--pw) * 0.145 - 34px); } }
+
+/* the flavour label: a counter with a hairline that fills to the flavour, its name in spaced capitals, the Japanese name in a serif, one taste line */
+.pk__meta{
+  position:absolute; z-index:3; left:var(--pk-pad); top:calc(var(--headh) + var(--u) * 50); width:300px; text-align:left; color:var(--pk-ink);
+  opacity:0; visibility:hidden; transition:opacity .35s ease, visibility 0s .35s;
+}
+.pk[data-mode="splash"] .pk__meta{ opacity:1; visibility:visible; transition:opacity .5s ease .3s; }
+.pk__back{
+  display:inline-flex; align-items:center; gap:6px; margin:0 0 26px -2px; padding:4px 2px; border:0; background:none; cursor:pointer;
+  font:500 12px/1 'Inter', sans-serif; letter-spacing:0.04em; color:var(--pk-ink); opacity:0.78; transition:opacity .2s ease;
+}
+.pk__back:hover{ opacity:1; }
+.pk__back svg{ transition:translate .25s ease; }
+.pk__back:hover svg{ translate:-3px 0; }
+.pk__count{ display:flex; align-items:center; gap:14px; }
+.pk__num{ font:500 12px/1 'Space Grotesk', sans-serif; letter-spacing:0.18em; font-variant-numeric:tabular-nums; }
+.pk__track{ position:relative; flex:none; width:132px; height:22px; }
+.pk__line{ position:absolute; left:0; right:0; top:50%; height:1px; }
+.pk__line::before{ content:""; position:absolute; inset:0; background:currentColor; opacity:0.26; }
+.pk__fill{ position:absolute; left:0; top:0; height:1px; width:100%; background:currentColor; transform-origin:0 50%; transform:scaleX(calc(var(--n, 1) / 4)); transition:transform .6s cubic-bezier(0.19, 1, 0.22, 1); }
+.pk__seg{ position:absolute; top:0; bottom:0; width:25%; padding:0; border:0; background:none; cursor:pointer; }
+.pk__seg:nth-of-type(1){ left:0; } .pk__seg:nth-of-type(2){ left:25%; } .pk__seg:nth-of-type(3){ left:50%; } .pk__seg:nth-of-type(4){ left:75%; }
+.pk__text{ margin-top:22px; transition:opacity .22s ease, translate .22s ease; }
+.pk__text.is-out{ opacity:0; translate:0 8px; }
+.pk__text.is-pre{ opacity:0; translate:0 -8px; transition:none; }
+.pk__name{ margin:0; font:500 19px/1.2 'Space Grotesk', sans-serif; letter-spacing:0.3em; text-transform:uppercase; }
+.pk__sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }   /* read aloud, not shown */
+.pk__ja{ margin:8px 0 0; font:500 22px/1.3 'Shippori Mincho', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', serif; letter-spacing:0.1em; }
+.pk__taste{ margin:14px 0 0; font-size:15px; line-height:1.5; opacity:0.88; }
+
+/* ---- "made from one model": four images at one height, with captions ---- */
+.pk__proof{
+  --ph:clamp(62px, calc(8.4vw - 32px), 88px); --pg:12px;          /* stays clear of the fourth bottle from 1100 px up */
+  position:absolute; z-index:3; right:var(--pk-pad); text-align:left; color:var(--pk-ink-floor);
+  /* the splash plates' floor edge is 278 plate px above the bottom: the heading sits just above it (dark ink), the pictures just below */
+  bottom:max(10px, calc(var(--u) * 278 - var(--ph) - 38px));
+}
+.pk__prooftitle{
+  margin:0 0 10px; padding-bottom:7px; white-space:nowrap;
+  border-bottom:1px solid color-mix(in srgb, currentColor 30%, transparent);
+  color:var(--pk-ink);
+  font:500 clamp(13.5px, 1.2vw, 16px)/1.3 'Shippori Mincho', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', serif; letter-spacing:0.06em;
+}
+.pk__thumbs{ list-style:none; margin:0; padding:0; display:flex; align-items:flex-start; gap:var(--pg); }
+.pk__thumbs li{ flex:none; width:calc(var(--ph) * var(--ar)); display:flex; flex-direction:column; align-items:flex-start; white-space:nowrap; }
+.pk__thumbs li[data-kind="story"]{ --ar:0.5625; }
+.pk__thumbs li[data-kind="shop"]{ --ar:1; }
+.pk__thumbs li[data-kind="poster"]{ --ar:0.75; }
+.pk__thumbs li[data-kind="life"]{ --ar:1.7813; }
+.pk__shot{ display:block; width:100%; height:var(--ph); padding:0; border:0; border-radius:4px; overflow:hidden; background:none; cursor:zoom-in; }
+.pk__thumb{ display:block; width:100%; height:100%; object-fit:cover; transition:scale .5s cubic-bezier(0.19, 1, 0.22, 1); }
+.pk__shot:hover .pk__thumb, .pk__shot:focus-visible .pk__thumb{ scale:1.06; }
+.pk__shot:focus-visible{ outline:2px solid currentColor; outline-offset:2px; border-radius:4px; }
+.pk__capn{ margin-top:7px; font:400 9.5px/1 'Space Grotesk', sans-serif; letter-spacing:0.08em; opacity:0.68; }
+.pk__capt{ margin-top:4px; font:500 11px/1.25 'Inter', sans-serif; }
+/* "ストーリー" is wider than the story picture it sits under: set Japanese captions tightly so it stays clear of the next one */
+:root:lang(ja) .pk__capt{ font-size:10px; font-feature-settings:"palt"; }
+:root:lang(ja) .pk__proof{ --pg:16px; }
+@media (max-width:360px){ :root:lang(ja) .pk__capt{ font-size:9px; } }
+.pk[data-proof="off"] .pk__proof{ display:none; }
+/* the large view */
+.pk-box{ position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:clamp(16px, 4vw, 48px); border:0; background:transparent; box-sizing:border-box; cursor:zoom-out; }
+.pk-box[open]{ display:grid; grid-template:minmax(0,1fr) / minmax(0,1fr); place-items:center; animation:pk-box-in .25s ease; }
+.pk-box::backdrop{ background:rgba(4,8,11,0.9); }
+.pk-box img{ display:block; max-width:100%; max-height:100%; min-height:0; width:auto; height:auto; border-radius:6px; }
+.pk-box__close{ position:absolute; top:14px; right:14px; width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,0.35); background:rgba(0,0,0,0.4); color:#fff; display:grid; place-items:center; cursor:pointer; }
+.pk-box__close:focus-visible{ outline:2px solid #4DE8FF; outline-offset:3px; border-radius:50%; }
+@keyframes pk-box-in{ from{ opacity:0; } to{ opacity:1; } }
+
+@media (max-width:1099px){
+  .pk{ --metah:96px; }
+  .pk__meta{ left:0; right:0; top:var(--headh); width:auto; height:var(--metah); padding:2px 20px 0; box-sizing:border-box; text-align:center; display:grid; grid-template-columns:1fr auto; grid-template-areas:"back count" "text text"; align-content:start; align-items:center; }
+  .pk__back{ grid-area:back; justify-self:start; margin:0; }
+  .pk__count{ grid-area:count; justify-self:end; gap:10px; }
+  .pk__track{ width:100px; height:20px; }
+  .pk__text{ grid-area:text; margin-top:8px; }
+  .pk__name, .pk__ja{ display:inline-block; vertical-align:baseline; margin:0 6px; }
+  .pk__name{ font-size:15px; letter-spacing:0.28em; }
+  .pk__ja{ font-size:18px; }
+  .pk__taste{ margin-top:6px; font-size:13.5px; }
+  /* under the section: the row is centred and sized so that all four always fit the screen */
+  .pk__proof{ --pg:10px; --ph:min(96px, calc((100vw - 40px - 3 * var(--pg)) / 4.0938)); position:static; width:max-content; max-width:calc(100% - 40px); margin:0 auto; padding:22px 0 30px; color:var(--ink); }
+  .pk__prooftitle{ color:inherit; font-size:16px; }
+}
+@media (min-width:700px) and (max-width:1099px){ .pk{ --lsp:max(calc(100vw * 0.095), calc(var(--lw) * 0.82)); } }
+@media (max-width:699px){
+  .pk{ --pw:1240px; --headh:132px; --lk:0.72; --lsp:calc(100vw * 0.235); }
+  .pk__head{ padding-top:22px; }
+  .pk__head .v3-intro{ font-size:13px; }
+  .pk__arrow{ width:44px; height:44px; top:calc(var(--u) * 560 - 22px); }
+  .pk__arrow--prev{ left:10px; }
+  .pk__arrow--next{ right:10px; }
+  .pk__capt{ font-size:10px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .pk, .pk *, .pk *::before, .pk *::after{ transition:none !important; animation:none !important; }
+}
+
+.proof h2, .smp h2, .qf h2{ margin-bottom:16px; }
+
 /* ---- home: the sample shop inside a tablet ----
    The tablet is a frame of real size with a real responsive page in it; nothing is scaled. */
 .shopsec{ max-width:1148px; }

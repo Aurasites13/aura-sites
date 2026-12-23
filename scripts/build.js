@@ -268,6 +268,7 @@ const ATTR_PAIRS = [
   ['content', 'content'],
   ['placeholder', 'placeholder'],
   ['alt', 'alt'],
+  ['src', 'src'],   // pictures with words painted on them
   ['aria-label', 'aria-label'],
   ['tooltip', 'data-tooltip']
 ];
@@ -437,7 +438,7 @@ function publish(pagePaths) {
     const html = fs.readFileSync(page, 'utf8');
     // any root-relative file path after a quote, space or comma, so lists such
     // as srcset and attributes such as data-src and data-poster count too
-    const refs = html.matchAll(/(?<=["\s,])\/((?:assets|css|js)\/[^"'\s,?#()<>]+\.(?:css|js|svg|png|jpe?g|webp|mp4|webm|glb|usdz|bin))/g);
+    const refs = html.matchAll(/(?<=["\s,])\/((?:assets|css|js)\/[^"'\s,?#()<>]+\.(?:css|js|svg|png|jpe?g|webp|mp4|webm|glb|usdz|bin|hdr))/g);
     for (const [, ref] of refs) {
       if (!fs.existsSync(path.join(DIST, ref))) missing.push(`${path.relative(ROOT, page)} -> /${ref}`);
     }
