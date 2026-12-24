@@ -346,7 +346,7 @@ window.AURA_I18N = {
       altCropAi: "Close-up of the AI-made label: KOMBUCHA is misspelled and the Japanese line has wrong characters",
       altCropOurs: "Close-up of the label on our 3D model: every character is correct",
     },
-    // The Chinese label text is baked into market-cn-*.webp. A native speaker must check it before publishing.
+    // The Chinese label text is baked into market-cn-*.webp.
     mkt: {
       heading: "One model, every market.",
       intro: "Change the label for each country without a new photoshoot.",
