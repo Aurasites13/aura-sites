@@ -1100,6 +1100,10 @@ let insideOrb = false;
 // fade, never the build played backwards.
 const INSIDE_Z = 1.45, OUTSIDE_Z = 1.95; // the drop's surface is at about 2
 const insideView = { shown: 0, seconds: 0 };
+// a phone's way in is short, so its words arrive sooner: a quick swipe mustn't carry an empty screen past
+const phoneHero = window.__auraPhoneHero;
+const ARRIVE_AFTER = phoneHero && phoneHero.matches ? 0.05 : 0.35;
+const ARRIVE_TAKES = phoneHero && phoneHero.matches ? 0.5 : 0.9;
 function updateInsideView(dt) {
   const through = 1 - THREE.MathUtils.smoothstep(camera.position.z, INSIDE_Z, OUTSIDE_Z);
   const fade = insideView.shown + (insideOrb ? dt / 0.12 : -dt / 0.16);
@@ -1107,7 +1111,7 @@ function updateInsideView(dt) {
   if (insideView.shown === 0) insideView.seconds = 0;
   else if (insideOrb) insideView.seconds += dt;
 
-  const arrive = 1 - Math.pow(1 - THREE.MathUtils.clamp((insideView.seconds - 0.35) / 0.9, 0, 1), 3);
+  const arrive = 1 - Math.pow(1 - THREE.MathUtils.clamp((insideView.seconds - ARRIVE_AFTER) / ARRIVE_TAKES, 0, 1), 3);
   const visible = arrive * insideView.shown;
   if (visible === insideView.headline) return; // settled: leave the page alone
   insideView.headline = visible;

@@ -160,7 +160,9 @@ function buildVisualsJsonLd(lang) {
     description: translate(lang, 'meta.description'),
     provider: { '@type': 'ProfessionalService', name: 'Aura Sites', url: absoluteUrl('', lang) },
     areaServed: 'JP',
-    inLanguage: lang
+    inLanguage: lang,
+    // our invented brand only: samples of other companies' products are not listed here
+    subjectOf: { '@type': 'CreativeWork', name: 'PUKU', description: translate(lang, 'v3d.sampleDescription') }
   });
 }
 function buildFaqJsonLd(lang, section) {
@@ -268,6 +270,7 @@ const ATTR_PAIRS = [
   ['content', 'content'],
   ['placeholder', 'placeholder'],
   ['alt', 'alt'],
+  ['src', 'src'],   // pictures with words painted on them
   ['aria-label', 'aria-label'],
   ['tooltip', 'data-tooltip']
 ];
@@ -411,7 +414,11 @@ const PUBLIC_FOLDERS = [
   { dir: 'assets/logo', types: ['.svg'] },
   { dir: 'assets/work', types: ['.jpg', '.webp'] },
   // not assets/3d/source/: the full-size originals are never uploaded
-  { dir: 'assets/3d', types: ['.jpg', '.webp', '.mp4', '.webm', '.glb', '.usdz', '.bin'] }
+  { dir: 'assets/3d', types: ['.jpg', '.webp', '.mp4', '.webm', '.mov', '.glb', '.usdz', '.bin'] },
+  // the studio light maps the 3D viewer reflects
+  { dir: 'assets/3d/env', types: ['.hdr'] },
+  // one folder per sample product
+  ...['puku', 'sake', 'vase', 'tin', 'serum'].map(name => ({ dir: `assets/3d/${name}`, types: ['.jpg', '.webp', '.mp4', '.glb', '.usdz'] }))
 ];
 function publish(pagePaths) {
   const files = pagePaths.map(p => path.relative(ROOT, p)).concat(PUBLIC_FILES);
@@ -433,7 +440,7 @@ function publish(pagePaths) {
     const html = fs.readFileSync(page, 'utf8');
     // any root-relative file path after a quote, space or comma, so lists such
     // as srcset and attributes such as data-src and data-poster count too
-    const refs = html.matchAll(/(?<=["\s,])\/((?:assets|css|js)\/[^"'\s,?#()<>]+\.(?:css|js|svg|png|jpe?g|webp|mp4|webm|glb|usdz|bin))/g);
+    const refs = html.matchAll(/(?<=["\s,])\/((?:assets|css|js)\/[^"'\s,?#()<>]+\.(?:css|js|svg|png|jpe?g|webp|mp4|webm|glb|usdz|bin|hdr))/g);
     for (const [, ref] of refs) {
       if (!fs.existsSync(path.join(DIST, ref))) missing.push(`${path.relative(ROOT, page)} -> /${ref}`);
     }
