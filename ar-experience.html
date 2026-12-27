@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="arPage.title">サウナ・家具・インテリアのAR試し置き制作｜Aura Sites</title>
+<meta name="description" content="お客様が購入前に、スマートフォンのカメラを通して商品を実物大でご自宅に試し置きできます。仕組みをご紹介します。" data-i18n-content="arPage.description">
+<link rel="canonical" href="https://aurasites.studio/ar-experience.html">
+<link rel="alternate" hreflang="ja" href="https://aurasites.studio/ar-experience.html">
+<link rel="alternate" hreflang="en" href="https://aurasites.studio/en/ar-experience.html">
+<link rel="alternate" hreflang="x-default" href="https://aurasites.studio/ar-experience.html">
+
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-180.png" sizes="180x180" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+
+<meta property="og:title" content="サウナ・家具・インテリアのAR試し置き制作｜Aura Sites" data-i18n-content="arPage.title">
+<meta property="og:description" content="お客様が購入前に、スマートフォンのカメラを通して商品を実物大でご自宅に試し置きできます。仕組みをご紹介します。" data-i18n-content="arPage.description">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aurasites.studio/assets/3d/og-ar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="スマホの画面で夕暮れの森に置いたサウナ" data-i18n-content="arPage.shareAlt">
+<meta property="og:url" content="https://aurasites.studio/ar-experience.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="サウナ・家具・インテリアのAR試し置き制作｜Aura Sites" data-i18n-content="arPage.title">
+<meta name="twitter:description" content="お客様が購入前に、スマートフォンのカメラを通して商品を実物大でご自宅に試し置きできます。仕組みをご紹介します。" data-i18n-content="arPage.description">
+<meta name="twitter:image" content="https://aurasites.studio/assets/3d/og-ar.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "inLanguage": "ja",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://aurasites.studio/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AR試し置き",
+      "item": "https://aurasites.studio/ar-experience.html"
+    }
+  ]
+}
+</script>
+</head>
+<body class="v3-page page-ar" data-service="3d">
+
+<dialog class="ar-dialog" id="step-dialog" aria-labelledby="step-dialog-title">
+  <h2 class="display" id="step-dialog-title" data-i18n="step.arTitle">お庭に<wbr>置いてみる</h2>
+  <div class="ar-dialog__code" id="step-code"></div>
+  <p data-i18n="step.arBody">スマートフォンで<wbr>読み取り、<wbr>ページの<wbr>ボタンを<wbr>押してください。<wbr>約3×4mの<wbr>広さが<wbr>必要です。</p>
+  <form method="dialog"><button class="btn" data-i18n="hero.arClose">閉じる</button></form>
+</dialog>
+
+<!--
+  Static forms for Netlify Forms detection. Netlify's build step parses this
+  file's raw HTML (not the JS-driven modal below) to learn each form's name
+  and field list, so every field the questionnaire can ever submit must be
+  listed here even though neither form is ever shown or submitted directly.
+  The actual submissions are JS fetch() POSTs from quiz.js.
+
+  Split across two form names on purpose: "project-inquiry" only ever
+  receives the one submission that fires when the visitor hits Submit on a
+  completed questionnaire, so email notifications for it (configured in the
+  Netlify dashboard) mean one email per completed inquiry. The earlier
+  "partial" (sent right after the email step) and later "extras" (sent from
+  the optional post-submit step) submissions are an abandonment safety net,
+  not a new inquiry, so they go to "project-inquiry-lead" instead -- leave
+  notifications off for that form in the Netlify dashboard, and check its
+  submissions there directly if you want to see partial/abandoned leads.
+-->
+<form name="project-inquiry" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="project-inquiry">
+  <input type="hidden" name="submission-stage">
+  <p hidden><label>Don't fill this out if you're human: <input name="bot-field"></label></p>
+  <input type="text" name="business-name">
+  <input type="text" name="program">
+  <input type="text" name="description">
+  <input type="text" name="has-logo">
+  <input type="text" name="product-count">
+  <input type="text" name="not-made-yet">
+  <input type="text" name="product-category">
+  <input type="text" name="needs">
+  <input type="text" name="size">
+  <input type="text" name="pages">
+  <input type="text" name="complexity">
+  <input type="text" name="complexity-detail">
+  <input type="text" name="vibe">
+  <input type="text" name="vibe-other">
+  <input type="text" name="recommended-tier">
+  <input type="text" name="name">
+  <input type="email" name="email">
+  <input type="text" name="logo-design-request">
+  <input type="file" name="logo-1">
+  <input type="file" name="logo-2">
+  <input type="file" name="logo-3">
+  <input type="file" name="logo-4">
+  <input type="file" name="logo-5">
+  <input type="text" name="photo-choice">
+  <input type="file" name="photo-1">
+  <input type="file" name="photo-2">
+  <input type="file" name="photo-3">
+  <input type="file" name="photo-4">
+  <input type="file" name="photo-5">
+  <input type="text" name="file-count">
+  <input type="text" name="domain">
+  <input type="text" name="hosting-interest">
+</form>
+
+<form name="project-inquiry-lead" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="project-inquiry-lead">
+  <input type="hidden" name="submission-stage">
+  <p hidden><label>Don't fill this out if you're human: <input name="bot-field"></label></p>
+  <input type="text" name="business-name">
+  <input type="text" name="program">
+  <input type="text" name="description">
+  <input type="text" name="has-logo">
+  <input type="text" name="product-count">
+  <input type="text" name="not-made-yet">
+  <input type="text" name="product-category">
+  <input type="text" name="needs">
+  <input type="text" name="size">
+  <input type="text" name="pages">
+  <input type="text" name="complexity">
+  <input type="text" name="complexity-detail">
+  <input type="text" name="vibe">
+  <input type="text" name="vibe-other">
+  <input type="text" name="recommended-tier">
+  <input type="text" name="name">
+  <input type="email" name="email">
+  <input type="text" name="logo-design-request">
+  <input type="file" name="logo-1">
+  <input type="file" name="logo-2">
+  <input type="file" name="logo-3">
+  <input type="file" name="logo-4">
+  <input type="file" name="logo-5">
+  <input type="text" name="photo-choice">
+  <input type="file" name="photo-1">
+  <input type="file" name="photo-2">
+  <input type="file" name="photo-3">
+  <input type="file" name="photo-4">
+  <input type="file" name="photo-5">
+  <input type="text" name="file-count">
+  <input type="text" name="domain">
+  <input type="text" name="hosting-interest">
+</form>
+
+<nav class="site-nav">
+  <a href="/" class="aura-logo aura-logo--horizontal" aria-label="Aura Sites, home">
+    <img src="/assets/logo/aura-sites-icon.svg" alt="" width="40" height="40" class="aura-logo__mark">
+    <span class="aura-logo__word aura-font-display">AURA <span class="aura-logo__word--dim">SITES</span></span>
+  </a>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="nav-links">
+    <a href="/product-images" data-i18n="nav.images">商品画像</a>
+    <a href="/ar-experience" aria-current="page" data-i18n="nav.ar">AR試し置き</a>
+    <a href="/about" class="nav-about" data-i18n="nav.about">私たちについて</a>
+    <a href="#quote" data-i18n="nav.contact">お問い合わせ</a>
+    <div class="lang-toggle" role="group" aria-label="言語" data-i18n-aria-label="nav.langToggleAriaLabel">
+    <a href="/en/ar-experience" class="lang-btn">EN</a>
+    <span class="lang-sep">/</span>
+    <span class="lang-btn active" aria-current="page">JP</span>
+  </div>
+  </div>
+</nav>
+
+<main>
+
+<section class="night" aria-labelledby="ar-heading">
+  <img class="night__forest" src="/assets/3d/ar/forest-2000.webp" srcset="/assets/3d/ar/forest-1200.webp 1200w, /assets/3d/ar/forest-2000.webp 2000w" sizes="(max-width: 759px) 180vw, 100vw" width="2000" height="1125" alt="" decoding="async" fetchpriority="high">
+  <div class="night__in">
+    <div class="night__text">
+      <h1 class="display" id="ar-heading" data-i18n="arPage.h1">買う前に、<wbr>自宅で<wbr>試し置き。</h1>
+      <p data-i18n="arPage.sub">AR（拡張現実）は、<wbr>スマホの<wbr>カメラに<wbr>映る<wbr>景色に、<wbr>商品を<wbr>実物大で<wbr>重ねて<wbr>見せる<wbr>技術です。<wbr>この<wbr>森には<wbr>何も<wbr>ありません。<wbr>サウナは<wbr>画面の<wbr>中だけに<wbr>あります。</p>
+      <div class="night__go"><a class="btn primary" href="#quote" data-i18n="arPage.ask">商品について相談する</a> <a class="btn" href="#step-inside" data-i18n="arPage.example">サウナの中に入ってみる</a></div>
+    </div>
+    <img class="night__phone" src="/assets/3d/ar/night-phone-ja.webp" width="620" height="1389" alt="静かな夕暮れの森にあるスマートフォン。画面の中では、木々の間に丸い木のサウナが灯っている" data-i18n-alt="arPage.heroAlt" decoding="async">
+  </div>
+</section>
+
+<section class="v3-section ar-ways" aria-labelledby="ways-heading">
+  <h2 class="display" id="ways-heading" data-i18n="arPage.waysHeading">お客様の<wbr>使い方</h2>
+  <ol class="ar-ways__row">
+    <li>
+      <img class="ar-ways__phone" src="/assets/3d/ar/how1-ja.webp" width="628" height="1305" alt="ガーデンサウナの商品ページ。「庭に置いてみる」ボタンがある" data-i18n-alt="arPage.w1a" loading="lazy" decoding="async">
+      <h3 class="display" data-i18n="arPage.w1t">ボタンを<wbr>押す</h3><p data-i18n="arPage.w1">商品ページに<wbr>置く<wbr>ボタンです。<wbr>カタログからは<wbr>QRコードを<wbr>読み取ります。</p>
+    </li>
+    <li>
+      <img class="ar-ways__phone" src="/assets/3d/ar/how2-ja.webp" width="628" height="1305" alt="カメラに映る何もない森。地面に白い円が表示されている" data-i18n-alt="arPage.w2a" loading="lazy" decoding="async">
+      <h3 class="display" data-i18n="arPage.w2t">スマホを<wbr>かざす</h3><p data-i18n="arPage.w2">床、<wbr>テーブル、<wbr>壁、<wbr>お庭など、<wbr>置きたい<wbr>場所へ。</p>
+    </li>
+    <li>
+      <img class="ar-ways__phone" src="/assets/3d/ar/how3-ja.webp" width="628" height="1305" alt="画面の森の中に、扉の開いたサウナが立っている" data-i18n-alt="arPage.w3a" loading="lazy" decoding="async">
+      <h3 class="display" data-i18n="arPage.w3t">商品が<wbr>現れる</h3><p data-i18n="arPage.w3">実物大で<wbr>表示され、<wbr>まわりを<wbr>歩いて<wbr>細部まで<wbr>見られます。</p>
+    </li>
+  </ol>
+  <p class="uses__note" data-i18n="uses.note">スマホの<wbr>ブラウザで<wbr>開きます。<wbr>アプリは<wbr>いりません。</p>
+</section>
+
+<section class="v3-section step" id="step-inside" aria-labelledby="step-heading">
+  <h2 class="display" id="step-heading" data-i18n="step.heading">買う前に、<wbr>中まで<wbr>見て<wbr>もらえる。</h2>
+  <p class="v3-intro" data-i18n="step.intro">この<wbr>サウナは<wbr>3Dモデルです。<wbr>中を<wbr>見回したり、<wbr>石に<wbr>水を<wbr>かけたり、<wbr>実物大で<wbr>お庭に<wbr>置いたり<wbr>できます。</p>
+  <div class="step__stage" id="step-stage" data-state="still">
+    <picture class="step__still">
+      <source media="(max-width: 699px)" srcset="/assets/3d/sauna/poster-tall-800.webp" width="800" height="1000">
+      <img src="/assets/3d/sauna/poster-wide-800.webp" srcset="/assets/3d/sauna/poster-wide-800.webp 800w, /assets/3d/sauna/poster-wide-1600.webp 1600w" sizes="(min-width: 1120px) 1072px, calc(100vw - 48px)" width="1600" height="1000" loading="lazy" decoding="async" alt="淡い色の木でできた丸いサウナの室内。ストーブの石、水桶、たたんだタオルがあり、開いた扉の向こうに夕暮れの森が見える" data-i18n-alt="step.alt">
+    </picture>
+    <button type="button" class="btn primary step__open" id="step-open" data-i18n="step.open">中に入る</button>
+    <p class="step__status" id="step-status" role="status"></p>
+    <div class="step__bar" id="step-bar" hidden>
+      <button type="button" class="btn primary" id="step-pour" data-i18n="step.pour">水をかける</button>
+      <button type="button" class="btn" id="step-day" aria-pressed="false" data-i18n="step.day">昼の光</button>
+      <button type="button" class="btn" id="step-sound" aria-pressed="true" data-i18n="step.sound">音</button>
+      <button type="button" class="btn" id="step-move" aria-pressed="false" hidden data-i18n="step.move">動かして見る</button>
+    </div>
+  </div>
+  <div class="step__after">
+    <button type="button" class="btn" id="step-ar"><span data-i18n="step.ar">お庭に置いてみる</span></button>
+    <a class="btn" href="#quote" data-i18n="step.cta">自社の商品で相談する</a>
+  </div>
+  <p class="step__note" data-i18n="step.note">Tomoshiは、<wbr>サンプルとして<wbr>私たちが<wbr>デザインした<wbr>サウナです。</p>
+</section>
+
+<section class="v3-section uses" aria-labelledby="uses-heading">
+  <h2 class="display" id="uses-heading" data-i18n="uses.heading">こんな<wbr>商品に</h2>
+  <ul class="uses__row uses__row--pics">
+    <li>
+    <img class="uses__pic" src="/assets/3d/ar/use-sauna-1500-ja.webp" srcset="/assets/3d/ar/use-sauna-800-ja.webp 800w, /assets/3d/ar/use-sauna-1500-ja.webp 1500w" sizes="(min-width: 1120px) 546px, (min-width: 760px) 48vw, 92vw" width="1500" height="1000" alt="実際には何もない夕暮れの森に、扉の開いたガーデンサウナを映しているスマートフォン" data-i18n-alt="uses.a1" loading="lazy" decoding="async">
+    <h3 class="display" data-i18n="uses.t1">サウナ</h3><p data-i18n="uses.b1">庭に<wbr>置ける？<wbr>中は<wbr>どんな<wbr>感じ？</p></li>
+    <li>
+    <img class="uses__pic" src="/assets/3d/ar/use-sofa-1500-ja.webp" srcset="/assets/3d/ar/use-sofa-800-ja.webp 800w, /assets/3d/ar/use-sofa-1500-ja.webp 1500w" sizes="(min-width: 1120px) 546px, (min-width: 760px) 48vw, 92vw" width="1500" height="1000" alt="実際には何もない部屋に、緑のカーブソファを映しているスマートフォン" data-i18n-alt="uses.a2" loading="lazy" decoding="async">
+    <h3 class="display" data-i18n="uses.t2">家具</h3><p data-i18n="uses.b2">ソファは<wbr>大きすぎない？<wbr>床の<wbr>色に<wbr>合う？</p></li>
+    <li>
+    <img class="uses__pic" src="/assets/3d/ar/use-lamp-1500-ja.webp" srcset="/assets/3d/ar/use-lamp-800-ja.webp 800w, /assets/3d/ar/use-lamp-1500-ja.webp 1500w" sizes="(min-width: 1120px) 546px, (min-width: 760px) 48vw, 92vw" width="1500" height="1000" alt="夕方の部屋で、和紙のフロアランプの灯りを映しているスマートフォン" data-i18n-alt="uses.a3" loading="lazy" decoding="async">
+    <h3 class="display" data-i18n="uses.t3">照明</h3><p data-i18n="uses.b3">この<wbr>部屋に、<wbr>大きすぎない？<wbr>灯りの<wbr>雰囲気は？</p></li>
+    <li>
+    <img class="uses__pic" src="/assets/3d/ar/use-art-1500-ja.webp" srcset="/assets/3d/ar/use-art-800-ja.webp 800w, /assets/3d/ar/use-art-1500-ja.webp 1500w" sizes="(min-width: 1120px) 546px, (min-width: 760px) 48vw, 92vw" width="1500" height="1000" alt="実際には何もない壁に、木の額に入った神奈川沖浪裏を映しているスマートフォン" data-i18n-alt="uses.a4" loading="lazy" decoding="async">
+    <h3 class="display" data-i18n="uses.t4">アート</h3><p data-i18n="uses.b4">この<wbr>壁に、<wbr>この<wbr>大きさで<wbr>似合う？</p></li>
+  </ul>
+  <p class="uses__note" data-i18n="uses.own">サウナ、<wbr>ソファ、<wbr>ランプは、<wbr>見本として<wbr>私たちが<wbr>デザインした<wbr>ものです。<wbr>絵は<wbr>葛飾北斎<wbr>「神奈川沖浪裏」<wbr>（メトロポリタン美術館の<wbr>無料公開画像）です。</p>
+</section>
+
+<section class="v3-section uses" aria-labelledby="get-heading">
+  <h2 class="display" id="get-heading" data-i18n="arPage.getHeading">お渡しする<wbr>もの</h2>
+  <ul class="uses__row">
+    <li><h3 class="display" data-i18n="arPage.g1t">3Dモデル</h3><p data-i18n="arPage.g1">サイズ、<wbr>色、<wbr>素材まで<wbr>商品に<wbr>忠実に<wbr>再現します。</p></li>
+    <li><h3 class="display" data-i18n="arPage.g2t">サイト用の<wbr>ボタン</h3><p data-i18n="arPage.g2">商品ページに<wbr>置くと、<wbr>iPhoneと<wbr>Androidで<wbr>ARが<wbr>開きます。</p></li>
+    <li><h3 class="display" data-i18n="arPage.g3t">QRコード</h3><p data-i18n="arPage.g3">カタログ、<wbr>ショールーム、<wbr>展示会に。<wbr>実物を<wbr>置けない<wbr>場所でも<wbr>見せられます。</p></li>
+  </ul>
+</section>
+
+<section class="v3-section v3-how" id="how">
+  <h2 class="display" data-i18n="arPage.howHeading">制作の<wbr>流れ</h2>
+  <ol class="v3-steps">
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">1</span>
+      <h3 class="step-label" data-i18n="arPage.step1Title">写真と<wbr>寸法を<wbr>送る</h3>
+      <p data-i18n="arPage.step1">図面や<wbr>CADデータも<wbr>役立ちます。</p>
+    </li>
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">2</span>
+      <h3 class="step-label" data-i18n="arPage.step2Title">3Dモデルを<wbr>確認して<wbr>承認</h3>
+      <p data-i18n="arPage.step2">形、<wbr>サイズ、<wbr>色を<wbr>ご確認<wbr>ください。</p>
+    </li>
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">3</span>
+      <h3 class="step-label"><span data-i18n="arPage.step3Title">ボタンと<wbr>QRコードを<wbr>受け取る</span></h3>
+      <p data-i18n="arPage.step3">サイトへの<wbr>設置も<wbr>お手伝いします。</p>
+    </li>
+  </ol>
+</section>
+
+<section class="v3-section qf" id="quote">
+  <h2 class="display" data-i18n="qf.heading">商品について<wbr>相談する</h2>
+  <p class="v3-intro" data-i18n="qf.intro">商品について<wbr>教えてください。<wbr>着手前に、<wbr>必ず<wbr>総額を<wbr>お伝えします。</p>
+
+  <form class="qf__form" id="quote-form" novalidate>
+    <p hidden><label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <label class="qf__field">
+      <span data-i18n="qf.category">どんな商品ですか？</span>
+      <select name="product-category">
+        <option value="" data-i18n="qf.choose">選んでください</option>
+        <option value="cosmetics" data-i18n="qf.cat_cosmetics">化粧品・香水</option>
+        <option value="drinks" data-i18n="qf.cat_drinks">飲料</option>
+        <option value="food" data-i18n="qf.cat_food">食品</option>
+        <option value="sauna-furniture" data-i18n="qf.cat_sauna">サウナ・家具</option>
+        <option value="homeware" data-i18n="qf.cat_homeware">器・インテリア</option>
+        <option value="jewellery" data-i18n="qf.cat_jewellery">ジュエリー</option>
+        <option value="other" data-i18n="qf.cat_other">その他</option>
+      </select>
+    </label>
+    <div class="qf__field">
+      <div class="qf__chips">
+        <label class="qf__chip"><input type="checkbox" name="not-made-yet" value="yes"><span data-i18n="qf.unmade">まだ<wbr>商品が<wbr>完成していない</span></label>
+      </div>
+    </div>
+    <fieldset class="qf__field">
+      <legend data-i18n="qf.count">商品はいくつですか？</legend>
+      <div class="qf__chips">
+        <label class="qf__chip"><input type="radio" name="product-count" value="1"><span data-i18n="qf.count1">1</span></label>
+        <label class="qf__chip"><input type="radio" name="product-count" value="2-5"><span data-i18n="qf.count2">2〜5</span></label>
+        <label class="qf__chip"><input type="radio" name="product-count" value="6-20"><span data-i18n="qf.count3">6〜20</span></label>
+        <label class="qf__chip"><input type="radio" name="product-count" value="21+"><span data-i18n="qf.count4">21以上</span></label>
+        <label class="qf__chip"><input type="radio" name="product-count" value="notsure"><span data-i18n="qf.count5">まだ未定</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="qf__field">
+      <legend data-i18n="qf.needs">必要なものは？</legend>
+      <div class="qf__chips">
+        <label class="qf__chip"><input type="checkbox" name="needs" value="Studio images"><span data-i18n="qf.need1">スタジオ画像</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="Lifestyle images"><span data-i18n="qf.need2">ライフスタイル画像</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="Social media images and video"><span data-i18n="qf.need3">SNS用画像・動画</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="360° video"><span data-i18n="qf.need4">360°動画</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="AR and 3D viewer"><span data-i18n="qf.need5">ARと3Dビューアー</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="Colour options"><span data-i18n="qf.need6">色違い</span></label>
+      </div>
+    </fieldset>
+    <div class="qf__field">
+      <span data-i18n="qf.photos">商品写真、スケッチ、パッケージデータ（任意）</span>
+      <label class="qf__upload">
+        <input type="file" id="qf-photos" accept="image/*,application/pdf,.pdf" multiple>
+        <span data-i18n="qf.photosButton">ファイルを選ぶ</span>
+      </label>
+      <p class="qf__files" id="qf-files" aria-live="polite"></p>
+      <p class="qf__hint" data-i18n="qf.uploadHint">ファイルは<wbr>5件まで。<wbr>写真は<wbr>送信前に<wbr>自動で<wbr>軽くします。<wbr>PDFは<wbr>そのまま<wbr>送ります（合計<wbr>7.5MBまで）。</p>
+    </div>
+    <label class="qf__field">
+      <span data-i18n="qf.company">会社名・ブランド名</span>
+      <input type="text" name="business-name" autocomplete="organization" required>
+    </label>
+    <label class="qf__field">
+      <span data-i18n="qf.email">メールアドレス</span>
+      <input type="email" name="email" autocomplete="email" required>
+    </label>
+    <label class="qf__field">
+      <span data-i18n="qf.about">ブランドをひとことで（任意）</span>
+      <input type="text" name="description" autocomplete="off">
+    </label>
+    <p class="qf__error" id="qf-error" role="alert" hidden></p>
+    <button type="submit" class="btn primary" id="qf-submit" data-i18n="qf.submit">依頼を送る</button>
+    <p class="qf__hint" data-i18n="qf.promise">3Dモデルにご満足いただけなければ、お支払いは不要です。</p>
+    <p class="qf__hint" data-i18n="qf.reply">2営業日以内にお返事します。</p>
+    <p class="qf__hint" data-i18n="quiz.recommendation.consent">送信すると、<a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したものとみなされます。</p>
+    <button type="button" class="qf__link js-book-call" data-i18n="qf.talkFirst">先に話したい方は、無料の打ち合わせを予約</button>
+  </form>
+
+  <div class="qf__done" id="qf-done" hidden tabindex="-1">
+    <h3 data-i18n="qf.done">ありがとうございます。依頼を受け付けました。</h3>
+    <p data-i18n="quiz.followUp">2営業日以内に<wbr>返信がない場合は、<wbr><a href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a> まで<wbr>ご連絡ください。</p>
+    <button type="button" class="btn js-book-call" data-i18n="qf.bookCall">打ち合わせを予約する（任意）</button>
+  </div>
+  <div class="qf__cal" id="qf-cal" hidden></div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="faq-head"><h2 class="display" data-i18n="faq.heading">よくあるご質問</h2></div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false"><span data-i18n="arPage.q1">お客様はアプリが必要ですか？</span><span class="faq-chevron" aria-hidden="true">⌄</span></button>
+      <div class="faq-answer"><p data-i18n="arPage.a1">いいえ。商品ページかQRコードから、そのままARが開きます。</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false"><span data-i18n="arPage.q2">どのスマートフォンでも使えますか？</span><span class="faq-chevron" aria-hidden="true">⌄</span></button>
+      <div class="faq-answer"><p data-i18n="arPage.a2">最近のiPhoneとAndroidの多くで使えます。対応していない機種でも、画面上で3Dモデルを回して見られます。</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false"><span data-i18n="arPage.q3">サイズは正確ですか？</span><span class="faq-chevron" aria-hidden="true">⌄</span></button>
+      <div class="faq-answer"><p data-i18n="arPage.a3">はい。いただいた寸法どおりにモデルを作ります。ただし、スマートフォンが部屋を測るときに数センチの誤差が出ることがあります。</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false"><span data-i18n="arPage.q4">複数の色を見せられますか？</span><span class="faq-chevron" aria-hidden="true">⌄</span></button>
+      <div class="faq-answer"><p data-i18n="arPage.a4">はい。販売している色や素材を教えていただければ、それぞれご用意します。</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false"><span data-i18n="arPage.q5">他社が作ったサイトでも使えますか？</span><span class="faq-chevron" aria-hidden="true">⌄</span></button>
+      <div class="faq-answer"><p data-i18n="arPage.a5">はい。ファイルと、ページに貼り付ける短いコードをお渡しします。</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="/" class="aura-logo aura-logo--horizontal footer-logo" aria-label="Aura Sites, home">
+        <img src="/assets/logo/aura-sites-icon.svg" alt="" width="32" height="32" class="aura-logo__mark">
+        <span class="aura-logo__word aura-font-display">AURA <span class="aura-logo__word--dim">SITES</span></span>
+      </a>
+      <p class="footer-tagline" data-i18n="footer.tagline">商品を、3Dで。東京から。</p>
+    </div>
+    <div class="footer-links">
+      <a href="/product-images" data-i18n="nav.images">商品画像</a>
+      <a href="/ar-experience" data-i18n="nav.ar">AR試し置き</a>
+      <a href="/websites" data-i18n="nav.websites">ホームページ制作</a>
+      <a href="/about" data-i18n="nav.about">私たちについて</a>
+      <a href="#quote" data-i18n="nav.contact">お問い合わせ</a>
+    </div>
+    <a class="footer-email" href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer.copyright">© 2026 Aura Sites. 無断複写・転載を禁じます。</span>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/about" data-i18n="footer.aboutLink">Aura Sitesについて</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/websites" data-i18n="footer.websitesLink">ホームページ制作</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/restaurant-websites-tokyo" data-i18n="footer.restaurantPageLink">東京の飲食店向け英語ホームページ制作</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/case-study-asiatis" data-i18n="footer.caseStudyLink">制作事例：Asiatis</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/privacy" data-i18n="footer.privacyLink">プライバシーポリシー</a>
+  </div>
+</footer>
+
+<script src="/js/i18n-strings.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/step-inside.js"></script>
+<script src="/js/form-send.js"></script>
+<script src="/js/quote.js"></script>
+<script src="/js/reveal.js"></script>
+
+</body>
+</html>

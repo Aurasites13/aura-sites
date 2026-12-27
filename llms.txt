@@ -10,8 +10,12 @@
 
 ## Key pages
 
-- Homepage: the 3D product service, with samples by industry, the process, a quote form and an FAQ.
+- Homepage: what Aura Sites offers, product images and AR at home.
   [Japanese](https://aurasites.studio/) / [English](https://aurasites.studio/en/)
+- Product images: studio images, posters, social posts, 360° video and shop images from one 3D model, with samples, the process, a quote form and an FAQ.
+  [Japanese](https://aurasites.studio/product-images.html) / [English](https://aurasites.studio/en/product-images.html)
+- AR at home: customers place a sauna, sofa, lamp or artwork in their own home at real size with their phone, with no app. How it works, examples, a quote form and an FAQ.
+  [Japanese](https://aurasites.studio/ar-experience.html) / [English](https://aurasites.studio/en/ar-experience.html)
 - Website design: portfolio, packages, process and FAQ.
   [Japanese](https://aurasites.studio/websites.html) / [English](https://aurasites.studio/en/websites.html)
 - English websites for restaurants in Tokyo: who this service is for and what's included.
@@ -25,8 +29,9 @@
 
 ## Samples
 
-- PUKU: a kombucha brand Aura Sites invented to show what one 3D model can become
-  (shop page, social, poster and lifestyle images). It is a sample brand, not a client.
+- PUKU: a kombucha sample that shows what one 3D model can become
+  (shop page, social, poster and lifestyle images).
+- A sauna, a sofa and a paper lamp of our own design, shown in AR.
 - A handmade ceramic bowl of our own.
 
 ## Contact

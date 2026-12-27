@@ -17,15 +17,15 @@
 <meta property="og:title" content="Aura Sites｜商品の3Dモデル・画像・AR制作（東京）" data-i18n-content="meta.title">
 <meta property="og:description" content="Aura Sitesは、商品の写真から精密な3Dモデルを制作する東京のスタジオです。撮影なしで、スタジオ画像、360°動画、使用シーンの画像、ARまでお作りします。" data-i18n-content="meta.description">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://aurasites.studio/assets/3d/og-bowl.jpg">
+<meta property="og:image" content="https://aurasites.studio/assets/3d/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器" data-i18n-content="v3d.posterAlt">
+<meta property="og:image:alt" content="ボトルの商品画像と、スマホの画面で庭に置いたサウナ" data-i18n-content="meta.shareAlt">
 <meta property="og:url" content="https://aurasites.studio/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aura Sites｜商品の3Dモデル・画像・AR制作（東京）" data-i18n-content="meta.title">
 <meta name="twitter:description" content="Aura Sitesは、商品の写真から精密な3Dモデルを制作する東京のスタジオです。撮影なしで、スタジオ画像、360°動画、使用シーンの画像、ARまでお作りします。" data-i18n-content="meta.description">
-<meta name="twitter:image" content="https://aurasites.studio/assets/3d/og-bowl.jpg">
+<meta name="twitter:image" content="https://aurasites.studio/assets/3d/og-home.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -86,14 +86,7 @@
 }
 </script>
 </head>
-<body class="v3-page home-3d" data-service="3d">
-
-<dialog class="ar-dialog" id="ar-dialog" aria-labelledby="ar-dialog-title">
-  <h2 class="display" id="ar-dialog-title" data-i18n="hero.arTitle">ご自分の<wbr>テーブルに<wbr>置いてみる</h2>
-  <div class="ar-dialog__code" id="ar-dialog-code"></div>
-  <p data-i18n="hero.arBody">スマートフォンで<wbr>読み取り、<wbr>「お部屋に<wbr>置いてみる」を<wbr>押してください。<wbr>器が<wbr>実物大で<wbr>表示されます。</p>
-  <form method="dialog"><button class="btn" data-i18n="hero.arClose">閉じる</button></form>
-</dialog>
+<body class="v3-page home-duo" data-service="3d">
 
 <!--
   Static forms for Netlify Forms detection. Netlify's build step parses this
@@ -189,7 +182,7 @@
 </form>
 
 <nav class="site-nav">
-  <a href="#" class="aura-logo aura-logo--horizontal" aria-label="Aura Sites, home">
+  <a href="/" class="aura-logo aura-logo--horizontal" aria-label="Aura Sites, home">
     <img src="/assets/logo/aura-sites-icon.svg" alt="" width="40" height="40" class="aura-logo__mark">
     <span class="aura-logo__word aura-font-display">AURA <span class="aura-logo__word--dim">SITES</span></span>
   </a>
@@ -197,11 +190,10 @@
     <span></span><span></span><span></span>
   </button>
   <div class="nav-links" id="nav-links">
-    <a href="#examples" data-i18n="nav.examples">サンプル</a>
-    <a href="#how" data-i18n="nav.how">ご依頼の流れ</a>
-    <a href="/websites" data-i18n="nav.websites">ホームページ制作</a>
+    <a href="/product-images" data-i18n="nav.images">商品画像</a>
+    <a href="/ar-experience" data-i18n="nav.ar">AR試し置き</a>
     <a href="/about" class="nav-about" data-i18n="nav.about">私たちについて</a>
-    <a href="#quote" data-i18n="nav.contact">商品について相談する</a>
+    <a href="#quote" data-i18n="nav.contact">お問い合わせ</a>
     <div class="lang-toggle" role="group" aria-label="言語" data-i18n-aria-label="nav.langToggleAriaLabel">
     <a href="/en/" class="lang-btn">EN</a>
     <span class="lang-sep">/</span>
@@ -212,460 +204,39 @@
 
 <main>
 
-<section class="hero" id="hero">
-  <div class="hero-stage" id="hero-stage">
-    <canvas id="aura-canvas" role="img" aria-label="Animated glowing wireframe orb, Aura Sites' visual signature"></canvas>
-    <div class="light-wash" id="light-wash"></div>
-
-    <div class="hero-loader" id="hero-loader" aria-hidden="true">
-      <span class="hero-loader__dot"></span>
-    </div>
-    <script>
-      // Independent of scene.js: this runs the moment the browser parses this
-      // point in the HTML, before the (much heavier) three.js CDN script and
-      // scene.js even start downloading. It's the single source of truth for
-      // "is the 3D scene up yet", so the loading dot can't get stuck forever
-      // if that script never arrives (network failure, ad blocker, etc).
-      (function () {
-        // on a phone the hero is a short fly into the orb to the headline; the bowl comes further down, as a video
-        window.__auraPhoneHero = window.matchMedia('(max-width: 599px), (max-height: 500px) and (max-width: 959px) and (pointer: coarse)');
-        var FALLBACK_MS = 9000;
-        var loader = document.getElementById('hero-loader');
-        var settled = false;
-
-        function settle(sceneReady) {
-          if (settled) return;
-          settled = true;
-          if (loader) {
-            loader.classList.add('hero-loader--hidden');
-            // Belt-and-suspenders: fully pull it out of layout/paint once the
-            // fade transition has had time to finish, so it's physically gone
-            // rather than relying only on opacity/pointer-events staying applied.
-            setTimeout(function () { loader.style.display = 'none'; }, 700);
-          }
-          if (!sceneReady) document.documentElement.classList.add('no-3d-scene');
-        }
-
-        window.__auraSceneReady = function () { settle(true); };
-        setTimeout(function () { settle(false); }, FALLBACK_MS);
-      })();
-    </script>
-
-    <div class="intro-caption" id="intro-caption">
-      <img src="/assets/logo/aura-sites-icon.svg" alt="" width="68" height="68" class="intro-caption__mark">
-      <div class="word display" data-i18n="hero.introCaption">Aura Sites</div>
-    </div>
-
-    <div class="hero-content" id="hero-content">
-      <div class="eyebrow" data-i18n="v3d.eyebrow">商品の3D制作スタジオ（東京）</div>
-      <h1 class="display" data-i18n="hero.h1">撮影なしで、<br>すべての<wbr><em>商品写真</em>を。</h1>
-      <p class="sub" data-i18n="hero.sub">商品の<wbr>写真から<wbr>正確な<wbr>3Dモデルを<wbr>作り、<wbr>ネットショップ、<wbr>SNS、<wbr>広告、<wbr>ポスターの<wbr>画像を<wbr>すべて<wbr>そこから<wbr>作ります。</p>
-      <div class="cta-row">
-        <div class="cta-main">
-          <a class="btn primary" href="#quote" data-i18n="hero.ctaPrimary">商品について相談する</a>
-          <p class="cta-note" data-i18n="hero.ctaNote">お見積もりは無料です</p>
-        </div>
-        <a class="btn" href="#one-model" data-i18n="hero.ctaSecondary">サンプルを見る</a>
-      </div>
-    </div>
-
-    <!-- names what js/hero-product.js is drawing at each moment -->
-    <div class="hero-build" id="hero-build-label" data-phase="" aria-hidden="true">
-      <span data-for="mesh" data-i18n="hero.buildMesh">3Dメッシュ</span>
-      <span data-for="glaze" data-i18n="hero.buildGlaze">色と釉薬</span>
-      <span data-for="done" data-i18n="hero.buildDone">ドラッグで回せます</span>
-    </div>
-
-    <!-- the living room the finished bowl lands in (drawn by js/hero-product.js), and the way into real AR -->
-    <div class="hero-room" id="hero-room">
-      <p class="hero-room__tag"><strong>AR</strong> <span data-i18n="hero.roomTag">イメージ</span></p>
-      <button type="button" class="btn hero-room__go" id="hero-ar">
-        <span class="hero-room__phone" data-i18n="hero.arPhone">お部屋に置いてみる</span>
-        <span class="hero-room__desk" data-i18n="hero.arDesk">お部屋で試してみる</span>
-      </button>
-    </div>
-
-    <!-- stands in for the moving bowl when motion is reduced or 3D cannot run -->
-    <img class="hero-still" src="/assets/3d/bowl-front-1000.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器" data-i18n-alt="v3d.posterAlt">
-
-    <div class="scroll-cue" id="scroll-cue">
-      <span data-i18n="hero.scrollCue">スクロールして進む</span>
-      <div class="line"></div>
-    </div>
+<section class="duo" id="duo" aria-labelledby="duo-heading">
+  <div class="duo__head">
+    <h1 class="display" id="duo-heading" data-i18n="duo.h1">商品の<wbr>3Dモデルを<wbr>作ります。</h1>
+    <p data-i18n="duo.sub">使い方は<wbr>2つ。<wbr>必要な<wbr>ほうを<wbr>お選びください。</p>
+  </div>
+  <div class="duo__sides">
+    <a class="duo__side duo__side--images" href="/product-images">
+      <span class="duo__pic film" aria-hidden="true">
+        <video class="film__video" poster="/assets/3d/puku/home/home-wide-ja.webp" width="1920" height="1280" autoplay muted loop playsinline disablepictureinpicture preload="auto">
+          <source src="/assets/3d/puku/home/home-tall-ja.mp4" type="video/mp4" media="(max-width: 759px)">
+          <source src="/assets/3d/puku/home/home-wide-ja.mp4" type="video/mp4">
+        </video>
+        <script>if (matchMedia('(max-width: 759px)').matches) document.querySelector('.film__video').poster = '/assets/3d/puku/home/home-tall-ja.webp';</script>
+      </span>
+      <span class="duo__text">
+        <strong class="display" data-i18n="duo.imgTitle">商品画像</strong>
+        <span data-i18n="duo.imgBody">ショップ、<wbr>広告、<wbr>SNS用の<wbr>画像。<wbr>撮影は<wbr>いりません。</span>
+        <span class="duo__go"><span data-i18n="duo.imgGo">画像を見る</span> <span aria-hidden="true">&rarr;</span></span>
+      </span>
+    </a>
+    <a class="duo__side duo__side--ar" href="/ar-experience">
+      <span class="duo__pic field">
+        <img class="field__place" src="/assets/3d/ar/field-1400.webp" width="1400" height="1400" alt="" decoding="async">
+        <img class="field__phone" src="/assets/3d/ar/phone-ja.webp" width="600" height="1318" alt="朝の何もない草地の前にあるスマートフォン。画面の中では、芝生の上に丸いサウナが建っている" data-i18n-alt="duo.arAlt" decoding="async">
+      </span>
+      <span class="duo__text">
+        <strong class="display" data-i18n="duo.arTitle">AR試し置き</strong>
+        <span data-i18n="duo.arBody">お客様が<wbr>スマホを<wbr>かざすと、<wbr>ご自宅や<wbr>お庭に<wbr>商品が<wbr>実物大で<wbr>現れます。</span>
+        <span class="duo__go"><span data-i18n="duo.arGo">ARの仕組みを見る</span> <span aria-hidden="true">&rarr;</span></span>
+      </span>
+    </a>
   </div>
 </section>
-
-<!-- Phones only: the bowl turning, on the page's own background, and the way into AR.
-     Nothing here is fetched until it is nearly on screen (js/visuals.js). -->
-<div class="phone-bowl">
-  <div class="hero-turn" id="hero-turn" role="img" aria-label="黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器" data-i18n-aria-label="v3d.posterAlt">
-    <picture aria-hidden="true"><img data-src="/assets/3d/bowl-turntable-phone.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="896" height="672" alt="" decoding="async"></picture>
-    <video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback aria-hidden="true" data-hevc="/assets/3d/bowl-turntable-phone.mov" data-vp9="/assets/3d/bowl-turntable-phone.webm"></video>
-  </div>
-  <button type="button" class="btn phone-bowl__go" id="phone-ar" data-i18n="hero.arPhone">お部屋に置いてみる</button>
-</div>
-
-<!-- Flavour showcase. It opens as a line-up of the four bottles; choosing one flies it
-     into its own splash view (js/puku-showcase.js, frames rendered in Blender). Without JavaScript the line-up is replaced by the yuzu splash view. -->
-<section class="v3-section pk" id="one-model" data-flavour="yuzu" data-mode="lineup" aria-labelledby="pk-heading">
-  <noscript><style>#one-model .pk__frame{opacity:1}#one-model .pk__video{opacity:1}#one-model .pk__lineup,#one-model .pk__hint,#one-model .pk__wall{display:none}#one-model{--pk-top:#e3c983;--pk-floor:#d9ae3f;--pk-ink:#4a3200;--pk-ink-floor:#3b2800}</style></noscript>
-  <div class="pk__wall" aria-hidden="true"><picture><source type="image/webp" data-srcset="/assets/3d/puku/puku_wall-1344.webp 1344w, /assets/3d/puku/puku_wall-2016.webp 2016w, /assets/3d/puku/puku_wall-2688.webp 2688w" sizes="(max-width: 699px) 1240px, 100vw"><img data-src="/assets/3d/puku/puku_wall-1344.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1344" height="756" alt="" decoding="async"></picture></div>
-  <div class="pk__head">
-    <h2 class="display" id="pk-heading" data-i18n="om.heading">1つの<wbr>3Dモデルから、<wbr>すべての<wbr>画像を。</h2>
-    <p class="v3-intro" data-i18n="om.sub">撮影は<wbr>いりません。<wbr>色違いも、<wbr>季節の<wbr>広告も、<wbr>同じ<wbr>モデルから。</p>
-  </div>
-  <div class="pk__meta" id="pk-meta">
-    <button type="button" class="pk__back" id="pk-back"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-i18n="om.back">すべてのフレーバー</span></button>
-    <div class="pk__count">
-      <span class="pk__num" id="pk-num" aria-hidden="true">01 / 04</span>
-      <div class="pk__track" role="group" aria-label="味を選ぶ" data-i18n-aria-label="om.pillsLabel"><i class="pk__line" aria-hidden="true"><b class="pk__fill" id="pk-fill"></b></i><button type="button" class="pk__seg" data-flavour="yuzu" aria-label="ゆず" data-i18n-aria-label="om.yuzu" aria-pressed="true"></button><button type="button" class="pk__seg" data-flavour="ume" aria-label="うめ" data-i18n-aria-label="om.ume" aria-pressed="false"></button><button type="button" class="pk__seg" data-flavour="kyoho" aria-label="きょほう" data-i18n-aria-label="om.kyoho" aria-pressed="false"></button><button type="button" class="pk__seg" data-flavour="muscat" aria-label="マスカット" data-i18n-aria-label="om.muscat" aria-pressed="false"></button></div>
-    </div>
-    <div class="pk__text" id="pk-text" aria-live="polite">
-      <p class="pk__name" id="pk-name"><span aria-hidden="true" data-i18n="om.en_yuzu">Yuzu</span><span class="pk__sr" data-i18n="om.yuzu">ゆず</span></p>
-      <p class="pk__ja" id="pk-ja" lang="ja" aria-hidden="true" data-i18n="om.ja_yuzu">柚子</p>
-      <p class="pk__taste" id="pk-taste" data-i18n="om.taste_yuzu">爽やかで、きりっと弾ける</p>
-    </div>
-  </div>
-  <div class="pk__stage" id="pk-stage" role="group" aria-label="PUKUの味。矢印か、左右のキーで切り替えられます。" data-i18n-aria-label="om.stageLabel">
-    <div class="pk__world">
-      <div class="pk__frame">
-        <div class="pk__scene is-on" data-flavour="yuzu">
-          <picture class="pk__plate" aria-hidden="true"><source media="(max-width: 460px)" type="image/webp" srcset="/assets/3d/puku/splash_yuzu-phone.webp"><source type="image/webp" srcset="/assets/3d/puku/splash_yuzu-800.webp 800w, /assets/3d/puku/splash_yuzu-1600.webp 1600w, /assets/3d/puku/splash_yuzu-2560.webp 2560w" sizes="(max-width: 699px) 1240px, clamp(1180px, 100vw, 1500px)"><img src="/assets/3d/puku/splash_yuzu-1000.jpg" width="1000" height="563" alt="" loading="lazy" decoding="async"></picture>
-          <div class="pk__glow" aria-hidden="true"></div>
-          <div class="pk__bottle" aria-hidden="true"></div>
-          <video class="pk__video" role="img" aria-label="しぶきの中に立つ、3Dモデルから作ったPUKUコンブチャのボトル。味：ゆず" data-i18n-aria-label="om.altBottleYuzu" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
-          <noscript><picture class="pk__nojs"><source media="(max-width: 460px)" srcset="/assets/3d/puku/puku_poster_yuzu-sm.webp"><img src="/assets/3d/puku/puku_poster_yuzu-lg.webp" width="1920" height="706" alt="しぶきの中に立つ、3Dモデルから作ったPUKUコンブチャのボトル。味：ゆず" data-i18n-alt="om.altBottleYuzu"></picture></noscript>
-        </div>
-      </div>
-    </div>
-    <div class="pk__lineup" role="group" aria-label="味を選ぶ" data-i18n-aria-label="om.pillsLabel">
-      <button type="button" class="pk__pick" data-flavour="yuzu" aria-label="ゆず" data-i18n-aria-label="om.yuzu">
-        <span class="pk__wash" aria-hidden="true"></span>
-        <img class="pk__shade" src="/assets/3d/puku/puku_shade_yuzu.webp" width="450" height="210" alt="" loading="lazy" decoding="async">
-        <span class="pk__contact" aria-hidden="true"></span>
-        <picture><source media="(max-width: 900px)" srcset="/assets/3d/puku/puku_line_yuzu-ph.webp"><img class="pk__pimg" src="/assets/3d/puku/puku_line_yuzu-1x.webp" srcset="/assets/3d/puku/puku_line_yuzu-1x.webp 1x, /assets/3d/puku/puku_line_yuzu-2x.webp 2x" width="430" height="1016" alt="" loading="lazy" decoding="async"></picture>
-      </button>
-      <button type="button" class="pk__pick" data-flavour="ume" aria-label="うめ" data-i18n-aria-label="om.ume">
-        <span class="pk__wash" aria-hidden="true"></span>
-        <img class="pk__shade" src="/assets/3d/puku/puku_shade_ume.webp" width="450" height="210" alt="" loading="lazy" decoding="async">
-        <span class="pk__contact" aria-hidden="true"></span>
-        <picture><source media="(max-width: 900px)" srcset="/assets/3d/puku/puku_line_ume-ph.webp"><img class="pk__pimg" src="/assets/3d/puku/puku_line_ume-1x.webp" srcset="/assets/3d/puku/puku_line_ume-1x.webp 1x, /assets/3d/puku/puku_line_ume-2x.webp 2x" width="430" height="1016" alt="" loading="lazy" decoding="async"></picture>
-      </button>
-      <button type="button" class="pk__pick" data-flavour="kyoho" aria-label="きょほう" data-i18n-aria-label="om.kyoho">
-        <span class="pk__wash" aria-hidden="true"></span>
-        <img class="pk__shade" src="/assets/3d/puku/puku_shade_kyoho.webp" width="450" height="210" alt="" loading="lazy" decoding="async">
-        <span class="pk__contact" aria-hidden="true"></span>
-        <picture><source media="(max-width: 900px)" srcset="/assets/3d/puku/puku_line_kyoho-ph.webp"><img class="pk__pimg" src="/assets/3d/puku/puku_line_kyoho-1x.webp" srcset="/assets/3d/puku/puku_line_kyoho-1x.webp 1x, /assets/3d/puku/puku_line_kyoho-2x.webp 2x" width="430" height="1016" alt="" loading="lazy" decoding="async"></picture>
-      </button>
-      <button type="button" class="pk__pick" data-flavour="muscat" aria-label="マスカット" data-i18n-aria-label="om.muscat">
-        <span class="pk__wash" aria-hidden="true"></span>
-        <img class="pk__shade" src="/assets/3d/puku/puku_shade_muscat.webp" width="450" height="210" alt="" loading="lazy" decoding="async">
-        <span class="pk__contact" aria-hidden="true"></span>
-        <picture><source media="(max-width: 900px)" srcset="/assets/3d/puku/puku_line_muscat-ph.webp"><img class="pk__pimg" src="/assets/3d/puku/puku_line_muscat-1x.webp" srcset="/assets/3d/puku/puku_line_muscat-1x.webp 1x, /assets/3d/puku/puku_line_muscat-2x.webp 2x" width="430" height="1016" alt="" loading="lazy" decoding="async"></picture>
-      </button>
-    </div>
-    <button type="button" class="pk__arrow pk__arrow--prev" aria-label="前の味" data-i18n-aria-label="om.prev"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button type="button" class="pk__arrow pk__arrow--next" aria-label="次の味" data-i18n-aria-label="om.next"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
-  <p class="pk__hint" aria-hidden="true" data-i18n="om.pillsLabel">味を選ぶ</p>
-  <div class="pk__proof" id="pk-proof">
-    <p class="pk__prooftitle" data-i18n="om.proofTitle">同じ3Dモデルから。</p>
-    <ul class="pk__thumbs">
-      <li data-kind="story"><button type="button" class="pk__shot" aria-haspopup="dialog"><img class="pk__thumb" data-kind="story" src="/assets/3d/puku/puku_proof_story_yuzu.webp" width="108" height="192" alt="PUKUコンブチャのボトルを使ったInstagramストーリー。味：ゆず" data-i18n-alt="om.altStoryYuzu" loading="lazy" decoding="async"></button><span class="pk__capn" aria-hidden="true">01</span><span class="pk__capt" data-i18n="om.story">ストーリー</span></li>
-      <li data-kind="shop"><button type="button" class="pk__shot" aria-haspopup="dialog"><img class="pk__thumb" data-kind="shop" src="/assets/3d/puku/puku_proof_shop_yuzu.webp" width="192" height="192" alt="PUKUコンブチャの商品ページ画像。味：ゆず" data-i18n-alt="om.altShopYuzu" loading="lazy" decoding="async"></button><span class="pk__capn" aria-hidden="true">02</span><span class="pk__capt" data-i18n="om.shop">ショップ</span></li>
-      <li data-kind="poster"><button type="button" class="pk__shot" aria-haspopup="dialog"><img class="pk__thumb" data-kind="poster" src="/assets/3d/puku/puku_proof_poster_yuzu.webp" data-i18n-src="om.posterSrcYuzu" width="144" height="192" alt="大きなPUKUコンブチャのボトルを使ったポスター。味：ゆず" data-i18n-alt="om.altPosterYuzu" loading="lazy" decoding="async"></button><span class="pk__capn" aria-hidden="true">03</span><span class="pk__capt" data-i18n="om.poster">ポスター</span></li>
-      <li data-kind="life"><button type="button" class="pk__shot" aria-haspopup="dialog"><img class="pk__thumb" data-kind="life" src="/assets/3d/puku/puku_proof_life.webp" width="342" height="192" alt="日差しの中の草原に並ぶ、PUKUの4本のボトル" data-i18n-alt="om.altLife" loading="lazy" decoding="async"></button><span class="pk__capn" aria-hidden="true">04</span><span class="pk__capt" data-i18n="om.life">ライフスタイル</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="v3-section proof" id="from-photos">
-  <h2 class="display proof__title" data-i18n="proof.heading">本物と<wbr>見分けが<wbr>つかない<wbr>精度。</h2>
-  <div class="proof__row">
-    <figure class="proof__media">
-      <img src="/assets/3d/bowl-photo-vs-render-720.webp" srcset="/assets/3d/bowl-photo-vs-render-360.webp 360w, /assets/3d/bowl-photo-vs-render-720.webp 720w, /assets/3d/bowl-photo-vs-render-1080.webp 1080w" sizes="(min-width: 760px) min(340px, 30vw), min(360px, calc(100vw - 40px))" width="1000" height="1339" loading="lazy" decoding="async" alt="左は実物の器を撮った写真4点、右は同じ角度の3Dレンダー" data-i18n-alt="v3d.proofAlt">
-      <figcaption data-i18n="proof.capBowl">手づくりの器：写真と3Dレンダー</figcaption>
-    </figure>
-    <figure class="proof__media">
-      <img src="/assets/3d/serum/serum-proof-studio-720.webp" srcset="/assets/3d/serum/serum-proof-studio-360.webp 360w, /assets/3d/serum/serum-proof-studio-720.webp 720w, /assets/3d/serum/serum-proof-studio-1080.webp 1080w" sizes="(min-width: 760px) min(340px, 30vw), min(360px, calc(100vw - 40px))" width="1000" height="1339" loading="lazy" decoding="async" alt="スポイト付きのガラス美容液ボトルの3Dレンダー。MIZUHAは架空のブランドです" data-i18n-alt="proof.altStudio">
-      <figcaption data-i18n="proof.capStudio">美容液MIZUHA：スタジオ写真（3Dレンダー）</figcaption>
-    </figure>
-    <figure class="proof__media">
-      <img src="/assets/3d/serum/serum-proof-deck-720.webp" srcset="/assets/3d/serum/serum-proof-deck-360.webp 360w, /assets/3d/serum/serum-proof-deck-720.webp 720w, /assets/3d/serum/serum-proof-deck-1080.webp 1080w" sizes="(min-width: 760px) min(340px, 30vw), min(360px, calc(100vw - 40px))" width="1000" height="1339" loading="lazy" decoding="async" alt="日の低いウッドデッキに置かれた、同じ美容液ボトルの3Dレンダー" data-i18n-alt="proof.altDeck">
-      <figcaption data-i18n="proof.capDeck">美容液MIZUHA：デッキの上（3Dレンダー）</figcaption>
-    </figure>
-  </div>
-  <div class="proof__body">
-    <ul class="proof__checks">
-      <li data-i18n="proof.check1">ラベルの文字</li>
-      <li data-i18n="proof.check2">形とサイズ</li>
-      <li data-i18n="proof.check3">素材と質感</li>
-    </ul>
-    <p data-i18n="v3d.proofCaption">実物の器は、<wbr>左が<wbr>写真、<wbr>右が<wbr>同じ<wbr>角度の<wbr>3Dレンダー。<wbr>色を<wbr>並べて<wbr>確かめています。<wbr>MIZUHAは<wbr>架空の<wbr>ブランドなので、<wbr>画像は<wbr>すべて<wbr>レンダーです。</p>
-  </div>
-</section>
-
-<!-- the slider: both pictures share one AI-made scene, only the bottle differs -->
-<section class="v3-section cmp" id="ai-scene" aria-labelledby="cmp-heading">
-  <h2 class="display" id="cmp-heading" data-i18n="cmp.heading">背景はAIで。<wbr>商品は、<wbr>正確に。</h2>
-  <p class="v3-intro" data-i18n="cmp.intro">AIの画像生成ツールは、ボトルの形を描き変え、ラベルの文字を崩してしまいます。私たちは、正確な3Dモデルを、AIで作ったどんな背景にも配置します。</p>
-  <div class="cmp__stage" id="cmp-stage">
-    <div class="cmp__layer cmp__layer--ours">
-      <img src="/assets/3d/puku/compare-ours-800.webp" srcset="/assets/3d/puku/compare-ours-540.webp 540w, /assets/3d/puku/compare-ours-800.webp 800w, /assets/3d/puku/compare-ours-1080.webp 1080w" sizes="(min-width: 540px) 480px, calc(100vw - 48px)" width="800" height="1000" loading="lazy" decoding="async" draggable="false" alt="AIで作った背景に配置した、PUKUゆずボトルの3Dモデル" data-i18n-alt="cmp.altOurs">
-      <span class="cmp__tag cmp__tag--right" data-i18n="cmp.right">AIの背景＋<wbr>当社の3Dモデル</span>
-    </div>
-    <div class="cmp__layer cmp__layer--ai">
-      <img src="/assets/3d/puku/compare-ai-896.webp" srcset="/assets/3d/puku/compare-ai-540.webp 540w, /assets/3d/puku/compare-ai-896.webp 896w" sizes="(min-width: 540px) 480px, calc(100vw - 48px)" width="896" height="1120" loading="lazy" decoding="async" draggable="false" alt="AIが作ったボトル。ガラスではなくペットボトルで、ロゴもラベルも違います" data-i18n-alt="cmp.altAi">
-      <span class="cmp__tag cmp__tag--left" data-i18n="cmp.left">AIのみ</span>
-    </div>
-    <input type="range" class="cmp__range" id="cmp-range" min="0" max="100" step="1" value="50" aria-label="2枚の画像を比べる：AIのみの画像を表示する割合" data-i18n-aria-label="cmp.slider">
-    <span class="cmp__divider" aria-hidden="true"><span class="cmp__knob">‹ ›</span></span>
-  </div>
-  <div class="cmp__crops">
-    <figure><img src="/assets/3d/puku/compare-crop-ai.webp" width="448" height="200" loading="lazy" decoding="async" alt="AIが作ったラベルの拡大。「KOMBUCHA」の綴りと日本語の文字が間違っています" data-i18n-alt="cmp.altCropAi"><figcaption data-i18n="cmp.left">AIのみ</figcaption></figure>
-    <figure><img src="/assets/3d/puku/compare-crop-ours.webp" width="448" height="200" loading="lazy" decoding="async" alt="当社の3Dモデルのラベルの拡大。すべての文字が正確です" data-i18n-alt="cmp.altCropOurs"><figcaption data-i18n="cmp.cropOurs">当社の3Dモデル</figcaption></figure>
-  </div>
-</section>
-
-<!-- one bottle, three labels -->
-<section class="v3-section mkt" id="markets" aria-labelledby="mkt-heading">
-  <h2 class="display" id="mkt-heading" data-i18n="mkt.heading">ひとつのモデルで、<wbr>どの国にも。</h2>
-  <p class="v3-intro" data-i18n="mkt.intro">撮り直しをせずに、国ごとにラベルを差し替えられます。</p>
-  <div class="mkt__tabs" role="tablist" aria-label="ラベルの言語" data-i18n-aria-label="mkt.tabs">
-    <button type="button" role="tab" id="mkt-tab-jp" data-market="jp" aria-selected="true" aria-controls="mkt-stage" lang="ja">日本</button>
-    <button type="button" role="tab" id="mkt-tab-en" data-market="en" aria-selected="false" aria-controls="mkt-stage" tabindex="-1" lang="en">English</button>
-    <button type="button" role="tab" id="mkt-tab-cn" data-market="cn" aria-selected="false" aria-controls="mkt-stage" tabindex="-1" lang="zh-Hans">中文</button>
-  </div>
-  <div class="mkt__stage" id="mkt-stage" role="tabpanel" aria-labelledby="mkt-tab-jp">
-      <img class="mkt__shot is-on" id="mkt-shot-jp" src="/assets/3d/puku/market-jp-840.webp" srcset="/assets/3d/puku/market-jp-480.webp 480w, /assets/3d/puku/market-jp-840.webp 840w, /assets/3d/puku/market-jp-1080.webp 1080w" sizes="(min-width: 540px) 420px, calc(100vw - 48px)" width="840" height="1120" loading="lazy" decoding="async" alt="日本向けラベルのPUKUゆずボトル" data-i18n-alt="mkt.alt_jp">
-      <img class="mkt__shot" id="mkt-shot-en" src="/assets/3d/puku/market-en-840.webp" srcset="/assets/3d/puku/market-en-480.webp 480w, /assets/3d/puku/market-en-840.webp 840w, /assets/3d/puku/market-en-1080.webp 1080w" sizes="(min-width: 540px) 420px, calc(100vw - 48px)" width="840" height="1120" loading="lazy" decoding="async" alt="英語の輸出向けラベルのPUKUゆずボトル" data-i18n-alt="mkt.alt_en">
-      <img class="mkt__shot" id="mkt-shot-cn" src="/assets/3d/puku/market-cn-840.webp" srcset="/assets/3d/puku/market-cn-480.webp 480w, /assets/3d/puku/market-cn-840.webp 840w, /assets/3d/puku/market-cn-1080.webp 1080w" sizes="(min-width: 540px) 420px, calc(100vw - 48px)" width="840" height="1120" loading="lazy" decoding="async" alt="簡体字中国語ラベルのPUKUゆずボトル" data-i18n-alt="mkt.alt_cn">
-  </div>
-</section>
-
-<section class="v3-section shopsec" id="examples">
-  <h2 class="display" data-i18n="smp.heading">あなたの<wbr>ショップに、<wbr>3Dを。</h2>
-  <p class="shopsec__sub" data-i18n="smp.sub">商品を<wbr>タップして、<wbr>お客様のように<wbr>回して<wbr>みてください。</p>
-  <div class="tabletwrap">
-    <div class="tablet" id="tablet">
-      <span class="tablet__cam" aria-hidden="true"></span>
-      <div class="shop">
-        <div class="shop__bar">
-          <button type="button" class="shop__back" id="shop-back" hidden><span aria-hidden="true">&larr;</span> <span data-i18n="smp.goBack">戻る</span></button>
-          <p class="shop__name" data-i18n="smp.shopName">Aura Sites サンプル</p>
-          <button type="button" class="shop__searchbtn" id="shop-search-toggle" aria-expanded="false" aria-controls="shop-search" aria-label="サンプルを検索" data-i18n-aria-label="smp.search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-        </div>
-        <div class="shop__search" id="shop-search" hidden>
-          <input type="search" id="shop-query" autocomplete="off" enterkeyhint="search" placeholder="サンプルを検索" data-i18n-placeholder="smp.search" aria-label="サンプルを検索" data-i18n-aria-label="smp.search">
-        </div>
-        <div class="shop__scroll" id="shop-scroll">
-          <div class="shop__home" id="shop-home">
-            <div class="shop__tabs" role="group" aria-label="業種でサンプルを絞り込む" data-i18n-aria-label="smp.filtersLabel">
-            <button type="button" class="shop__chip" data-filter="all" aria-pressed="true" data-i18n="smp.filter_all">すべて</button>
-            <button type="button" class="shop__chip" data-filter="drinks" aria-pressed="false" data-i18n="smp.filter_drinks">飲料・日本酒</button>
-            <button type="button" class="shop__chip" data-filter="home" aria-pressed="false" data-i18n="smp.filter_home">器・インテリア</button>
-            <button type="button" class="shop__chip" data-filter="food" aria-pressed="false" data-i18n="smp.filter_food">食品・お茶</button>
-            </div>
-            <ul class="shop__grid">
-            <li class="shop__card" id="sample-puku" data-cat="drinks">
-      <button type="button" class="shop__open" data-sample="puku">
-        <picture><source type="image/webp" srcset="/assets/3d/puku/puku_hero_yuzu-800.webp 800w, /assets/3d/puku/puku_hero_yuzu-1600.webp 1600w" sizes="(max-width: 699px) 112px, 340px"><img src="/assets/3d/puku/puku_hero_yuzu-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture>
-        <span class="shop__text">
-          <span class="shop__title" data-i18n="smp.title_puku">PUKU<wbr> コンブチャ<wbr> 4つの味</span>
-          <span class="shop__tags"><span data-i18n="smp.tag_studio">スタジオ画像</span><span data-i18n="smp.tag_viewer">3Dビューアー</span><span data-i18n="smp.tag_ar">AR</span><span data-i18n="smp.tag_colours">色違い</span></span>
-        </span>
-      </button>
-    </li>
-            <li class="shop__card" id="sample-sake" data-cat="drinks">
-      <button type="button" class="shop__open" data-sample="sake">
-        <picture><source type="image/webp" srcset="/assets/3d/sake/sake_front-800.webp 800w, /assets/3d/sake/sake_front-1600.webp 1600w" sizes="(max-width: 699px) 112px, 340px"><img src="/assets/3d/sake/sake_front-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture>
-        <span class="shop__text">
-          <span class="shop__title" data-i18n="smp.title_sake">南部美人<wbr> スーパーフローズン</span>
-          <span class="shop__tags"><span data-i18n="smp.tag_studio">スタジオ画像</span><span data-i18n="smp.tag_viewer">3Dビューアー</span></span>
-          <span class="shop__label" data-i18n="smp.labelUnofficial">制作サンプル（非公式）。<wbr>このブランドとは<wbr>提携関係は<wbr>ありません。</span>
-        </span>
-      </button>
-    </li>
-            <li class="shop__card" id="sample-bowl" data-cat="home">
-      <button type="button" class="shop__open" data-sample="bowl">
-        <picture><source type="image/webp" srcset="/assets/3d/bowl-front-600.webp 600w, /assets/3d/bowl-front-1000.webp 1000w" sizes="(max-width: 699px) 112px, 340px"><img src="/assets/3d/bowl-front-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt=""></picture>
-        <span class="shop__text">
-          <span class="shop__title" data-i18n="smp.title_bowl">手づくりの<wbr>陶器の器</span>
-          <span class="shop__tags"><span data-i18n="smp.tag_studio">スタジオ画像</span><span data-i18n="smp.tag_life">ライフスタイル</span><span data-i18n="smp.tag_video">360°動画</span><span data-i18n="smp.tag_ar">AR</span></span>
-          <span class="shop__label" data-i18n="smp.labelBowl">自作の器</span>
-        </span>
-      </button>
-    </li>
-            <li class="shop__card" id="sample-vase" data-cat="home">
-      <button type="button" class="shop__open" data-sample="vase">
-        <picture><source type="image/webp" srcset="/assets/3d/vase/vase_front-800.webp 800w, /assets/3d/vase/vase_front-1600.webp 1600w" sizes="(max-width: 699px) 112px, 340px"><img src="/assets/3d/vase/vase_front-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture>
-        <span class="shop__text">
-          <span class="shop__title" data-i18n="smp.title_vase">nokaze<wbr> 彫りガラスの<wbr>一輪挿し</span>
-          <span class="shop__tags"><span data-i18n="smp.tag_studio">スタジオ画像</span><span data-i18n="smp.tag_life">ライフスタイル</span><span data-i18n="smp.tag_ar">AR</span></span>
-          <span class="shop__label" data-i18n="smp.labelUnofficial">制作サンプル（非公式）。<wbr>このブランドとは<wbr>提携関係は<wbr>ありません。</span>
-        </span>
-      </button>
-    </li>
-            <li class="shop__card" id="sample-tin" data-cat="food">
-      <button type="button" class="shop__open" data-sample="tin">
-        <picture><source type="image/webp" srcset="/assets/3d/tin/tin-front-800.webp 800w, /assets/3d/tin/tin-front-1600.webp 1600w" sizes="(max-width: 699px) 112px, 340px"><img src="/assets/3d/tin/tin-front-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture>
-        <span class="shop__text">
-          <span class="shop__title" data-i18n="smp.title_tin">rocky's matcha<wbr> 単一品種抹茶缶</span>
-          <span class="shop__tags"><span data-i18n="smp.tag_studio">スタジオ画像</span><span data-i18n="smp.tag_life">ライフスタイル</span><span data-i18n="smp.tag_viewer">3Dビューアー</span></span>
-          <span class="shop__label" data-i18n="smp.labelUnofficial">制作サンプル（非公式）。<wbr>このブランドとは<wbr>提携関係は<wbr>ありません。</span>
-        </span>
-      </button>
-    </li>
-            </ul>
-            <p class="shop__empty" id="shop-empty" role="status" hidden data-i18n="smp.noResults">一致するサンプルがありません。</p>
-          </div>
-          <div class="shop__product" id="shop-product" role="region" aria-labelledby="pp-title" hidden></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="smp__we">
-    <p data-i18n="smp.weHeading">対応ジャンル</p>
-    <ul>
-      <li data-i18n="smp.we1">化粧品・香水</li>
-      <li data-i18n="smp.we2">飲料・日本酒</li>
-      <li data-i18n="smp.we3">器・インテリア</li>
-      <li data-i18n="smp.we4">ジュエリー・アクセサリー</li>
-      <li data-i18n="smp.we5">サプリ・プロテイン</li>
-    </ul>
-  </div>
-</section>
-
-<template id="tpl-puku">
-  <article class="pp">
-    <div class="pp__info">
-      <h3 class="pp__title" id="pp-title" data-i18n="smp.title_puku">PUKU<wbr> コンブチャ<wbr> 4つの味</h3>
-      <p class="shop__tags"><span data-i18n="smp.tag_studio">スタジオ画像</span><span data-i18n="smp.tag_viewer">3Dビューアー</span><span data-i18n="smp.tag_ar">AR</span><span data-i18n="smp.tag_colours">色違い</span></p>
-    </div>
-    <div class="pp__stage">
-      <div class="pp__viewer" data-model="/assets/3d/puku/puku_yuzu.glb" data-ios="/assets/3d/puku/puku_yuzu.usdz" data-env="/assets/3d/env/puku.hdr" data-backdrop="/assets/3d/env/backdrop.hdr" data-poster="/assets/3d/puku/puku_hero_yuzu-800.webp" data-ar="1" aria-label="PUKUコンブチャのボトルの3Dモデル" data-i18n-aria-label="smp.model_puku"><button type="button" slot="ar-button" class="btn pp__ar" data-i18n="smp.arButton">お部屋に置いてみる</button></div>
-      <p class="pp__hint" data-i18n="smp.hint">ドラッグで回せます</p>
-    </div>
-    <div class="pp__options">
-      <h4 class="pp__heading" data-i18n="smp.flavour">味</h4>
-      <div class="pp__chips" role="group" aria-label="味を選ぶ" data-i18n-aria-label="om.pillsLabel">
-        <button type="button" class="shop__chip" data-model="/assets/3d/puku/puku_yuzu.glb" data-ios="/assets/3d/puku/puku_yuzu.usdz" data-poster="/assets/3d/puku/puku_hero_yuzu-800.webp" aria-pressed="true" data-i18n="om.yuzu">ゆず</button>
-        <button type="button" class="shop__chip" data-model="/assets/3d/puku/puku_ume.glb" data-ios="/assets/3d/puku/puku_ume.usdz" data-poster="/assets/3d/puku/puku_hero_ume-800.webp" aria-pressed="false" data-i18n="om.chip_ume">梅</button>
-        <button type="button" class="shop__chip" data-model="/assets/3d/puku/puku_kyoho.glb" data-ios="/assets/3d/puku/puku_kyoho.usdz" data-poster="/assets/3d/puku/puku_hero_kyoho-800.webp" aria-pressed="false" data-i18n="om.chip_kyoho">巨峰</button>
-        <button type="button" class="shop__chip" data-model="/assets/3d/puku/puku_muscat.glb" data-ios="/assets/3d/puku/puku_muscat.usdz" data-poster="/assets/3d/puku/puku_hero_muscat-800.webp" aria-pressed="false" data-i18n="om.muscat">マスカット</button>
-      </div>
-    </div>
-    <div class="pp__media">
-      <h4 class="pp__heading" data-i18n="smp.tag_studio">スタジオ画像</h4>
-      <div class="pp__grid">
-        <figure class="pp__wide"><picture><source type="image/webp" srcset="/assets/3d/puku/puku_lineup-800.webp 800w, /assets/3d/puku/puku_lineup-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/puku/puku_lineup-1000.jpg" width="1000" height="625" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.lineup">ラインナップ</figcaption></figure>
-        <figure class="pp__wide"><picture><source type="image/webp" srcset="/assets/3d/puku/puku_lineup_angle-800.webp 800w, /assets/3d/puku/puku_lineup_angle-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/puku/puku_lineup_angle-1000.jpg" width="1000" height="625" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.lineupAngle">斜めのラインナップ</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/puku/puku_hero_yuzu-800.webp 800w, /assets/3d/puku/puku_hero_yuzu-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/puku/puku_hero_yuzu-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="om.yuzu">ゆず</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/puku/puku_hero_ume-800.webp 800w, /assets/3d/puku/puku_hero_ume-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/puku/puku_hero_ume-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="om.ume">うめ</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/puku/puku_hero_kyoho-800.webp 800w, /assets/3d/puku/puku_hero_kyoho-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/puku/puku_hero_kyoho-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="om.kyoho">きょほう</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/puku/puku_hero_muscat-800.webp 800w, /assets/3d/puku/puku_hero_muscat-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/puku/puku_hero_muscat-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="om.muscat">マスカット</figcaption></figure>
-      </div>
-    </div>
-  </article>
-</template>
-<template id="tpl-sake">
-  <article class="pp">
-    <div class="pp__info">
-      <h3 class="pp__title" id="pp-title" data-i18n="smp.title_sake">南部美人<wbr> スーパーフローズン</h3>
-      <p class="shop__tags"><span data-i18n="smp.tag_studio">スタジオ画像</span><span data-i18n="smp.tag_viewer">3Dビューアー</span></p>
-      <p class="shop__label" data-i18n="smp.labelUnofficial">制作サンプル（非公式）。<wbr>このブランドとは<wbr>提携関係は<wbr>ありません。</p>
-    </div>
-    <div class="pp__stage">
-      <div class="pp__viewer" data-model="/assets/3d/sake/sake.glb" data-poster="/assets/3d/sake/sake_front-800.webp" aria-label="日本酒ボトルの3Dモデル" data-i18n-aria-label="smp.model_sake"></div>
-      <p class="pp__hint" data-i18n="smp.hint">ドラッグで回せます</p>
-    </div>
-    <div class="pp__media">
-      <h4 class="pp__heading" data-i18n="smp.tag_studio">スタジオ画像</h4>
-      <div class="pp__grid">
-        <figure><picture><source type="image/webp" srcset="/assets/3d/sake/sake_front-800.webp 800w, /assets/3d/sake/sake_front-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/sake/sake_front-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.front">正面</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/sake/sake_threequarter-800.webp 800w, /assets/3d/sake/sake_threequarter-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/sake/sake_threequarter-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.three">斜め</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/sake/sake_print-800.webp 800w, /assets/3d/sake/sake_print-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/sake/sake_print-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.labelShot">ラベルの拡大</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/sake/sake_cap-800.webp 800w, /assets/3d/sake/sake_cap-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/sake/sake_cap-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.capShot">キャップの拡大</figcaption></figure>
-      </div>
-    </div>
-  </article>
-</template>
-<template id="tpl-bowl">
-  <article class="pp">
-    <div class="pp__info">
-      <h3 class="pp__title" id="pp-title" data-i18n="smp.title_bowl">手づくりの<wbr>陶器の器</h3>
-      <p class="shop__tags"><span data-i18n="smp.tag_studio">スタジオ画像</span><span data-i18n="smp.tag_life">ライフスタイル</span><span data-i18n="smp.tag_video">360°動画</span><span data-i18n="smp.tag_ar">AR</span></p>
-      <p class="shop__label" data-i18n="smp.labelBowl">自作の器</p>
-    </div>
-    <div class="pp__stage">
-      <div class="pp__viewer" data-model="/assets/3d/bowl.glb" data-tone="agx" data-exposure="1.55" data-poster="/assets/3d/bowl-front-1000.webp" data-ios="/assets/3d/bowl.usdz" data-ar="1" aria-label="黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器" data-i18n-aria-label="v3d.modelAlt"><button type="button" slot="ar-button" class="btn pp__ar" data-i18n="smp.arButton">お部屋に置いてみる</button></div>
-      <p class="pp__hint" data-i18n="smp.hint">ドラッグで回せます</p>
-    </div>
-    <div class="pp__media">
-      <h4 class="pp__heading" data-i18n="smp.tag_studio">スタジオ画像</h4>
-      <div class="pp__grid">
-        <figure><picture><source type="image/webp" srcset="/assets/3d/bowl-front-600.webp 600w, /assets/3d/bowl-front-1000.webp 1000w, /assets/3d/bowl-front-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/bowl-front-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.front">正面</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/bowl-inside-600.webp 600w, /assets/3d/bowl-inside-1000.webp 1000w, /assets/3d/bowl-inside-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/bowl-inside-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.inside">内側</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/bowl-top-600.webp 600w, /assets/3d/bowl-top-1000.webp 1000w, /assets/3d/bowl-top-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/bowl-top-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.top">上から</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/bowl-side-600.webp 600w, /assets/3d/bowl-side-1000.webp 1000w, /assets/3d/bowl-side-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/bowl-side-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.side">横から</figcaption></figure>
-        <figure><video controls muted loop playsinline preload="none" width="720" height="720" poster="/assets/3d/bowl-turntable-poster.jpg" aria-label="制作サンプルの360°動画：陶器の器がぐるっと一周します" data-i18n-aria-label="v3d.video360Label"><source src="/assets/3d/bowl-turntable.mp4" type="video/mp4"><source src="/assets/3d/bowl-turntable.webm" type="video/webm"></video><figcaption data-i18n="smp.tag_video">360°動画</figcaption></figure>
-        <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/bowl-scene-plaster-portrait-800.webp 800w, /assets/3d/bowl-scene-plaster-portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/bowl-scene-plaster-1000.webp 1000w, /assets/3d/bowl-scene-plaster-1920.webp 1920w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/bowl-scene-plaster-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.plaster">使用シーン：白い壁</figcaption></figure>
-        <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/bowl-scene-deck-portrait-800.webp 800w, /assets/3d/bowl-scene-deck-portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/bowl-scene-deck-1000.webp 1000w, /assets/3d/bowl-scene-deck-1920.webp 1920w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/bowl-scene-deck-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.deck">使用シーン：木のデッキ</figcaption></figure>
-        <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/bowl-scene-tile-portrait-800.webp 800w, /assets/3d/bowl-scene-tile-portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/bowl-scene-tile-1000.webp 1000w, /assets/3d/bowl-scene-tile-1920.webp 1920w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/bowl-scene-tile-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.tile">使用シーン：タイル</figcaption></figure>
-      </div>
-    </div>
-  </article>
-</template>
-<template id="tpl-vase">
-  <article class="pp">
-    <div class="pp__info">
-      <h3 class="pp__title" id="pp-title" data-i18n="smp.title_vase">nokaze<wbr> 彫りガラスの<wbr>一輪挿し</h3>
-      <p class="shop__tags"><span data-i18n="smp.tag_studio">スタジオ画像</span><span data-i18n="smp.tag_life">ライフスタイル</span><span data-i18n="smp.tag_ar">AR</span></p>
-      <p class="shop__label" data-i18n="smp.labelUnofficial">制作サンプル（非公式）。<wbr>このブランドとは<wbr>提携関係は<wbr>ありません。</p>
-    </div>
-    <div class="pp__stage">
-      <div class="pp__viewer" data-model="/assets/3d/vase/vase.glb" data-poster="/assets/3d/vase/vase_front-800.webp" data-ar="1" aria-label="一輪挿しの3Dモデル" data-i18n-aria-label="smp.model_vase"><button type="button" slot="ar-button" class="btn pp__ar" data-i18n="smp.arButton">お部屋に置いてみる</button></div>
-      <p class="pp__hint" data-i18n="smp.hint">ドラッグで回せます</p>
-    </div>
-    <div class="pp__media">
-      <h4 class="pp__heading" data-i18n="smp.tag_studio">スタジオ画像</h4>
-      <div class="pp__grid">
-        <figure><picture><source type="image/webp" srcset="/assets/3d/vase/vase_front-800.webp 800w, /assets/3d/vase/vase_front-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/vase/vase_front-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.front">正面</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/vase/vase_threequarter-800.webp 800w, /assets/3d/vase/vase_threequarter-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/vase/vase_threequarter-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.three">斜め</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/vase/vase_top-800.webp 800w, /assets/3d/vase/vase_top-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/vase/vase_top-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.top">上から</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/vase/vase_detail-800.webp 800w, /assets/3d/vase/vase_detail-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/vase/vase_detail-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.detail">細部</figcaption></figure>
-        <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/vase/scene_plaster_portrait-800.webp 800w, /assets/3d/vase/scene_plaster_portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/vase/scene_plaster_wide-800.webp 800w, /assets/3d/vase/scene_plaster_wide-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/vase/scene_plaster_wide-1000.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.plaster">使用シーン：白い壁</figcaption></figure>
-        <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/vase/scene_deck_portrait-800.webp 800w, /assets/3d/vase/scene_deck_portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/vase/scene_deck_wide-800.webp 800w, /assets/3d/vase/scene_deck_wide-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/vase/scene_deck_wide-1000.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.deck">使用シーン：木のデッキ</figcaption></figure>
-        <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/vase/scene_tile_portrait-800.webp 800w, /assets/3d/vase/scene_tile_portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/vase/scene_tile_wide-800.webp 800w, /assets/3d/vase/scene_tile_wide-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/vase/scene_tile_wide-1000.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.tile">使用シーン：タイル</figcaption></figure>
-      </div>
-    </div>
-  </article>
-</template>
-<template id="tpl-tin">
-  <article class="pp">
-    <div class="pp__info">
-      <h3 class="pp__title" id="pp-title" data-i18n="smp.title_tin">rocky's matcha<wbr> 単一品種抹茶缶</h3>
-      <p class="shop__tags"><span data-i18n="smp.tag_studio">スタジオ画像</span><span data-i18n="smp.tag_life">ライフスタイル</span><span data-i18n="smp.tag_viewer">3Dビューアー</span></p>
-      <p class="shop__label" data-i18n="smp.labelUnofficial">制作サンプル（非公式）。<wbr>このブランドとは<wbr>提携関係は<wbr>ありません。</p>
-    </div>
-    <div class="pp__stage">
-      <div class="pp__viewer" data-model="/assets/3d/tin/tin.glb" data-env="/assets/3d/env/tin.hdr" data-poster="/assets/3d/tin/tin-front-800.webp" aria-label="抹茶缶の3Dモデル" data-i18n-aria-label="smp.model_tin"></div>
-      <p class="pp__hint" data-i18n="smp.hint">ドラッグで回せます</p>
-    </div>
-    <div class="pp__media">
-      <h4 class="pp__heading" data-i18n="smp.tag_studio">スタジオ画像</h4>
-      <div class="pp__grid">
-        <figure><picture><source type="image/webp" srcset="/assets/3d/tin/tin-front-800.webp 800w, /assets/3d/tin/tin-front-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/tin/tin-front-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.front">正面</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/tin/tin-threequarter-800.webp 800w, /assets/3d/tin/tin-threequarter-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/tin/tin-threequarter-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.three">斜め</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/tin/tin-top-800.webp 800w, /assets/3d/tin/tin-top-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/tin/tin-top-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.top">上から</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/tin/tin-back-800.webp 800w, /assets/3d/tin/tin-back-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/tin/tin-back-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.back">背面</figcaption></figure>
-        <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/tin/tin-scene-plaster-portrait-800.webp 800w, /assets/3d/tin/tin-scene-plaster-portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/tin/tin-scene-plaster-1000.webp 1000w, /assets/3d/tin/tin-scene-plaster-1920.webp 1920w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/tin/tin-scene-plaster-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.plaster">使用シーン：白い壁</figcaption></figure>
-        <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/tin/tin-scene-deck-portrait-800.webp 800w, /assets/3d/tin/tin-scene-deck-portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/tin/tin-scene-deck-1000.webp 1000w, /assets/3d/tin/tin-scene-deck-1920.webp 1920w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/tin/tin-scene-deck-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.deck">使用シーン：木のデッキ</figcaption></figure>
-        <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/tin/tin-scene-tile-portrait-800.webp 800w, /assets/3d/tin/tin-scene-tile-portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/tin/tin-scene-tile-1000.webp 1000w, /assets/3d/tin/tin-scene-tile-1920.webp 1920w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/tin/tin-scene-tile-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.tile">使用シーン：タイル</figcaption></figure>
-      </div>
-    </div>
-  </article>
-</template>
 
 <section class="v3-section v3-how" id="how">
   <h2 class="display" data-i18n="v3d.howHeading">ご依頼の流れ</h2>
@@ -686,42 +257,6 @@
       <p data-i18n="v3d.step3">ネットショップ、<wbr>SNS、<wbr>印刷物に<wbr>そのまま<wbr>使えます。</p>
     </li>
   </ol>
-  <figure class="v3-behind">
-    <a href="/assets/3d/bowl-behind-the-scenes-2400.webp">
-      <picture>
-        <source type="image/webp" srcset="/assets/3d/bowl-behind-the-scenes-1200.webp 1200w, /assets/3d/bowl-behind-the-scenes-2400.webp 2400w" sizes="(max-width: 600px) 92vw, 520px">
-        <img src="/assets/3d/bowl-behind-the-scenes-2400.jpg" width="2400" height="1380" loading="lazy" decoding="async" alt="Blenderの制作画面。陶器の器の3Dモデル、質感のノード、写真から作ったテクスチャ" data-i18n-alt="v3d.behindAlt">
-      </picture>
-    </a>
-    <figcaption data-i18n="v3d.behindCaption">実際の<wbr>制作画面です。<wbr>3Dソフト（Blender）で、<wbr>形・<wbr>釉薬の質感・<wbr>光を<wbr>一つずつ<wbr>調整しています。</figcaption>
-  </figure>
-</section>
-
-<!-- products that are not made yet: the packaging file on the left, the finished render on the right -->
-<section class="v3-section unmade" id="not-made-yet" aria-labelledby="unmade-heading">
-  <h2 class="display" id="unmade-heading" data-i18n="unmade.heading">発売前の<wbr>商品も、<wbr>画像にできます。</h2>
-  <p class="v3-intro" data-i18n="unmade.text">パッケージデータ、<wbr>スケッチ、<wbr>CAD図面を<wbr>お送りください。<wbr>商品を<wbr>3Dで<wbr>制作し、<wbr>量産前に<wbr>発売用の<wbr>画像を<wbr>ご用意します。</p>
-  <div class="unmade__pair">
-    <figure class="unmade__file">
-      <img src="/assets/3d/puku/puku_label_flat-1320.webp" srcset="/assets/3d/puku/puku_label_flat-660.webp 660w, /assets/3d/puku/puku_label_flat-1320.webp 1320w" sizes="(min-width: 760px) 520px, calc(100vw - 48px)" width="1320" height="569" loading="lazy" decoding="async" alt="PUKUゆずのラベルを平面に開いたパッケージデータ" data-i18n-alt="unmade.altFile">
-      <figcaption data-i18n="unmade.capFile">ラベルデータ</figcaption>
-    </figure>
-    <span class="unmade__arrow" aria-hidden="true">→</span>
-    <figure class="unmade__shot">
-      <img src="/assets/3d/puku/puku_hero_yuzu-800.webp" srcset="/assets/3d/puku/puku_hero_yuzu-800.webp 800w, /assets/3d/puku/puku_hero_yuzu-1600.webp 1600w" sizes="(min-width: 760px) 300px, min(300px, calc(100vw - 48px))" width="800" height="1000" loading="lazy" decoding="async" alt="そのラベルを貼ったPUKUゆずのボトルの3D完成画像" data-i18n-alt="unmade.altRender">
-      <figcaption data-i18n="unmade.capRender">完成画像</figcaption>
-    </figure>
-  </div>
-  <div class="unmade__for">
-    <p data-i18n="unmade.goodFor">こんなときに：</p>
-    <ul>
-      <li data-i18n="unmade.for1">新フレーバー</li>
-      <li data-i18n="unmade.for2">限定品</li>
-      <li data-i18n="unmade.for3">クラウドファンディング</li>
-      <li data-i18n="unmade.for4">予約販売</li>
-    </ul>
-  </div>
-  <a class="btn primary" href="#quote" data-quote-unmade data-i18n="unmade.button">アイデアを相談する</a>
 </section>
 
 <section class="v3-section qf" id="quote">
@@ -737,6 +272,7 @@
         <option value="cosmetics" data-i18n="qf.cat_cosmetics">化粧品・香水</option>
         <option value="drinks" data-i18n="qf.cat_drinks">飲料</option>
         <option value="food" data-i18n="qf.cat_food">食品</option>
+        <option value="sauna-furniture" data-i18n="qf.cat_sauna">サウナ・家具</option>
         <option value="homeware" data-i18n="qf.cat_homeware">器・インテリア</option>
         <option value="jewellery" data-i18n="qf.cat_jewellery">ジュエリー</option>
         <option value="other" data-i18n="qf.cat_other">その他</option>
@@ -805,164 +341,23 @@
   <div class="qf__cal" id="qf-cal" hidden></div>
 </section>
 
-<section class="v3-section v3-websites">
-  <h2 class="display" data-i18n="v3d.websitesHeading">見せる<wbr>場所も、<wbr>作れます</h2>
-  <p class="v3-intro" data-i18n="v3d.websitesBody">日本語と<wbr>英語の<wbr>ホームページも<wbr>制作しています。<wbr>3Dの<wbr>商品を<wbr>組み込んだ<wbr>状態で<wbr>お届けします。</p>
-  <a class="btn" href="/websites" data-i18n="v3d.websitesCta">ホームページ制作を見る</a>
-</section>
-
-<section class="faq" id="faq">
-  <div class="faq-head">
-    <h2 class="display" data-i18n="faq.heading">よくあるご質問</h2>
-  </div>
-  <div class="faq-list">
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q1">商品を<wbr>送る<wbr>必要は<wbr>ありますか？</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a1">いいえ。<wbr>はっきり<wbr>写った<wbr>写真が<wbr>4⁠〜⁠5枚あれば、<wbr>足りることが<wbr>ほとんどです。<wbr>形が<wbr>複雑な<wbr>場合は、<wbr>商品を<wbr>お預かりすることがあります。</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q2">どのくらいの<wbr>期間が<wbr>かかりますか？</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a2">1商品あたり、<wbr>通常<wbr>5⁠〜⁠10営業日です。</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q3">画像は<wbr>どこでも<wbr>使えますか？</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a3">はい。<wbr>ホームページ、<wbr>ネットショップ、<wbr>SNS、<wbr>印刷物に<wbr>お使いいただけます。</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q4">他社が<wbr>制作した<wbr>ホームページにも、<wbr>3Dビューを<wbr>追加できますか？</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a4">はい。<wbr>必要な<wbr>ファイルと、<wbr>貼り付けて<wbr>使える<wbr>コードを<wbr>お渡しします。</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q5">3Dの形が<wbr>イメージと<wbr>違う場合は<wbr>どうなりますか？</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a5">最終的な<wbr>画像を<wbr>制作する前に、<wbr>形を<wbr>ご確認・<wbr>ご承認いただきます。</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q6">費用は<wbr>どのくらいですか？</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a6">商品の<wbr>数、<wbr>素材、<wbr>必要な<wbr>ものに<wbr>よって<wbr>変わります。<wbr>写真を<wbr>何枚か<wbr>お送り<wbr>いただければ、<wbr>総額の<wbr>お見積もりを<wbr>お返しします。<wbr>ご依頼の<wbr>義務は<wbr>ありません。<wbr>まずは<wbr>1商品から<wbr>どうぞ。<wbr>3Dモデルに<wbr>ご満足<wbr>いただけなければ、<wbr>お支払いは<wbr>不要です。</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q7">まだ<wbr>完成していない<wbr>商品でも<wbr>依頼できますか？</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a7">はい。<wbr>パッケージデータ、<wbr>スケッチ、<wbr>CAD図面から<wbr>制作できます。<wbr>最終画像の<wbr>制作前に、<wbr>3Dの形状を<wbr>ご確認いただきます。</p></div>
-    </div>
-  </div>
-</section>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "inLanguage": "ja",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "商品を送る必要はありますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "いいえ。はっきり写った写真が4〜5枚あれば、足りることがほとんどです。形が複雑な場合は、商品をお預かりすることがあります。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "どのくらいの期間がかかりますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "1商品あたり、通常5〜10営業日です。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "画像はどこでも使えますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "はい。ホームページ、ネットショップ、SNS、印刷物にお使いいただけます。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "他社が制作したホームページにも、3Dビューを追加できますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "はい。必要なファイルと、貼り付けて使えるコードをお渡しします。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "3Dの形がイメージと違う場合はどうなりますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "最終的な画像を制作する前に、形をご確認・ご承認いただきます。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "費用はどのくらいですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "商品の数、素材、必要なものによって変わります。写真を何枚かお送りいただければ、総額のお見積もりをお返しします。ご依頼の義務はありません。まずは1商品からどうぞ。3Dモデルにご満足いただけなければ、お支払いは不要です。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "まだ完成していない商品でも依頼できますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "はい。パッケージデータ、スケッチ、CAD図面から制作できます。最終画像の制作前に、3Dの形状をご確認いただきます。"
-      }
-    }
-  ]
-}
-</script>
-
-<section class="v3-section v3-cta offer">
-  <h2 class="display" data-i18n="v3d.ctaHeading">まずは<wbr>1商品から。</h2>
-  <p class="offer__promise" data-i18n="v3d.ctaPromise">3Dモデルに<wbr>ご満足いただけなければ、<wbr>お支払いは<wbr>不要です。</p>
-  <ul class="offer__points">
-    <li data-i18n="v3d.ctaPoint1">写真は4〜5枚で十分です</li>
-    <li data-i18n="v3d.ctaPoint2">5〜10営業日で仕上がります</li>
-    <li data-i18n="v3d.ctaPoint3">2営業日以内にお返事します</li>
-  </ul>
-  <a class="btn primary" href="#quote" data-quote-count="1" data-i18n="v3d.ctaButton">商品について相談する</a>
-  <p class="v3-updated" data-i18n="v3d.lastUpdated">最終更新日：2026年12月24日</p>
-</section>
-
 </main>
 
 <footer id="site-footer">
   <div class="footer-top">
     <div class="footer-brand">
-      <a href="#" class="aura-logo aura-logo--horizontal footer-logo" aria-label="Aura Sites, home">
+      <a href="/" class="aura-logo aura-logo--horizontal footer-logo" aria-label="Aura Sites, home">
         <img src="/assets/logo/aura-sites-icon.svg" alt="" width="32" height="32" class="aura-logo__mark">
         <span class="aura-logo__word aura-font-display">AURA <span class="aura-logo__word--dim">SITES</span></span>
       </a>
       <p class="footer-tagline" data-i18n="footer.tagline">商品を、3Dで。東京から。</p>
     </div>
     <div class="footer-links">
-      <a href="#examples" data-i18n="nav.examples">サンプル</a>
-      <a href="#how" data-i18n="nav.how">ご依頼の流れ</a>
+      <a href="/product-images" data-i18n="nav.images">商品画像</a>
+      <a href="/ar-experience" data-i18n="nav.ar">AR試し置き</a>
       <a href="/websites" data-i18n="nav.websites">ホームページ制作</a>
       <a href="/about" data-i18n="nav.about">私たちについて</a>
-      <a href="#quote" data-i18n="nav.contact">商品について相談する</a>
+      <a href="#quote" data-i18n="nav.contact">お問い合わせ</a>
     </div>
     <a class="footer-email" href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a>
   </div>
@@ -981,38 +376,23 @@
   </div>
 </footer>
 
-<script>
-  // the orb, on every screen. The bowl that builds itself inside it only where there is room for it, not on phones
-  (function () {
-    var phone = window.__auraPhoneHero;
-    function add(src) {
-      var script = document.createElement('script');
-      script.src = src;
-      script.async = false;              // in this order
-      document.body.appendChild(script);
-    }
-    add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');
-    add('/js/scene.js');
-    var built = false;
-    function build() {
-      if (built || phone.matches) return;
-      built = true;
-      add('/js/hero-product.js');
-    }
-    build();
-    if (phone.addEventListener) phone.addEventListener('change', build);
-  })();
-</script>
 <script src="/js/i18n-strings.js"></script>
 <script src="/js/i18n.js"></script>
 <script src="/js/main.js"></script>
-<script src="/js/visuals.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js" integrity="sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/MotionPathPlugin.min.js" integrity="sha512-UY+C2Ml/WmSOCNGlHkf8Lxir2mqkiwsOOOw5p3Wnl6nXSiZZBDqu+xgWvCbhTn5wC7m3YIU9mXhWt9lYDV/EDA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="/js/puku-showcase.js"></script>
+<script>
+  // links and QR codes made before the home page was split still land in the right place
+  (function () {
+    var base = document.documentElement.lang === 'en' ? '/en' : '', h = location.hash;
+    if (/^#(sample-\w+|examples|one-model|ai-scene|from-photos|what-3d-ar|faq)$/.test(h)) location.replace(base + '/product-images' + h);
+    if (h === '#step-inside') location.replace(base + '/ar-experience');
+  })();
+</script>
+<script>
+  // the bottle film stands still when less motion is asked for
+  (function () { var v = document.querySelector('.film__video'); if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); } })();
+</script>
 <script src="/js/form-send.js"></script>
 <script src="/js/quote.js"></script>
-<script src="/js/home-compare.js"></script>
 <script src="/js/reveal.js"></script>
 
 </body>

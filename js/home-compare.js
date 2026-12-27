@@ -1,4 +1,4 @@
-// --- home page: the before/after slider, the label tabs and the "one product" button ---
+// --- home page: the before/after slider and the "one product" button ---
 (function () {
   // the slider. A mouse drags from the first press; a finger only once it moves sideways,
   // so a vertical swipe over the picture still scrolls the page. Arrow keys use the range input.
@@ -42,33 +42,6 @@
       if (!step) return;
       e.preventDefault();
       show(Number(range.value) + step);
-    });
-  }
-
-  const tabs = Array.from(document.querySelectorAll('.mkt__tabs [role="tab"]'));
-  const panel = document.getElementById('mkt-stage');
-  const select = (tab, focus) => {
-    tabs.forEach((other) => {
-      const on = other === tab;
-      other.setAttribute('aria-selected', String(on));
-      other.tabIndex = on ? 0 : -1;
-      const shot = document.getElementById('mkt-shot-' + other.dataset.market);
-      shot.classList.toggle('is-on', on);
-      shot.setAttribute('aria-hidden', String(!on));
-    });
-    panel.setAttribute('aria-labelledby', tab.id);
-    if (focus) tab.focus();
-  };
-  if (tabs.length && panel) {
-    select(tabs[0]);
-    tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => select(tab));
-      tab.addEventListener('keydown', (e) => {
-        const to = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1 }[e.key];
-        if (to === undefined) return;
-        e.preventDefault();
-        select(tabs[(to + tabs.length) % tabs.length], true);
-      });
     });
   }
 

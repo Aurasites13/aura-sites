@@ -3,8 +3,11 @@
 Aura Sites is a 3D product studio in Tokyo: exact 3D models of real products, and the images, videos and AR made from them. Website design is the second service, on its own page (/websites). AI is a tool behind the scenes, never the sales pitch.
 
 ## Site structure (since December 2026)
-- `/` is the 3D studio. The hero flies into the orb, where the sample bowl builds itself (js/hero-product.js): mesh, then glaze, then drag to turn.
-- `/websites` holds the website service, portfolio, packages and business cards.
+- `/` is the front door: one line saying what we do, then two sides to click. Product images (a film of the PUKU bottle turning into a poster, a story and a shop page) and AR at home (a phone showing the sauna in a garden).
+- `/product-images` holds the PUKU showcase, the comparison with AI images, the sample shop (3D viewer, colours, 360 video), what you get, the steps, the quote form and the FAQ.
+- `/ar-experience` explains AR: the sauna in the evening forest, three "how it works" phones, the 360 view inside the sauna (js/step-inside.js), four examples (sauna, furniture, lighting, art), the quote form and the FAQ.
+- `/ar/tomoshi` is the stand-alone AR page of the sauna, opened by the QR code.
+- `/websites` opens with the orb and holds the website service, portfolio, packages and business cards. It is linked from the footers, not from the main menu.
 - `/restaurant-websites-tokyo` stays live for search and direct outreach, linked from /websites and the footers, never from the main menu.
 - `/3d` redirects to `/`.
 
@@ -25,7 +28,11 @@ Aura Sites is a 3D product studio in Tokyo: exact 3D models of real products, an
 - Sentence case, plain everyday language over corporate jargon.
 - Unfamiliar terms (domain, hosting, CMS) get a short one-sentence explanation via a ⓘ-tap affordance, not a permanent paragraph.
 
+- Never tell visitors that PUKU is a brand we invented. The sauna, sofa and lamp are labelled as our own designs, made as examples.
+- Do not name other designers or brands as inspiration.
+
 ## Design philosophy
 - Ergonomics first: minimize taps/friction, prefer smart defaults and skippable steps over mandatory ones.
+- Everything has to look premium and real: real 3D models, real light, no flat or toy-like illustrations. Say plainly what we offer.
 - One signature "wow" moment is memorable; several competing ones feel like showing off. Don't stack multiple big scroll-hijacked moments on one page.
 - Portfolio only features real or in-progress work (JINGU, Luxury Japan, PEC) with honest status labels (e.g. "In progress" instead of a live link when not yet launched).

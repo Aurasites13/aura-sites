@@ -37,6 +37,8 @@ const AURA_I18N = sandbox.window.AURA_I18N;
 // carried here so the sitemap can be generated from this one registry too.
 const PAGES = [
   { slug: '', templateFile: 'index.html', breadcrumbKey: null, changefreq: 'weekly', priority: '1.0' },
+  { slug: 'product-images', templateFile: 'product-images.html', breadcrumbKey: 'nav.images', changefreq: 'weekly', priority: '0.9' },
+  { slug: 'ar-experience', templateFile: 'ar-experience.html', breadcrumbKey: 'nav.ar', changefreq: 'weekly', priority: '0.9' },
   { slug: 'privacy', templateFile: 'privacy.html', breadcrumbKey: null, changefreq: 'yearly', priority: '0.2' },
   { slug: 'about', templateFile: 'about.html', breadcrumbKey: 'aboutPage.breadcrumbCurrent', changefreq: 'monthly', priority: '0.7' },
   { slug: 'websites', templateFile: 'websites.html', breadcrumbKey: 'webPage.breadcrumbCurrent', changefreq: 'monthly', priority: '0.9' },
@@ -294,6 +296,16 @@ function buildPage(page, lang) {
   html = html.replace(/<!--__QUIZ_(FORMS|MODAL|SCRIPTS)__-->/g, (m, part) =>
     fs.readFileSync(path.join(TEMPLATES_DIR, 'partials', `quiz-${part.toLowerCase()}.html`), 'utf8').replace(/\n$/, ''));
 
+  html = html.replace('<!--__QUOTE__-->', () => fs.readFileSync(path.join(TEMPLATES_DIR, 'partials', 'quote.html'), 'utf8').trimEnd());
+
+  // the AR page asks for sizes as well as photos, and hands over a button and a QR code
+  if (page.templateFile === 'ar-experience.html') {
+    html = html.replace(/v3d\.(howHeading|step[123](?:Title)?)"/g, 'arPage.$1"').replace(/<button class="info-tap"[\s\S]*?<\/button>/, '');
+  }
+
+  // the film on the home page exists in both languages
+  if (lang === 'ja') html = html.replace(/home\/home-(wide|tall)-en\./g, 'home/home-$1-ja.').replace(/ar\/(night-phone|phone|how[123]|use-[a-z]+-\d+)-en\./g, 'ar/$1-ja.');
+
   // 1. lang attribute
   html = html.replace('__LANG__', lang);
 
@@ -417,8 +429,10 @@ const PUBLIC_FOLDERS = [
   { dir: 'assets/3d', types: ['.jpg', '.webp', '.mp4', '.webm', '.mov', '.glb', '.usdz', '.bin'] },
   // the studio light maps the 3D viewer reflects
   { dir: 'assets/3d/env', types: ['.hdr'] },
+  // stand-alone AR demo page, opened by QR code or direct link
+  { dir: 'ar/tomoshi', types: ['.html', '.jpg', '.glb', '.usdz'] },
   // one folder per sample product
-  ...['puku', 'sake', 'vase', 'tin', 'serum'].map(name => ({ dir: `assets/3d/${name}`, types: ['.jpg', '.webp', '.mp4', '.glb', '.usdz'] }))
+  ...['puku', 'sake', 'tin', 'serum', 'sauna', 'ar', 'puku/home'].map(name => ({ dir: `assets/3d/${name}`, types: ['.jpg', '.webp', '.mp4', '.glb', '.usdz'] }))
 ];
 function publish(pagePaths) {
   const files = pagePaths.map(p => path.relative(ROOT, p)).concat(PUBLIC_FILES);
