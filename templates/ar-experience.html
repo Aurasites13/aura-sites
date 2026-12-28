@@ -32,10 +32,10 @@
 </head>
 <body class="v3-page page-ar" data-service="3d">
 
-<dialog class="ar-dialog" id="step-dialog" aria-labelledby="step-dialog-title">
-  <h2 class="display" id="step-dialog-title" data-i18n="step.arTitle">Place it in your garden</h2>
-  <div class="ar-dialog__code" id="step-code"></div>
-  <p data-i18n="step.arBody">Scan this with your phone, then tap the button on the page. Allow about 3 x 4 m of free space.</p>
+<dialog class="ar-dialog" id="ar-dialog" aria-labelledby="ar-dialog-title">
+  <h2 class="display" id="ar-dialog-title" data-i18n="tryar.garden">See it in your garden</h2>
+  <div class="ar-dialog__code" id="ar-code"></div>
+  <p id="ar-dialog-text" data-i18n="tryar.body1">Scan this with your phone, then tap the button on the page.</p>
   <form method="dialog"><button class="btn" data-i18n="hero.arClose">Close</button></form>
 </dialog>
 
@@ -52,6 +52,7 @@
   <div class="nav-links" id="nav-links">
     <a href="/product-images" data-i18n="nav.images">Product images</a>
     <a href="/ar-experience" aria-current="page" data-i18n="nav.ar">AR at home</a>
+    <a href="/questions" data-i18n="nav.qa">Q&amp;A</a>
     <a href="/about" class="nav-about" data-i18n="nav.about">About</a>
     <a href="#quote" data-i18n="nav.contact">Contact</a>
     <!--__LANG_TOGGLE__-->
@@ -109,7 +110,7 @@
     </div>
   </div>
   <div class="step__after">
-    <button type="button" class="btn" id="step-ar"><span data-i18n="step.ar">Place it in your garden</span></button>
+    <button type="button" class="btn" data-try="sauna"><span data-i18n="step.ar">Place it in your garden</span></button>
     <a class="btn" href="#quote" data-i18n="step.cta">Show your product like this</a>
   </div>
   <p class="step__note" data-i18n="step.note">Tomoshi is a sauna we designed ourselves as a sample.</p>
@@ -120,16 +121,20 @@
   <ul class="uses__row uses__row--pics">
     <li>
     <img class="uses__pic" src="/assets/3d/ar/use-sauna-1500-en.webp" srcset="/assets/3d/ar/use-sauna-800-en.webp 800w, /assets/3d/ar/use-sauna-1500-en.webp 1500w" sizes="(min-width: 1120px) 546px, (min-width: 760px) 48vw, 92vw" width="1500" height="1000" alt="x" data-i18n-alt="uses.a1" loading="lazy" decoding="async">
-    <h3 class="display" data-i18n="uses.t1">x</h3><p data-i18n="uses.b1">x</p></li>
+    <h3 class="display" data-i18n="uses.t1">x</h3><p data-i18n="uses.b1">x</p>
+    <button type="button" class="btn uses__try" data-try="sauna"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4zM4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><span data-i18n="tryar.garden">x</span></button></li>
     <li>
     <img class="uses__pic" src="/assets/3d/ar/use-sofa-1500-en.webp" srcset="/assets/3d/ar/use-sofa-800-en.webp 800w, /assets/3d/ar/use-sofa-1500-en.webp 1500w" sizes="(min-width: 1120px) 546px, (min-width: 760px) 48vw, 92vw" width="1500" height="1000" alt="x" data-i18n-alt="uses.a2" loading="lazy" decoding="async">
-    <h3 class="display" data-i18n="uses.t2">x</h3><p data-i18n="uses.b2">x</p></li>
+    <h3 class="display" data-i18n="uses.t2">x</h3><p data-i18n="uses.b2">x</p>
+    <button type="button" class="btn uses__try" data-try="sofa"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4zM4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><span data-i18n="tryar.room">x</span></button></li>
     <li>
     <img class="uses__pic" src="/assets/3d/ar/use-lamp-1500-en.webp" srcset="/assets/3d/ar/use-lamp-800-en.webp 800w, /assets/3d/ar/use-lamp-1500-en.webp 1500w" sizes="(min-width: 1120px) 546px, (min-width: 760px) 48vw, 92vw" width="1500" height="1000" alt="x" data-i18n-alt="uses.a3" loading="lazy" decoding="async">
-    <h3 class="display" data-i18n="uses.t3">x</h3><p data-i18n="uses.b3">x</p></li>
+    <h3 class="display" data-i18n="uses.t3">x</h3><p data-i18n="uses.b3">x</p>
+    <button type="button" class="btn uses__try" data-try="lamp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4zM4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><span data-i18n="tryar.room">x</span></button></li>
     <li>
     <img class="uses__pic" src="/assets/3d/ar/use-art-1500-en.webp" srcset="/assets/3d/ar/use-art-800-en.webp 800w, /assets/3d/ar/use-art-1500-en.webp 1500w" sizes="(min-width: 1120px) 546px, (min-width: 760px) 48vw, 92vw" width="1500" height="1000" alt="x" data-i18n-alt="uses.a4" loading="lazy" decoding="async">
-    <h3 class="display" data-i18n="uses.t4">x</h3><p data-i18n="uses.b4">x</p></li>
+    <h3 class="display" data-i18n="uses.t4">x</h3><p data-i18n="uses.b4">x</p>
+    <button type="button" class="btn uses__try" data-try="print"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4zM4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><span data-i18n="tryar.wall">x</span></button></li>
   </ul>
   <p class="uses__note" data-i18n="uses.own">x</p>
 </section>
@@ -145,32 +150,6 @@
 
 <!--__QUOTE__-->
 
-<section class="faq" id="faq">
-  <div class="faq-head"><h2 class="display" data-i18n="faq.heading">x</h2></div>
-  <div class="faq-list">
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false"><span data-i18n="arPage.q1">x</span><span class="faq-chevron" aria-hidden="true">⌄</span></button>
-      <div class="faq-answer"><p data-i18n="arPage.a1">x</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false"><span data-i18n="arPage.q2">x</span><span class="faq-chevron" aria-hidden="true">⌄</span></button>
-      <div class="faq-answer"><p data-i18n="arPage.a2">x</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false"><span data-i18n="arPage.q3">x</span><span class="faq-chevron" aria-hidden="true">⌄</span></button>
-      <div class="faq-answer"><p data-i18n="arPage.a3">x</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false"><span data-i18n="arPage.q4">x</span><span class="faq-chevron" aria-hidden="true">⌄</span></button>
-      <div class="faq-answer"><p data-i18n="arPage.a4">x</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false"><span data-i18n="arPage.q5">x</span><span class="faq-chevron" aria-hidden="true">⌄</span></button>
-      <div class="faq-answer"><p data-i18n="arPage.a5">x</p></div>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer id="site-footer">
@@ -185,6 +164,7 @@
     <div class="footer-links">
       <a href="/product-images" data-i18n="nav.images">Product images</a>
       <a href="/ar-experience" data-i18n="nav.ar">AR at home</a>
+      <a href="/questions" data-i18n="nav.qa">Q&amp;A</a>
       <a href="/websites" data-i18n="nav.websites">Websites</a>
       <a href="/about" data-i18n="nav.about">About</a>
       <a href="#quote" data-i18n="nav.contact">Contact</a>
@@ -209,6 +189,7 @@
 <script src="/js/i18n-strings.js"></script>
 <script src="/js/i18n.js"></script>
 <script src="/js/main.js"></script>
+<script src="/js/ar-open.js"></script>
 <script src="/js/step-inside.js"></script>
 <script src="/js/form-send.js"></script>
 <script src="/js/quote.js"></script>

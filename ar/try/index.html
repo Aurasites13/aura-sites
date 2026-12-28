@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Try it in AR | Aura Sites</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:#06090D;color:#EAF6FF;font:16px/1.6 Inter,system-ui,sans-serif}
+model-viewer{flex:1;width:100%;min-height:55svh;background:#12222c;--poster-color:#12222c}main{padding:20px 24px 28px}h1{margin:0 0 6px;font:500 28px/1.2 "Space Grotesk",system-ui,sans-serif}p{margin:0;color:#B7CCD9;max-width:56ch}a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:#4DE8FF}
+button{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);min-height:52px;padding:0 28px;border:0;border-radius:100px;background:#EAF6FF;color:#000;font:500 16px Inter,system-ui,sans-serif;white-space:nowrap}</style></head>
+<body><model-viewer id="mv" alt="" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" camera-controls touch-action="pan-y" exposure="1" shadow-intensity="1">
+<button slot="ar-button" id="go"></button></model-viewer>
+<main><h1 id="name"></h1><p id="how"></p><a id="home" href="/en/ar-experience">Aura Sites</a></main>
+<script>
+{ const q = new URLSearchParams(location.search), ja = /^ja/.test(q.get('lang') || navigator.language || 'en');
+  const THINGS = {
+    sofa: { file: '/ar/sofa/curved-sofa', orbit: '-24deg 74deg auto', bg: '#23262a',
+      en: ['Curved sofa', 'See it in your room', 'Point your phone at the floor, then place the sofa. It is 3.6 m wide, so stand well back.', 'A curved green velvet sofa on a walnut base'],
+      ja: ['カーブソファ', 'お部屋に置いてみる', 'スマートフォンを床に向けて、ソファを置いてください。幅3.6mなので、少し離れてご覧ください。', '緑のベルベットのカーブソファ'] },
+    lamp: { file: '/ar/lamp/paper-lamp', orbit: '20deg 80deg auto', bg: '#15171a',
+      en: ['Paper lamp', 'See it in your room', 'Point your phone at the floor, then place the lamp. It looks best in a darker room.', 'A tall, twisted paper floor lamp, lit from inside'],
+      ja: ['和紙のランプ', 'お部屋に置いてみる', 'スマートフォンを床に向けて、ランプを置いてください。少し暗い部屋がおすすめです。', '内側から灯る、ねじれた形の和紙のフロアランプ'] },
+    print: { file: '/ar/print/framed-print', orbit: '0deg 90deg auto', bg: '#3a3733', wall: true,
+      en: ['The Great Wave, framed', 'See it on your wall', 'Point your phone at a wall from about 2 metres and move it slowly. The frame is 65 x 50 cm.', 'The Great Wave by Hokusai in a dark wooden frame'],
+      ja: ['神奈川沖浪裏（額装）', '壁に掛けてみる', '壁から2mほど離れ、スマートフォンをゆっくり動かしてください。額の大きさは65×50cmです。', '濃い色の木の額に入った、葛飾北斎「神奈川沖浪裏」'] }
+  };
+  const thing = THINGS[q.get('item')] || THINGS.lamp, text = ja ? thing.ja : thing.en, mv = document.getElementById('mv');
+  if (ja) { document.documentElement.lang = 'ja'; document.getElementById('home').href = '/ar-experience'; }
+  document.title = text[0] + ' | Aura Sites';
+  document.getElementById('name').textContent = text[0];
+  document.getElementById('go').textContent = text[1];
+  document.getElementById('how').textContent = text[2];
+  mv.alt = text[3];
+  mv.style.background = thing.bg;
+  mv.setAttribute('camera-orbit', thing.orbit);
+  if (thing.wall) { mv.setAttribute('ar-placement', 'wall'); mv.setAttribute('shadow-intensity', '0'); }
+  mv.setAttribute('ios-src', thing.file + '.usdz');
+  mv.setAttribute('src', thing.file + '.glb');
+}
+</script></body></html>

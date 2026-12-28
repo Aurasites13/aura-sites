@@ -1,6 +1,6 @@
 // --- "Step inside": a 360 degree picture of our own sauna, with steam drawn live over it ---
-// The picture is a Blender render (one for dusk, one for daylight). Nothing but the still is fetched
-// until the button is tapped.
+// The picture is a Blender render (one for dusk, one for daylight). It gets ready quietly while the visitor
+// scrolls towards it, in small pieces, so the button answers at once and the page never freezes.
 (function () {
   const stage = document.getElementById('step-stage');
   if (!stage) return;
@@ -8,6 +8,7 @@
   const label = (key) => window.AuraI18n.t('step.' + key);
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   const status = $('step-status');
+  const saving = !!(navigator.connection && navigator.connection.saveData);
   let view = null;
   let soundOn = true;
 
@@ -18,7 +19,6 @@
     if (fade) say.timer = setTimeout(() => status.classList.add('is-off'), 4000);
   }
 
-  // three.js is only fetched once someone taps the button
   let library = null;
   function threeReady() {
     if (window.THREE) return Promise.resolve(window.THREE);
@@ -34,8 +34,13 @@
 
   // --- the pictures: the downloaded file is kept, but only one is ever unpacked in graphics memory ---
   const files = {};
-  async function download(name, width) {
-    if (files[name]) return files[name];
+  let progress = 0;
+  const pause = () => new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+  function download(name, width) {
+    files[name] = files[name] || fetchPicture(name, width).catch((err) => { delete files[name]; throw err; });
+    return files[name];
+  }
+  async function fetchPicture(name, width) {
     const reply = await fetch(`/assets/3d/sauna/inside-${name}-${width}.webp`);
     if (!reply.ok) throw new Error('picture ' + reply.status);
     const total = Number(reply.headers.get('Content-Length')) || 0;
@@ -47,29 +52,65 @@
       if (done) break;
       parts.push(value);
       got += value.length;
-      say(total ? `${label('loading')} ${Math.min(99, Math.round((got / total) * 100))}%` : label('loading'));
+      const now = total ? Math.min(99, Math.round((got / total) * 100)) : 0;
+      if (now !== progress) { progress = now; if (stage.dataset.state === 'loading') say(now ? `${label('loading')} ${now}%` : label('loading')); }
     }
-    files[name] = new Blob(parts, { type: 'image/webp' });
-    return files[name];
+    return new Blob(parts, { type: 'image/webp' });
   }
 
   function build(THREE) {
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+    let sharp = Math.min(window.devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(sharp);
     const canvas = renderer.domElement;
     canvas.tabIndex = 0;
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', label('view'));
     $('step-open').before(canvas);
 
-    const save = navigator.connection && navigator.connection.saveData;
-    const width = renderer.capabilities.maxTextureSize >= 6144 && !save ? 6144 : 4096;
+    // the large picture is only worth it on a big, sharp screen
+    const width = stage.clientHeight * sharp > 900 && !saving ? 6144 : 4096;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(80, 1, 0.02, 60);
-    const wall = new THREE.MeshBasicMaterial();
-    const ball = new THREE.SphereGeometry(20, 64, 40);
-    ball.scale(-1, 1, 1);
-    scene.add(new THREE.Mesh(ball, wall));
+    // the picture sits on the inside of a ball made of 32 pieces, each with its own small texture
+    const ACROSS = 8, DOWN = 4, EDGE = 2, height = width / 2, tw = width / ACROSS, th = height / DOWN;
+    const tiles = [];
+    for (let y = 0; y < DOWN; y++) {
+      for (let x = 0; x < ACROSS; x++) {
+        const part = new THREE.SphereGeometry(20, 10, 10, (x / ACROSS) * Math.PI * 2, (Math.PI * 2) / ACROSS, (y / DOWN) * Math.PI, Math.PI / DOWN);
+        part.scale(-1, 1, 1);
+        const uv = part.attributes.uv;
+        for (let i = 0; i < uv.count; i++) uv.setXY(i, (EDGE + uv.getX(i) * tw) / (tw + EDGE * 2), (EDGE + (1 - uv.getY(i)) * th) / (th + EDGE * 2));
+        const mesh = new THREE.Mesh(part, new THREE.MeshBasicMaterial());
+        scene.add(mesh);
+        tiles.push({ mesh, x, y });
+      }
+    }
+    async function cut(file) {
+      const picture = await createImageBitmap(file);
+      const maps = [];
+      for (const { x, y } of tiles) {
+        const piece = document.createElement('canvas');
+        piece.width = tw + EDGE * 2;
+        piece.height = th + EDGE * 2;
+        const pen = piece.getContext('2d', { alpha: false });
+        const left = EDGE - x * tw, top = EDGE - y * th;
+        pen.drawImage(picture, left, top);
+        if (x === 0) pen.drawImage(picture, left - width, top);          // the picture joins up with itself
+        if (x === ACROSS - 1) pen.drawImage(picture, left + width, top);
+        const map = new THREE.Texture(piece);
+        map.flipY = false;
+        map.generateMipmaps = false;
+        map.minFilter = THREE.LinearFilter;
+        map.needsUpdate = true;
+        renderer.initTexture(map);                                        // to the graphics card, one piece a frame
+        piece.width = piece.height = 0;
+        maps.push(map);
+        await pause();
+      }
+      picture.close();
+      return maps;
+    }
 
     // yaw 0 looks at the door side, turning right is positive
     const toward = (yaw, pitch) => {
@@ -112,7 +153,7 @@
       const b = bits.find((bit) => bit.t >= bit.life);
       if (!b) return;
       Object.assign(b, {
-        t: 0, life: (big ? 5.5 : 4) + Math.random() * 2, strength: big ? 0.36 : 0.15,
+        t: 0, life: (big ? 5.5 : 4) + Math.random() * 2, strength: big ? 0.42 : 0.15,
         out: 0.95 + j() * 0.16, across: j() * 0.16, up: -1.22,
         vUp: (big ? 0.62 : 0.34) * (0.8 + Math.random() * 0.4), vOut: j() * 0.1, vAcross: j() * 0.16,
         size: big ? 0.24 : 0.16, grow: big ? 0.2 : 0.1, spin: j() * 0.5
@@ -127,7 +168,7 @@
       veil.visible = haze > 0.01;
     }
     function steam(dt) {
-      due += dt * (pour > 0 ? 20 : 2.2);
+      due += dt * (pour > 0 ? 15 : 2.2);
       while (due > 1) { due--; spawn(pour > 0); }
       bits.forEach((b) => {
         if (b.t >= b.life) { b.sprite.visible = false; return; }
@@ -182,7 +223,7 @@
     canvas.addEventListener('pointerdown', (e) => { press = { x: e.clientX, y: e.clientY, yaw: wantYaw, pitch: wantPitch, offset }; canvas.setPointerCapture(e.pointerId); });
     canvas.addEventListener('pointermove', (e) => {
       if (!press) return;
-      const perPixel = (camera.fov / stage.clientHeight) * 1.1;
+      const perPixel = (camera.fov / stage.clientHeight);
       const dx = (e.clientX - press.x) * perPixel;
       if (moving && press.offset !== null) { offset = press.offset + (dx * Math.PI) / 180; return; }
       wantYaw = press.yaw - dx;
@@ -198,7 +239,7 @@
     });
 
     // --- drawing, only while the view is on screen ---
-    let seen = false, stale = true, last = performance.now();
+    let seen = false, live = false, stale = true, last = performance.now(), slow = 0;
     const fit = () => {
       const w = stage.clientWidth, h = stage.clientHeight;
       renderer.setSize(w, h, false);
@@ -212,7 +253,10 @@
       requestAnimationFrame(frame);
       const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
       last = now;
-      if (!seen || !wall.map) return;
+      if (!seen || !live) return;
+      // a weaker graphics card gets a slightly softer picture instead of a stuttering one
+      slow = Math.max(0, slow + (dt > 0.03 ? 1 : -0.5));
+      if (slow > 24 && sharp > 1) { sharp = Math.max(1, sharp - 0.5); slow = 0; renderer.setPixelRatio(sharp); fit(); }
       if (moving && reading) {
         readPhone();
         if (offset === null) {
@@ -223,7 +267,7 @@
         stale = true;
       } else {
         const a = wantYaw - yaw, b = wantPitch - pitch;
-        if (Math.abs(a) + Math.abs(b) > 0.01) { const k = calm.matches ? 1 : 0.18; yaw += a * k; pitch += b * k; stale = true; }
+        if (Math.abs(a) + Math.abs(b) > 0.01) { const k = calm.matches ? 1 : 1 - Math.exp(-dt * (press ? 30 : 12)); yaw += a * k; pitch += b * k; stale = true; }
         camera.lookAt(toward(yaw, pitch));
       }
       fog(dt);
@@ -233,24 +277,25 @@
     new IntersectionObserver((entries) => { seen = entries[entries.length - 1].isIntersecting; }).observe(stage);
     requestAnimationFrame(frame);
 
-    let wanted;
+    let wanted, shown;
     async function show(name) {
       wanted = name;
-      const file = await download(name, width);
-      const picture = await createImageBitmap(file, { imageOrientation: 'flipY' });
-      if (wanted !== name) { picture.close(); return false; }
-      const map = new THREE.Texture(picture);
-      map.flipY = false;
-      map.anisotropy = 8;
-      map.needsUpdate = true;
-      const old = wall.map;
-      wall.map = map;
-      wall.needsUpdate = true;
+      if (shown === name) return true;
+      const maps = await cut(await download(name, width));
+      if (wanted !== name) { maps.forEach((map) => map.dispose()); return false; }
+      if (shown === name) { maps.forEach((map) => map.dispose()); return true; }
+      tiles.forEach(({ mesh }, i) => {
+        const old = mesh.material.map;
+        mesh.material.map = maps[i];
+        mesh.material.needsUpdate = true;
+        if (old) old.dispose();
+      });
+      shown = name;
       stale = true;
-      if (old) { old.dispose(); old.image.close(); }
+      renderer.render(scene, camera);
       return true;
     }
-    return { show, canvas, moveWithPhone, pour() { pour = 2.6; } };
+    return { show, canvas, moveWithPhone, start() { live = true; }, early(name) { download(name, width).catch(() => {}); }, pour() { pour = 2.6; } };
   }
 
   // --- the water on the stones, made from noise, so there is no sound file to fetch ---
@@ -279,18 +324,38 @@
     } catch (e) { /* no sound here, the steam still shows */ }
   }
 
+  // --- getting ready while the visitor scrolls near, or at the click, whichever comes first ---
+  let ready = null;
+  function prepare() {
+    ready = ready || (async () => {
+      const THREE = await threeReady();
+      if (!view) view = build(THREE);
+      await view.show('dusk');
+    })().catch((err) => { ready = null; throw err; });
+    return ready;
+  }
+  if (!saving) {
+    const near = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      near.disconnect();
+      (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(() => prepare().catch(() => {}), { timeout: 1500 });
+    }, { rootMargin: '900px 0px' });
+    near.observe(stage);
+  }
+
   // --- the buttons ---
   $('step-open').addEventListener('click', async (e) => {
     const fromKeyboard = e.detail === 0;
     stage.dataset.state = 'loading';
     say(label('loading'));
     try {
-      if (!view) view = build(await threeReady());
-      await view.show('dusk');
+      await prepare();
+      view.start();
       stage.dataset.state = 'live';
       $('step-bar').hidden = false;
       if (fromKeyboard) view.canvas.focus({ preventScroll: true });
       say(label('hint'), true);
+      if (!saving) setTimeout(() => view.early('day'), 2500);
     } catch (err) {
       stage.dataset.state = 'still';
       say(label('failed'));
@@ -315,34 +380,4 @@
     try { on = await view.moveWithPhone(move.getAttribute('aria-pressed') !== 'true'); } catch (e) { /* refused: dragging still works */ }
     move.setAttribute('aria-pressed', String(on));
   });
-
-  // --- AR: iPhones open the sauna in the camera, other phones go to its AR page, a computer shows a code ---
-  const arPage = '/ar/tomoshi/' + (document.documentElement.lang === 'ja' ? '?lang=ja' : '?lang=en');
-  const dialog = $('step-dialog'), code = $('step-code');
-  $('step-ar').addEventListener('click', () => {
-    const link = document.createElement('a');
-    if (link.relList && link.relList.supports && link.relList.supports('ar')) {
-      link.rel = 'ar';
-      link.href = '/ar/tomoshi/tomoshi-sauna.usdz#allowsContentScaling=0'; // real size only
-      link.appendChild(document.createElement('img')); // Safari asks for one
-      link.click();
-    } else if (/Android/i.test(navigator.userAgent)) {
-      location.href = arPage;
-    } else {
-      dialog.showModal();
-      if (code.firstChild) return;
-      const draw = () => {
-        const qr = window.qrcode(0, 'M');
-        qr.addData(location.origin + arPage);
-        qr.make();
-        code.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
-      };
-      if (window.qrcode) { draw(); return; }
-      const script = document.createElement('script');
-      script.src = '/js/qrcode.js';
-      script.onload = draw;
-      document.head.appendChild(script);
-    }
-  });
-  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 })();

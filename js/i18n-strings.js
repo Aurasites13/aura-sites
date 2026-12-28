@@ -15,6 +15,7 @@ window.AURA_I18N = {
     nav: {
       images: "Product images",
       ar: "AR at home",
+      qa: "Q&amp;A",
       examples: "Samples",
       how: "How it works",
       websites: "Websites",
@@ -337,19 +338,37 @@ window.AURA_I18N = {
       play: "Play video",
       pause: "Pause video"
     },
-    cmp: {
-      heading: "<span>AI can make the scene.</span> <span>It can't get your product right.</span>",
-      intro: "AI image tools redraw your bottle and garble the label. We place your exact 3D product into any AI-made scene.",
-      left: "AI alone",
-      right: "AI scene + our 3D model",
-      cropOurs: "Our 3D model",
-      slider: "Compare the two pictures: how much of the AI-only one to show",
-      altAi: "An AI-made version of the bottle: a plastic bottle instead of glass, with a different logo and label",
-      altOurs: "Our 3D model of the PUKU yuzu bottle placed in an AI-made scene",
-      altCropAi: "Close-up of the AI-made label: KOMBUCHA is misspelled and the Japanese line has wrong characters",
-      altCropOurs: "Close-up of the label on our 3D model: every character is correct",
-    },
     // The Chinese label text is baked into market-cn-*.webp.
+    look: {
+      heading: "From 3D model to finished ad.",
+      intro: "Every picture here comes from one 3D model of this cream jar.",
+      tabs: "Choose what to see",
+      t1: "3D model",
+      t2: "Images",
+      t3: "Ads",
+      a1: "A cream jar in green glass with a satin gold lid, turning slowly in a bright studio",
+      a2: "The same jar standing on a wet stone in still water, with misty hills behind it",
+      a3: "The same jar in a phone story, an email and a shop page",
+      ads: "/assets/3d/mizuha/ads-en-2000.webp",
+      note: "The jar is our own design, made as an example."
+    },
+    qa: {
+      title: "Questions and answers | Aura Sites",
+      description: "How long a 3D model takes, what it costs, where you can use the images, and how AR works for your customers.",
+      h1: "Questions, answered.",
+      ask: "Still have a question?",
+      askButton: "Ask us",
+      more: "Questions? See the Q&amp;A"
+    },
+    tryar: {
+      garden: "See it in your garden",
+      room: "See it in your room",
+      wall: "See it on your wall",
+      body1: "Scan this with your phone, then tap the button on the page. The sauna needs about 3 x 4 m of free space.",
+      body2: "Scan this with your phone, then tap the button on the page. The sofa is 3.6 m wide, so stand well back.",
+      body3: "Scan this with your phone, then tap the button on the page.",
+      body4: "Scan this with your phone, then tap the button on the page and point it at a wall."
+    },
     step: {
       heading: "Let customers step inside.",
       intro: "This sauna is a 3D model. Look around, pour water on the stones, or place it in your garden at real size.",
@@ -483,17 +502,6 @@ window.AURA_I18N = {
       altPosterYuzu: "Poster with a large PUKU kombucha bottle, flavour: Yuzu",
       altLife: "The four PUKU bottles standing in a sunny meadow"
     },
-    proof: {
-      capBowl: "Handmade bowl: photos and 3D render",
-      capStudio: "MIZUHA serum: studio shot, 3D render",
-      capDeck: "MIZUHA serum: on a deck, 3D render",
-      altStudio: "A glass serum bottle with a dropper, rendered in 3D. The brand, MIZUHA, is one we invented",
-      altDeck: "The same serum bottle standing on a weathered wooden deck in low sun, rendered in 3D",
-      heading: "Accurate enough to replace the photo.",
-      check1: "Label text",
-      check2: "Shape and size",
-      check3: "Material and finish"
-    },
     smp: {
       heading: "Your shop, in 3D.",
       sub: "Tap a product and turn it, just as your customers would.",
@@ -618,8 +626,6 @@ window.AURA_I18N = {
       eyebrow: "3D product studio, Tokyo",
       modelAlt: "A handmade ceramic bowl with a tan and dark brown glaze",
       posterAlt: "A handmade ceramic bowl with a tan and dark brown glaze",
-      proofAlt: "Four angles of the real bowl in photos on the left, and the 3D render at the same angles on the right",
-      proofCaption: "For the real bowl, photos are on the left and the 3D render on the right, at the same angles. We check the colours side by side. MIZUHA is a brand we invented, so its pictures are renders only.",
       behindAlt: "The Blender working file: the bowl's 3D model, its material nodes and the texture made from photos",
       behindCaption: "This is the real working file. We adjust the shape, the glaze and the lighting by hand in Blender.",
       video360Label: "Sample 360° video: the ceramic bowl turning all the way around",
@@ -792,6 +798,7 @@ window.AURA_I18N = {
     nav: {
       images: "商品画像",
       ar: "AR試し置き",
+      qa: "よくあるご質問",
       examples: "サンプル",
       how: "ご依頼の流れ",
       websites: "ホームページ制作",
@@ -1111,17 +1118,35 @@ window.AURA_I18N = {
       play: "動画を再生",
       pause: "動画を一時停止"
     },
-    cmp: {
-      heading: "背景はAIで。<wbr>商品は、<wbr>正確に。",
-      intro: "AIの画像生成ツールは、ボトルの形を描き変え、ラベルの文字を崩してしまいます。私たちは、正確な3Dモデルを、AIで作ったどんな背景にも配置します。",
-      left: "AIのみ",
-      right: "AIの背景＋<wbr>当社の3Dモデル",
-      cropOurs: "当社の3Dモデル",
-      slider: "2枚の画像を比べる：AIのみの画像を表示する割合",
-      altAi: "AIが作ったボトル。ガラスではなくペットボトルで、ロゴもラベルも違います",
-      altOurs: "AIで作った背景に配置した、PUKUゆずボトルの3Dモデル",
-      altCropAi: "AIが作ったラベルの拡大。「KOMBUCHA」の綴りと日本語の文字が間違っています",
-      altCropOurs: "当社の3Dモデルのラベルの拡大。すべての文字が正確です",
+    look: {
+      heading: "3Dモデルから、<wbr>完成した<wbr>広告まで。",
+      intro: "ここに<wbr>ある<wbr>画像は<wbr>すべて、<wbr>この<wbr>クリームの<wbr>3Dモデル<wbr>1つから<wbr>作りました。",
+      tabs: "表示する内容を選ぶ",
+      t1: "3Dモデル",
+      t2: "画像",
+      t3: "広告",
+      a1: "明るいスタジオでゆっくり回る、緑のガラスとサテンゴールドのふたのクリームジャー",
+      a2: "静かな水面の濡れた石に置かれた同じジャー。後ろに霧のかかった山並み",
+      a3: "同じジャーを使った、スマートフォンのストーリー、メール、ショップページ",
+      ads: "/assets/3d/mizuha/ads-ja-2000.webp",
+      note: "この<wbr>ジャーは、<wbr>見本として<wbr>私たちが<wbr>デザインした<wbr>ものです。"
+    },
+    qa: {
+      title: "よくあるご質問｜Aura Sites",
+      description: "3Dモデルの制作期間、費用、画像の使い道、お客様がARを使う方法など、よくいただくご質問にお答えします。",
+      h1: "よくある<wbr>ご質問",
+      ask: "ほかに<wbr>ご質問は<wbr>ありますか？",
+      askButton: "問い合わせる",
+      more: "よくあるご質問を見る"
+    },
+    tryar: {
+      garden: "お庭に置いてみる",
+      room: "お部屋に置いてみる",
+      wall: "壁に掛けてみる",
+      body1: "スマートフォンで<wbr>読み取り、<wbr>ページの<wbr>ボタンを<wbr>押してください。<wbr>約3×4mの<wbr>広さが<wbr>必要です。",
+      body2: "スマートフォンで<wbr>読み取り、<wbr>ページの<wbr>ボタンを<wbr>押してください。<wbr>幅3.6mの<wbr>ソファなので、<wbr>少し<wbr>離れて<wbr>ご覧ください。",
+      body3: "スマートフォンで<wbr>読み取り、<wbr>ページの<wbr>ボタンを<wbr>押してください。",
+      body4: "スマートフォンで<wbr>読み取り、<wbr>ページの<wbr>ボタンを<wbr>押して、<wbr>壁に<wbr>向けてください。"
     },
     step: {
       heading: "買う前に、<wbr>中まで<wbr>見て<wbr>もらえる。",
@@ -1256,17 +1281,6 @@ window.AURA_I18N = {
       altPosterYuzu: "大きなPUKUコンブチャのボトルを使ったポスター。味：ゆず",
       altLife: "日差しの中の草原に並ぶ、PUKUの4本のボトル"
     },
-    proof: {
-      capBowl: "手づくりの器：写真と3Dレンダー",
-      capStudio: "美容液MIZUHA：スタジオ写真（3Dレンダー）",
-      capDeck: "美容液MIZUHA：デッキの上（3Dレンダー）",
-      altStudio: "スポイト付きのガラス美容液ボトルの3Dレンダー。MIZUHAは架空のブランドです",
-      altDeck: "日の低いウッドデッキに置かれた、同じ美容液ボトルの3Dレンダー",
-      heading: "本物と<wbr>見分けが<wbr>つかない<wbr>精度。",
-      check1: "ラベルの文字",
-      check2: "形とサイズ",
-      check3: "素材と質感"
-    },
     smp: {
       heading: "あなたの<wbr>ショップに、<wbr>3Dを。",
       sub: "商品を<wbr>タップして、<wbr>お客様のように<wbr>回して<wbr>みてください。",
@@ -1391,8 +1405,6 @@ window.AURA_I18N = {
       eyebrow: "商品の3D制作スタジオ（東京）",
       modelAlt: "黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器",
       posterAlt: "黄土色と焦げ茶の釉薬がかかった、手づくりの陶器の器",
-      proofAlt: "左は実物の器を撮った写真4点、右は同じ角度の3Dレンダー",
-      proofCaption: "実物の器は、<wbr>左が<wbr>写真、<wbr>右が<wbr>同じ<wbr>角度の<wbr>3Dレンダー。<wbr>色を<wbr>並べて<wbr>確かめています。<wbr>MIZUHAは<wbr>架空の<wbr>ブランドなので、<wbr>画像は<wbr>すべて<wbr>レンダーです。",
       behindAlt: "Blenderの制作画面。陶器の器の3Dモデル、質感のノード、写真から作ったテクスチャ",
       behindCaption: "実際の<wbr>制作画面です。<wbr>3Dソフト（Blender）で、<wbr>形・<wbr>釉薬の質感・<wbr>光を<wbr>一つずつ<wbr>調整しています。",
       video360Label: "制作サンプルの360°動画：陶器の器がぐるっと一周します",

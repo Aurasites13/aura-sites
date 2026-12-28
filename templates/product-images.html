@@ -45,6 +45,7 @@
   <div class="nav-links" id="nav-links">
     <a href="/product-images" aria-current="page" data-i18n="nav.images">Product images</a>
     <a href="/ar-experience" data-i18n="nav.ar">AR at home</a>
+    <a href="/questions" data-i18n="nav.qa">Q&amp;A</a>
     <a href="/about" class="nav-about" data-i18n="nav.about">About</a>
     <a href="#quote" data-i18n="nav.contact">Contact</a>
     <!--__LANG_TOGGLE__-->
@@ -131,51 +132,26 @@
   </div>
 </section>
 
-<section class="v3-section proof" id="from-photos">
-  <h2 class="display proof__title" data-i18n="proof.heading">Accurate enough to replace the photo.</h2>
-  <div class="proof__row">
-    <figure class="proof__media">
-      <img src="/assets/3d/bowl-photo-vs-render-720.webp" srcset="/assets/3d/bowl-photo-vs-render-360.webp 360w, /assets/3d/bowl-photo-vs-render-720.webp 720w, /assets/3d/bowl-photo-vs-render-1080.webp 1080w" sizes="(min-width: 760px) min(340px, 30vw), min(360px, calc(100vw - 40px))" width="1000" height="1339" loading="lazy" decoding="async" alt="Four angles of the real bowl in photos on the left, and the 3D render at the same angles on the right" data-i18n-alt="v3d.proofAlt">
-      <figcaption data-i18n="proof.capBowl">Handmade bowl: photos and 3D render</figcaption>
-    </figure>
-    <figure class="proof__media">
-      <img src="/assets/3d/serum/serum-proof-studio-720.webp" srcset="/assets/3d/serum/serum-proof-studio-360.webp 360w, /assets/3d/serum/serum-proof-studio-720.webp 720w, /assets/3d/serum/serum-proof-studio-1080.webp 1080w" sizes="(min-width: 760px) min(340px, 30vw), min(360px, calc(100vw - 40px))" width="1000" height="1339" loading="lazy" decoding="async" alt="A glass serum bottle with a dropper, rendered in 3D. The brand, MIZUHA, is one we invented" data-i18n-alt="proof.altStudio">
-      <figcaption data-i18n="proof.capStudio">MIZUHA serum: studio shot, 3D render</figcaption>
-    </figure>
-    <figure class="proof__media">
-      <img src="/assets/3d/serum/serum-proof-deck-720.webp" srcset="/assets/3d/serum/serum-proof-deck-360.webp 360w, /assets/3d/serum/serum-proof-deck-720.webp 720w, /assets/3d/serum/serum-proof-deck-1080.webp 1080w" sizes="(min-width: 760px) min(340px, 30vw), min(360px, calc(100vw - 40px))" width="1000" height="1339" loading="lazy" decoding="async" alt="The same serum bottle standing on a weathered wooden deck in low sun, rendered in 3D" data-i18n-alt="proof.altDeck">
-      <figcaption data-i18n="proof.capDeck">MIZUHA serum: on a deck, 3D render</figcaption>
-    </figure>
-  </div>
-  <div class="proof__body">
-    <ul class="proof__checks">
-      <li data-i18n="proof.check1">Label text</li>
-      <li data-i18n="proof.check2">Shape and size</li>
-      <li data-i18n="proof.check3">Material and finish</li>
-    </ul>
-    <p data-i18n="v3d.proofCaption">For the real bowl, photos are on the left and the 3D render on the right, at the same angles. We check the colours side by side. MIZUHA is a brand we invented, so its pictures are renders only.</p>
-  </div>
-</section>
-
-<section class="v3-section cmp" id="ai-scene" aria-labelledby="cmp-heading">
-  <h2 class="display" id="cmp-heading" data-i18n="cmp.heading"><span>AI can make the scene.</span> <span>It can't get your product right.</span></h2>
-  <p class="v3-intro" data-i18n="cmp.intro">AI image tools redraw your bottle and garble the label. We place your exact 3D product into any AI-made scene.</p>
-  <div class="cmp__stage" id="cmp-stage">
-    <div class="cmp__layer cmp__layer--ours">
-      <img src="/assets/3d/puku/compare-ours-800.webp" srcset="/assets/3d/puku/compare-ours-540.webp 540w, /assets/3d/puku/compare-ours-800.webp 800w, /assets/3d/puku/compare-ours-1080.webp 1080w" sizes="(min-width: 540px) 480px, calc(100vw - 48px)" width="800" height="1000" loading="lazy" decoding="async" draggable="false" alt="Our 3D model of the PUKU yuzu bottle placed in an AI-made scene" data-i18n-alt="cmp.altOurs">
-      <span class="cmp__tag cmp__tag--right" data-i18n="cmp.right">AI scene + our 3D model</span>
+<section class="v3-section look" id="from-photos" aria-labelledby="look-heading">
+  <h2 class="display" id="look-heading" data-i18n="look.heading">From 3D model to finished ad.</h2>
+  <p class="v3-intro" data-i18n="look.intro">Every picture here comes from one 3D model of this cream jar.</p>
+  <div class="look__stage">
+    <div class="look__view" id="look-1" role="tabpanel" aria-labelledby="look-t1">
+      <video id="look-film" muted loop playsinline preload="none" width="1600" height="932" poster="/assets/3d/mizuha/studio-1600.webp" aria-label="A cream jar in green glass with a satin gold lid, turning slowly in a bright studio" data-i18n-aria-label="look.a1"><source src="/assets/3d/mizuha/turn.mp4" type="video/mp4"></video>
     </div>
-    <div class="cmp__layer cmp__layer--ai">
-      <img src="/assets/3d/puku/compare-ai-896.webp" srcset="/assets/3d/puku/compare-ai-540.webp 540w, /assets/3d/puku/compare-ai-896.webp 896w" sizes="(min-width: 540px) 480px, calc(100vw - 48px)" width="896" height="1120" loading="lazy" decoding="async" draggable="false" alt="An AI-made version of the bottle: a plastic bottle instead of glass, with a different logo and label" data-i18n-alt="cmp.altAi">
-      <span class="cmp__tag cmp__tag--left" data-i18n="cmp.left">AI alone</span>
+    <div class="look__view" id="look-2" role="tabpanel" aria-labelledby="look-t2" hidden>
+      <img src="/assets/3d/mizuha/water-1600.webp" srcset="/assets/3d/mizuha/water-1000.webp 1000w, /assets/3d/mizuha/water-1600.webp 1600w, /assets/3d/mizuha/water-2400.webp 2400w" sizes="(min-width: 1120px) 1072px, 170vw" width="2400" height="1400" loading="lazy" decoding="async" alt="The same jar standing on a wet stone in still water, with misty hills behind it" data-i18n-alt="look.a2">
     </div>
-    <input type="range" class="cmp__range" id="cmp-range" min="0" max="100" step="1" value="50" aria-label="Compare the two pictures: how much of the AI-only one to show" data-i18n-aria-label="cmp.slider">
-    <span class="cmp__divider" aria-hidden="true"><span class="cmp__knob">‹ ›</span></span>
+    <div class="look__view" id="look-3" role="tabpanel" aria-labelledby="look-t3" hidden>
+      <picture><source media="(max-width: 699px)" srcset="/assets/3d/mizuha/ads-tall-en-1000.webp" width="1000" height="1250"><img src="/assets/3d/mizuha/ads-en-2000.webp" data-i18n-src="look.ads" width="2000" height="1167" loading="lazy" decoding="async" alt="The same jar in a phone story, an email and a shop page" data-i18n-alt="look.a3"></picture>
+    </div>
   </div>
-  <div class="cmp__crops">
-    <figure><img src="/assets/3d/puku/compare-crop-ai.webp" width="448" height="200" loading="lazy" decoding="async" alt="Close-up of the AI-made label: KOMBUCHA is misspelled and the Japanese line has wrong characters" data-i18n-alt="cmp.altCropAi"><figcaption data-i18n="cmp.left">AI alone</figcaption></figure>
-    <figure><img src="/assets/3d/puku/compare-crop-ours.webp" width="448" height="200" loading="lazy" decoding="async" alt="Close-up of the label on our 3D model: every character is correct" data-i18n-alt="cmp.altCropOurs"><figcaption data-i18n="cmp.cropOurs">Our 3D model</figcaption></figure>
+  <div class="look__tabs" role="tablist" aria-label="Choose what to see" data-i18n-aria-label="look.tabs">
+    <button type="button" role="tab" id="look-t1" aria-controls="look-1" aria-selected="true" data-i18n="look.t1">3D model</button>
+    <button type="button" role="tab" id="look-t2" aria-controls="look-2" aria-selected="false" tabindex="-1" data-i18n="look.t2">Images</button>
+    <button type="button" role="tab" id="look-t3" aria-controls="look-3" aria-selected="false" tabindex="-1" data-i18n="look.t3">Ads</button>
   </div>
+  <p class="look__note" data-i18n="look.note">The jar is our own design, made as an example.</p>
 </section>
 
 <section class="v3-section shopsec" id="examples">
@@ -359,65 +335,6 @@
 
 <!--__QUOTE__-->
 
-<section class="faq" id="faq">
-  <div class="faq-head">
-    <h2 class="display" data-i18n="faq.heading">Questions, answered</h2>
-  </div>
-  <div class="faq-list">
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q1">Do I need to send the product?</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a1">No, 4 to 5 clear photos are often enough. For complex shapes we may ask for the product.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q2">How long does it take?</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a2">Usually 5 to 10 business days per product.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q3">Can I use the images anywhere?</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a3">Yes, on your website, online shops, social media and print.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q4">Can I add the 3D view to a website you didn't build?</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a4">Yes, we provide the files and the code snippet.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q5">What if the 3D shape isn't right?</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a5">You approve the shape before we create the final images.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q6">How much does it cost?</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a6">It depends on how many products you have.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q7">Can you work from a product that doesn't exist yet?</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a7">Yes. Send a packaging file, sketch or CAD drawing. You approve the 3D shape before we make the final images.</p></div>
-    </div>
-  </div>
-</section>
-
-<!--__JSONLD_VISUALS_FAQ__-->
-
 </main>
 
 <footer id="site-footer">
@@ -432,6 +349,7 @@
     <div class="footer-links">
       <a href="/product-images" data-i18n="nav.images">Product images</a>
       <a href="/ar-experience" data-i18n="nav.ar">AR at home</a>
+      <a href="/questions" data-i18n="nav.qa">Q&amp;A</a>
       <a href="/websites" data-i18n="nav.websites">Websites</a>
       <a href="/about" data-i18n="nav.about">About</a>
       <a href="#quote" data-i18n="nav.contact">Contact</a>
@@ -460,7 +378,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js" integrity="sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/MotionPathPlugin.min.js" integrity="sha512-UY+C2Ml/WmSOCNGlHkf8Lxir2mqkiwsOOOw5p3Wnl6nXSiZZBDqu+xgWvCbhTn5wC7m3YIU9mXhWt9lYDV/EDA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="/js/puku-showcase.js"></script>
-<script src="/js/home-compare.js"></script>
+<script src="/js/look-tabs.js"></script>
 <script src="/js/form-send.js"></script>
 <script src="/js/quote.js"></script>
 <script src="/js/reveal.js"></script>

@@ -4,9 +4,10 @@ Aura Sites is a 3D product studio in Tokyo: exact 3D models of real products, an
 
 ## Site structure (since December 2026)
 - `/` is the front door: one line saying what we do, then two sides to click. Product images (a film of the PUKU bottle turning into a poster, a story and a shop page) and AR at home (a phone showing the sauna in a garden).
-- `/product-images` holds the PUKU showcase, the comparison with AI images, the sample shop (3D viewer, colours, 360 video), what you get, the steps, the quote form and the FAQ.
-- `/ar-experience` explains AR: the sauna in the evening forest, three "how it works" phones, the 360 view inside the sauna (js/step-inside.js), four examples (sauna, furniture, lighting, art), the quote form and the FAQ.
-- `/ar/tomoshi` is the stand-alone AR page of the sauna, opened by the QR code.
+- `/product-images` holds the PUKU showcase, "From 3D model to finished ad" (js/look-tabs.js: the MIZUHA cream jar as a turning film, a campaign picture and three ads), the sample shop (3D viewer, colours, 360 video), the steps and the quote form.
+- `/ar-experience` explains AR: the sauna in the evening forest, three "how it works" phones, the 360 view inside the sauna (js/step-inside.js), four examples (sauna, sofa, lamp, print), each with a button that opens it in AR (js/ar-open.js), and the quote form.
+- `/ar/tomoshi` is the stand-alone AR page of the sauna, opened by the QR code. `/ar/try?item=sofa|lamp|print` does the same for the other three. Sizes are real and locked.
+- `/questions` holds every question and answer, grouped by service. The texts are `v3d.faq` and `arPage.q1` to `a5`.
 - `/websites` opens with the orb and holds the website service, portfolio, packages and business cards. It is linked from the footers, not from the main menu.
 - `/restaurant-websites-tokyo` stays live for search and direct outreach, linked from /websites and the footers, never from the main menu.
 - `/3d` redirects to `/`.
