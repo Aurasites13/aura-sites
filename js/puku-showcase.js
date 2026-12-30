@@ -1,21 +1,18 @@
 // --- the PUKU flavours (#one-model) ---
-// Four bottles stand on a stone ledge. Pointing at one makes its juice swing; choosing it throws it into its own picture. On a phone the
-// first tap lifts a bottle and the second one chooses it. Arrows, the track, swipes and the left/right keys go from picture to picture.
-// Built to be light: one picture per flavour, one canvas for the bottle in the air, and only opacity and transform ever change, so the
-// graphics card does the work. Everything the throw needs is fetched and decoded while a bottle is being pointed at.
+// Four bottles stand on a stone ledge. Pointing at one makes its juice swing; choosing it throws it into its own scene: a film of the
+// bottle turning, with the pictures made from its model floating behind it. On a phone the first tap lifts a bottle and the second one
+// chooses it. Arrows, the track, swipes and the left/right keys go from flavour to flavour.
+// Built to be light: a still of the film's first frame, one canvas for the bottle in the air and one film; only opacity and transform
+// ever change. Everything the throw needs is fetched and decoded while a bottle is being pointed at.
 (function () {
   const root = document.getElementById('one-model');
   if (!root || !root.classList.contains('pk')) return;
 
   const FLAVOURS = ['yuzu', 'ume', 'kyoho', 'muscat'];
-  // where each picture (2560 x 1440) has its bottle: the middle of its foot, the length from foot to cap, its lean in degrees; the part
-  // of the picture a phone is given (it starts at "phone" and is 1152 wide); and how high the picture sits when the stage crops it
-  const PICTURE = {
-    yuzu: { x: 1233, y: 1138, tall: 921, lean: -7, phone: 601, oy: 0.3 },
-    ume: { x: 1233, y: 1122, tall: 907, lean: 7.9, phone: 714, oy: 0.3 },
-    kyoho: { x: 1233, y: 1138, tall: 921, lean: 7.9, phone: 714, oy: 0.3 },
-    muscat: { x: 1182, y: 1264, tall: 928, lean: 13.3, phone: 678, oy: 0.72 }
-  };
+  // the two cuts of the film: their size, where the bottle stands in the first frame (the middle of its foot, foot to cap), and the
+  // cards floating behind it (middle x, middle y, width, height) that open large when they are clicked
+  const WIDE = { w: 2560, h: 1280, x: 1280, y: 1111, tall: 888, cards: { story: [850, 486, 420, 764], poster: [1712, 398, 366, 558], life: [436, 850, 408, 526], shop: [2024, 944, 680, 440] } };
+  const TALL = { w: 1080, h: 1350, x: 546, y: 1177, tall: 791, cards: { story: [252, 392, 310, 562], poster: [840, 356, 260, 394], life: [176, 930, 266, 342], shop: [900, 978, 330, 262] } };
   const CUT = { w: 430, h: 1016, x: 0.3879, y: 0.9508, tall: 954 };             // the line-up picture: its foot, and foot to cap
   const $ = (selector, scope) => (scope || root).querySelector(selector);
   const all = (selector) => Array.from(root.querySelectorAll(selector));
@@ -24,6 +21,10 @@
   const phone = window.matchMedia('(max-width: 699px)');
   const saveData = !!(navigator.connection && navigator.connection.saveData);
   const english = document.documentElement.lang === 'en';
+  const lang = english ? 'en' : 'ja';
+  const cut = () => (phone.matches ? TALL : WIDE);
+  // how large the scene is on the stage. It fills it; on a very wide screen it stops growing before its cards are cut (the same rule as --sw in the css)
+  const scale = (c, W, H) => { const full = Math.max(W / c.w, H / c.h); return phone.matches ? full : Math.min(full, (H / c.h) * 1.05); };
 
   const stage = $('#pk-stage');
   const picks = all('.pk__pick');
@@ -51,21 +52,50 @@
   };
   whenNear(root, `${window.innerHeight}px 0px`, hang);
 
-  // --- the pictures ---
+  // --- the scenes: the first frame as a picture, and the film that carries on from it ---
   const picture = {};
   function pictureOf(flavour) {
     if (picture[flavour]) return picture[flavour];
-    const base = `/assets/3d/puku/puku_splash_${flavour}`;
-    const box = document.createElement('picture');
+    const base = `/assets/3d/puku/film/${flavour}`;
+    const box = document.createElement('div');
     box.className = 'pk__pic';
+    box.dataset.flavour = flavour;
     box.setAttribute('aria-hidden', 'true');
-    box.innerHTML = `<source media="(max-width: 699px)" srcset="${base}-ph.webp"><source srcset="${base}-1280.webp 1280w, ${base}-1920.webp 1920w, ${base}-2560.webp 2560w${flavour !== 'muscat' ? `, ${base}-2880.webp 2880w` : ''}" sizes="max(100vw, 960px)"><img alt="" decoding="async" src="${base}-1280.webp">`;
+    box.innerHTML = `<picture><source media="(max-width: 699px)" srcset="${base}-tall-${lang}.webp"><source srcset="${base}-wide-${lang}-1280.webp 1280w, ${base}-wide-${lang}-2560.webp 2560w" sizes="max(100vw, 1080px)"><img alt="" decoding="async" src="${base}-wide-${lang}-1280.webp"></picture>`;
     const img = box.querySelector('img');
     img.alt = `${label('om.altBottle')} ${label('om.' + flavour)}`;
-    box.style.setProperty('--oy', `${PICTURE[flavour].oy * 100}%`);
     pics.appendChild(box);
-    picture[flavour] = { box, img, ready: decoded(img) };
+    picture[flavour] = { box, img, ready: decoded(img), film: null };
     return picture[flavour];
+  }
+  // the film lies over its own first frame and only shows once it is really running, so nothing jumps
+  function filmOf(flavour) {
+    const pic = pictureOf(flavour);
+    if (pic.film || still.matches || saveData) return pic.film;
+    const film = document.createElement('video');
+    Object.assign(film, { muted: true, loop: true, playsInline: true, preload: 'auto', disablePictureInPicture: true });
+    ['muted', 'playsinline', 'loop'].forEach((name) => film.setAttribute(name, ''));
+    film.setAttribute('aria-hidden', 'true');
+    film.tabIndex = -1;
+    film.src = `/assets/3d/puku/film/${flavour}-${phone.matches ? 'tall' : 'wide'}-${lang}.mp4`;
+    pic.box.appendChild(film);
+    pic.film = film;
+    return film;
+  }
+  let seen = false;
+  function roll() {
+    FLAVOURS.forEach((f, n) => {
+      const film = picture[f] && picture[f].film;
+      if (!film) return;
+      if (n === index && mode === 'splash' && seen && !document.hidden) {
+        const start = film.play();
+        if (start && start.then) start.then(() => film.classList.add('is-live')).catch(() => {});
+      } else film.pause();
+    });
+  }
+  function rewind(flavour) {
+    const film = picture[flavour] && picture[flavour].film;
+    if (film) { film.pause(); film.classList.remove('is-live'); try { film.currentTime = 0; } catch (e) { /* not loaded yet */ } }
   }
   function showOnly(flavour) {
     FLAVOURS.forEach((f) => {
@@ -76,7 +106,18 @@
       picture[f].box.setAttribute('aria-hidden', String(f !== flavour));
     });
   }
-  const neighbours = () => [1, 3].forEach((n) => pictureOf(FLAVOURS[(index + n) % 4]));
+  const neighbours = () => { filmOf(FLAVOURS[index]); roll(); setTimeout(() => [1, 3].forEach((n) => pictureOf(FLAVOURS[(index + n) % 4])), 900); };
+
+  // --- the cards in the scene can be opened large: a see-through button lies over each one ---
+  const cards = all('.pk__shot');
+  function layCards() {
+    const c = cut(); const W = stage.clientWidth; const H = stage.clientHeight; const k = scale(c, W, H);
+    cards.forEach((card) => {
+      const [x, y, w, h] = c.cards[card.dataset.kind];
+      const at = { left: (W - c.w * k) / 2 + (x - w / 2) * k, top: (H - c.h * k) / 2 + (y - h / 2) * k, width: w * k, height: h * k };
+      Object.keys(at).forEach((side) => { card.style[side] = `${at[side]}px`; });
+    });
+  }
 
   // --- the bar under the stage ---
   const spoken = $('#pk-name').children;
@@ -86,12 +127,12 @@
     $('#pk-num').textContent = `0${n + 1} / 04`;
     $('.pk__track').style.setProperty('--n', String(n + 1));
     segs.forEach((seg) => seg.setAttribute('aria-pressed', String(seg.dataset.flavour === flavour)));
-    all('.pk__thumb').forEach((img) => {
-      const kind = img.dataset.kind;
-      img.src = `/assets/3d/puku/puku_use_${kind}_${flavour}${kind === 'shop' ? (english ? '_en' : '_ja') : ''}.webp`;
-      img.alt = `${label({ story: 'om.altStory', shop: 'om.altShop', poster: 'om.altPoster', life: 'om.altLife' }[kind])} ${label('om.' + flavour)}`;
-      img.removeAttribute('data-i18n-alt');
+    cards.forEach((card) => {
+      const kind = card.dataset.kind;
+      card.dataset.src = `/assets/3d/puku/puku_use_${kind}_${flavour}${kind === 'shop' ? `_${lang}` : ''}-lg.webp`;
+      card.setAttribute('aria-label', `${label({ story: 'om.altStory', shop: 'om.altShop', poster: 'om.altPoster', life: 'om.altLife' }[kind])} ${label('om.' + flavour)}`);
     });
+    layCards();
   }
 
   // --- the juice: each flavour has one sheet of 17 renders of the top of the bottle, the juice tilted from one side (-1) to the other
@@ -199,7 +240,7 @@
   function prepare(i) {
     const flavour = FLAVOURS[i];
     const pic = pictureOf(flavour);
-    sheet(flavour); lineOf(i);
+    sheet(flavour); lineOf(i); filmOf(flavour);
     pic.ready.then(() => { if (mode === 'lineup') FLAVOURS.forEach((f) => picture[f] && picture[f].box.classList.toggle('is-warm', f === flavour)); });
     return pic.ready;
   }
@@ -214,15 +255,14 @@
   const pen = air.getContext('2d');
   // where the bottle stands on the ledge and where its picture has it, in the stage's own pixels
   function places(i) {
-    const pick = picks[i]; const p = PICTURE[FLAVOURS[i]];
+    const pick = picks[i]; const p = cut();
     const W = stage.clientWidth; const H = stage.clientHeight;
-    const wide = phone.matches ? 1152 : 2560; const from = phone.matches ? p.phone : 0;
-    const k = Math.max(W / wide, H / 1440);
+    const k = scale(p, W, H);
     const size = (p.tall * k) / CUT.tall;                                        // stage pixels per line-up picture pixel, once landed
     return {
       size,
       ledge: { x: pick.offsetLeft + CUT.x * pick.offsetWidth, y: pick.offsetTop + CUT.y * pick.offsetHeight, s: pick.offsetWidth / CUT.w / size },
-      picture: { x: (W - wide * k) / 2 + (p.x - from) * k, y: (H - 1440 * k) * p.oy + p.y * k, s: 1, lean: p.lean }
+      picture: { x: (W - p.w * k) / 2 + p.x * k, y: (H - p.h * k) / 2 + p.y * k, s: 1, lean: 0 }
     };
   }
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2);
@@ -301,12 +341,13 @@
     showOnly(flavour);
     setMode('splash');
     if (viaKey) back.focus({ preventScroll: true });
-    setTimeout(neighbours, 400);
+    neighbours();
   }
 
   async function leave(viaKey) {
     if (mode !== 'splash') return;
-    const i = index; const flavour = FLAVOURS[i]; const { box } = pictureOf(flavour);
+    const i = index; const flavour = FLAVOURS[i]; const { box, film } = pictureOf(flavour);
+    if (film) film.pause();
     picks.forEach((p, n) => p.classList.toggle('is-gone', n === i && lively()));
     if (!lively()) { pics.style.visibility = ''; showOnly(null); } else {
       setMode('moving');
@@ -321,6 +362,7 @@
       requestAnimationFrame(() => { flyer.style.visibility = ''; });
     }
     setMode('lineup');
+    rewind(flavour);
     swing(i, lean8(i));                                                          // it has just been put down
     if (viaKey) picks[i].focus({ preventScroll: true });
   }
@@ -334,6 +376,7 @@
     root.dataset.flavour = flavour;
     describe(flavour);
     const pic = pictureOf(flavour);
+    filmOf(flavour);
     Promise.race([pic.ready, wait(1500)]).then(() => {
       if (token !== turn || mode !== 'splash') return;
       if (!lively()) { showOnly(flavour); neighbours(); return; }
@@ -341,14 +384,14 @@
       pic.box.style.transformOrigin = '50% 50%';
       pic.box.classList.add('is-on');
       pic.box.animate([{ transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 700, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
-      finished(pic.box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' })).then(() => { if (token === turn) { showOnly(flavour); neighbours(); } });
+      finished(pic.box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' })).then(() => { if (token === turn) { showOnly(flavour); FLAVOURS.forEach((f) => { if (f !== flavour) rewind(f); }); neighbours(); } });
     });
   }
   const go = (step) => goTo((index + step + 4) % 4);
 
-  // --- the large view of a "made from one model" picture ---
+  // --- the large view of a card ---
   let lightbox = null;
-  function openLarge(thumb) {
+  function openLarge(card) {
     if (!lightbox) {
       lightbox = document.createElement('dialog');
       lightbox.className = 'pk-box';
@@ -359,12 +402,19 @@
     lightbox.querySelector('button').setAttribute('aria-label', label('om.close'));
     const large = lightbox.querySelector('img');
     large.removeAttribute('src');
-    large.src = thumb.getAttribute('src').replace(/\.webp$/, '-lg.webp');
-    large.alt = thumb.alt;
-    lightbox.setAttribute('aria-label', thumb.alt);
+    large.src = card.dataset.src;
+    large.alt = card.getAttribute('aria-label');
+    lightbox.setAttribute('aria-label', large.alt);
     lightbox.showModal();
   }
-  all('.pk__shot').forEach((shot) => shot.addEventListener('click', () => openLarge(shot.querySelector('img'))));
+  cards.forEach((card) => card.addEventListener('click', () => openLarge(card)));
+
+  // the film runs only while the stage is on the screen
+  if ('IntersectionObserver' in window) new IntersectionObserver((entries) => { seen = entries[entries.length - 1].isIntersecting; roll(); }, { threshold: 0.15 }).observe(stage); else seen = true;
+  document.addEventListener('visibilitychange', roll);
+  window.addEventListener('resize', layCards);
+  // from phone to computer width or back: the other cut of the film
+  phone.addEventListener('change', () => { FLAVOURS.forEach((f) => { if (picture[f] && picture[f].film) { picture[f].film.remove(); picture[f].film = null; } }); if (mode === 'splash') { filmOf(FLAVOURS[index]); roll(); } });
 
   // --- wiring ---
   const disarm = () => picks.forEach((p) => p.classList.remove('is-armed'));

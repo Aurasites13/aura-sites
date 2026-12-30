@@ -211,7 +211,13 @@
         <picture><source media="(max-width: 900px)" srcset="/assets/3d/puku/puku_line_muscat-ph.webp"><img class="pk__pimg" src="/assets/3d/puku/puku_line_muscat-1x.webp" srcset="/assets/3d/puku/puku_line_muscat-1x.webp 1x, /assets/3d/puku/puku_line_muscat-2x.webp 2x" width="430" height="1016" alt="" loading="lazy" decoding="async"></picture>
       </button>
     </div>
-    <div class="pk__pics" id="pk-pics"><noscript><img src="/assets/3d/puku/puku_splash_yuzu-1280.webp" width="1280" height="720" alt="A PUKU kombucha bottle in a splash, made from its 3D model. Flavour: Yuzu" data-i18n-alt="om.altBottleYuzu"></noscript></div>
+    <div class="pk__pics" id="pk-pics"><noscript><img src="/assets/3d/puku/film/yuzu-wide-en-1280.webp" width="1280" height="640" alt="A PUKU kombucha bottle turning in front of its story, poster and shop page, all made from one 3D model. Flavour: Yuzu" data-i18n-alt="om.altBottleYuzu"></noscript></div>
+    <div class="pk__cards">
+      <button type="button" class="pk__shot" data-kind="life" aria-haspopup="dialog"></button>
+      <button type="button" class="pk__shot" data-kind="shop" aria-haspopup="dialog"></button>
+      <button type="button" class="pk__shot" data-kind="story" aria-haspopup="dialog"></button>
+      <button type="button" class="pk__shot" data-kind="poster" aria-haspopup="dialog"></button>
+    </div>
     <button type="button" class="pk__arrow pk__arrow--prev" aria-label="Previous flavour" data-i18n-aria-label="om.prev"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" class="pk__arrow pk__arrow--next" aria-label="Next flavour" data-i18n-aria-label="om.next"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <p class="pk__hint" aria-hidden="true" data-i18n="om.pillsLabel">Choose a flavour</p>
@@ -228,15 +234,6 @@
       <p class="pk__ja" id="pk-ja" lang="ja" aria-hidden="true" data-i18n="om.ja_yuzu">柚子</p>
       <p class="pk__taste" id="pk-taste" data-i18n="om.taste_yuzu">Bright, zesty, softly sparkling</p>
     </div>
-  </div>
-  <div class="pk__proof" id="pk-proof">
-    <p class="pk__prooftitle" data-i18n="om.proofTitle">Made from one model</p>
-    <ul class="pk__thumbs">
-      <li data-kind="story"><button type="button" class="pk__shot" aria-haspopup="dialog"><img class="pk__thumb" data-kind="story" src="/assets/3d/puku/puku_use_story_yuzu.webp" width="169" height="300" alt="Instagram story showing a PUKU kombucha bottle, flavour: Yuzu" data-i18n-alt="om.altStoryYuzu" loading="lazy" decoding="async"></button><span class="pk__capt" data-i18n="om.story">Story</span></li>
-      <li data-kind="shop"><button type="button" class="pk__shot" aria-haspopup="dialog"><img class="pk__thumb" data-kind="shop" src="/assets/3d/puku/puku_use_shop_yuzu_en.webp" data-i18n-src="om.shopSrcYuzu" width="480" height="300" alt="Product page image of PUKU kombucha, flavour: Yuzu" data-i18n-alt="om.altShopYuzu" loading="lazy" decoding="async"></button><span class="pk__capt" data-i18n="om.shop">Shop</span></li>
-      <li data-kind="poster"><button type="button" class="pk__shot" aria-haspopup="dialog"><img class="pk__thumb" data-kind="poster" src="/assets/3d/puku/puku_use_poster_yuzu.webp" width="200" height="300" alt="Poster with a large PUKU kombucha bottle, flavour: Yuzu" data-i18n-alt="om.altPosterYuzu" loading="lazy" decoding="async"></button><span class="pk__capt" data-i18n="om.poster">Poster</span></li>
-      <li data-kind="life"><button type="button" class="pk__shot" aria-haspopup="dialog"><img class="pk__thumb" data-kind="life" src="/assets/3d/puku/puku_use_life_yuzu.webp" width="240" height="300" alt="Lifestyle picture of PUKU kombucha, flavour: Yuzu" data-i18n-alt="om.altLifeYuzu" loading="lazy" decoding="async"></button><span class="pk__capt" data-i18n="om.life">Lifestyle</span></li>
-    </ul>
   </div>
   </div>
 </section>
@@ -265,47 +262,31 @@
 
 <section class="v3-section turn" id="examples" aria-labelledby="turn-heading">
   <h2 class="display" id="turn-heading" data-i18n="turn.heading">Turn it yourself.</h2>
-  <p class="v3-intro" data-i18n="turn.intro">These are real 3D models. Your customers can turn them on your own shop page.</p>
-  <div class="turn__stage" id="turn-stage" role="tabpanel" aria-labelledby="turn-nobi">
-    <div class="turn__view" id="turn-view"></div>
-    <p class="turn__status" id="turn-status" role="status"></p>
-    <p class="turn__hint" id="turn-hint" data-i18n="turn.hint">Drag to turn</p>
-    <div class="turn__bar">
-      <p class="turn__name" id="turn-name" aria-live="polite" data-i18n="turn.f_ichigo">Strawberry</p>
-      <div class="turn__set" data-set="nobi" role="group" aria-label="Choose a flavour" data-i18n-aria-label="turn.pick">
-        <button type="button" data-flavour="ichigo" style="--dot:#F4495F" aria-pressed="true" aria-label="Strawberry" data-i18n-aria-label="turn.f_ichigo"></button>
-        <button type="button" data-flavour="cacao" style="--dot:#8F3A1B" aria-pressed="false" aria-label="Cacao" data-i18n-aria-label="turn.f_cacao"></button>
-        <button type="button" data-flavour="vanilla" style="--dot:#F4ECDB" aria-pressed="false" aria-label="Vanilla" data-i18n-aria-label="turn.f_vanilla"></button>
-        <button type="button" data-flavour="peach" style="--dot:#F58E5C" aria-pressed="false" aria-label="Peach" data-i18n-aria-label="turn.f_peach"></button>
-        <button type="button" data-flavour="yuzu" style="--dot:#F0B23E" aria-pressed="false" aria-label="Yuzu" data-i18n-aria-label="turn.f_yuzu"></button>
-        <button type="button" data-flavour="matcha" style="--dot:#6B962B" aria-pressed="false" aria-label="Matcha" data-i18n-aria-label="turn.f_matcha"></button>
-        <button type="button" data-flavour="ramune" style="--dot:#4DB1D6" aria-pressed="false" aria-label="Ramune" data-i18n-aria-label="turn.f_ramune"></button>
-        <button type="button" data-flavour="blueberry" style="--dot:#4A4597" aria-pressed="false" aria-label="Blueberry" data-i18n-aria-label="turn.f_blueberry"></button>
+  <p class="v3-intro" data-i18n="turn.intro">This is a real 3D model. Your customers can turn it on your shop page, and your ads are made from it too.</p>
+  <div class="turn__pair">
+    <figure class="turn__half">
+      <div class="turn__stage" id="turn-stage">
+        <div class="turn__view" id="turn-view"></div>
+        <p class="turn__status" id="turn-status" role="status"></p>
+        <p class="turn__hint" id="turn-hint" data-i18n="turn.hint">Drag to turn</p>
       </div>
-      <div class="turn__set" data-set="puku" role="group" aria-label="Choose a flavour" data-i18n-aria-label="turn.pick" hidden>
-        <button type="button" data-flavour="yuzu" style="--dot:#F2B02A" aria-pressed="true" aria-label="Yuzu" data-i18n-aria-label="turn.f_yuzu"></button>
-        <button type="button" data-flavour="ume" style="--dot:#F04A66" aria-pressed="false" aria-label="Ume" data-i18n-aria-label="turn.f_ume"></button>
-        <button type="button" data-flavour="kyoho" style="--dot:#5B2F9E" aria-pressed="false" aria-label="Kyoho" data-i18n-aria-label="turn.f_kyoho"></button>
-        <button type="button" data-flavour="muscat" style="--dot:#54B04E" aria-pressed="false" aria-label="Muscat" data-i18n-aria-label="turn.f_muscat"></button>
-      </div>
-    </div>
+      <figcaption data-i18n="turn.model">The 3D model</figcaption>
+    </figure>
+    <figure class="turn__half">
+      <div class="turn__ad" id="turn-ad"><img src="/assets/3d/turn/ad-ichigo.webp" width="1350" height="900" loading="lazy" decoding="async" alt="The protein bag bursting out of a cloud of powder in the colour of its flavour" data-i18n-alt="turn.altAd"></div>
+      <figcaption data-i18n="turn.ad">The ad made from it</figcaption>
+    </figure>
   </div>
-  <div class="turn__under">
-    <div class="turn__tabs" role="tablist" aria-label="Choose a product" data-i18n-aria-label="turn.tabs">
-    <button type="button" role="tab" id="turn-nobi" data-product="nobi" aria-controls="turn-stage" aria-selected="true" data-i18n="turn.nobi">Protein</button>
-    <button type="button" role="tab" id="turn-puku" data-product="puku" aria-controls="turn-stage" aria-selected="false" tabindex="-1" data-i18n="turn.puku">Drink</button>
-    <button type="button" role="tab" id="turn-jar" data-product="jar" aria-controls="turn-stage" aria-selected="false" tabindex="-1" data-i18n="turn.jar">Cream jar</button>
+  <div class="turn__pick">
+    <div class="turn__set" role="group" aria-label="Choose a flavour" data-i18n-aria-label="turn.pick">
+          <button type="button" data-flavour="ichigo" style="--dot:#F4495F" aria-pressed="true" aria-label="Strawberry" data-i18n-aria-label="turn.f_ichigo"></button>
+          <button type="button" data-flavour="vanilla" style="--dot:#F4ECDB" aria-pressed="false" aria-label="Vanilla" data-i18n-aria-label="turn.f_vanilla"></button>
+          <button type="button" data-flavour="matcha" style="--dot:#6B962B" aria-pressed="false" aria-label="Matcha" data-i18n-aria-label="turn.f_matcha"></button>
+          <button type="button" data-flavour="cacao" style="--dot:#8F3A1B" aria-pressed="false" aria-label="Cacao" data-i18n-aria-label="turn.f_cacao"></button>
     </div>
-    <button type="button" class="turn__ar" id="turn-ar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span data-i18n="turn.ar">See it in your room</span></button>
+    <p class="turn__name" id="turn-name" aria-live="polite" data-i18n="turn.f_ichigo">Strawberry</p>
   </div>
 </section>
-
-<dialog class="ar-dialog ar-dialog--code" id="turn-dialog" aria-labelledby="turn-dialog-title">
-  <h2 class="display" id="turn-dialog-title" data-i18n="turn.ar">See it in your room</h2>
-  <div class="ar-dialog__code" id="turn-code"></div>
-  <p data-i18n="turn.scan">Scan this with your phone. The product appears in your room at its real size.</p>
-  <form method="dialog" class="ar-dialog__close"><button aria-label="Close" data-i18n-aria-label="hero.arClose"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form>
-</dialog>
 
 <section class="v3-section v3-how" id="how">
   <h2 class="display" data-i18n="v3d.howHeading">How it works</h2>

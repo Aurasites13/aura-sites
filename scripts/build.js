@@ -431,14 +431,14 @@ const PUBLIC_FOLDERS = [
   { dir: 'assets/work', types: ['.jpg', '.webp'] },
   // not assets/3d/source/: the full-size originals are never uploaded
   { dir: 'assets/3d', types: ['.jpg', '.webp', '.mp4', '.webm', '.mov', '.glb', '.usdz', '.bin'] },
-  // "Turn it yourself": the live models, the wall behind each one and the studio light
-  { dir: 'assets/3d/turn', types: ['.glb', '.usdz', '.png', '.hdr'] },
+  // "Turn it yourself": the live models, the wall behind each one, the studio light and the ads
+  { dir: 'assets/3d/turn', types: ['.glb', '.webp', '.png', '.hdr'] },
   // stand-alone AR demo page, opened by QR code or direct link
   { dir: 'ar/tomoshi', types: ['.html', '.jpg', '.glb', '.usdz'] },
   // the other AR models, and the one page that shows them on a phone
   ...['sofa', 'lamp', 'print', 'try'].map(name => ({ dir: `ar/${name}`, types: ['.html', '.glb', '.usdz'] })),
   // one folder per sample product
-  ...['puku', 'mizuha', 'sauna', 'ar', 'puku/home'].map(name => ({ dir: `assets/3d/${name}`, types: ['.jpg', '.webp', '.mp4', '.glb', '.usdz'] }))
+  ...['puku', 'mizuha', 'sauna', 'ar', 'puku/home', 'puku/film'].map(name => ({ dir: `assets/3d/${name}`, types: ['.jpg', '.webp', '.mp4', '.glb', '.usdz'] }))
 ];
 function publish(pagePaths) {
   const files = pagePaths.map(p => path.relative(ROOT, p)).concat(PUBLIC_FILES);

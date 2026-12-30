@@ -35,7 +35,7 @@
   (shop page, social, poster and lifestyle images).
 - A sauna, a sofa and a paper lamp of our own design, shown in AR.
 - MIZUHA: a cream jar of our own design, shown as a 3D model, campaign images and ads.
-- nobi: a protein bag in eight flavours, shown as a live 3D model.
+- nobi: a protein bag in four flavours, shown as a live 3D model and as ads.
 
 ## Contact
 

@@ -23,17 +23,7 @@ button{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);min-hei
       en: ['The Great Wave, framed', 'See it on your wall', 'Point your phone at a wall from about 2 metres and move it slowly. The frame is 65 x 50 cm.', 'The Great Wave by Hokusai in a dark wooden frame'],
       ja: ['神奈川沖浪裏（額装）', '壁に掛けてみる', '壁から2mほど離れ、スマートフォンをゆっくり動かしてください。額の大きさは65×50cmです。', '濃い色の木の額に入った、葛飾北斎「神奈川沖浪裏」'] }
   };
-  // the products from "Turn it yourself": jar, puku-<flavour>, nobi-<flavour>
-  const PRODUCTS = {
-    jar: ['Cream jar', 'クリーム', 'A cream jar in green glass with a gold lid', '緑のガラスのクリーム容器'],
-    puku: ['Glass bottle', 'ガラスボトル', 'A glass bottle of kombucha', 'ガラス瓶のコンブチャ'],
-    nobi: ['Protein bag', 'プロテインの袋', 'A bag of protein powder', 'プロテインの袋']
-  };
-  const item = q.get('item') || '', product = /^(jar|(puku|nobi)-[a-z]+)$/.test(item) && PRODUCTS[item.split('-')[0]];
-  if (product) THINGS[item] = { file: '/assets/3d/turn/' + item, orbit: '-16deg 80deg auto', bg: '#E3E9E0', studio: true,
-    en: [product[0], 'See it in your room', 'Point your phone at a table or the floor, then place it. It appears at its real size.', product[2]],
-    ja: [product[1], 'お部屋に置いてみる', 'スマートフォンをテーブルか床に向けて置いてください。実物大で現れます。', product[3]] };
-  const thing = THINGS[item] || THINGS.lamp, text = ja ? thing.ja : thing.en, mv = document.getElementById('mv');
+  const thing = THINGS[q.get('item')] || THINGS.lamp, text = ja ? thing.ja : thing.en, mv = document.getElementById('mv');
   if (ja) { document.documentElement.lang = 'ja'; document.getElementById('home').href = '/ar-experience'; }
   document.title = text[0] + ' | Aura Sites';
   document.getElementById('name').textContent = text[0];
@@ -43,7 +33,6 @@ button{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);min-hei
   mv.style.background = thing.bg;
   mv.setAttribute('camera-orbit', thing.orbit);
   if (thing.wall) { mv.setAttribute('ar-placement', 'wall'); mv.setAttribute('shadow-intensity', '0'); }
-  if (thing.studio) { mv.setAttribute('skybox-image', thing.file + '.png'); mv.setAttribute('environment-image', '/assets/3d/turn/studio.hdr'); mv.setAttribute('tone-mapping', 'neutral'); mv.setAttribute('shadow-intensity', '0'); }
   mv.setAttribute('ios-src', thing.file + '.usdz');
   mv.setAttribute('src', thing.file + '.glb');
 }
