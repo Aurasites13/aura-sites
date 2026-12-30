@@ -3,10 +3,12 @@
 Aura Sites is a 3D product studio in Tokyo: exact 3D models of real products, and the images, videos and AR made from them. Website design is the second service, on its own page (/websites). AI is a tool behind the scenes, never the sales pitch.
 
 ## Site structure (since December 2026)
-- `/` is the front door: one line saying what we do, then two sides to click. Product images (a film of the PUKU bottle turning into a poster, a story and a shop page) and AR at home (a phone showing the sauna in a garden).
-- `/product-images` holds the PUKU showcase, "From 3D model to finished ad" (js/look-tabs.js: the MIZUHA cream jar as a turning film, a campaign picture and three ads), the sample shop (3D viewer, colours, 360 video), the steps and the quote form.
-- `/ar-experience` explains AR: the sauna in the evening forest, three "how it works" phones, the 360 view inside the sauna (js/step-inside.js), four examples (sauna, sofa, lamp, print), each with a button that opens it in AR (js/ar-open.js), and the quote form.
-- `/ar/tomoshi` is the stand-alone AR page of the sauna, opened by the QR code. `/ar/try?item=sofa|lamp|print` does the same for the other three. Sizes are real and locked.
+- `/` is the front door: one line saying what we do, then two sides to click. Product images (a film of the PUKU bottle turning among a poster, a story and a shop page, on soft pink #F9E1DE; the film's rim fades into the panel, so both must keep the same pink) and AR at home (a phone showing the sauna in a garden).
+- `/product-images` holds the PUKU showcase, "From 3D model to finished ad" (js/look-tabs.js: the MIZUHA cream jar as a turning film, a campaign picture and three ads), "Turn it yourself" (js/turn.js), the steps and the quote form.
+  - PUKU showcase (js/puku-showcase.js, no library): four bottles on a shelf. A click makes the bottle jump, its juice moves (one canvas, frames in puku_juice_*), and it lands exactly on the bottle in the flavour's large picture. The `PICTURE` table holds where that bottle stands in each picture (in a 2560 x 1440 frame) and how far it leans: a new picture needs new numbers. Under it, a story, shop page, poster and lifestyle picture per flavour (puku_use_*).
+  - "Turn it yourself": live 3D models with Google's model-viewer, in assets/3d/turn. Files are `nobi-<flavour>`, `puku-<flavour>` and `jar`: .glb for the page and Android, .usdz for iPhone AR, .png for the wall behind (see-through glass needs a real backdrop), and studio.hdr for the light. The soft shadow is part of the .glb. The product sways until someone drags it.
+- `/ar-experience` explains AR: the sauna in the evening forest, three "how it works" phones, the 360 view inside the sauna (js/step-inside.js), four examples (sauna, sofa, lamp, print), each with a button (js/ar-open.js): a phone opens it in AR, a computer opens a window with the 3D model to turn and a QR code for the phone, and the quote form.
+- `/ar/tomoshi` is the stand-alone AR page of the sauna, opened by the QR code. `/ar/try?item=sofa|lamp|print` does the same for the other three, and `item=jar`, `item=puku-<flavour>` and `item=nobi-<flavour>` for the products in "Turn it yourself". Sizes are real and locked.
 - `/questions` holds every question and answer, grouped by service. The texts are `v3d.faq` and `arPage.q1` to `a5`.
 - `/websites` opens with the orb and holds the website service, portfolio, packages and business cards. It is linked from the footers, not from the main menu.
 - `/restaurant-websites-tokyo` stays live for search and direct outreach, linked from /websites and the footers, never from the main menu.
@@ -29,7 +31,7 @@ Aura Sites is a 3D product studio in Tokyo: exact 3D models of real products, an
 - Sentence case, plain everyday language over corporate jargon.
 - Unfamiliar terms (domain, hosting, CMS) get a short one-sentence explanation via a ⓘ-tap affordance, not a permanent paragraph.
 
-- Never tell visitors that PUKU is a brand we invented. The sauna, sofa and lamp are labelled as our own designs, made as examples.
+- Never tell visitors that PUKU or nobi (the protein bag) is a brand we invented, and never present them as clients. The sauna, sofa and lamp are labelled as our own designs, made as examples.
 - Do not name other designers or brands as inspiration.
 
 ## Design philosophy

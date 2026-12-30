@@ -1,792 +1,352 @@
-// --- homepage: the PUKU flavour showcase (#one-model) ---
-// The section opens as a line-up of the four bottles standing on a stone ledge. Hovering lifts one (on a phone the first tap does, the
-// second tap chooses), tints the wall behind it and gets everything for it ready. Choosing it: one GSAP timeline hops it up, flies it
-// over an arc and drops it into the crown while the splash fades in and the others drop away, then it hands over to that flavour's splash
-// view. Three layers, back to front: the splash plate, the flying bottle, the splash's front lip (its own layer above the bottle, so the
-// bottle arrives behind it). The lip is a second copy of the plate cut to the lip's shape, so over a finished plate it changes nothing
-// until a bottle is behind it. The flying bottle is one canvas that mixes the line-up picture into the splash picture on the way, from
-// images decoded before the jump starts. In the splash view the bottle is a looping video: Blender renders of the bottle turning (18 degrees either way, 12 s there
-// and back, 30 fps) standing in front of its own splash plate, so the glass bends the real splash. The video's first frame is its poster,
-// which is all that reduced motion and Data Saver ever show. Arrows, the track, swipes and the left/right keys switch flavour; "All
-// flavours" runs the same jump backwards. Nothing for the splash views is downloaded until a bottle is hovered or chosen; the next
-// flavour's video is fetched only when the browser is idle and Data Saver is off. Add #debug to the address for a frame counter.
+// --- the PUKU flavours (#one-model) ---
+// Four bottles stand on a stone ledge. Pointing at one makes its juice swing; choosing it throws it into its own picture. On a phone the
+// first tap lifts a bottle and the second one chooses it. Arrows, the track, swipes and the left/right keys go from picture to picture.
+// Built to be light: one picture per flavour, one canvas for the bottle in the air, and only opacity and transform ever change, so the
+// graphics card does the work. Everything the throw needs is fetched and decoded while a bottle is being pointed at.
 (function () {
   const root = document.getElementById('one-model');
   if (!root || !root.classList.contains('pk')) return;
 
   const FLAVOURS = ['yuzu', 'ume', 'kyoho', 'muscat'];
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const label = (key) => (window.AuraI18n ? window.AuraI18n.t(key) : key);
+  // where each picture (2560 x 1440) has its bottle: the middle of its foot, the length from foot to cap, its lean in degrees; the part
+  // of the picture a phone is given (it starts at "phone" and is 1152 wide); and how high the picture sits when the stage crops it
+  const PICTURE = {
+    yuzu: { x: 1233, y: 1138, tall: 921, lean: -7, phone: 601, oy: 0.3 },
+    ume: { x: 1233, y: 1122, tall: 907, lean: 7.9, phone: 714, oy: 0.3 },
+    kyoho: { x: 1233, y: 1138, tall: 921, lean: 7.9, phone: 714, oy: 0.3 },
+    muscat: { x: 1182, y: 1264, tall: 928, lean: 13.3, phone: 678, oy: 0.72 }
+  };
+  const CUT = { w: 430, h: 1016, x: 0.3879, y: 0.9508, tall: 954 };             // the line-up picture: its foot, and foot to cap
   const $ = (selector, scope) => (scope || root).querySelector(selector);
-
-  const frame = $('.pk__frame');
-  const stage = $('#pk-stage');
-  const lineup = $('.pk__lineup');
-  const picks = Array.from(root.querySelectorAll('.pk__pick'));
-  const segs = Array.from(root.querySelectorAll('.pk__seg'));
-  const track = $('.pk__track');
-  const textEl = $('#pk-text');
-  const nameEl = $('#pk-name');
-  const [nameShown, nameSpoken] = nameEl.children;    // capitals to look at, the name in the page's language to hear
-  const jaEl = $('#pk-ja');
-  const tasteEl = $('#pk-taste');
-  const numEl = $('#pk-num');
-  const thumbs = Array.from(root.querySelectorAll('.pk__thumb'));
-  // on phones and tablets the proof row sits under the section, so the section itself stays one screen tall
-  const proof = $('#pk-proof');
-  const compact = window.matchMedia('(max-width: 1099px)');
-  const placeProof = () => { if (compact.matches) root.after(proof); else stage.after(proof); };
-  placeProof();
-  if (compact.addEventListener) compact.addEventListener('change', placeProof);
-
-  // one video per flavour and size: 1920 px wide for screens above 460 px, a 1080 px strip round the crown for phones
-  const phone = window.matchMedia('(max-width: 460px)');
-  const size = () => (phone.matches ? 'sm' : 'lg');
-  const FADE_MS = 600;
-  const QUICK = 'cubic-bezier(0.1, 0.6, 0.3, 1)';          // a fade that shows from its first frame
-  // GSAP and its MotionPathPlugin come from cdnjs; if they did not arrive, choosing a bottle simply switches view
-  const gsap = window.gsap && window.MotionPathPlugin ? window.gsap : null;
-  if (gsap) gsap.registerPlugin(window.MotionPathPlugin);
-  const still = () => reduced.matches || !gsap;
-  // where the upright line-up cut-out has to land to cover the bottle in the video's first frame (measured against the renders, in the
-  // 2560 px plate's own pixels): its foot, its scale (plate px per cut-out px at the 430 px width) and its lean
-  const LANDING = { x: 1242, y: 1279.5, scale: 0.8328, angle: 7.88 };
+  const all = (selector) => Array.from(root.querySelectorAll(selector));
+  const label = (key) => (window.AuraI18n ? window.AuraI18n.t(key) : key);
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const phone = window.matchMedia('(max-width: 699px)');
   const saveData = !!(navigator.connection && navigator.connection.saveData);
-
-  const pad = (n) => String(n).padStart(2, '0');
-  const plateBase = (flavour) => `/assets/3d/puku/splash_${flavour}`;
-  const posterUrl = (flavour) => `/assets/3d/puku/puku_poster_${flavour}-${size()}.webp`;
-  const videoUrl = (flavour) => `/assets/3d/puku/puku_turn_${flavour}-${size()}.mp4`;
-  // the poster has a headline painted on it, so the English page has its own
   const english = document.documentElement.lang === 'en';
-  const proofUrl = (kind, flavour) => `/assets/3d/puku/puku_proof_${kind}_${flavour}${kind === 'poster' && english ? '_en' : ''}.webp`;
 
-  let index = 0;                 // the flavour on show (or about to be)
-  let mode = 'lineup';           // lineup | fly-in | splash | fly-out
-  let visible = false;
-  let direction = 1;
-  let holding = false;           // the video waits on its first frame until the flying bottle has handed over to it
-  let busy = false;              // a jump is running
-  const setMode = (value) => { mode = value; root.dataset.mode = value; syncPlayback(); };
-  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const stage = $('#pk-stage');
+  const picks = all('.pk__pick');
+  const segs = all('.pk__seg');
+  const pics = $('#pk-pics');
+  const back = $('#pk-back');
+  const bottle = (i) => picks[i].querySelector('.pk__pimg');
+  let index = 0;
+  let mode = 'lineup';                         // lineup | moving | splash
+  const setMode = (value) => { mode = value; root.dataset.mode = value; };
   const decoded = (img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve());
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const lively = () => !still.matches && !!document.body.animate;
 
-  const wall = $('.pk__wall');
-  // its photo is a large one, a long way down the page: fetched when the section is about a screen away
-  const hangWall = () => wall.querySelectorAll('[data-srcset], [data-src]').forEach((el) => {
+  // the wall is a large photo, a long way down the page: fetched when the section is about a screen away
+  const hang = () => $('.pk__wall').querySelectorAll('[data-srcset], [data-src]').forEach((el) => {
     if (el.dataset.srcset) el.srcset = el.dataset.srcset;
     if (el.dataset.src) el.src = el.dataset.src;
-    delete el.dataset.srcset;
-    delete el.dataset.src;
+    delete el.dataset.srcset; delete el.dataset.src;
   });
-  if ('IntersectionObserver' in window) {
-    const coming = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      coming.disconnect();
-      hangWall();
-    }, { rootMargin: `${window.innerHeight}px 0px` });
-    coming.observe(root);
-  } else hangWall();
-  const meta = $('#pk-meta');
-  const hint = $('.pk__hint');
-  const arrows = Array.from(root.querySelectorAll('.pk__arrow'));
-  const tint = document.createElement('div');
-  tint.className = 'pk__tint';
-  tint.setAttribute('aria-hidden', 'true');
-  root.prepend(tint);
-  // the front lips of the splashes live above the flying bottle: a layer laid out exactly like the plate's, holding only those
-  const front = document.createElement('div');
-  front.className = 'pk__world pk__world--front';
-  front.setAttribute('aria-hidden', 'true');
-  const lips = document.createElement('div');
-  lips.className = 'pk__front';
-  front.appendChild(lips);
-  stage.appendChild(front);
-  // change the section's colours by laying the old background over the new one and fading it away
-  function retheme(change) {
-    if (reduced.matches) { change(); return; }
-    const before = getComputedStyle(root).backgroundImage;
-    tint.getAnimations().forEach((a) => a.cancel());
-    change();
-    tint.style.backgroundImage = before;
-    tint.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: QUICK });
-  }
-
-  // --- one scene per flavour: the plain plate (the flying bottle lands on it), a glow, the landing box and the video, which is the whole
-  //     splash picture again with the bottle in it. The four scenes are the same composition, so they stack and cross-fade. ---
-  const scenes = { yuzu: frame.querySelector('.pk__scene') };
-  // a plate that fails to arrive (a dropped connection) falls back to the small JPEG, so the background never goes missing
-  const guard = (img, flavour) => {
-    const retry = () => { if (!img.dataset.retried) { img.dataset.retried = '1'; img.parentElement.querySelectorAll('source').forEach((s) => s.remove()); img.classList.add('is-whole'); img.src = `${plateBase(flavour)}-1000.jpg`; } };
-    img.addEventListener('error', retry);
-    if (img.complete && img.naturalWidth === 0) retry();
+  const whenNear = (el, margin, run) => {
+    if (!('IntersectionObserver' in window)) { run(); return; }
+    const watch = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { watch.disconnect(); run(); } }, { rootMargin: margin });
+    watch.observe(el);
   };
-  guard(scenes.yuzu.querySelector('.pk__plate img'), 'yuzu');
-  const videoOf = (flavour) => scenes[flavour] && scenes[flavour].querySelector('.pk__video');
-  // the video says what the picture shows, for screen readers (the section's heading and the label already say the rest)
+  whenNear(root, `${window.innerHeight}px 0px`, hang);
+
+  // --- the pictures ---
+  const picture = {};
+  function pictureOf(flavour) {
+    if (picture[flavour]) return picture[flavour];
+    const base = `/assets/3d/puku/puku_splash_${flavour}`;
+    const box = document.createElement('picture');
+    box.className = 'pk__pic';
+    box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = `<source media="(max-width: 699px)" srcset="${base}-ph.webp"><source srcset="${base}-1280.webp 1280w, ${base}-1920.webp 1920w, ${base}-2560.webp 2560w${flavour !== 'muscat' ? `, ${base}-2880.webp 2880w` : ''}" sizes="max(100vw, 960px)"><img alt="" decoding="async" src="${base}-1280.webp">`;
+    const img = box.querySelector('img');
+    img.alt = `${label('om.altBottle')} ${label('om.' + flavour)}`;
+    box.style.setProperty('--oy', `${PICTURE[flavour].oy * 100}%`);
+    pics.appendChild(box);
+    picture[flavour] = { box, img, ready: decoded(img) };
+    return picture[flavour];
+  }
+  function showOnly(flavour) {
+    FLAVOURS.forEach((f) => {
+      if (!picture[f]) return;
+      picture[f].box.classList.remove('is-warm');
+      picture[f].box.classList.toggle('is-on', f === flavour);
+      picture[f].box.style.zIndex = '';
+      picture[f].box.setAttribute('aria-hidden', String(f !== flavour));
+    });
+  }
+  const neighbours = () => [1, 3].forEach((n) => pictureOf(FLAVOURS[(index + n) % 4]));
+
+  // --- the bar under the stage ---
+  const spoken = $('#pk-name').children;
   function describe(flavour) {
-    const video = videoOf(flavour);
-    if (video) video.setAttribute('aria-label', `${label('om.altBottle')} ${label('om.' + flavour)}`);
-  }
-  describe('yuzu');
-
-  function ensureScene(flavour) {
-    if (scenes[flavour]) return scenes[flavour];
-    const base = plateBase(flavour);
-    const scene = document.createElement('div');
-    scene.className = 'pk__scene';
-    scene.dataset.flavour = flavour;
-    scene.setAttribute('aria-hidden', 'true');
-
-    const picture = document.createElement('picture');
-    picture.className = 'pk__plate';
-    picture.setAttribute('aria-hidden', 'true');
-    const narrow = document.createElement('source');
-    narrow.media = '(max-width: 460px)';
-    narrow.type = 'image/webp';
-    narrow.srcset = `${base}-phone.webp`;
-    const source = document.createElement('source');
-    source.type = 'image/webp';
-    source.srcset = `${base}-800.webp 800w, ${base}-1600.webp 1600w, ${base}-2560.webp 2560w`;
-    source.sizes = '(max-width: 699px) 1240px, clamp(1180px, 100vw, 1500px)';
-    const img = document.createElement('img');
-    img.src = `${base}-1000.jpg`;
-    img.width = 1000; img.height = 563; img.alt = ''; img.decoding = 'async';
-    picture.append(narrow, source, img);
-    guard(img, flavour);
-
-    const glow = document.createElement('div');
-    glow.className = 'pk__glow';
-    glow.setAttribute('aria-hidden', 'true');
-
-    const bottle = document.createElement('div');
-    bottle.className = 'pk__bottle';
-    bottle.setAttribute('aria-hidden', 'true');
-
-    const video = document.createElement('video');
-    video.className = 'pk__video';
-    video.setAttribute('role', 'img');
-
-    scene.append(picture, glow, bottle, video);
-    frame.appendChild(scene);
-    scenes[flavour] = scene;
-    describe(flavour);
-    return scene;
-  }
-  // what every video element needs, whether it came from the page or from here
-  function tuneVideo(video) {
-    video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
-    video.disablePictureInPicture = true; video.disableRemotePlayback = true;
-    video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('aria-hidden', 'false');
-    video.setAttribute('tabindex', '-1'); video.preload = 'none';
-    if (video.dataset.tuned) return;
-    video.dataset.tuned = '1';
-    video.addEventListener('playing', () => {
-      const show = () => { if (!video.paused) video.classList.add('is-live'); };
-      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(show); else show();
-      preloadAfter(video);
-    });
-  }
-  tuneVideo(videoOf('yuzu'));
-
-  // a picture is only swapped in once it has arrived (and been decoded), so a switch never shows a gap
-  const arrived = {};
-  function picture(src) {
-    if (!arrived[src]) {
-      arrived[src] = new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => (img.decode ? img.decode().catch(() => {}).then(resolve) : resolve());
-        img.onerror = () => resolve();
-        img.src = src;
-      });
-    }
-    return arrived[src];
-  }
-  // the video's first frame as a picture, lying under the video: on screen from the moment the scene is, whatever the video is doing
-  function firstFrame(flavour) {
-    const scene = ensureScene(flavour);
-    let img = scene.querySelector('.pk__still img');
-    if (img) return img;
-    const holder = document.createElement('picture');
-    holder.className = 'pk__still';
-    holder.setAttribute('aria-hidden', 'true');
-    const narrow = document.createElement('source');
-    narrow.media = '(max-width: 460px)';
-    narrow.srcset = `/assets/3d/puku/puku_poster_${flavour}-sm.webp`;
-    img = document.createElement('img');
-    img.alt = ''; img.decoding = 'async';
-    holder.append(narrow, img);
-    scene.insertBefore(holder, videoOf(flavour));
-    img.src = `/assets/3d/puku/puku_poster_${flavour}-lg.webp`;
-    return img;
-  }
-  // all four plates and first frames, as soon as the splash view opens, so that a switch never waits for a picture
-  const loadStills = () => FLAVOURS.forEach((flavour) => { sceneReady(flavour); });
-  const readyScenes = {};
-  function sceneReady(flavour) {
-    if (readyScenes[flavour]) return readyScenes[flavour];
-    const scene = ensureScene(flavour);
-    const video = videoOf(flavour);
-    tuneVideo(video);
-    if (video.getAttribute('poster') !== posterUrl(flavour)) video.setAttribute('poster', posterUrl(flavour));
-    const first = firstFrame(flavour);
-    // the first scene is in the page's HTML with lazy images: ask for them now
-    scene.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
-    const plate = scene.querySelector('.pk__plate img');
-    const plateDone = plate.complete && plate.naturalWidth
-      ? (plate.decode ? plate.decode().catch(() => {}) : Promise.resolve())
-      : new Promise((resolve) => { plate.addEventListener('load', resolve, { once: true }); plate.addEventListener('error', resolve, { once: true }); });
-    readyScenes[flavour] = Promise.all([plateDone, decoded(first)]);
-    return readyScenes[flavour];
-  }
-
-  // The two things the jump lands on: the bottle of the video's first frame (in the flavour's scene, under the flying bottle) and the
-  // splash's front lip (above it). The lip is the plate and its glow once more, masked to the lip's shape.
-  const lipShape = (flavour) => `/assets/3d/puku/puku_lip_${flavour}-${size()}.webp`;
-  function landing(flavour) {
-    const scene = ensureScene(flavour);
-    let land = scene.querySelector('.pk__land');
-    if (!land) {
-      land = document.createElement('img');
-      land.className = 'pk__land';
-      land.alt = '';
-      land.setAttribute('aria-hidden', 'true');
-      scene.appendChild(land);
-    }
-    const src = `/assets/3d/puku/puku_land_${flavour}-${size()}.webp`;
-    if (land.getAttribute('src') !== src) land.src = src;
-    let lip = lips.querySelector(`[data-flavour="${flavour}"]`);
-    if (!lip) {
-      lip = document.createElement('div');
-      lip.className = 'pk__lip';
-      lip.dataset.flavour = flavour;
-      lip.append(scene.querySelector('.pk__plate').cloneNode(true), scene.querySelector('.pk__glow').cloneNode(true));
-      lip.querySelector('img').loading = 'eager';
-      guard(lip.querySelector('img'), flavour);
-      lips.appendChild(lip);
-    }
-    const mask = `url(${lipShape(flavour)})`;
-    if (lip.style.maskImage !== mask && lip.dataset.mask !== mask) { lip.dataset.mask = mask; lip.style.webkitMaskImage = mask; lip.style.maskImage = mask; }
-    return [land, lip];
-  }
-
-  // --- the videos: the chosen flavour's file streams; once it plays, the next and previous are fetched whole, so a switch starts at once ---
-  const videoReady = {};
-  const fetching = {};
-  const wanted = () => !(reduced.matches || saveData);
-  function prepareVideo(flavour) {
-    if (!wanted()) return Promise.resolve(false);
-    if (videoReady[flavour]) return videoReady[flavour];
-    if (fetching[flavour]) { fetching[flavour].abort(); delete fetching[flavour]; }     // needed now: stream it instead
-    ensureScene(flavour);
-    const video = videoOf(flavour);
-    tuneVideo(video);
-    videoReady[flavour] = new Promise((resolve) => {
-      let finished = false;
-      const done = (ok) => { if (finished) return; finished = true; clearTimeout(timer); resolve(ok); };
-      const timer = setTimeout(() => done(video.readyState >= 3), 4000);       // slow connection: carry on with what there is
-      video.addEventListener('canplaythrough', () => done(true), { once: true });
-      video.addEventListener('error', () => { delete videoReady[flavour]; done(false); }, { once: true });
-      video.preload = 'auto';
-      video.src = videoUrl(flavour);
-      video.load();
-    });
-    return videoReady[flavour];
-  }
-  function preloadVideo(flavour) {
-    if (!wanted() || videoReady[flavour] || fetching[flavour] || !window.fetch || !window.AbortController) return Promise.resolve();
-    const control = new AbortController();
-    fetching[flavour] = control;
-    return fetch(videoUrl(flavour), { signal: control.signal })
-      .then((response) => (response.ok ? response.blob() : Promise.reject(new Error(response.status))))
-      .then((file) => {
-        delete fetching[flavour];
-        if (mode !== 'splash' || videoReady[flavour]) return;
-        ensureScene(flavour);
-        const video = videoOf(flavour);
-        tuneVideo(video);
-        video.dataset.blob = URL.createObjectURL(file);
-        video.preload = 'auto';
-        video.src = video.dataset.blob;
-        video.load();
-        videoReady[flavour] = Promise.resolve(true);
-      })
-      .catch(() => { if (fetching[flavour] === control) delete fetching[flavour]; });
-  }
-  // once the flavour on show is running and has enough in hand, fetch its two neighbours
-  function preloadAfter(video) {
-    const flavour = FLAVOURS[index];
-    if (mode !== 'splash' || video !== videoOf(flavour)) return;
-    let done = false;
-    const go = () => {
-      if (done || mode !== 'splash' || FLAVOURS[index] !== flavour) return;
-      done = true;
-      // one after the other: the one in the direction of travel gets the whole line first
-      preloadVideo(neighbour(index, direction)).then(() => { if (FLAVOURS[index] === flavour && mode === 'splash') preloadVideo(neighbour(index, -direction)); });
-    };
-    if (video.readyState >= 4) go(); else { video.addEventListener('canplaythrough', go, { once: true }); setTimeout(go, 4000); }
-  }
-  function playWhenReady(flavour) {
-    const video = videoOf(flavour);
-    if (video && video.getAttribute('src') && video.readyState < 3) video.addEventListener('canplay', () => { if (FLAVOURS[index] === flavour) syncPlayback(); }, { once: true });
-  }
-  function rewind(flavour) {
-    const video = videoOf(flavour);
-    if (video && video.getAttribute('src') && video.currentTime > 0) { try { video.currentTime = 0; } catch (e) { /* not loaded yet */ } }
-  }
-  function startVideo(flavour) {
-    const video = videoOf(flavour);
-    if (!video || !video.getAttribute('src')) return;
-    rewind(flavour);
-    if (visible && !document.hidden) { const attempt = video.play(); if (attempt && attempt.catch) attempt.catch(() => {}); }
-    playWhenReady(flavour);
-  }
-  // the video of the flavour on show (and one that is still fading out) plays while the section is on screen in the splash view, nothing else does
-  function syncPlayback() {
-    FLAVOURS.forEach((flavour) => {
-      const video = videoOf(flavour);
-      if (!video || !video.getAttribute('src')) return;
-      const shown = flavour === FLAVOURS[index] || (scenes[flavour] && scenes[flavour].classList.contains('was-on'));
-      if (!shown) { if (!video.paused) video.pause(); video.classList.remove('is-live'); return; }
-      if (mode === 'splash' && !holding && visible && !document.hidden) { if (video.paused) { const attempt = video.play(); if (attempt && attempt.catch) attempt.catch(() => {}); } } else if (!video.paused) video.pause();
-    });
-  }
-  function release(flavour) {
-    const video = videoOf(flavour);
-    delete videoReady[flavour];
-    if (fetching[flavour]) { fetching[flavour].abort(); delete fetching[flavour]; }
-    if (!video || !video.getAttribute('src')) return;
-    video.pause();
-    video.classList.remove('is-live');
-    video.removeAttribute('src');
-    video.load();                      // lets go of the decoder and the buffered file
-    if (video.dataset.blob) { URL.revokeObjectURL(video.dataset.blob); delete video.dataset.blob; }
-  }
-  const neighbour = (from, step) => FLAVOURS[(from + step + FLAVOURS.length) % FLAVOURS.length];
-  // --- the flavour label and the proof thumbnails follow the flavour ---
-  function writeMeta(flavour) {
     const n = FLAVOURS.indexOf(flavour);
-    [[nameShown, 'om.en_'], [nameSpoken, 'om.'], [jaEl, 'om.ja_'], [tasteEl, 'om.taste_']].forEach(([el, key]) => { el.textContent = label(key + flavour); el.setAttribute('data-i18n', key + flavour); });
-    numEl.textContent = `${pad(n + 1)} / ${pad(FLAVOURS.length)}`;
-    track.style.setProperty('--n', String(n + 1));
+    [[spoken[0], 'om.en_'], [spoken[1], 'om.'], [$('#pk-ja'), 'om.ja_'], [$('#pk-taste'), 'om.taste_']].forEach(([el, key]) => { el.textContent = label(key + flavour); el.setAttribute('data-i18n', key + flavour); });
+    $('#pk-num').textContent = `0${n + 1} / 04`;
+    $('.pk__track').style.setProperty('--n', String(n + 1));
     segs.forEach((seg) => seg.setAttribute('aria-pressed', String(seg.dataset.flavour === flavour)));
-  }
-  function setMeta(flavour, animate) {
-    if (!animate || reduced.matches) { writeMeta(flavour); return; }
-    textEl.classList.add('is-out');
-    setTimeout(() => {
-      writeMeta(flavour);
-      textEl.classList.add('is-pre');
-      textEl.classList.remove('is-out');
-      void textEl.offsetWidth;
-      textEl.classList.remove('is-pre');
-    }, 220);
-  }
-  function setProof(flavour) {
-    const name = label('om.' + flavour);
-    thumbs.forEach((img) => {
+    all('.pk__thumb').forEach((img) => {
       const kind = img.dataset.kind;
-      if (kind === 'life') return;
-      img.src = proofUrl(kind, flavour);
-      img.alt = `${label({ story: 'om.altStory', shop: 'om.altShop', poster: 'om.altPoster' }[kind])} ${name}`;
+      img.src = `/assets/3d/puku/puku_use_${kind}_${flavour}${kind === 'shop' ? (english ? '_en' : '_ja') : ''}.webp`;
+      img.alt = `${label({ story: 'om.altStory', shop: 'om.altShop', poster: 'om.altPoster', life: 'om.altLife' }[kind])} ${label('om.' + flavour)}`;
       img.removeAttribute('data-i18n-alt');
     });
   }
-  function markScenes(flavour) {
-    FLAVOURS.forEach((f) => {
-      const el = scenes[f];
-      if (!el) return;
-      if (f === flavour) { el.classList.remove('was-on'); el.classList.add('is-on'); } else if (el.classList.contains('is-on')) { el.classList.remove('is-on'); el.classList.add('was-on'); } else el.classList.remove('was-on');
-      el.setAttribute('aria-hidden', String(f !== flavour));
-    });
-  }
 
-  // --- switching inside the splash view ---
-  let showToken = 0;
-  function show(next, step) {
-    const flavour = FLAVOURS[next];
-    const token = ++showToken;
-    direction = step || direction;
-    retheme(() => { root.dataset.flavour = flavour; });
-    setMeta(flavour, true);
-    setProof(flavour);
-    // the new scene fades in now, with its first frame as a picture (or, on a very slow line, a blurred stand-in until that arrives);
-    // its video fades in over it as soon as it can play
-    sceneReady(flavour);
-    markScenes(flavour);
-    prepareVideo(flavour);
-    startVideo(flavour);
-    syncPlayback();
-    // the scene left behind keeps playing while it fades; after that only this flavour and its two neighbours keep their files
-    setTimeout(() => {
-      if (token !== showToken) return;
-      FLAVOURS.forEach((f) => scenes[f] && scenes[f].classList.remove('was-on'));
-      syncPlayback();
-      const keep = [flavour, neighbour(next, 1), neighbour(next, -1)];
-      FLAVOURS.forEach((f) => { if (!keep.includes(f)) release(f); });
-    }, FADE_MS + 150);
-    // if it was already running (switching straight back), 'playing' does not fire again
-    const video = videoOf(flavour);
-    if (video && !video.paused) preloadAfter(video);
-  }
-  function go(step) {
-    if (mode !== 'splash' || holding || busy) return;
-    index = (index + step + FLAVOURS.length) % FLAVOURS.length;
-    show(index, step);
-  }
-  function goTo(flavour) {
-    const next = FLAVOURS.indexOf(flavour);
-    if (mode !== 'splash' || holding || busy || next < 0 || next === index) return;
-    const forward = (next - index + FLAVOURS.length) % FLAVOURS.length <= FLAVOURS.length / 2;
-    index = next;
-    show(index, forward ? 1 : -1);
-  }
-
-  // --- the line-up: getting ready ---
-  // Everything the jump draws is fetched and decoded as soon as a bottle is pointed at, focused or lifted by a first tap: the splash plate,
-  // the stills it lands on, and both pictures of the bottle (as bitmaps). Nothing is decoded or swapped while it is in the air.
-  const bitmaps = {};
-  const loaded = (img) => { img.loading = 'eager'; return decoded(img); };
-  const bitmapOf = (img) => (window.createImageBitmap ? window.createImageBitmap(img).catch(() => img) : Promise.resolve(img));
-  function pictures(i) {
-    const flavour = FLAVOURS[i];
-    const [land, lip] = landing(flavour);
-    const line = picks[i].querySelector('.pk__pimg');
-    const key = `${flavour} ${size()} ${line.currentSrc || line.src}`;
-    if (!bitmaps[key]) {
-      bitmaps[key] = Promise.all([loaded(line), loaded(land), picture(lipShape(flavour)), loaded(lip.querySelector('img'))])
-        .then(() => Promise.all([bitmapOf(line), bitmapOf(land)]))
-        .then(([a, b]) => ({ line: a, land: b }));
+  // --- the juice: each flavour has one sheet of 17 renders of the top of the bottle, the juice tilted from one side (-1) to the other
+  //     (1). A weight on a spring, one per bottle, says how far it is tilted; the two nearest renders are mixed. ---
+  const SHEET = { x: 8, y: 130, w: 320, h: 315, across: 6, frames: 17 };       // where the renders sit in the line-up picture
+  const SPRING = 175; const DRAG = 2.9;                                          // two swings a second, still again after a second and a half
+  const sheets = {};
+  const juice = FLAVOURS.map(() => ({ s: 0, v: 0, push: 0, on: false }));
+  function sheet(flavour) {
+    if (!sheets[flavour]) {
+      const img = new Image();
+      const entry = { ready: false };
+      sheets[flavour] = entry;
+      img.src = `/assets/3d/puku/puku_juice_${flavour}${window.innerWidth <= 900 ? '-ph' : ''}.webp`;
+      entry.loaded = decoded(img).then(() => (window.createImageBitmap ? window.createImageBitmap(img).catch(() => img) : img)).then((map) => { if (img.naturalWidth) { entry.map = map; entry.ready = true; } });
     }
-    return bitmaps[key];
+    return sheets[flavour];
   }
+  // the line-up pictures as bitmaps, so that drawing one never has to decode it
+  const lines = {};
+  function lineOf(i) {
+    const img = bottle(i); const src = img.currentSrc || img.src;
+    if (!lines[src]) { lines[src] = img; if (window.createImageBitmap && img.complete && img.naturalWidth) window.createImageBitmap(img).then((map) => { lines[src] = map; }).catch(() => {}); else delete lines[src]; }
+    return lines[src] || img;
+  }
+  function pour(ctx, i, s) {
+    const { width, height } = ctx.canvas;
+    const k = width / CUT.w;
+    ctx.clearRect(0, 0, width, height);
+    ctx.drawImage(lineOf(i), 0, 0, width, height);
+    const set = sheets[FLAVOURS[i]];
+    if (!set || !set.ready) return;
+    const at = ((Math.max(-1, Math.min(1, s)) + 1) / 2) * (SHEET.frames - 1);
+    const low = Math.min(SHEET.frames - 2, Math.floor(at));
+    const share = at - low;
+    const cw = set.map.width / SHEET.across; const ch = set.map.height / Math.ceil(SHEET.frames / SHEET.across);
+    const box = [Math.round(SHEET.x * k), Math.round(SHEET.y * k), Math.round(SHEET.w * k), Math.round(SHEET.h * k)];
+    ctx.clearRect(...box);
+    [[low, 1 - share], [low + 1, share]].forEach(([n, alpha]) => {
+      if (alpha < 0.004) return;
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(set.map, (n % SHEET.across) * cw, Math.floor(n / SHEET.across) * ch, cw, ch, ...box);
+      ctx.globalCompositeOperation = 'lighter';                                  // the two shares add up to exactly one picture
+    });
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+  }
+  const pixels = (cssWidth) => Math.round(Math.min(CUT.w, cssWidth * Math.min(2, window.devicePixelRatio || 1)));
+  function fit(own, cssWidth) {
+    const w = pixels(cssWidth); const h = Math.round((w * CUT.h) / CUT.w);
+    if (own.width !== w || own.height !== h) { own.width = w; own.height = h; }
+  }
+  const sways = picks.map((pick) => {
+    const own = document.createElement('canvas');
+    own.className = 'pk__pimg pk__sway';
+    own.setAttribute('aria-hidden', 'true');
+    pick.appendChild(own);
+    return own;
+  });
+  function rest(i) {
+    Object.assign(juice[i], { on: false, s: 0, v: 0, push: 0 });
+    sways[i].style.visibility = '';
+    bottle(i).style.visibility = '';
+  }
+  function settleJuice(j, lean, dt) {
+    for (let n = 0; n < 2; n += 1) {
+      j.v += (-SPRING * (j.s - lean) - DRAG * j.v) * (dt / 2);
+      j.s += j.v * (dt / 2);
+      if (Math.abs(j.s) > 1) { j.s = Math.sign(j.s); j.v *= -0.25; }             // against the glass
+    }
+  }
+  let beat = 0; let last = 0;
+  function tick(now) {
+    const dt = Math.min(0.034, (now - last) / 1000 || 0.016);
+    last = now;
+    let moving = false;
+    juice.forEach((j, i) => {
+      if (!j.on) return;
+      settleJuice(j, j.push, dt);
+      if (Math.abs(j.s) < 0.012 && Math.abs(j.v) < 0.12 && !j.push) { rest(i); return; }
+      moving = true;
+      fit(sways[i], bottle(i).clientWidth);
+      pour(sways[i].getContext('2d'), i, j.s);
+      sways[i].style.visibility = 'visible';
+      bottle(i).style.visibility = 'hidden';
+    });
+    beat = moving ? requestAnimationFrame(tick) : 0;
+  }
+  // set the juice of bottle i swinging; "force" is a speed, its sign the side it goes to
+  function swing(i, force) {
+    if (!lively() || !sheet(FLAVOURS[i]).ready || !bottle(i).complete) return;
+    juice[i].v = Math.max(-15, Math.min(15, juice[i].v + force));
+    juice[i].on = true;
+    if (!beat) { last = performance.now(); beat = requestAnimationFrame(tick); }
+  }
+  const both = (i) => [bottle(i), sways[i]];
+  const calm = (i) => both(i).forEach((el) => el.getAnimations().filter((a) => a.id === 'rock').forEach((a) => a.cancel()));
+  function rock(i, side, amount) {
+    if (!lively()) return;
+    calm(i);
+    both(i).forEach((el) => el.animate([0, amount, -amount * 0.52, amount * 0.22, 0].map((a, n) => ({ rotate: `${a * side}deg`, offset: [0, 0.2, 0.5, 0.78, 1][n], easing: 'ease-in-out' })), { duration: 820, id: 'rock' }));
+  }
+
+  // --- getting ready: the picture is fetched, decoded and handed to the graphics card while the bottle is still being pointed at ---
   function prepare(i) {
     const flavour = FLAVOURS[i];
-    ensureScene(flavour);
-    const ready = Promise.all([
-      pictures(i),
-      sceneReady(flavour).then(() => decoded(scenes[flavour].querySelector('.pk__plate img')))
-    ]);
-    // only the bottle being pointed at is buffering: pointing at another one stops the last one's download
-    if (mode === 'lineup') FLAVOURS.forEach((f) => { if (f !== flavour) release(f); });
-    prepareVideo(flavour);
-    if (mode === 'lineup' && !still()) warm(i, ready);
-    return ready.then(([art]) => art);
-  }
-  // draw the flying bottle and the splash once, all but invisibly, so the graphics card already holds them when the jump starts
-  let warmed = -1;
-  function warm(i, ready) {
-    warmed = i;
-    ready.then(([art]) => {
-      if (warmed !== i || mode !== 'lineup' || busy) return;
-      markScenes(FLAVOURS[i]);
-      const g = geometry(i);
-      shape(g);
-      draw(art, g, 0.5);
-      gsap.set(flyer, { x: g.foot.x, y: g.foot.y, opacity: 0.001, visibility: 'visible' });
-      frame.style.opacity = '0.001';
-      lips.querySelectorAll('.pk__lip').forEach((lip) => { lip.style.opacity = lip.dataset.flavour === FLAVOURS[i] ? '0.001' : ''; });
-    });
-  }
-  function cool() {
-    if (busy || mode !== 'lineup') return;
-    warmed = -1;
-    flyer.style.visibility = '';
-    frame.style.opacity = '';
-    lips.querySelectorAll('.pk__lip').forEach((lip) => { lip.style.opacity = ''; });
-  }
-  function disarm() { picks.forEach((p) => p.classList.remove('is-armed')); }
-  function arm(i) {
-    disarm();
-    picks[i].classList.add('is-armed');
-    prepare(i);
+    const pic = pictureOf(flavour);
+    sheet(flavour); lineOf(i);
+    pic.ready.then(() => { if (mode === 'lineup') FLAVOURS.forEach((f) => picture[f] && picture[f].box.classList.toggle('is-warm', f === flavour)); });
+    return pic.ready;
   }
 
-  // --- the flying bottle: a canvas in a zero-size carrier. The carrier travels the path; the canvas hops, grows and leans. ---
+  // --- the throw ---
   const flyer = document.createElement('div');
   flyer.className = 'pk__flyer';
   flyer.setAttribute('aria-hidden', 'true');
-  const canvas = document.createElement('canvas');
-  canvas.className = 'pk__fly';
-  flyer.appendChild(canvas);
+  const air = document.createElement('canvas');
+  flyer.appendChild(air);
   stage.appendChild(flyer);
-  const pen = canvas.getContext('2d');
-  const numberVar = (name) => parseFloat(getComputedStyle(root).getPropertyValue(name)) || 0;
-  const CUT = { w: 430, h: 1016 };                  // the line-up picture's size, which the canvas is drawn in
-
-  // where the bottle stands, where it lands (both as the foot's position in the stage) and how big it is at each end
-  function geometry(i) {
-    const pick = picks[i];
-    const fx = numberVar('--bpxf');
-    const fy = numberVar('--bpyf');
-    const box = stage.getBoundingClientRect();
-    const plate = frame.getBoundingClientRect();
-    const u = plate.width / 2560;
-    const width = LANDING.scale * u * CUT.w;
-    const land = landing(FLAVOURS[i])[0].getBoundingClientRect();       // not offsetLeft: those are rounded to whole pixels
+  const pen = air.getContext('2d');
+  // where the bottle stands on the ledge and where its picture has it, in the stage's own pixels
+  function places(i) {
+    const pick = picks[i]; const p = PICTURE[FLAVOURS[i]];
+    const W = stage.clientWidth; const H = stage.clientHeight;
+    const wide = phone.matches ? 1152 : 2560; const from = phone.matches ? p.phone : 0;
+    const k = Math.max(W / wide, H / 1440);
+    const size = (p.tall * k) / CUT.tall;                                        // stage pixels per line-up picture pixel, once landed
     return {
-      fx, fy, width, height: (width * CUT.h) / CUT.w,
-      foot: { x: pick.offsetLeft + fx * pick.offsetWidth, y: pick.offsetTop + fy * pick.offsetHeight },
-      landed: { x: plate.left - box.left + LANDING.x * u, y: plate.top - box.top + LANDING.y * u },
-      small: pick.offsetWidth / width,
-      tall: pick.offsetHeight,
-      still: { x: (land.left - plate.left) / u, y: (land.top - plate.top) / u, w: land.width / u, h: land.height / u }    // in plate px
+      size,
+      ledge: { x: pick.offsetLeft + CUT.x * pick.offsetWidth, y: pick.offsetTop + CUT.y * pick.offsetHeight, s: pick.offsetWidth / CUT.w / size },
+      picture: { x: (W - wide * k) / 2 + (p.x - from) * k, y: (H - 1440 * k) * p.oy + p.y * k, s: 1, lean: p.lean }
     };
   }
-  function shape(g) {
-    const pixels = Math.round(Math.min(CUT.w, g.width * (window.devicePixelRatio || 1)));
-    const rows = Math.round((pixels * CUT.h) / CUT.w);
-    if (canvas.width !== pixels || canvas.height !== rows) { canvas.width = pixels; canvas.height = rows; }
-    Object.assign(canvas.style, {
-      width: `${g.width}px`, height: `${g.height}px`, left: `${-g.fx * g.width}px`, top: `${-g.fy * g.height}px`,
-      transformOrigin: `${g.fx * 100}% ${g.fy * 100}%`
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2);
+  // fly from a to b in "time" ms, over an arc, with the juice thrown about by the movement; "near" is called just before it lands
+  function fly(i, a, b, size, time, near) {
+    return new Promise((resolve) => {
+      const w = CUT.w * size; const h = CUT.h * size;
+      fit(air, w);
+      Object.assign(air.style, { width: `${w}px`, height: `${h}px`, left: `${-CUT.x * w}px`, top: `${-CUT.y * h}px`, transformOrigin: `${CUT.x * 100}% ${CUT.y * 100}%`, opacity: '1' });
+      const top = Math.min(a.y, b.y) - 0.10 * stage.clientHeight;               // the highest point of the foot's path
+      const bend = 2 * top - (a.y + b.y) / 2;
+      const j = juice[i];
+      let start = 0; let before = 0; let px = a.x; let pv = 0; let told = false;
+      const frame = (now) => {
+        if (!start) { start = now; before = now - 16; }
+        const dt = Math.min(0.034, (now - before) / 1000);
+        before = now;
+        const t = Math.min(1, (now - start) / time);
+        const e = ease(t); const r = 1 - e;
+        const x = a.x + (b.x - a.x) * e;
+        const y = r * r * a.y + 2 * r * e * bend + e * e * b.y;
+        const lean = a.lean + (b.lean - a.lean) * e;
+        const v = (x - px) / dt; const pushed = (v - pv) / dt;
+        px = x; pv = v;
+        settleJuice(j, Math.max(-1.1, Math.min(1.1, -pushed / 5200 - lean / 26)), dt);
+        pour(pen, i, j.s);
+        air.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${lean}deg) scale(${a.s + (b.s - a.s) * e})`;
+        flyer.style.visibility = 'visible';
+        if (!told && near && t >= near.at) { told = true; near.run(); }
+        if (t < 1) requestAnimationFrame(frame); else resolve();
+      };
+      requestAnimationFrame(frame);
     });
   }
-  // mix 0 is the line-up picture, 1 the splash one (laid back upright onto the line-up picture); "lighter" adds the two shares exactly
-  function draw(art, g, mix) {
-    pen.setTransform(1, 0, 0, 1, 0, 0);
-    pen.globalCompositeOperation = 'source-over';
-    pen.clearRect(0, 0, canvas.width, canvas.height);
-    if (mix < 1) { pen.globalAlpha = 1 - mix; pen.drawImage(art.line, 0, 0, canvas.width, canvas.height); }
-    if (mix > 0) {
-      const k = canvas.width / CUT.w;
-      pen.globalCompositeOperation = 'lighter';
-      pen.globalAlpha = mix;
-      pen.setTransform(k, 0, 0, k, 0, 0);
-      pen.translate(g.fx * CUT.w, g.fy * CUT.h);
-      pen.rotate((-LANDING.angle * Math.PI) / 180);
-      pen.scale(1 / LANDING.scale, 1 / LANDING.scale);
-      pen.translate(-LANDING.x, -LANDING.y);
-      pen.drawImage(art.land, g.still.x, g.still.y, g.still.w, g.still.h);
-    }
-    pen.globalAlpha = 1;
-  }
+  const finished = (animation) => animation.finished.catch(() => {});
+  const lean8 = (i) => (i < 2 ? -8.5 : 8.5);
 
-  // The shape of the flight: the foot's curve from the ledge to the crown, arriving straight down. "high" is the height of its two control
-  // points; the bottle is a little bigger at the top of the arc than on the ledge and reaches full size only as it comes down.
-  function arc(g, from, to, high) {
-    const path = [from, { x: from.x + (to.x - from.x) * 0.2, y: high }, { x: to.x, y: high }, to];
-    const points = [];
-    let length = 0;
-    for (let n = 0; n <= 48; n += 1) {
-      const t = n / 48; const r = 1 - t;
-      const share = [r * r * r, 3 * r * r * t, 3 * r * t * t, t * t * t];
-      const at = { x: 0, y: 0 };
-      share.forEach((w, k) => { at.x += w * path[k].x; at.y += w * path[k].y; });
-      if (n) length += Math.hypot(at.x - points[n - 1].x, at.y - points[n - 1].y);
-      at.length = length;
-      points.push(at);
-    }
-    const top = points.reduce((best, p) => (p.y < best.y ? p : best), points[0]);
-    const apex = Math.min(0.9, Math.max(0.1, top.length / length));      // how far along the path the highest point is
-    const swell = Math.min(1, g.small + 0.04);
-    const scale = (p) => (p < apex ? g.small + ((swell - g.small) * p) / apex : swell + ((1 - swell) * (p - apex)) / (1 - apex));
-    // the room left above the cap at its closest
-    const room = Math.min(...points.map((p) => p.y - g.fy * g.height * scale(p.length / length)));
-    return { path, scale, room };
-  }
-  // as high as the bottle can go with its cap still inside the stage, so that what follows is a real drop
-  function flightPath(g, from, to) {
-    let low = from.y - g.height; let high = from.y;
-    for (let n = 0; n < 14; n += 1) {
-      const middle = (low + high) / 2;
-      if (arc(g, from, to, middle).room >= 6) high = middle; else low = middle;
-    }
-    return arc(g, from, to, high);
-  }
-
-  // The whole jump, about 0.95 s, on one timeline: a small hop, an arc, then a drop into the crown with a soft landing (growing and
-  // leaning on the way) while the bottle's picture and the background change over. "stand" is how the chosen bottle looks in the line-up
-  // at the start.
-  const others = (i) => picks.filter((p, n) => n !== i);
-  const part = (i, name) => picks[i].querySelector(name);
-  const GO = 0.08;                           // the arc starts before the hop has finished, so it never stands still between the two
-  const FLIGHT = 0.86;
-  const LANDED = GO + FLIGHT;
-  const DISSOLVE = 0.12;
-  const SOLID = 0.44;                        // by now the plate is fully in, and the lip layer can follow
-  function buildFlight(i, art, stand) {
-    const g = geometry(i);
-    shape(g);
-    const lip = landing(FLAVOURS[i])[1];
-    const from = { x: g.foot.x, y: g.foot.y + stand.y };
-    const route = flightPath(g, from, g.landed);
-    const way = { p: 0 };                    // how far along the path, on the same ease as the path itself
-    const mix = { v: 0 };
-    gsap.set(canvas, { y: 0, scale: g.small, rotation: 0 });
-    const tl = gsap.timeline();
-    tl.set(flyer, { visibility: 'visible', opacity: 1, x: from.x, y: from.y }, 0)
-      .set(part(i, '.pk__pimg'), { visibility: 'hidden' }, 0)
-      .fromTo(canvas, { y: 0 }, { y: -g.tall * 0.07, duration: 0.2, ease: 'power2.out' }, 0)
-      .to(canvas, { y: 0, duration: 0.5, ease: 'sine.inOut' }, 0.2)
-      .to(flyer, { motionPath: { path: route.path, type: 'cubic' }, duration: FLIGHT, ease: 'power3.inOut' }, GO)
-      .fromTo(way, { p: 0 }, { p: 1, duration: FLIGHT, ease: 'power3.inOut', onUpdate: () => gsap.set(canvas, { scale: route.scale(way.p), rotation: LANDING.angle * way.p }) }, GO)
-      // The splash comes in, front lip and all, while the bottle's two pictures change over. The lip's own layer follows once the splash
-      // is solid: it is the same picture, so only where a bottle is behind it does anything change. (Two half-faded copies would stack up
-      // and show as a box.)
-      .fromTo(mix, { v: 0 }, { v: 1, duration: 0.62, ease: 'sine.inOut', onUpdate: () => draw(art, g, mix.v) }, 0.08)
-      .fromTo(frame, { opacity: 0 }, { opacity: 1, duration: SOLID - 0.04, ease: 'sine.inOut' }, 0.04)
-      .fromTo(lip, { opacity: 0 }, { opacity: 1, duration: 0.16, ease: 'sine.inOut' }, SOLID)
-      .fromTo(wall, { opacity: 1 }, { opacity: 0, duration: SOLID - 0.06, ease: 'sine.inOut' }, 0.04)
-      .fromTo(others(i), { opacity: 1, y: 0 }, { opacity: 0, y: 24, duration: 0.34, stagger: 0.06, ease: 'power2.in' }, 0)
-      .fromTo(part(i, '.pk__shade'), { opacity: stand.shade }, { opacity: 0, duration: 0.24, ease: 'sine.out' }, 0)
-      .fromTo(part(i, '.pk__contact'), { opacity: stand.contact }, { opacity: 0, duration: 0.18, ease: 'sine.out' }, 0)
-      .fromTo(part(i, '.pk__wash'), { opacity: stand.wash }, { opacity: 0, duration: 0.3, ease: 'sine.out' }, 0)
-      .fromTo(hint, { opacity: 0.62 }, { opacity: 0, duration: 0.2 }, 0)
-      .fromTo(meta, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'sine.out' }, 0.55)
-      .fromTo(arrows, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'sine.out' }, 0.6);
-    draw(art, g, 0);
-    return tl;
-  }
-  // hand everything back to the style sheet
-  function settle(i) {
-    gsap.set([frame, wall, meta, hint, ...arrows, ...picks, ...picks.map((p, n) => part(n, '.pk__shade')), part(i, '.pk__contact'), part(i, '.pk__wash')], { clearProps: 'opacity,visibility,transform' });
-    gsap.set(part(i, '.pk__pimg'), { clearProps: 'visibility' });
-    flyer.style.visibility = '';
-  }
-  // the pictures, or after a short wait the plain <img> elements (a very slow connection: the jump still happens)
-  const artFor = (i) => Promise.race([prepare(i), wait(1200).then(() => ({ line: part(i, '.pk__pimg'), land: landing(FLAVOURS[i])[0] }))]);
-
-  const backButton = $('#pk-back');
-  function enter(i, viaKey) {
-    if (mode !== 'lineup' || busy) return;
+  async function enter(i, viaKey) {
+    if (mode !== 'lineup') return;
     const flavour = FLAVOURS[i];
-    const token = ++showToken;
-    index = i; direction = 1;
-    ensureScene(flavour);
-    markScenes(flavour);
-    writeMeta(flavour); setProof(flavour);
-    if (still()) {
-      disarm();
-      sceneReady(flavour);
-      root.dataset.flavour = flavour;
-      setMode('splash');
-      loadStills();
-      prepareVideo(flavour);
-      startVideo(flavour);
-      if (viaKey) backButton.focus({ preventScroll: true });
+    index = i;
+    if (!lively()) {
+      setMode('splash'); root.dataset.flavour = flavour; describe(flavour); pictureOf(flavour); showOnly(flavour); pics.style.visibility = 'visible';
+      if (viaKey) back.focus({ preventScroll: true });
+      neighbours();
       return;
     }
-    busy = true; holding = true; warmed = -1;
-    lips.querySelectorAll('.pk__lip').forEach((other) => { other.style.opacity = ''; });    // another bottle may have been warmed
-    const [land, lip] = landing(flavour);
-    artFor(i).then((art) => {
-      if (token !== showToken) { busy = false; holding = false; return; }
-      // how the bottle stands right now (lifted, tinted), read before anything changes
-      const lifted = getComputedStyle(part(i, '.pk__pimg')).translate.split(' ');
-      const stand = {
-        y: parseFloat(lifted[1]) || 0,
-        shade: +getComputedStyle(part(i, '.pk__shade')).opacity,
-        contact: +getComputedStyle(part(i, '.pk__contact')).opacity,
-        wash: +getComputedStyle(part(i, '.pk__wash')).opacity
-      };
-      root.classList.add('is-jumping');
-      disarm();
-      rewind(flavour);
-      root.dataset.flavour = flavour;                // the new colours are under the wall, which fades away
-      setMode('fly-in');
-      const jump = gsap.timeline({ onComplete: arrived });
-      jump.add(buildFlight(i, art, stand), 0)
-        // landed: the video, waiting on its first frame (the same picture), dissolves in underneath, and then the flying bottle and the lip
-        // dissolve off it. Nothing moves; the two short dissolves only hide the video being a touch softer than the still layers.
-        .to(videoOf(flavour), { opacity: 1, duration: DISSOLVE, ease: 'none' }, LANDED)
-        .to([flyer, lip], { opacity: 0, duration: DISSOLVE, ease: 'none' }, LANDED + DISSOLVE)
-        .add(() => setMode('splash'), LANDED + 2 * DISSOLVE);
-      meter.begin();
-      function arrived() {
-        meter.end('jump');
-        settle(i);
-        gsap.set([land, lip, videoOf(flavour)], { clearProps: 'opacity' });
-        root.classList.remove('is-jumping');
-        busy = false; holding = false;
-        if (viaKey) backButton.focus({ preventScroll: true });
-        if (token !== showToken || mode !== 'splash') return;
-        loadStills();
-        prepareVideo(flavour);
-        startVideo(flavour);
-      }
-    });
+    setMode('moving');
+    // it leans back, as if to take a run-up, and the juice climbs the glass; meanwhile the picture gets ready
+    calm(i);
+    swing(i, lean8(i) < 0 ? 9 : -9);
+    juice[i].push = lean8(i) < 0 ? 0.42 : -0.42;
+    const tips = both(i).map((el) => el.animate([{ rotate: '0deg' }, { rotate: `${lean8(i)}deg` }], { duration: 280, easing: 'cubic-bezier(0.3, 0, 0.2, 1)', fill: 'forwards', id: 'rock' }));
+    await Promise.all([finished(tips[0]), Promise.race([prepare(i), wait(1500)])]);
+    const lift = parseFloat((getComputedStyle(bottle(i)).translate || '0 0').split(' ')[1]) || 0;
+    const { ledge, picture: goal, size } = places(i);
+    const { box } = pictureOf(flavour);
+    const state = { s: juice[i].s, v: juice[i].v };
+    // the picture bursts open round the bottle as it arrives: it only fades in and settles, which costs next to nothing
+    const arrive = () => {
+      box.classList.remove('is-warm');
+      box.classList.add('is-on');
+      pics.style.visibility = 'visible';
+      box.style.transformOrigin = `${goal.x}px ${goal.y - (goal.s * size * CUT.tall) / 2}px`;
+      box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+      box.animate([{ transform: 'scale(1.09)' }, { transform: 'scale(1)' }], { duration: 760, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+    };
+    const flight = fly(i, { ...ledge, y: ledge.y + lift, lean: lean8(i) }, goal, size, 620, { at: 0.8, run: arrive });
+    requestAnimationFrame(() => { rest(i); calm(i); Object.assign(juice[i], state); picks[i].classList.add('is-gone'); picks[i].classList.remove('is-armed'); });
+    await flight;
+    await finished(air.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, easing: 'ease-out', fill: 'forwards' }));
+    flyer.style.visibility = '';
+    air.getAnimations().forEach((a) => a.cancel());
+    root.dataset.flavour = flavour;
+    describe(flavour);
+    showOnly(flavour);
+    setMode('splash');
+    if (viaKey) back.focus({ preventScroll: true });
+    setTimeout(neighbours, 400);
   }
 
-  function leave(viaKey) {
-    if (mode !== 'splash' || holding || busy) return;
-    const i = index;
-    const flavour = FLAVOURS[i];
-    const pick = picks[i];
-    const token = ++showToken;
-    disarm();
-    markScenes(flavour);
-    FLAVOURS.forEach((f) => scenes[f] && scenes[f].classList.remove('was-on'));
-    if (still()) { finishLeave(pick, viaKey); return; }
-    busy = true;
-    const [land, lip] = landing(flavour);
-    artFor(i).then((art) => {
-      if (token !== showToken) { busy = false; return; }
-      holding = true; syncPlayback();                  // the video stops where it is
-      root.classList.add('is-jumping');
-      let flight = null;
-      const clock = { at: 1 };
-      const home = gsap.timeline({ onComplete: arrived });
-      // the turning bottle settles into the video's first frame, then the same jump runs backwards: the bottle lifts out of the crown
-      // first, and only then do the lip and the plate fade away as it flies home
-      home.fromTo([land, lip], { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'none' }, 0)
-        .add(() => {
-          flight = buildFlight(i, art, { y: 0, shade: 1, contact: 1, wash: 0 });
-          flight.pause().progress(1);
-          setMode('fly-out');
-          land.style.opacity = '0';
-        }, 0.12)
-        .to(clock, { at: 0, duration: LANDED, ease: 'none', onUpdate: () => flight && flight.progress(clock.at) }, 0.13);
-      meter.begin();
-      function arrived() {
-        meter.end('back');
-        flight.kill();
-        finishLeave(pick, viaKey);
-        settle(i);
-        gsap.set([land, lip], { clearProps: 'opacity' });
-        holding = false; busy = false;
-        void root.offsetWidth;                       // the style sheet's values are in place before transitions come back
-        root.classList.remove('is-jumping');
-      }
-    });
-  }
-  function finishLeave(pick, viaKey) {
+  async function leave(viaKey) {
+    if (mode !== 'splash') return;
+    const i = index; const flavour = FLAVOURS[i]; const { box } = pictureOf(flavour);
+    picks.forEach((p, n) => p.classList.toggle('is-gone', n === i && lively()));
+    if (!lively()) { pics.style.visibility = ''; showOnly(null); } else {
+      setMode('moving');
+      const { ledge, picture: goal, size } = places(i);
+      Object.assign(juice[i], { s: 0, v: 0, push: 0, on: false });
+      const home = fly(i, goal, { ...ledge, lean: 0 }, size, 640);
+      await finished(box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: 'ease-in', fill: 'forwards' }));
+      pics.style.visibility = ''; showOnly(null); box.getAnimations().forEach((a) => a.cancel());
+      await home;
+      picks[i].classList.remove('is-gone');
+      rest(i);
+      requestAnimationFrame(() => { flyer.style.visibility = ''; });
+    }
     setMode('lineup');
-    if (viaKey) pick.focus({ preventScroll: true });
-    FLAVOURS.forEach((f) => release(f));
+    swing(i, lean8(i));                                                          // it has just been put down
+    if (viaKey) picks[i].focus({ preventScroll: true });
   }
 
-  // --- #debug in the address: frames per second, and how smooth the last jump was ---
-  const meter = { begin() {}, end() {} };
-  if (window.location.hash === '#debug') {
-    const box = document.createElement('div');
-    box.className = 'pk-fps';
-    document.body.appendChild(box);
-    let last = 0; let frames = 0; let since = 0; let fps = 0; let run = null; let report = 'choose a bottle';
-    const tick = (now) => {
-      if (last) {
-        const gap = now - last;
-        frames += 1; since += gap;
-        if (run) run.gaps.push(gap);
-        if (since >= 500) { fps = Math.round((frames * 1000) / since); frames = 0; since = 0; box.textContent = `${fps} fps\n${report}`; }
-      }
-      last = now;
-      window.requestAnimationFrame(tick);
-    };
-    window.requestAnimationFrame(tick);
-    meter.begin = () => { run = { gaps: [] }; };
-    meter.end = (name) => {
-      if (!run || !run.gaps.length) return;
-      const gaps = run.gaps.slice().sort((a, b) => a - b);
-      const usual = gaps[Math.floor(gaps.length / 2)];
-      const late = gaps.filter((g) => g > usual * 1.6).length;
-      report = `last ${name}: ${gaps.length} frames, usual ${usual.toFixed(1)} ms\nworst ${gaps[gaps.length - 1].toFixed(1)} ms, late frames ${late}`;
-      box.textContent = `${fps} fps\n${report}`;
-      run = null;
-    };
+  // --- from picture to picture ---
+  let turn = 0;
+  function goTo(next) {
+    if (mode !== 'splash' || next === index || next < 0) return;
+    const token = ++turn; const flavour = FLAVOURS[next];
+    index = next;
+    root.dataset.flavour = flavour;
+    describe(flavour);
+    const pic = pictureOf(flavour);
+    Promise.race([pic.ready, wait(1500)]).then(() => {
+      if (token !== turn || mode !== 'splash') return;
+      if (!lively()) { showOnly(flavour); neighbours(); return; }
+      pic.box.style.zIndex = '2';
+      pic.box.style.transformOrigin = '50% 50%';
+      pic.box.classList.add('is-on');
+      pic.box.animate([{ transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 700, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+      finished(pic.box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' })).then(() => { if (token === turn) { showOnly(flavour); neighbours(); } });
+    });
   }
+  const go = (step) => goTo((index + step + 4) % 4);
 
-  // --- the large view of a "made from one model" image ---
+  // --- the large view of a "made from one model" picture ---
   let lightbox = null;
   function openLarge(thumb) {
     if (!lightbox) {
@@ -804,91 +364,65 @@
     lightbox.setAttribute('aria-label', thumb.alt);
     lightbox.showModal();
   }
-  proof.querySelectorAll('.pk__shot').forEach((shot) => shot.addEventListener('click', () => openLarge(shot.querySelector('img'))));
+  all('.pk__shot').forEach((shot) => shot.addEventListener('click', () => openLarge(shot.querySelector('img'))));
 
   // --- wiring ---
-  let lastPointer = 'mouse';
-  lineup.addEventListener('pointerdown', (event) => { lastPointer = event.pointerType || 'mouse'; });
+  const disarm = () => picks.forEach((p) => p.classList.remove('is-armed'));
+  let pointer = 'mouse';
+  $('.pk__lineup').addEventListener('pointerdown', (event) => { pointer = event.pointerType || 'mouse'; });
   picks.forEach((pick, i) => {
-    // a short pause before fetching, so sweeping the pointer across the row does not fetch all four videos
-    let intent = 0;
-    pick.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse' && mode === 'lineup') intent = setTimeout(() => prepare(i), 120); });
-    pick.addEventListener('pointerleave', () => { clearTimeout(intent); cool(); });
+    let intent = 0;                            // a short pause, so sweeping across the row does not fetch all four pictures
+    pick.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse' || mode !== 'lineup') return;
+      intent = setTimeout(() => prepare(i), 90);
+      // coming in from the left pushes the juice to the right
+      const box = pick.getBoundingClientRect();
+      const side = event.clientX < box.left + CUT.x * box.width ? 1 : -1;
+      swing(i, 9.5 * side); rock(i, side, 2.6);
+    });
+    pick.addEventListener('pointermove', (event) => { if (event.pointerType === 'mouse' && mode === 'lineup') swing(i, Math.max(-1.6, Math.min(1.6, event.movementX * 0.09))); });
+    pick.addEventListener('pointerleave', () => clearTimeout(intent));
     pick.addEventListener('focus', () => { if (mode === 'lineup') prepare(i); });
     pick.addEventListener('click', (event) => {
-      // a touch screen has no hover: the first tap lifts the bottle, the second tap chooses it (a key press always chooses)
-      if (event.detail !== 0 && lastPointer !== 'mouse' && !pick.classList.contains('is-armed')) { arm(i); return; }
+      if (event.detail !== 0 && pointer !== 'mouse' && !pick.classList.contains('is-armed')) {
+        disarm(); pick.classList.add('is-armed'); swing(i, 11); rock(i, 1, 3.4); prepare(i);
+        return;
+      }
       enter(i, event.detail === 0);
     });
   });
-  document.addEventListener('pointerdown', (event) => { if (!event.target.closest || !event.target.closest('.pk__pick')) { disarm(); cool(); } });
+  document.addEventListener('pointerdown', (event) => { if (!event.target.closest || !event.target.closest('.pk__pick')) disarm(); });
   $('.pk__arrow--prev').addEventListener('click', () => go(-1));
   $('.pk__arrow--next').addEventListener('click', () => go(1));
-  backButton.addEventListener('click', (event) => leave(event.detail === 0));
-  segs.forEach((seg) => seg.addEventListener('click', () => goTo(seg.dataset.flavour)));
+  back.addEventListener('click', (event) => leave(event.detail === 0));
+  segs.forEach((seg) => seg.addEventListener('click', () => goTo(FLAVOURS.indexOf(seg.dataset.flavour))));
 
-  // swipe on a touch screen switches flavour; vertical movement still scrolls the page
-  let swipe = null;
-  stage.addEventListener('pointerdown', (event) => {
-    if (event.pointerType === 'mouse' || mode !== 'splash' || event.target.closest('button')) return;
-    swipe = { x: event.clientX, y: event.clientY };
-  });
-  stage.addEventListener('pointerup', (event) => {
+  let swipe = null;                            // a sideways swipe changes flavour; vertical movement still scrolls the page
+  stage.addEventListener('touchstart', (event) => { swipe = mode === 'splash' && event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null; }, { passive: true });
+  stage.addEventListener('touchend', (event) => {
     if (!swipe) return;
-    const dx = event.clientX - swipe.x;
-    const dy = event.clientY - swipe.y;
+    const dx = event.changedTouches[0].clientX - swipe.x; const dy = event.changedTouches[0].clientY - swipe.y;
     swipe = null;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
-  });
-  stage.addEventListener('pointercancel', () => { swipe = null; });
-
-  // left and right keys (and Escape to go back to the line-up), while the section is on screen and nothing is being typed
+  }, { passive: true });
   document.addEventListener('keydown', (event) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight' && event.key !== 'Escape') return;
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !visible || mode !== 'splash') return;
-    const target = event.target;
-    if (target && target.closest && target.closest('input, textarea, select, [contenteditable], model-viewer, video, dialog')) return;
+    if (!['ArrowLeft', 'ArrowRight', 'Escape'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || mode !== 'splash') return;
+    const box = stage.getBoundingClientRect();
+    if (box.bottom < 80 || box.top > window.innerHeight - 80) return;
+    if (event.target && event.target.closest && event.target.closest('input, textarea, select, [contenteditable], model-viewer, video, dialog')) return;
     event.preventDefault();
     if (event.key === 'Escape') leave(true); else go(event.key === 'ArrowRight' ? 1 : -1);
   });
 
-  // --- the line-up rises into place when the section first comes into view ---
-  if (!reduced.matches) {
+  // --- the line-up rises into place when it first comes into view; then the juice sheets are fetched, one after the other ---
+  if (lively()) {
     root.classList.add('pk--pre');
-    const rise = () => {
-      picks.forEach((pick, i) => {
-        const delay = `${i * 80}ms`;
-        pick.style.transitionDelay = delay;
-        pick.querySelector('.pk__pimg').style.transitionDelay = delay;
-      });
+    whenNear(stage, '-25% 0px', () => {
+      picks.forEach((pick, i) => { pick.style.transitionDelay = `${i * 80}ms`; bottle(i).style.transitionDelay = `${i * 80}ms`; });
       root.classList.add('pk--rise');
       root.classList.remove('pk--pre');
-      setTimeout(() => root.classList.remove('pk--rise'), 1200);
-      setTimeout(() => picks.forEach((pick) => {
-        pick.style.transitionDelay = '';
-        pick.querySelector('.pk__pimg').style.transitionDelay = '';
-      }), 1200);
-    };
-    if ('IntersectionObserver' in window) {
-      const once = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { once.disconnect(); rise(); } }, { threshold: 0.3 });
-      once.observe(stage);
-    } else rise();
+      setTimeout(() => { root.classList.remove('pk--rise'); picks.forEach((pick, i) => { pick.style.transitionDelay = ''; bottle(i).style.transitionDelay = ''; }); }, 1200);
+      if (!saveData) setTimeout(() => FLAVOURS.reduce((queue, f) => queue.then(() => sheet(f).loaded), Promise.resolve()), 300);
+    });
   }
-
-  // --- the loop only runs while the section is on screen ---
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        visible = entry.intersectionRatio >= 0.35;
-        syncPlayback();
-      });
-    }, { threshold: [0, 0.35] }).observe(stage);
-  } else { visible = true; syncPlayback(); }
-  document.addEventListener('visibilitychange', syncPlayback);
-  // a phone turned sideways (or a window resized across the 460 px line) changes which video and poster belong, so they are asked for again
-  const resized = () => {
-    FLAVOURS.forEach((f) => { const v = videoOf(f); if (v && v.getAttribute('poster') && v.getAttribute('poster') !== posterUrl(f)) { v.setAttribute('poster', posterUrl(f)); release(f); } });
-    if (mode === 'splash') { prepareVideo(FLAVOURS[index]); startVideo(FLAVOURS[index]); }
-  };
-  if (phone.addEventListener) phone.addEventListener('change', resized);
 })();

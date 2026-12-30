@@ -253,7 +253,7 @@
       requestAnimationFrame(frame);
       const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
       last = now;
-      if (!seen || !live) return;
+      if (!seen || !live || document.querySelector('dialog[open]')) return;
       // a weaker graphics card gets a slightly softer picture instead of a stuttering one
       slow = Math.max(0, slow + (dt > 0.03 ? 1 : -0.5));
       if (slow > 24 && sharp > 1) { sharp = Math.max(1, sharp - 0.5); slow = 0; renderer.setPixelRatio(sharp); fit(); }
@@ -361,6 +361,8 @@
       say(label('failed'));
     }
   });
+  // the whole picture works as the button
+  stage.addEventListener('click', (e) => { if (stage.dataset.state === 'still' && !e.target.closest('button')) $('step-open').click(); });
   $('step-pour').addEventListener('click', () => { view.pour(); hiss(); });
   $('step-day').addEventListener('click', async (e) => {
     const button = e.currentTarget;

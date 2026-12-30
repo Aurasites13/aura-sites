@@ -56,10 +56,17 @@
 <body class="v3-page page-ar" data-service="3d">
 
 <dialog class="ar-dialog" id="ar-dialog" aria-labelledby="ar-dialog-title">
-  <h2 class="display" id="ar-dialog-title" data-i18n="tryar.garden">お庭に置いてみる</h2>
-  <div class="ar-dialog__code" id="ar-code"></div>
-  <p id="ar-dialog-text" data-i18n="tryar.body1">スマートフォンで<wbr>読み取り、<wbr>ページの<wbr>ボタンを<wbr>押してください。<wbr>約3×4mの<wbr>広さが<wbr>必要です。</p>
-  <form method="dialog"><button class="btn" data-i18n="hero.arClose">閉じる</button></form>
+  <div class="ar-dialog__stage" id="ar-stage"><p data-i18n="tryar.turn">ドラッグで回転、スクロールで拡大</p></div>
+  <div class="ar-dialog__side">
+    <h2 class="display" id="ar-dialog-title" data-i18n="tryar.name1">ガーデンサウナ</h2>
+    <p class="ar-dialog__size" id="ar-dialog-size" data-i18n="tryar.size1">幅2.4m、高さ2.9m</p>
+    <div class="ar-dialog__phone">
+      <h3 id="ar-dialog-where" data-i18n="tryar.garden">お庭に置いてみる</h3>
+      <div class="ar-dialog__code" id="ar-code"></div>
+      <p id="ar-dialog-text" data-i18n="tryar.body1">スマートフォンで<wbr>読み取り、<wbr>ページの<wbr>ボタンを<wbr>押してください。<wbr>約3×4mの<wbr>広さが<wbr>必要です。</p>
+    </div>
+  </div>
+  <form method="dialog" class="ar-dialog__close"><button aria-label="閉じる" data-i18n-aria-label="hero.arClose"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form>
 </dialog>
 
 <!--
@@ -228,7 +235,7 @@
     </div>
   </div>
   <div class="step__after">
-    <button type="button" class="btn" data-try="sauna"><span data-i18n="step.ar">お庭に置いてみる</span></button>
+    <button type="button" class="btn" data-try="sauna"><span class="try-ar" data-i18n="step.ar">お庭に置いてみる</span><span class="try-3d" data-i18n="tryar.look">3Dで見る</span></button>
     <a class="btn" href="#quote" data-i18n="step.cta">自社の商品で相談する</a>
   </div>
   <p class="step__note" data-i18n="step.note">Tomoshiは、<wbr>サンプルとして<wbr>私たちが<wbr>デザインした<wbr>サウナです。</p>
@@ -240,19 +247,19 @@
     <li>
     <img class="uses__pic" src="/assets/3d/ar/use-sauna-1500-ja.webp" srcset="/assets/3d/ar/use-sauna-800-ja.webp 800w, /assets/3d/ar/use-sauna-1500-ja.webp 1500w" sizes="(min-width: 1120px) 546px, (min-width: 760px) 48vw, 92vw" width="1500" height="1000" alt="実際には何もない夕暮れの森に、扉の開いたガーデンサウナを映しているスマートフォン" data-i18n-alt="uses.a1" loading="lazy" decoding="async">
     <h3 class="display" data-i18n="uses.t1">サウナ</h3><p data-i18n="uses.b1">庭に<wbr>置ける？<wbr>中は<wbr>どんな<wbr>感じ？</p>
-    <button type="button" class="btn uses__try" data-try="sauna"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4zM4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><span data-i18n="tryar.garden">お庭に置いてみる</span></button></li>
+    <button type="button" class="btn uses__try" data-try="sauna"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4zM4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><span class="try-ar" data-i18n="tryar.garden">お庭に置いてみる</span><span class="try-3d" data-i18n="tryar.look">3Dで見る</span></button></li>
     <li>
     <img class="uses__pic" src="/assets/3d/ar/use-sofa-1500-ja.webp" srcset="/assets/3d/ar/use-sofa-800-ja.webp 800w, /assets/3d/ar/use-sofa-1500-ja.webp 1500w" sizes="(min-width: 1120px) 546px, (min-width: 760px) 48vw, 92vw" width="1500" height="1000" alt="実際には何もない部屋に、緑のカーブソファを映しているスマートフォン" data-i18n-alt="uses.a2" loading="lazy" decoding="async">
     <h3 class="display" data-i18n="uses.t2">家具</h3><p data-i18n="uses.b2">ソファは<wbr>大きすぎない？<wbr>床の<wbr>色に<wbr>合う？</p>
-    <button type="button" class="btn uses__try" data-try="sofa"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4zM4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><span data-i18n="tryar.room">お部屋に置いてみる</span></button></li>
+    <button type="button" class="btn uses__try" data-try="sofa"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4zM4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><span class="try-ar" data-i18n="tryar.room">お部屋に置いてみる</span><span class="try-3d" data-i18n="tryar.look">3Dで見る</span></button></li>
     <li>
     <img class="uses__pic" src="/assets/3d/ar/use-lamp-1500-ja.webp" srcset="/assets/3d/ar/use-lamp-800-ja.webp 800w, /assets/3d/ar/use-lamp-1500-ja.webp 1500w" sizes="(min-width: 1120px) 546px, (min-width: 760px) 48vw, 92vw" width="1500" height="1000" alt="夕方の部屋で、和紙のフロアランプの灯りを映しているスマートフォン" data-i18n-alt="uses.a3" loading="lazy" decoding="async">
     <h3 class="display" data-i18n="uses.t3">照明</h3><p data-i18n="uses.b3">この<wbr>部屋に、<wbr>大きすぎない？<wbr>灯りの<wbr>雰囲気は？</p>
-    <button type="button" class="btn uses__try" data-try="lamp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4zM4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><span data-i18n="tryar.room">お部屋に置いてみる</span></button></li>
+    <button type="button" class="btn uses__try" data-try="lamp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4zM4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><span class="try-ar" data-i18n="tryar.room">お部屋に置いてみる</span><span class="try-3d" data-i18n="tryar.look">3Dで見る</span></button></li>
     <li>
     <img class="uses__pic" src="/assets/3d/ar/use-art-1500-ja.webp" srcset="/assets/3d/ar/use-art-800-ja.webp 800w, /assets/3d/ar/use-art-1500-ja.webp 1500w" sizes="(min-width: 1120px) 546px, (min-width: 760px) 48vw, 92vw" width="1500" height="1000" alt="実際には何もない壁に、木の額に入った神奈川沖浪裏を映しているスマートフォン" data-i18n-alt="uses.a4" loading="lazy" decoding="async">
     <h3 class="display" data-i18n="uses.t4">アート</h3><p data-i18n="uses.b4">この<wbr>壁に、<wbr>この<wbr>大きさで<wbr>似合う？</p>
-    <button type="button" class="btn uses__try" data-try="print"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4zM4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><span data-i18n="tryar.wall">壁に掛けてみる</span></button></li>
+    <button type="button" class="btn uses__try" data-try="print"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4zM4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><span class="try-ar" data-i18n="tryar.wall">壁に掛けてみる</span><span class="try-3d" data-i18n="tryar.look">3Dで見る</span></button></li>
   </ul>
   <p class="uses__note" data-i18n="uses.own">サウナ、<wbr>ソファ、<wbr>ランプは、<wbr>見本として<wbr>私たちが<wbr>デザインした<wbr>ものです。<wbr>絵は<wbr>葛飾北斎<wbr>「神奈川沖浪裏」<wbr>（メトロポリタン美術館の<wbr>無料公開画像）です。</p>
 </section>

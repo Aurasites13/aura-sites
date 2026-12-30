@@ -12,7 +12,7 @@
 
 - Homepage: what Aura Sites offers, product images and AR at home.
   [Japanese](https://aurasites.studio/) / [English](https://aurasites.studio/en/)
-- Product images: studio images, posters, social posts, 360° video and shop images from one 3D model, with samples, the process, and a quote form.
+- Product images: studio images, posters, social posts, 360° video and shop images from one 3D model, with 3D models to turn, the process, and a quote form.
   [Japanese](https://aurasites.studio/product-images.html) / [English](https://aurasites.studio/en/product-images.html)
 - AR at home: customers place a sauna, sofa, lamp or artwork in their own home at real size with their phone, with no app. How it works, examples, and a quote form.
   [Japanese](https://aurasites.studio/ar-experience.html) / [English](https://aurasites.studio/en/ar-experience.html)
@@ -35,7 +35,7 @@
   (shop page, social, poster and lifestyle images).
 - A sauna, a sofa and a paper lamp of our own design, shown in AR.
 - MIZUHA: a cream jar of our own design, shown as a 3D model, campaign images and ads.
-- A handmade ceramic bowl of our own.
+- nobi: a protein bag in eight flavours, shown as a live 3D model.
 
 ## Contact
 

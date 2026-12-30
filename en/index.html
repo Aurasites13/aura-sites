@@ -386,7 +386,7 @@
   // links and QR codes made before the home page was split still land in the right place
   (function () {
     var base = document.documentElement.lang === 'en' ? '/en' : '', h = location.hash;
-    if (/^#(sample-\w+|examples|one-model|ai-scene|from-photos|what-3d-ar|faq)$/.test(h)) location.replace(base + '/product-images' + h);
+    if (/^#(sample-\w+|examples|one-model|ai-scene|from-photos|what-3d-ar|faq)$/.test(h)) location.replace(base + '/product-images' + h.replace(/^#sample-\w+/, '#examples'));
     if (h === '#step-inside') location.replace(base + '/ar-experience');
   })();
 </script>
