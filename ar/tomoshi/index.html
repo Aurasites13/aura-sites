@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Tomoshi sauna in AR | Aura Sites</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:#06090D;color:#EAF6FF;font:16px/1.6 Inter,system-ui,sans-serif}
+model-viewer{flex:1;width:100%;min-height:55svh;background:#12222c;--poster-color:#12222c}main{padding:20px 24px 28px}h1{margin:0 0 6px;font:500 28px/1.2 "Space Grotesk",system-ui,sans-serif}p{margin:0;color:#B7CCD9;max-width:56ch}a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:#4DE8FF}
+button{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);min-height:52px;padding:0 28px;border:0;border-radius:100px;background:#EAF6FF;color:#000;font:500 16px Inter,system-ui,sans-serif;white-space:nowrap}</style></head>
+<body><model-viewer id="mv" src="tomoshi-sauna.glb" ios-src="tomoshi-sauna.usdz" poster="hero-dusk.jpg" alt="Tomoshi, a lantern-shaped sauna with its door open" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" camera-controls touch-action="pan-y" camera-orbit="-16deg 82deg auto" exposure="0.8" shadow-intensity="1">
+<button slot="ar-button" id="go">Place it in your garden</button></model-viewer>
+<main><h1>Tomoshi</h1><p id="how">Point your phone at the ground, place the sauna, then walk in through the open door. Allow about 3 x 4 m of free space.</p><a id="home" href="/en/">Aura Sites</a></main>
+<script>
+{ const asked = new URLSearchParams(location.search).get('lang') || navigator.language || 'en';
+  if (/^ja/.test(asked)) {
+    document.documentElement.lang = 'ja'; document.title = 'TomoshiサウナのAR | Aura Sites';
+    document.getElementById('go').textContent = 'お庭に置いてみる';
+    document.getElementById('how').textContent = 'スマートフォンを地面に向けてサウナを置き、開いたドアから中へどうぞ。約3×4mの広さが必要です。';
+    document.getElementById('mv').alt = '提灯の形をしたサウナ「Tomoshi」。ドアが開いています';
+    document.getElementById('home').href = '/';
+  } }
+</script></body></html>

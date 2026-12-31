@@ -144,6 +144,7 @@ const VALUE_LABELS = {
   cosmetics: 'Cosmetics and fragrance',
   drinks: 'Drinks',
   food: 'Food',
+  'sauna-furniture': 'Saunas and furniture',
   homeware: 'Ceramics and interiors',
   jewellery: 'Jewellery',
   '1': '1',

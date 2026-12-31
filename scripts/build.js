@@ -37,6 +37,9 @@ const AURA_I18N = sandbox.window.AURA_I18N;
 // carried here so the sitemap can be generated from this one registry too.
 const PAGES = [
   { slug: '', templateFile: 'index.html', breadcrumbKey: null, changefreq: 'weekly', priority: '1.0' },
+  { slug: 'product-images', templateFile: 'product-images.html', breadcrumbKey: 'nav.images', changefreq: 'weekly', priority: '0.9' },
+  { slug: 'ar-experience', templateFile: 'ar-experience.html', breadcrumbKey: 'nav.ar', changefreq: 'weekly', priority: '0.9' },
+  { slug: 'questions', templateFile: 'questions.html', breadcrumbKey: 'nav.qa', changefreq: 'monthly', priority: '0.7' },
   { slug: 'privacy', templateFile: 'privacy.html', breadcrumbKey: null, changefreq: 'yearly', priority: '0.2' },
   { slug: 'about', templateFile: 'about.html', breadcrumbKey: 'aboutPage.breadcrumbCurrent', changefreq: 'monthly', priority: '0.7' },
   { slug: 'websites', templateFile: 'websites.html', breadcrumbKey: 'webPage.breadcrumbCurrent', changefreq: 'monthly', priority: '0.9' },
@@ -165,15 +168,17 @@ function buildVisualsJsonLd(lang) {
     subjectOf: { '@type': 'CreativeWork', name: 'PUKU', description: translate(lang, 'v3d.sampleDescription') }
   });
 }
-function buildFaqJsonLd(lang, section) {
-  const faq = rawValue(lang, section || 'faq') || {};
+function buildFaqJsonLd(lang, ...sections) {
   const mainEntity = [];
-  for (let i = 1; faq['q' + i]; i++) {
-    mainEntity.push({
-      '@type': 'Question',
-      name: faq['q' + i],
-      acceptedAnswer: { '@type': 'Answer', text: faq['a' + i] }
-    });
+  for (const section of sections.length ? sections : ['faq']) {
+    const faq = rawValue(lang, section) || {};
+    for (let i = 1; faq['q' + i]; i++) {
+      mainEntity.push({
+        '@type': 'Question',
+        name: faq['q' + i],
+        acceptedAnswer: { '@type': 'Answer', text: faq['a' + i] }
+      });
+    }
   }
   return wrapJsonLd({ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity });
 }
@@ -185,7 +190,7 @@ function buildBreadcrumbJsonLd(lang, slug, breadcrumbKey) {
     inLanguage: lang,
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: homeName, item: absoluteUrl('', lang) },
-      { '@type': 'ListItem', position: 2, name: translate(lang, breadcrumbKey), item: absoluteUrl(slug, lang) }
+      { '@type': 'ListItem', position: 2, name: translate(lang, breadcrumbKey).replace('&amp;', '&'), item: absoluteUrl(slug, lang) }
     ]
   });
 }
@@ -294,6 +299,17 @@ function buildPage(page, lang) {
   html = html.replace(/<!--__QUIZ_(FORMS|MODAL|SCRIPTS)__-->/g, (m, part) =>
     fs.readFileSync(path.join(TEMPLATES_DIR, 'partials', `quiz-${part.toLowerCase()}.html`), 'utf8').replace(/\n$/, ''));
 
+  html = html.replace('<!--__QUOTE__-->', () => fs.readFileSync(path.join(TEMPLATES_DIR, 'partials', 'quote.html'), 'utf8').trimEnd());
+
+  // the AR page asks for sizes as well as photos, and hands over a button and a QR code
+  if (page.templateFile === 'ar-experience.html') {
+    html = html.replace(/v3d\.(howHeading|step[123](?:Title)?)"/g, 'arPage.$1"').replace(/<button class="info-tap"[\s\S]*?<\/button>/, '');
+  }
+
+  // the film on the home page exists in both languages
+  if (lang === 'ja') html = html.replace(/home\/home-(wide|tall)-en\./g, 'home/home-$1-ja.')
+    .replace(/mizuha\/ads-tall-en-/g, 'mizuha/ads-tall-ja-').replace(/ar\/(night-phone|phone|how[123]|use-[a-z]+-\d+)-en\./g, 'ar/$1-ja.');
+
   // 1. lang attribute
   html = html.replace('__LANG__', lang);
 
@@ -321,7 +337,7 @@ function buildPage(page, lang) {
   html = html.replace('<!--__JSONLD_CARD_SERVICE__-->', () => buildCardDesignJsonLd(lang));
   html = html.replace('<!--__JSONLD_FAQ__-->', () => buildFaqJsonLd(lang));
   html = html.replace('<!--__JSONLD_VISUALS_SERVICE__-->', () => buildVisualsJsonLd(lang));
-  html = html.replace('<!--__JSONLD_VISUALS_FAQ__-->', () => buildFaqJsonLd(lang, 'v3d.faq'));
+  html = html.replace('<!--__JSONLD_QA__-->', () => buildFaqJsonLd(lang, 'v3d.faq', 'arPage'));
   if (page.breadcrumbKey) {
     html = html.replace('<!--__JSONLD_BREADCRUMB__-->', () => buildBreadcrumbJsonLd(lang, page.slug, page.breadcrumbKey));
   }
@@ -415,10 +431,14 @@ const PUBLIC_FOLDERS = [
   { dir: 'assets/work', types: ['.jpg', '.webp'] },
   // not assets/3d/source/: the full-size originals are never uploaded
   { dir: 'assets/3d', types: ['.jpg', '.webp', '.mp4', '.webm', '.mov', '.glb', '.usdz', '.bin'] },
-  // the studio light maps the 3D viewer reflects
-  { dir: 'assets/3d/env', types: ['.hdr'] },
+  // "Turn it yourself": the live models, the wall behind each one, the studio light and the ads
+  { dir: 'assets/3d/turn', types: ['.glb', '.webp', '.png', '.hdr'] },
+  // stand-alone AR demo page, opened by QR code or direct link
+  { dir: 'ar/tomoshi', types: ['.html', '.jpg', '.glb', '.usdz'] },
+  // the other AR models, and the one page that shows them on a phone
+  ...['sofa', 'lamp', 'print', 'try'].map(name => ({ dir: `ar/${name}`, types: ['.html', '.glb', '.usdz'] })),
   // one folder per sample product
-  ...['puku', 'sake', 'vase', 'tin', 'serum'].map(name => ({ dir: `assets/3d/${name}`, types: ['.jpg', '.webp', '.mp4', '.glb', '.usdz'] }))
+  ...['puku', 'mizuha', 'sauna', 'ar', 'puku/home', 'puku/film'].map(name => ({ dir: `assets/3d/${name}`, types: ['.jpg', '.webp', '.mp4', '.glb', '.usdz'] }))
 ];
 function publish(pagePaths) {
   const files = pagePaths.map(p => path.relative(ROOT, p)).concat(PUBLIC_FILES);

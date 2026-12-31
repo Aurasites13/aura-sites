@@ -1,0 +1,103 @@
+<section class="v3-section v3-how" id="how">
+  <h2 class="display" data-i18n="v3d.howHeading">How it works</h2>
+  <ol class="v3-steps">
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">1</span>
+      <h3 class="step-label" data-i18n="v3d.step1Title">Send 4 to 5 photos</h3>
+      <p data-i18n="v3d.step1">Or send us the product itself.</p>
+    </li>
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">2</span>
+      <h3 class="step-label" data-i18n="v3d.step2Title">Approve the 3D shape</h3>
+      <p data-i18n="v3d.step2">We build the model and you check the shape.</p>
+    </li>
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">3</span>
+      <h3 class="step-label"><span data-i18n="v3d.step3Title">Receive images, video and the 3D viewer</span><button class="info-tap" type="button" aria-label="What's a 3D viewer?" data-i18n-aria-label="v3d.viewerAria" data-tooltip="It lets visitors turn your product on your site. With AR, they can see it on their own table through their phone camera." data-i18n-tooltip="v3d.viewerTooltip"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></h3>
+      <p data-i18n="v3d.step3">Ready for your shop, social media and print.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="v3-section qf" id="quote">
+  <h2 class="display" data-i18n="qf.heading">Let's talk about your product</h2>
+  <p class="v3-intro" data-i18n="qf.intro">Tell us about your product. You see the full price before any work starts.</p>
+
+  <form class="qf__form" id="quote-form" novalidate>
+    <p hidden><label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <label class="qf__field">
+      <span data-i18n="qf.category">What is your product?</span>
+      <select name="product-category">
+        <option value="" data-i18n="qf.choose">Choose one</option>
+        <option value="cosmetics" data-i18n="qf.cat_cosmetics">Cosmetics and fragrance</option>
+        <option value="drinks" data-i18n="qf.cat_drinks">Drinks</option>
+        <option value="food" data-i18n="qf.cat_food">Food</option>
+        <option value="sauna-furniture" data-i18n="qf.cat_sauna">Saunas and furniture</option>
+        <option value="homeware" data-i18n="qf.cat_homeware">Ceramics and interiors</option>
+        <option value="jewellery" data-i18n="qf.cat_jewellery">Jewellery</option>
+        <option value="other" data-i18n="qf.cat_other">Other</option>
+      </select>
+    </label>
+    <div class="qf__field">
+      <div class="qf__chips">
+        <label class="qf__chip"><input type="checkbox" name="not-made-yet" value="yes"><span data-i18n="qf.unmade">My product isn't made yet</span></label>
+      </div>
+    </div>
+    <fieldset class="qf__field">
+      <legend data-i18n="qf.count">How many products?</legend>
+      <div class="qf__chips">
+        <label class="qf__chip"><input type="radio" name="product-count" value="1"><span data-i18n="qf.count1">1</span></label>
+        <label class="qf__chip"><input type="radio" name="product-count" value="2-5"><span data-i18n="qf.count2">2 to 5</span></label>
+        <label class="qf__chip"><input type="radio" name="product-count" value="6-20"><span data-i18n="qf.count3">6 to 20</span></label>
+        <label class="qf__chip"><input type="radio" name="product-count" value="21+"><span data-i18n="qf.count4">21 or more</span></label>
+        <label class="qf__chip"><input type="radio" name="product-count" value="notsure"><span data-i18n="qf.count5">Not sure yet</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="qf__field">
+      <legend data-i18n="qf.needs">What do you need?</legend>
+      <div class="qf__chips">
+        <label class="qf__chip"><input type="checkbox" name="needs" value="Studio images"><span data-i18n="qf.need1">Studio images</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="Lifestyle images"><span data-i18n="qf.need2">Lifestyle images</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="Social media images and video"><span data-i18n="qf.need3">Social images and video</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="360° video"><span data-i18n="qf.need4">360° video</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="AR and 3D viewer"><span data-i18n="qf.need5">AR and 3D viewer</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="Colour options"><span data-i18n="qf.need6">Colour options</span></label>
+      </div>
+    </fieldset>
+    <div class="qf__field">
+      <span data-i18n="qf.photos">Product photos, sketches or packaging files (optional)</span>
+      <label class="qf__upload">
+        <input type="file" id="qf-photos" accept="image/*,application/pdf,.pdf" multiple>
+        <span data-i18n="qf.photosButton">Choose files</span>
+      </label>
+      <p class="qf__files" id="qf-files" aria-live="polite"></p>
+      <p class="qf__hint" data-i18n="qf.uploadHint">Up to 5 files. We make photos smaller before sending. PDFs are sent as they are, up to 7.5 MB in total.</p>
+    </div>
+    <label class="qf__field">
+      <span data-i18n="qf.company">Company name</span>
+      <input type="text" name="business-name" autocomplete="organization" required>
+    </label>
+    <label class="qf__field">
+      <span data-i18n="qf.email">Email</span>
+      <input type="email" name="email" autocomplete="email" required>
+    </label>
+    <label class="qf__field">
+      <span data-i18n="qf.about">One line about your brand</span>
+      <input type="text" name="description" autocomplete="off">
+    </label>
+    <p class="qf__error" id="qf-error" role="alert" hidden></p>
+    <button type="submit" class="btn primary" id="qf-submit" data-i18n="qf.submit">Send request</button>
+    <p class="qf__hint" data-i18n="qf.promise">If you're not happy with the 3D model, you don't pay.</p>
+    <p class="qf__hint" data-i18n="qf.reply">We reply within 2 business days.</p>
+    <p class="qf__hint" data-i18n="quiz.recommendation.consent">By submitting, you agree to our <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
+    <button type="button" class="qf__link js-book-call" data-i18n="qf.talkFirst">Prefer to talk first? Book a free call</button>
+  </form>
+
+  <div class="qf__done" id="qf-done" hidden tabindex="-1">
+    <h3 data-i18n="qf.done">Thanks, we have your request.</h3>
+    <p data-i18n="quiz.followUp">If you have not heard back within 2 business days, write to us at <a href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a>.</p>
+    <button type="button" class="btn js-book-call" data-i18n="qf.bookCall">Book a discovery call (optional)</button>
+  </div>
+  <div class="qf__cal" id="qf-cal" hidden></div>
+  <p class="qf__faq"><a href="/questions" data-i18n="qa.more">Questions? See the Q&amp;A</a></p>
+</section>

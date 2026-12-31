@@ -14,15 +14,15 @@
 <meta property="og:title" content="3D product visuals | Aura Sites" data-i18n-content="meta.title">
 <meta property="og:description" content="From a few photos of your product, Aura Sites makes a 3D model, studio images and a rotating video." data-i18n-content="meta.description">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://aurasites.studio/assets/3d/og-bowl.jpg">
+<meta property="og:image" content="https://aurasites.studio/assets/3d/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Studio image of a handmade ceramic bowl" data-i18n-content="v3d.posterAlt">
+<meta property="og:image:alt" content="Studio image of a handmade ceramic bowl" data-i18n-content="meta.shareAlt">
 <meta property="og:url" content="__SELF_URL__">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="3D product visuals | Aura Sites" data-i18n-content="meta.title">
 <meta name="twitter:description" content="From a few photos of your product, Aura Sites makes a 3D model, studio images and a rotating video." data-i18n-content="meta.description">
-<meta name="twitter:image" content="https://aurasites.studio/assets/3d/og-bowl.jpg">
+<meta name="twitter:image" content="https://aurasites.studio/assets/3d/og-home.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -31,19 +31,12 @@
 <!--__JSONLD_PROFESSIONAL_SERVICE__-->
 <!--__JSONLD_VISUALS_SERVICE__-->
 </head>
-<body class="v3-page home-3d" data-service="3d">
-
-<dialog class="ar-dialog" id="ar-dialog" aria-labelledby="ar-dialog-title">
-  <h2 class="display" id="ar-dialog-title" data-i18n="hero.arTitle">See it on your own table</h2>
-  <div class="ar-dialog__code" id="ar-dialog-code"></div>
-  <p data-i18n="hero.arBody">Scan this with your phone, then tap the button under the bowl.</p>
-  <form method="dialog"><button class="btn" data-i18n="hero.arClose">Close</button></form>
-</dialog>
+<body class="v3-page home-duo" data-service="3d">
 
 <!--__QUIZ_FORMS__-->
 
 <nav class="site-nav">
-  <a href="#" class="aura-logo aura-logo--horizontal" aria-label="Aura Sites, home">
+  <a href="/" class="aura-logo aura-logo--horizontal" aria-label="Aura Sites, home">
     <img src="/assets/logo/aura-sites-icon.svg" alt="" width="40" height="40" class="aura-logo__mark">
     <span class="aura-logo__word aura-font-display">AURA <span class="aura-logo__word--dim">SITES</span></span>
   </a>
@@ -51,704 +44,71 @@
     <span></span><span></span><span></span>
   </button>
   <div class="nav-links" id="nav-links">
-    <a href="#examples" data-i18n="nav.examples">Samples</a>
-    <a href="#how" data-i18n="nav.how">How it works</a>
-    <a href="/websites" data-i18n="nav.websites">Websites</a>
+    <a href="/product-images" data-i18n="nav.images">Product images</a>
+    <a href="/ar-experience" data-i18n="nav.ar">AR at home</a>
+    <a href="/questions" data-i18n="nav.qa">Q&amp;A</a>
     <a href="/about" class="nav-about" data-i18n="nav.about">About</a>
-    <a href="#quote" data-i18n="nav.contact">Let's talk about your product</a>
+    <a href="#quote" data-i18n="nav.contact">Contact</a>
     <!--__LANG_TOGGLE__-->
   </div>
 </nav>
 
 <main>
 
-<section class="hero" id="hero">
-  <div class="hero-stage" id="hero-stage">
-    <canvas id="aura-canvas" role="img" aria-label="Animated glowing wireframe orb, Aura Sites' visual signature"></canvas>
-    <div class="light-wash" id="light-wash"></div>
-
-    <div class="hero-loader" id="hero-loader" aria-hidden="true">
-      <span class="hero-loader__dot"></span>
-    </div>
-    <script>
-      // Independent of scene.js: this runs the moment the browser parses this
-      // point in the HTML, before the (much heavier) three.js CDN script and
-      // scene.js even start downloading. It's the single source of truth for
-      // "is the 3D scene up yet", so the loading dot can't get stuck forever
-      // if that script never arrives (network failure, ad blocker, etc).
-      (function () {
-        // on a phone the hero is a short fly into the orb to the headline; the bowl comes further down, as a video
-        window.__auraPhoneHero = window.matchMedia('(max-width: 599px), (max-height: 500px) and (max-width: 959px) and (pointer: coarse)');
-        var FALLBACK_MS = 9000;
-        var loader = document.getElementById('hero-loader');
-        var settled = false;
-
-        function settle(sceneReady) {
-          if (settled) return;
-          settled = true;
-          if (loader) {
-            loader.classList.add('hero-loader--hidden');
-            // Belt-and-suspenders: fully pull it out of layout/paint once the
-            // fade transition has had time to finish, so it's physically gone
-            // rather than relying only on opacity/pointer-events staying applied.
-            setTimeout(function () { loader.style.display = 'none'; }, 700);
-          }
-          if (!sceneReady) document.documentElement.classList.add('no-3d-scene');
-        }
-
-        window.__auraSceneReady = function () { settle(true); };
-        setTimeout(function () { settle(false); }, FALLBACK_MS);
-      })();
-    </script>
-
-    <div class="intro-caption" id="intro-caption">
-      <img src="/assets/logo/aura-sites-icon.svg" alt="" width="68" height="68" class="intro-caption__mark">
-      <div class="word display" data-i18n="hero.introCaption">Aura Sites</div>
-    </div>
-
-    <div class="hero-content" id="hero-content">
-      <div class="eyebrow" data-i18n="v3d.eyebrow">3D product studio, Tokyo</div>
-      <h1 class="display" data-i18n="hero.h1">Every product image, without another photoshoot.</h1>
-      <p class="sub" data-i18n="hero.sub">We turn your product photos into an exact 3D model, then make your shop, social, ad and print images from it.</p>
-      <div class="cta-row">
-        <div class="cta-main">
-          <a class="btn primary" href="#quote" data-i18n="hero.ctaPrimary">Let's talk about your product</a>
-          <p class="cta-note" data-i18n="hero.ctaNote">Free, no obligation.</p>
-        </div>
-        <a class="btn" href="#one-model" data-i18n="hero.ctaSecondary">See samples</a>
-      </div>
-    </div>
-
-    <!-- names what js/hero-product.js is drawing at each moment -->
-    <div class="hero-build" id="hero-build-label" data-phase="" aria-hidden="true">
-      <span data-for="mesh" data-i18n="hero.buildMesh">3D mesh</span>
-      <span data-for="glaze" data-i18n="hero.buildGlaze">Colour and glaze</span>
-      <span data-for="done" data-i18n="hero.buildDone">Drag to turn</span>
-    </div>
-
-    <!-- the living room the finished bowl lands in (drawn by js/hero-product.js), and the way into real AR -->
-    <div class="hero-room" id="hero-room">
-      <p class="hero-room__tag"><strong>AR</strong> <span data-i18n="hero.roomTag">Preview</span></p>
-      <button type="button" class="btn hero-room__go" id="hero-ar">
-        <span class="hero-room__phone" data-i18n="hero.arPhone">Place it in your room</span>
-        <span class="hero-room__desk" data-i18n="hero.arDesk">Try it in your room</span>
-      </button>
-    </div>
-
-    <!-- stands in for the moving bowl when motion is reduced or 3D cannot run -->
-    <img class="hero-still" src="/assets/3d/bowl-front-1000.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="A handmade ceramic bowl, rendered in 3D" data-i18n-alt="v3d.posterAlt">
-
-    <div class="scroll-cue" id="scroll-cue">
-      <span data-i18n="hero.scrollCue">scroll to enter</span>
-      <div class="line"></div>
-    </div>
+<section class="duo" id="duo" aria-labelledby="duo-heading">
+  <div class="duo__head">
+    <h1 class="display" id="duo-heading" data-i18n="duo.h1">We turn your product into 3D.</h1>
+    <p data-i18n="duo.sub">What do you need?</p>
   </div>
-</section>
-
-<!-- Phones only: the bowl turning, on the page's own background, and the way into AR.
-     Nothing here is fetched until it is nearly on screen (js/visuals.js). -->
-<div class="phone-bowl">
-  <div class="hero-turn" id="hero-turn" role="img" aria-label="A handmade ceramic bowl with a tan and dark brown glaze" data-i18n-aria-label="v3d.posterAlt">
-    <picture aria-hidden="true"><img data-src="/assets/3d/bowl-turntable-phone.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="896" height="672" alt="" decoding="async"></picture>
-    <video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback aria-hidden="true" data-hevc="/assets/3d/bowl-turntable-phone.mov" data-vp9="/assets/3d/bowl-turntable-phone.webm"></video>
-  </div>
-  <button type="button" class="btn phone-bowl__go" id="phone-ar" data-i18n="hero.arPhone">Place it in your room</button>
-</div>
-
-<!-- Flavour showcase. It opens as a line-up of the four bottles; choosing one flies it
-     into its own splash view (js/puku-showcase.js, frames rendered in Blender). Without JavaScript the line-up is replaced by the yuzu splash view. -->
-<section class="v3-section pk" id="one-model" data-flavour="yuzu" data-mode="lineup" aria-labelledby="pk-heading">
-  <noscript><style>#one-model .pk__frame{opacity:1}#one-model .pk__video{opacity:1}#one-model .pk__lineup,#one-model .pk__hint,#one-model .pk__wall{display:none}#one-model{--pk-top:#e3c983;--pk-floor:#d9ae3f;--pk-ink:#4a3200;--pk-ink-floor:#3b2800}</style></noscript>
-  <div class="pk__wall" aria-hidden="true"><picture><source type="image/webp" data-srcset="/assets/3d/puku/puku_wall-1344.webp 1344w, /assets/3d/puku/puku_wall-2016.webp 2016w, /assets/3d/puku/puku_wall-2688.webp 2688w" sizes="(max-width: 699px) 1240px, 100vw"><img data-src="/assets/3d/puku/puku_wall-1344.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1344" height="756" alt="" decoding="async"></picture></div>
-  <div class="pk__head">
-    <h2 class="display" id="pk-heading" data-i18n="om.heading">One 3D model, every image you need.</h2>
-    <p class="v3-intro" data-i18n="om.sub">No photoshoot. Colour options and seasonal ads all come from the same model.</p>
-  </div>
-  <div class="pk__meta" id="pk-meta">
-    <button type="button" class="pk__back" id="pk-back"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-i18n="om.back">All flavours</span></button>
-    <div class="pk__count">
-      <span class="pk__num" id="pk-num" aria-hidden="true">01 / 04</span>
-      <div class="pk__track" role="group" aria-label="Choose a flavour" data-i18n-aria-label="om.pillsLabel"><i class="pk__line" aria-hidden="true"><b class="pk__fill" id="pk-fill"></b></i><button type="button" class="pk__seg" data-flavour="yuzu" aria-label="Yuzu" data-i18n-aria-label="om.yuzu" aria-pressed="true"></button><button type="button" class="pk__seg" data-flavour="ume" aria-label="Ume" data-i18n-aria-label="om.ume" aria-pressed="false"></button><button type="button" class="pk__seg" data-flavour="kyoho" aria-label="Kyoho" data-i18n-aria-label="om.kyoho" aria-pressed="false"></button><button type="button" class="pk__seg" data-flavour="muscat" aria-label="Muscat" data-i18n-aria-label="om.muscat" aria-pressed="false"></button></div>
-    </div>
-    <div class="pk__text" id="pk-text" aria-live="polite">
-      <p class="pk__name" id="pk-name"><span aria-hidden="true" data-i18n="om.en_yuzu">Yuzu</span><span class="pk__sr" data-i18n="om.yuzu">Yuzu</span></p>
-      <p class="pk__ja" id="pk-ja" lang="ja" aria-hidden="true" data-i18n="om.ja_yuzu">柚子</p>
-      <p class="pk__taste" id="pk-taste" data-i18n="om.taste_yuzu">Bright, zesty, softly sparkling</p>
-    </div>
-  </div>
-  <div class="pk__stage" id="pk-stage" role="group" aria-label="PUKU flavours" data-i18n-aria-label="om.stageLabel">
-    <div class="pk__world">
-      <div class="pk__frame">
-        <div class="pk__scene is-on" data-flavour="yuzu">
-          <picture class="pk__plate" aria-hidden="true"><source media="(max-width: 460px)" type="image/webp" srcset="/assets/3d/puku/splash_yuzu-phone.webp"><source type="image/webp" srcset="/assets/3d/puku/splash_yuzu-800.webp 800w, /assets/3d/puku/splash_yuzu-1600.webp 1600w, /assets/3d/puku/splash_yuzu-2560.webp 2560w" sizes="(max-width: 699px) 1240px, clamp(1180px, 100vw, 1500px)"><img src="/assets/3d/puku/splash_yuzu-1000.jpg" width="1000" height="563" alt="" loading="lazy" decoding="async"></picture>
-          <div class="pk__glow" aria-hidden="true"></div>
-          <div class="pk__bottle" aria-hidden="true"></div>
-          <video class="pk__video" role="img" aria-label="A PUKU kombucha bottle standing in a splash, rendered from its 3D model. Flavour: Yuzu" data-i18n-aria-label="om.altBottleYuzu" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
-          <noscript><picture class="pk__nojs"><source media="(max-width: 460px)" srcset="/assets/3d/puku/puku_poster_yuzu-sm.webp"><img src="/assets/3d/puku/puku_poster_yuzu-lg.webp" width="1920" height="706" alt="A PUKU kombucha bottle standing in a splash, rendered from its 3D model. Flavour: Yuzu" data-i18n-alt="om.altBottleYuzu"></picture></noscript>
-        </div>
-      </div>
-    </div>
-    <div class="pk__lineup" role="group" aria-label="Choose a flavour" data-i18n-aria-label="om.pillsLabel">
-      <button type="button" class="pk__pick" data-flavour="yuzu" aria-label="Yuzu" data-i18n-aria-label="om.yuzu">
-        <span class="pk__wash" aria-hidden="true"></span>
-        <img class="pk__shade" src="/assets/3d/puku/puku_shade_yuzu.webp" width="450" height="210" alt="" loading="lazy" decoding="async">
-        <span class="pk__contact" aria-hidden="true"></span>
-        <picture><source media="(max-width: 900px)" srcset="/assets/3d/puku/puku_line_yuzu-ph.webp"><img class="pk__pimg" src="/assets/3d/puku/puku_line_yuzu-1x.webp" srcset="/assets/3d/puku/puku_line_yuzu-1x.webp 1x, /assets/3d/puku/puku_line_yuzu-2x.webp 2x" width="430" height="1016" alt="" loading="lazy" decoding="async"></picture>
-      </button>
-      <button type="button" class="pk__pick" data-flavour="ume" aria-label="Ume" data-i18n-aria-label="om.ume">
-        <span class="pk__wash" aria-hidden="true"></span>
-        <img class="pk__shade" src="/assets/3d/puku/puku_shade_ume.webp" width="450" height="210" alt="" loading="lazy" decoding="async">
-        <span class="pk__contact" aria-hidden="true"></span>
-        <picture><source media="(max-width: 900px)" srcset="/assets/3d/puku/puku_line_ume-ph.webp"><img class="pk__pimg" src="/assets/3d/puku/puku_line_ume-1x.webp" srcset="/assets/3d/puku/puku_line_ume-1x.webp 1x, /assets/3d/puku/puku_line_ume-2x.webp 2x" width="430" height="1016" alt="" loading="lazy" decoding="async"></picture>
-      </button>
-      <button type="button" class="pk__pick" data-flavour="kyoho" aria-label="Kyoho" data-i18n-aria-label="om.kyoho">
-        <span class="pk__wash" aria-hidden="true"></span>
-        <img class="pk__shade" src="/assets/3d/puku/puku_shade_kyoho.webp" width="450" height="210" alt="" loading="lazy" decoding="async">
-        <span class="pk__contact" aria-hidden="true"></span>
-        <picture><source media="(max-width: 900px)" srcset="/assets/3d/puku/puku_line_kyoho-ph.webp"><img class="pk__pimg" src="/assets/3d/puku/puku_line_kyoho-1x.webp" srcset="/assets/3d/puku/puku_line_kyoho-1x.webp 1x, /assets/3d/puku/puku_line_kyoho-2x.webp 2x" width="430" height="1016" alt="" loading="lazy" decoding="async"></picture>
-      </button>
-      <button type="button" class="pk__pick" data-flavour="muscat" aria-label="Muscat" data-i18n-aria-label="om.muscat">
-        <span class="pk__wash" aria-hidden="true"></span>
-        <img class="pk__shade" src="/assets/3d/puku/puku_shade_muscat.webp" width="450" height="210" alt="" loading="lazy" decoding="async">
-        <span class="pk__contact" aria-hidden="true"></span>
-        <picture><source media="(max-width: 900px)" srcset="/assets/3d/puku/puku_line_muscat-ph.webp"><img class="pk__pimg" src="/assets/3d/puku/puku_line_muscat-1x.webp" srcset="/assets/3d/puku/puku_line_muscat-1x.webp 1x, /assets/3d/puku/puku_line_muscat-2x.webp 2x" width="430" height="1016" alt="" loading="lazy" decoding="async"></picture>
-      </button>
-    </div>
-    <button type="button" class="pk__arrow pk__arrow--prev" aria-label="Previous flavour" data-i18n-aria-label="om.prev"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button type="button" class="pk__arrow pk__arrow--next" aria-label="Next flavour" data-i18n-aria-label="om.next"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
-  <p class="pk__hint" aria-hidden="true" data-i18n="om.pillsLabel">Choose a flavour</p>
-  <div class="pk__proof" id="pk-proof">
-    <p class="pk__prooftitle" data-i18n="om.proofTitle">Made from one model</p>
-    <ul class="pk__thumbs">
-      <li data-kind="story"><button type="button" class="pk__shot" aria-haspopup="dialog"><img class="pk__thumb" data-kind="story" src="/assets/3d/puku/puku_proof_story_yuzu.webp" width="108" height="192" alt="Instagram story showing a PUKU kombucha bottle, flavour: Yuzu" data-i18n-alt="om.altStoryYuzu" loading="lazy" decoding="async"></button><span class="pk__capn" aria-hidden="true">01</span><span class="pk__capt" data-i18n="om.story">Story</span></li>
-      <li data-kind="shop"><button type="button" class="pk__shot" aria-haspopup="dialog"><img class="pk__thumb" data-kind="shop" src="/assets/3d/puku/puku_proof_shop_yuzu.webp" width="192" height="192" alt="Product page image of PUKU kombucha, flavour: Yuzu" data-i18n-alt="om.altShopYuzu" loading="lazy" decoding="async"></button><span class="pk__capn" aria-hidden="true">02</span><span class="pk__capt" data-i18n="om.shop">Shop</span></li>
-      <li data-kind="poster"><button type="button" class="pk__shot" aria-haspopup="dialog"><img class="pk__thumb" data-kind="poster" src="/assets/3d/puku/puku_proof_poster_yuzu.webp" data-i18n-src="om.posterSrcYuzu" width="144" height="192" alt="Poster with a large PUKU kombucha bottle, flavour: Yuzu" data-i18n-alt="om.altPosterYuzu" loading="lazy" decoding="async"></button><span class="pk__capn" aria-hidden="true">03</span><span class="pk__capt" data-i18n="om.poster">Poster</span></li>
-      <li data-kind="life"><button type="button" class="pk__shot" aria-haspopup="dialog"><img class="pk__thumb" data-kind="life" src="/assets/3d/puku/puku_proof_life.webp" width="342" height="192" alt="The four PUKU bottles standing in a sunny meadow" data-i18n-alt="om.altLife" loading="lazy" decoding="async"></button><span class="pk__capn" aria-hidden="true">04</span><span class="pk__capt" data-i18n="om.life">Lifestyle</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="v3-section proof" id="from-photos">
-  <h2 class="display proof__title" data-i18n="proof.heading">Accurate enough to replace the photo.</h2>
-  <div class="proof__row">
-    <figure class="proof__media">
-      <img src="/assets/3d/bowl-photo-vs-render-720.webp" srcset="/assets/3d/bowl-photo-vs-render-360.webp 360w, /assets/3d/bowl-photo-vs-render-720.webp 720w, /assets/3d/bowl-photo-vs-render-1080.webp 1080w" sizes="(min-width: 760px) min(340px, 30vw), min(360px, calc(100vw - 40px))" width="1000" height="1339" loading="lazy" decoding="async" alt="Four angles of the real bowl in photos on the left, and the 3D render at the same angles on the right" data-i18n-alt="v3d.proofAlt">
-      <figcaption data-i18n="proof.capBowl">Handmade bowl: photos and 3D render</figcaption>
-    </figure>
-    <figure class="proof__media">
-      <img src="/assets/3d/serum/serum-proof-studio-720.webp" srcset="/assets/3d/serum/serum-proof-studio-360.webp 360w, /assets/3d/serum/serum-proof-studio-720.webp 720w, /assets/3d/serum/serum-proof-studio-1080.webp 1080w" sizes="(min-width: 760px) min(340px, 30vw), min(360px, calc(100vw - 40px))" width="1000" height="1339" loading="lazy" decoding="async" alt="A glass serum bottle with a dropper, rendered in 3D. The brand, MIZUHA, is one we invented" data-i18n-alt="proof.altStudio">
-      <figcaption data-i18n="proof.capStudio">MIZUHA serum: studio shot, 3D render</figcaption>
-    </figure>
-    <figure class="proof__media">
-      <img src="/assets/3d/serum/serum-proof-deck-720.webp" srcset="/assets/3d/serum/serum-proof-deck-360.webp 360w, /assets/3d/serum/serum-proof-deck-720.webp 720w, /assets/3d/serum/serum-proof-deck-1080.webp 1080w" sizes="(min-width: 760px) min(340px, 30vw), min(360px, calc(100vw - 40px))" width="1000" height="1339" loading="lazy" decoding="async" alt="The same serum bottle standing on a weathered wooden deck in low sun, rendered in 3D" data-i18n-alt="proof.altDeck">
-      <figcaption data-i18n="proof.capDeck">MIZUHA serum: on a deck, 3D render</figcaption>
-    </figure>
-  </div>
-  <div class="proof__body">
-    <ul class="proof__checks">
-      <li data-i18n="proof.check1">Label text</li>
-      <li data-i18n="proof.check2">Shape and size</li>
-      <li data-i18n="proof.check3">Material and finish</li>
-    </ul>
-    <p data-i18n="v3d.proofCaption">For the real bowl, photos are on the left and the 3D render on the right, at the same angles. We check the colours side by side. MIZUHA is a brand we invented, so its pictures are renders only.</p>
-  </div>
-</section>
-
-<!-- the slider: both pictures share one AI-made scene, only the bottle differs -->
-<section class="v3-section cmp" id="ai-scene" aria-labelledby="cmp-heading">
-  <h2 class="display" id="cmp-heading" data-i18n="cmp.heading"><span>AI can make the scene.</span> <span>It can't get your product right.</span></h2>
-  <p class="v3-intro" data-i18n="cmp.intro">AI image tools redraw your bottle and garble the label. We place your exact 3D product into any AI-made scene.</p>
-  <div class="cmp__stage" id="cmp-stage">
-    <div class="cmp__layer cmp__layer--ours">
-      <img src="/assets/3d/puku/compare-ours-800.webp" srcset="/assets/3d/puku/compare-ours-540.webp 540w, /assets/3d/puku/compare-ours-800.webp 800w, /assets/3d/puku/compare-ours-1080.webp 1080w" sizes="(min-width: 540px) 480px, calc(100vw - 48px)" width="800" height="1000" loading="lazy" decoding="async" draggable="false" alt="Our 3D model of the PUKU yuzu bottle placed in an AI-made scene" data-i18n-alt="cmp.altOurs">
-      <span class="cmp__tag cmp__tag--right" data-i18n="cmp.right">AI scene + our 3D model</span>
-    </div>
-    <div class="cmp__layer cmp__layer--ai">
-      <img src="/assets/3d/puku/compare-ai-896.webp" srcset="/assets/3d/puku/compare-ai-540.webp 540w, /assets/3d/puku/compare-ai-896.webp 896w" sizes="(min-width: 540px) 480px, calc(100vw - 48px)" width="896" height="1120" loading="lazy" decoding="async" draggable="false" alt="An AI-made version of the bottle: a plastic bottle instead of glass, with a different logo and label" data-i18n-alt="cmp.altAi">
-      <span class="cmp__tag cmp__tag--left" data-i18n="cmp.left">AI alone</span>
-    </div>
-    <input type="range" class="cmp__range" id="cmp-range" min="0" max="100" step="1" value="50" aria-label="Compare the two pictures: how much of the AI-only one to show" data-i18n-aria-label="cmp.slider">
-    <span class="cmp__divider" aria-hidden="true"><span class="cmp__knob">‹ ›</span></span>
-  </div>
-  <div class="cmp__crops">
-    <figure><img src="/assets/3d/puku/compare-crop-ai.webp" width="448" height="200" loading="lazy" decoding="async" alt="Close-up of the AI-made label: KOMBUCHA is misspelled and the Japanese line has wrong characters" data-i18n-alt="cmp.altCropAi"><figcaption data-i18n="cmp.left">AI alone</figcaption></figure>
-    <figure><img src="/assets/3d/puku/compare-crop-ours.webp" width="448" height="200" loading="lazy" decoding="async" alt="Close-up of the label on our 3D model: every character is correct" data-i18n-alt="cmp.altCropOurs"><figcaption data-i18n="cmp.cropOurs">Our 3D model</figcaption></figure>
-  </div>
-</section>
-
-<!-- one bottle, three labels -->
-<section class="v3-section mkt" id="markets" aria-labelledby="mkt-heading">
-  <h2 class="display" id="mkt-heading" data-i18n="mkt.heading">One model, every market.</h2>
-  <p class="v3-intro" data-i18n="mkt.intro">Change the label for each country without a new photoshoot.</p>
-  <div class="mkt__tabs" role="tablist" aria-label="Label language" data-i18n-aria-label="mkt.tabs">
-    <button type="button" role="tab" id="mkt-tab-jp" data-market="jp" aria-selected="true" aria-controls="mkt-stage" lang="ja">日本</button>
-    <button type="button" role="tab" id="mkt-tab-en" data-market="en" aria-selected="false" aria-controls="mkt-stage" tabindex="-1" lang="en">English</button>
-    <button type="button" role="tab" id="mkt-tab-cn" data-market="cn" aria-selected="false" aria-controls="mkt-stage" tabindex="-1" lang="zh-Hans">中文</button>
-  </div>
-  <div class="mkt__stage" id="mkt-stage" role="tabpanel" aria-labelledby="mkt-tab-jp">
-      <img class="mkt__shot is-on" id="mkt-shot-jp" src="/assets/3d/puku/market-jp-840.webp" srcset="/assets/3d/puku/market-jp-480.webp 480w, /assets/3d/puku/market-jp-840.webp 840w, /assets/3d/puku/market-jp-1080.webp 1080w" sizes="(min-width: 540px) 420px, calc(100vw - 48px)" width="840" height="1120" loading="lazy" decoding="async" alt="PUKU yuzu bottle with the Japanese label" data-i18n-alt="mkt.alt_jp">
-      <img class="mkt__shot" id="mkt-shot-en" src="/assets/3d/puku/market-en-840.webp" srcset="/assets/3d/puku/market-en-480.webp 480w, /assets/3d/puku/market-en-840.webp 840w, /assets/3d/puku/market-en-1080.webp 1080w" sizes="(min-width: 540px) 420px, calc(100vw - 48px)" width="840" height="1120" loading="lazy" decoding="async" alt="PUKU yuzu bottle with the English export label" data-i18n-alt="mkt.alt_en">
-      <img class="mkt__shot" id="mkt-shot-cn" src="/assets/3d/puku/market-cn-840.webp" srcset="/assets/3d/puku/market-cn-480.webp 480w, /assets/3d/puku/market-cn-840.webp 840w, /assets/3d/puku/market-cn-1080.webp 1080w" sizes="(min-width: 540px) 420px, calc(100vw - 48px)" width="840" height="1120" loading="lazy" decoding="async" alt="PUKU yuzu bottle with the Simplified Chinese label" data-i18n-alt="mkt.alt_cn">
-  </div>
-</section>
-
-<section class="v3-section shopsec" id="examples">
-  <h2 class="display" data-i18n="smp.heading">Your shop, in 3D.</h2>
-  <p class="shopsec__sub" data-i18n="smp.sub">Tap a product and turn it, just as your customers would.</p>
-  <div class="tabletwrap">
-    <div class="tablet" id="tablet">
-      <span class="tablet__cam" aria-hidden="true"></span>
-      <div class="shop">
-        <div class="shop__bar">
-          <button type="button" class="shop__back" id="shop-back" hidden><span aria-hidden="true">&larr;</span> <span data-i18n="smp.goBack">Back</span></button>
-          <p class="shop__name" data-i18n="smp.shopName">Aura Sites samples</p>
-          <button type="button" class="shop__searchbtn" id="shop-search-toggle" aria-expanded="false" aria-controls="shop-search" aria-label="Search samples" data-i18n-aria-label="smp.search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-        </div>
-        <div class="shop__search" id="shop-search" hidden>
-          <input type="search" id="shop-query" autocomplete="off" enterkeyhint="search" placeholder="Search samples" data-i18n-placeholder="smp.search" aria-label="Search samples" data-i18n-aria-label="smp.search">
-        </div>
-        <div class="shop__scroll" id="shop-scroll">
-          <div class="shop__home" id="shop-home">
-            <div class="shop__tabs" role="group" aria-label="Filter samples by industry" data-i18n-aria-label="smp.filtersLabel">
-            <button type="button" class="shop__chip" data-filter="all" aria-pressed="true" data-i18n="smp.filter_all">All</button>
-            <button type="button" class="shop__chip" data-filter="drinks" aria-pressed="false" data-i18n="smp.filter_drinks">Drinks and sake</button>
-            <button type="button" class="shop__chip" data-filter="home" aria-pressed="false" data-i18n="smp.filter_home">Ceramics and interiors</button>
-            <button type="button" class="shop__chip" data-filter="food" aria-pressed="false" data-i18n="smp.filter_food">Food and tea</button>
-            </div>
-            <ul class="shop__grid">
-            <li class="shop__card" id="sample-puku" data-cat="drinks">
-      <button type="button" class="shop__open" data-sample="puku">
-        <picture><source type="image/webp" srcset="/assets/3d/puku/puku_hero_yuzu-800.webp 800w, /assets/3d/puku/puku_hero_yuzu-1600.webp 1600w" sizes="(max-width: 699px) 112px, 340px"><img src="/assets/3d/puku/puku_hero_yuzu-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture>
-        <span class="shop__text">
-          <span class="shop__title" data-i18n="smp.title_puku">PUKU kombucha, four flavours</span>
-          <span class="shop__tags"><span data-i18n="smp.tag_studio">Studio images</span><span data-i18n="smp.tag_viewer">3D viewer</span><span data-i18n="smp.tag_ar">AR</span><span data-i18n="smp.tag_colours">Colour options</span></span>
-        </span>
-      </button>
-    </li>
-            <li class="shop__card" id="sample-sake" data-cat="drinks">
-      <button type="button" class="shop__open" data-sample="sake">
-        <picture><source type="image/webp" srcset="/assets/3d/sake/sake_front-800.webp 800w, /assets/3d/sake/sake_front-1600.webp 1600w" sizes="(max-width: 699px) 112px, 340px"><img src="/assets/3d/sake/sake_front-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture>
-        <span class="shop__text">
-          <span class="shop__title" data-i18n="smp.title_sake">Nanbu Bijin Super Frozen</span>
-          <span class="shop__tags"><span data-i18n="smp.tag_studio">Studio images</span><span data-i18n="smp.tag_viewer">3D viewer</span></span>
-          <span class="shop__label" data-i18n="smp.labelUnofficial">Sample we made ourselves. Not affiliated with the brand.</span>
-        </span>
-      </button>
-    </li>
-            <li class="shop__card" id="sample-bowl" data-cat="home">
-      <button type="button" class="shop__open" data-sample="bowl">
-        <picture><source type="image/webp" srcset="/assets/3d/bowl-front-600.webp 600w, /assets/3d/bowl-front-1000.webp 1000w" sizes="(max-width: 699px) 112px, 340px"><img src="/assets/3d/bowl-front-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt=""></picture>
-        <span class="shop__text">
-          <span class="shop__title" data-i18n="smp.title_bowl">Handmade ceramic bowl</span>
-          <span class="shop__tags"><span data-i18n="smp.tag_studio">Studio images</span><span data-i18n="smp.tag_life">Lifestyle</span><span data-i18n="smp.tag_video">360° video</span><span data-i18n="smp.tag_ar">AR</span></span>
-          <span class="shop__label" data-i18n="smp.labelBowl">Our own handmade bowl</span>
-        </span>
-      </button>
-    </li>
-            <li class="shop__card" id="sample-vase" data-cat="home">
-      <button type="button" class="shop__open" data-sample="vase">
-        <picture><source type="image/webp" srcset="/assets/3d/vase/vase_front-800.webp 800w, /assets/3d/vase/vase_front-1600.webp 1600w" sizes="(max-width: 699px) 112px, 340px"><img src="/assets/3d/vase/vase_front-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture>
-        <span class="shop__text">
-          <span class="shop__title" data-i18n="smp.title_vase">nokaze carved glass bud vase</span>
-          <span class="shop__tags"><span data-i18n="smp.tag_studio">Studio images</span><span data-i18n="smp.tag_life">Lifestyle</span><span data-i18n="smp.tag_ar">AR</span></span>
-          <span class="shop__label" data-i18n="smp.labelUnofficial">Sample we made ourselves. Not affiliated with the brand.</span>
-        </span>
-      </button>
-    </li>
-            <li class="shop__card" id="sample-tin" data-cat="food">
-      <button type="button" class="shop__open" data-sample="tin">
-        <picture><source type="image/webp" srcset="/assets/3d/tin/tin-front-800.webp 800w, /assets/3d/tin/tin-front-1600.webp 1600w" sizes="(max-width: 699px) 112px, 340px"><img src="/assets/3d/tin/tin-front-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture>
-        <span class="shop__text">
-          <span class="shop__title" data-i18n="smp.title_tin">rocky's matcha single cultivar tin</span>
-          <span class="shop__tags"><span data-i18n="smp.tag_studio">Studio images</span><span data-i18n="smp.tag_life">Lifestyle</span><span data-i18n="smp.tag_viewer">3D viewer</span></span>
-          <span class="shop__label" data-i18n="smp.labelUnofficial">Sample we made ourselves. Not affiliated with the brand.</span>
-        </span>
-      </button>
-    </li>
-            </ul>
-            <p class="shop__empty" id="shop-empty" role="status" hidden data-i18n="smp.noResults">No samples match your search.</p>
-          </div>
-          <div class="shop__product" id="shop-product" role="region" aria-labelledby="pp-title" hidden></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="smp__we">
-    <p data-i18n="smp.weHeading">We work with</p>
-    <ul>
-      <li data-i18n="smp.we1">Cosmetics and fragrance</li>
-      <li data-i18n="smp.we2">Drinks and sake</li>
-      <li data-i18n="smp.we3">Ceramics and interiors</li>
-      <li data-i18n="smp.we4">Jewellery and accessories</li>
-      <li data-i18n="smp.we5">Supplements and protein</li>
-    </ul>
-  </div>
-</section>
-
-<template id="tpl-puku">
-  <article class="pp">
-    <div class="pp__info">
-      <h3 class="pp__title" id="pp-title" data-i18n="smp.title_puku">PUKU kombucha, four flavours</h3>
-      <p class="shop__tags"><span data-i18n="smp.tag_studio">Studio images</span><span data-i18n="smp.tag_viewer">3D viewer</span><span data-i18n="smp.tag_ar">AR</span><span data-i18n="smp.tag_colours">Colour options</span></p>
-    </div>
-    <div class="pp__stage">
-      <div class="pp__viewer" data-model="/assets/3d/puku/puku_yuzu.glb" data-ios="/assets/3d/puku/puku_yuzu.usdz" data-env="/assets/3d/env/puku.hdr" data-backdrop="/assets/3d/env/backdrop.hdr" data-poster="/assets/3d/puku/puku_hero_yuzu-800.webp" data-ar="1" aria-label="3D model of a PUKU kombucha bottle" data-i18n-aria-label="smp.model_puku"><button type="button" slot="ar-button" class="btn pp__ar" data-i18n="smp.arButton">View in your room</button></div>
-      <p class="pp__hint" data-i18n="smp.hint">Drag to turn</p>
-    </div>
-    <div class="pp__options">
-      <h4 class="pp__heading" data-i18n="smp.flavour">Flavour</h4>
-      <div class="pp__chips" role="group" aria-label="Choose a flavour" data-i18n-aria-label="om.pillsLabel">
-        <button type="button" class="shop__chip" data-model="/assets/3d/puku/puku_yuzu.glb" data-ios="/assets/3d/puku/puku_yuzu.usdz" data-poster="/assets/3d/puku/puku_hero_yuzu-800.webp" aria-pressed="true" data-i18n="om.yuzu">Yuzu</button>
-        <button type="button" class="shop__chip" data-model="/assets/3d/puku/puku_ume.glb" data-ios="/assets/3d/puku/puku_ume.usdz" data-poster="/assets/3d/puku/puku_hero_ume-800.webp" aria-pressed="false" data-i18n="om.chip_ume">Ume</button>
-        <button type="button" class="shop__chip" data-model="/assets/3d/puku/puku_kyoho.glb" data-ios="/assets/3d/puku/puku_kyoho.usdz" data-poster="/assets/3d/puku/puku_hero_kyoho-800.webp" aria-pressed="false" data-i18n="om.chip_kyoho">Kyoho</button>
-        <button type="button" class="shop__chip" data-model="/assets/3d/puku/puku_muscat.glb" data-ios="/assets/3d/puku/puku_muscat.usdz" data-poster="/assets/3d/puku/puku_hero_muscat-800.webp" aria-pressed="false" data-i18n="om.muscat">Muscat</button>
-      </div>
-    </div>
-    <div class="pp__media">
-      <h4 class="pp__heading" data-i18n="smp.tag_studio">Studio images</h4>
-      <div class="pp__grid">
-        <figure class="pp__wide"><picture><source type="image/webp" srcset="/assets/3d/puku/puku_lineup-800.webp 800w, /assets/3d/puku/puku_lineup-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/puku/puku_lineup-1000.jpg" width="1000" height="625" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.lineup">Line-up</figcaption></figure>
-        <figure class="pp__wide"><picture><source type="image/webp" srcset="/assets/3d/puku/puku_lineup_angle-800.webp 800w, /assets/3d/puku/puku_lineup_angle-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/puku/puku_lineup_angle-1000.jpg" width="1000" height="625" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.lineupAngle">Angled line-up</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/puku/puku_hero_yuzu-800.webp 800w, /assets/3d/puku/puku_hero_yuzu-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/puku/puku_hero_yuzu-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="om.yuzu">Yuzu</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/puku/puku_hero_ume-800.webp 800w, /assets/3d/puku/puku_hero_ume-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/puku/puku_hero_ume-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="om.ume">Ume</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/puku/puku_hero_kyoho-800.webp 800w, /assets/3d/puku/puku_hero_kyoho-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/puku/puku_hero_kyoho-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="om.kyoho">Kyoho</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/puku/puku_hero_muscat-800.webp 800w, /assets/3d/puku/puku_hero_muscat-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/puku/puku_hero_muscat-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="om.muscat">Muscat</figcaption></figure>
-      </div>
-    </div>
-  </article>
-</template>
-<template id="tpl-sake">
-  <article class="pp">
-    <div class="pp__info">
-      <h3 class="pp__title" id="pp-title" data-i18n="smp.title_sake">Nanbu Bijin Super Frozen</h3>
-      <p class="shop__tags"><span data-i18n="smp.tag_studio">Studio images</span><span data-i18n="smp.tag_viewer">3D viewer</span></p>
-      <p class="shop__label" data-i18n="smp.labelUnofficial">Sample we made ourselves. Not affiliated with the brand.</p>
-    </div>
-    <div class="pp__stage">
-      <div class="pp__viewer" data-model="/assets/3d/sake/sake.glb" data-poster="/assets/3d/sake/sake_front-800.webp" aria-label="3D model of the sake bottle" data-i18n-aria-label="smp.model_sake"></div>
-      <p class="pp__hint" data-i18n="smp.hint">Drag to turn</p>
-    </div>
-    <div class="pp__media">
-      <h4 class="pp__heading" data-i18n="smp.tag_studio">Studio images</h4>
-      <div class="pp__grid">
-        <figure><picture><source type="image/webp" srcset="/assets/3d/sake/sake_front-800.webp 800w, /assets/3d/sake/sake_front-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/sake/sake_front-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.front">Front</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/sake/sake_threequarter-800.webp 800w, /assets/3d/sake/sake_threequarter-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/sake/sake_threequarter-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.three">Three-quarter</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/sake/sake_print-800.webp 800w, /assets/3d/sake/sake_print-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/sake/sake_print-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.labelShot">Label close-up</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/sake/sake_cap-800.webp 800w, /assets/3d/sake/sake_cap-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/sake/sake_cap-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.capShot">Cap close-up</figcaption></figure>
-      </div>
-    </div>
-  </article>
-</template>
-<template id="tpl-bowl">
-  <article class="pp">
-    <div class="pp__info">
-      <h3 class="pp__title" id="pp-title" data-i18n="smp.title_bowl">Handmade ceramic bowl</h3>
-      <p class="shop__tags"><span data-i18n="smp.tag_studio">Studio images</span><span data-i18n="smp.tag_life">Lifestyle</span><span data-i18n="smp.tag_video">360° video</span><span data-i18n="smp.tag_ar">AR</span></p>
-      <p class="shop__label" data-i18n="smp.labelBowl">Our own handmade bowl</p>
-    </div>
-    <div class="pp__stage">
-      <div class="pp__viewer" data-model="/assets/3d/bowl.glb" data-tone="agx" data-exposure="1.55" data-poster="/assets/3d/bowl-front-1000.webp" data-ios="/assets/3d/bowl.usdz" data-ar="1" aria-label="3D model of a handmade ceramic bowl" data-i18n-aria-label="v3d.modelAlt"><button type="button" slot="ar-button" class="btn pp__ar" data-i18n="smp.arButton">View in your room</button></div>
-      <p class="pp__hint" data-i18n="smp.hint">Drag to turn</p>
-    </div>
-    <div class="pp__media">
-      <h4 class="pp__heading" data-i18n="smp.tag_studio">Studio images</h4>
-      <div class="pp__grid">
-        <figure><picture><source type="image/webp" srcset="/assets/3d/bowl-front-600.webp 600w, /assets/3d/bowl-front-1000.webp 1000w, /assets/3d/bowl-front-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/bowl-front-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.front">Front</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/bowl-inside-600.webp 600w, /assets/3d/bowl-inside-1000.webp 1000w, /assets/3d/bowl-inside-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/bowl-inside-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.inside">Inside</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/bowl-top-600.webp 600w, /assets/3d/bowl-top-1000.webp 1000w, /assets/3d/bowl-top-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/bowl-top-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.top">Top</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/bowl-side-600.webp 600w, /assets/3d/bowl-side-1000.webp 1000w, /assets/3d/bowl-side-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/bowl-side-1000.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.side">Side</figcaption></figure>
-        <figure><video controls muted loop playsinline preload="none" width="720" height="720" poster="/assets/3d/bowl-turntable-poster.jpg" aria-label="360° video of the bowl" data-i18n-aria-label="v3d.video360Label"><source src="/assets/3d/bowl-turntable.mp4" type="video/mp4"><source src="/assets/3d/bowl-turntable.webm" type="video/webm"></video><figcaption data-i18n="smp.tag_video">360° video</figcaption></figure>
-        <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/bowl-scene-plaster-portrait-800.webp 800w, /assets/3d/bowl-scene-plaster-portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/bowl-scene-plaster-1000.webp 1000w, /assets/3d/bowl-scene-plaster-1920.webp 1920w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/bowl-scene-plaster-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.plaster">Scene: plaster wall</figcaption></figure>
-        <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/bowl-scene-deck-portrait-800.webp 800w, /assets/3d/bowl-scene-deck-portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/bowl-scene-deck-1000.webp 1000w, /assets/3d/bowl-scene-deck-1920.webp 1920w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/bowl-scene-deck-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.deck">Scene: wooden deck</figcaption></figure>
-        <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/bowl-scene-tile-portrait-800.webp 800w, /assets/3d/bowl-scene-tile-portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/bowl-scene-tile-1000.webp 1000w, /assets/3d/bowl-scene-tile-1920.webp 1920w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/bowl-scene-tile-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.tile">Scene: tile</figcaption></figure>
-      </div>
-    </div>
-  </article>
-</template>
-<template id="tpl-vase">
-  <article class="pp">
-    <div class="pp__info">
-      <h3 class="pp__title" id="pp-title" data-i18n="smp.title_vase">nokaze carved glass bud vase</h3>
-      <p class="shop__tags"><span data-i18n="smp.tag_studio">Studio images</span><span data-i18n="smp.tag_life">Lifestyle</span><span data-i18n="smp.tag_ar">AR</span></p>
-      <p class="shop__label" data-i18n="smp.labelUnofficial">Sample we made ourselves. Not affiliated with the brand.</p>
-    </div>
-    <div class="pp__stage">
-      <div class="pp__viewer" data-model="/assets/3d/vase/vase.glb" data-poster="/assets/3d/vase/vase_front-800.webp" data-ar="1" aria-label="3D model of the bud vase" data-i18n-aria-label="smp.model_vase"><button type="button" slot="ar-button" class="btn pp__ar" data-i18n="smp.arButton">View in your room</button></div>
-      <p class="pp__hint" data-i18n="smp.hint">Drag to turn</p>
-    </div>
-    <div class="pp__media">
-      <h4 class="pp__heading" data-i18n="smp.tag_studio">Studio images</h4>
-      <div class="pp__grid">
-        <figure><picture><source type="image/webp" srcset="/assets/3d/vase/vase_front-800.webp 800w, /assets/3d/vase/vase_front-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/vase/vase_front-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.front">Front</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/vase/vase_threequarter-800.webp 800w, /assets/3d/vase/vase_threequarter-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/vase/vase_threequarter-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.three">Three-quarter</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/vase/vase_top-800.webp 800w, /assets/3d/vase/vase_top-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/vase/vase_top-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.top">Top</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/vase/vase_detail-800.webp 800w, /assets/3d/vase/vase_detail-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/vase/vase_detail-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.detail">Detail</figcaption></figure>
-        <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/vase/scene_plaster_portrait-800.webp 800w, /assets/3d/vase/scene_plaster_portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/vase/scene_plaster_wide-800.webp 800w, /assets/3d/vase/scene_plaster_wide-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/vase/scene_plaster_wide-1000.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.plaster">Scene: plaster wall</figcaption></figure>
-        <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/vase/scene_deck_portrait-800.webp 800w, /assets/3d/vase/scene_deck_portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/vase/scene_deck_wide-800.webp 800w, /assets/3d/vase/scene_deck_wide-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/vase/scene_deck_wide-1000.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.deck">Scene: wooden deck</figcaption></figure>
-        <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/vase/scene_tile_portrait-800.webp 800w, /assets/3d/vase/scene_tile_portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/vase/scene_tile_wide-800.webp 800w, /assets/3d/vase/scene_tile_wide-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/vase/scene_tile_wide-1000.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.tile">Scene: tile</figcaption></figure>
-      </div>
-    </div>
-  </article>
-</template>
-<template id="tpl-tin">
-  <article class="pp">
-    <div class="pp__info">
-      <h3 class="pp__title" id="pp-title" data-i18n="smp.title_tin">rocky's matcha single cultivar tin</h3>
-      <p class="shop__tags"><span data-i18n="smp.tag_studio">Studio images</span><span data-i18n="smp.tag_life">Lifestyle</span><span data-i18n="smp.tag_viewer">3D viewer</span></p>
-      <p class="shop__label" data-i18n="smp.labelUnofficial">Sample we made ourselves. Not affiliated with the brand.</p>
-    </div>
-    <div class="pp__stage">
-      <div class="pp__viewer" data-model="/assets/3d/tin/tin.glb" data-env="/assets/3d/env/tin.hdr" data-poster="/assets/3d/tin/tin-front-800.webp" aria-label="3D model of the matcha tin" data-i18n-aria-label="smp.model_tin"></div>
-      <p class="pp__hint" data-i18n="smp.hint">Drag to turn</p>
-    </div>
-    <div class="pp__media">
-      <h4 class="pp__heading" data-i18n="smp.tag_studio">Studio images</h4>
-      <div class="pp__grid">
-        <figure><picture><source type="image/webp" srcset="/assets/3d/tin/tin-front-800.webp 800w, /assets/3d/tin/tin-front-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/tin/tin-front-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.front">Front</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/tin/tin-threequarter-800.webp 800w, /assets/3d/tin/tin-threequarter-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/tin/tin-threequarter-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.three">Three-quarter</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/tin/tin-top-800.webp 800w, /assets/3d/tin/tin-top-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/tin/tin-top-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.top">Top</figcaption></figure>
-        <figure><picture><source type="image/webp" srcset="/assets/3d/tin/tin-back-800.webp 800w, /assets/3d/tin/tin-back-1600.webp 1600w" sizes="(max-width: 699px) 45vw, 280px"><img src="/assets/3d/tin/tin-back-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.back">Back</figcaption></figure>
-        <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/tin/tin-scene-plaster-portrait-800.webp 800w, /assets/3d/tin/tin-scene-plaster-portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/tin/tin-scene-plaster-1000.webp 1000w, /assets/3d/tin/tin-scene-plaster-1920.webp 1920w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/tin/tin-scene-plaster-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.plaster">Scene: plaster wall</figcaption></figure>
-        <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/tin/tin-scene-deck-portrait-800.webp 800w, /assets/3d/tin/tin-scene-deck-portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/tin/tin-scene-deck-1000.webp 1000w, /assets/3d/tin/tin-scene-deck-1920.webp 1920w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/tin/tin-scene-deck-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.deck">Scene: wooden deck</figcaption></figure>
-        <figure class="pp__wide"><picture><source media="(max-width: 699px)" type="image/webp" srcset="/assets/3d/tin/tin-scene-tile-portrait-800.webp 800w, /assets/3d/tin/tin-scene-tile-portrait-1600.webp 1600w" sizes="92vw" width="1600" height="2000"><source type="image/webp" srcset="/assets/3d/tin/tin-scene-tile-1000.webp 1000w, /assets/3d/tin/tin-scene-tile-1920.webp 1920w" sizes="(max-width: 960px) 92vw, 860px"><img src="/assets/3d/tin/tin-scene-tile-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""></picture><figcaption data-i18n="smp.tile">Scene: tile</figcaption></figure>
-      </div>
-    </div>
-  </article>
-</template>
-
-<section class="v3-section v3-how" id="how">
-  <h2 class="display" data-i18n="v3d.howHeading">How it works</h2>
-  <ol class="v3-steps">
-    <li class="timeline-step">
-      <span class="step-num" aria-hidden="true">1</span>
-      <h3 class="step-label" data-i18n="v3d.step1Title">Send 4 to 5 photos</h3>
-      <p data-i18n="v3d.step1">Or send us the product itself.</p>
-    </li>
-    <li class="timeline-step">
-      <span class="step-num" aria-hidden="true">2</span>
-      <h3 class="step-label" data-i18n="v3d.step2Title">Approve the 3D shape</h3>
-      <p data-i18n="v3d.step2">We build the model and you check the shape.</p>
-    </li>
-    <li class="timeline-step">
-      <span class="step-num" aria-hidden="true">3</span>
-      <h3 class="step-label"><span data-i18n="v3d.step3Title">Receive images, video and the 3D viewer</span><button class="info-tap" type="button" aria-label="What's a 3D viewer?" data-i18n-aria-label="v3d.viewerAria" data-tooltip="It lets visitors turn your product on your site. With AR, they can see it on their own table through their phone camera." data-i18n-tooltip="v3d.viewerTooltip"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></h3>
-      <p data-i18n="v3d.step3">Ready for your shop, social media and print.</p>
-    </li>
-  </ol>
-  <figure class="v3-behind">
-    <a href="/assets/3d/bowl-behind-the-scenes-2400.webp">
-      <picture>
-        <source type="image/webp" srcset="/assets/3d/bowl-behind-the-scenes-1200.webp 1200w, /assets/3d/bowl-behind-the-scenes-2400.webp 2400w" sizes="(max-width: 600px) 92vw, 520px">
-        <img src="/assets/3d/bowl-behind-the-scenes-2400.jpg" width="2400" height="1380" loading="lazy" decoding="async" alt="The Blender working file: the bowl's 3D model, its material nodes and the texture made from photos" data-i18n-alt="v3d.behindAlt">
-      </picture>
+  <div class="duo__sides">
+    <a class="duo__side duo__side--images" href="/product-images">
+      <span class="duo__pic film" aria-hidden="true">
+        <video class="film__video" poster="/assets/3d/puku/home/home-wide-en.webp" width="1920" height="1280" autoplay muted loop playsinline disablepictureinpicture preload="auto">
+          <source src="/assets/3d/puku/home/home-tall-en.mp4" type="video/mp4" media="(max-width: 759px)">
+          <source src="/assets/3d/puku/home/home-wide-en.mp4" type="video/mp4">
+        </video>
+        <script>if (matchMedia('(max-width: 759px)').matches) document.querySelector('.film__video').poster = '/assets/3d/puku/home/home-tall-en.webp';</script>
+      </span>
+      <span class="duo__text">
+        <strong class="display" data-i18n="duo.imgTitle">Product images</strong>
+        <span data-i18n="duo.imgBody">Shop, social and ad images, without a photoshoot.</span>
+        <span class="duo__go"><span data-i18n="duo.imgGo">See the images</span> <span aria-hidden="true">&rarr;</span></span>
+      </span>
     </a>
-    <figcaption data-i18n="v3d.behindCaption">This is the real working file. We adjust the shape, the glaze and the lighting by hand in Blender.</figcaption>
-  </figure>
-</section>
-
-<!-- products that are not made yet: the packaging file on the left, the finished render on the right -->
-<section class="v3-section unmade" id="not-made-yet" aria-labelledby="unmade-heading">
-  <h2 class="display" id="unmade-heading" data-i18n="unmade.heading">Not made yet? We can still show it.</h2>
-  <p class="v3-intro" data-i18n="unmade.text">Send us your packaging file, sketch or CAD drawing. We build the product in 3D, so your launch images are ready before production is.</p>
-  <div class="unmade__pair">
-    <figure class="unmade__file">
-      <img src="/assets/3d/puku/puku_label_flat-1320.webp" srcset="/assets/3d/puku/puku_label_flat-660.webp 660w, /assets/3d/puku/puku_label_flat-1320.webp 1320w" sizes="(min-width: 760px) 520px, calc(100vw - 48px)" width="1320" height="569" loading="lazy" decoding="async" alt="Flat label design for PUKU yuzu kombucha, laid out as a packaging file" data-i18n-alt="unmade.altFile">
-      <figcaption data-i18n="unmade.capFile">Label file</figcaption>
-    </figure>
-    <span class="unmade__arrow" aria-hidden="true">→</span>
-    <figure class="unmade__shot">
-      <img src="/assets/3d/puku/puku_hero_yuzu-800.webp" srcset="/assets/3d/puku/puku_hero_yuzu-800.webp 800w, /assets/3d/puku/puku_hero_yuzu-1600.webp 1600w" sizes="(min-width: 760px) 300px, min(300px, calc(100vw - 48px))" width="800" height="1000" loading="lazy" decoding="async" alt="Finished 3D render of the PUKU yuzu bottle wearing that label" data-i18n-alt="unmade.altRender">
-      <figcaption data-i18n="unmade.capRender">Finished render</figcaption>
-    </figure>
-  </div>
-  <div class="unmade__for">
-    <p data-i18n="unmade.goodFor">Good for:</p>
-    <ul>
-      <li data-i18n="unmade.for1">New flavours</li>
-      <li data-i18n="unmade.for2">Limited editions</li>
-      <li data-i18n="unmade.for3">Crowdfunding</li>
-      <li data-i18n="unmade.for4">Pre-orders</li>
-    </ul>
-  </div>
-  <a class="btn primary" href="#quote" data-quote-unmade data-i18n="unmade.button">Show us your idea</a>
-</section>
-
-<section class="v3-section qf" id="quote">
-  <h2 class="display" data-i18n="qf.heading">Let's talk about your product</h2>
-  <p class="v3-intro" data-i18n="qf.intro">Tell us about your product. You see the full price before any work starts.</p>
-
-  <form class="qf__form" id="quote-form" novalidate>
-    <p hidden><label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-    <label class="qf__field">
-      <span data-i18n="qf.category">What is your product?</span>
-      <select name="product-category">
-        <option value="" data-i18n="qf.choose">Choose one</option>
-        <option value="cosmetics" data-i18n="qf.cat_cosmetics">Cosmetics and fragrance</option>
-        <option value="drinks" data-i18n="qf.cat_drinks">Drinks</option>
-        <option value="food" data-i18n="qf.cat_food">Food</option>
-        <option value="homeware" data-i18n="qf.cat_homeware">Ceramics and interiors</option>
-        <option value="jewellery" data-i18n="qf.cat_jewellery">Jewellery</option>
-        <option value="other" data-i18n="qf.cat_other">Other</option>
-      </select>
-    </label>
-    <div class="qf__field">
-      <div class="qf__chips">
-        <label class="qf__chip"><input type="checkbox" name="not-made-yet" value="yes"><span data-i18n="qf.unmade">My product isn't made yet</span></label>
-      </div>
-    </div>
-    <fieldset class="qf__field">
-      <legend data-i18n="qf.count">How many products?</legend>
-      <div class="qf__chips">
-        <label class="qf__chip"><input type="radio" name="product-count" value="1"><span data-i18n="qf.count1">1</span></label>
-        <label class="qf__chip"><input type="radio" name="product-count" value="2-5"><span data-i18n="qf.count2">2 to 5</span></label>
-        <label class="qf__chip"><input type="radio" name="product-count" value="6-20"><span data-i18n="qf.count3">6 to 20</span></label>
-        <label class="qf__chip"><input type="radio" name="product-count" value="21+"><span data-i18n="qf.count4">21 or more</span></label>
-        <label class="qf__chip"><input type="radio" name="product-count" value="notsure"><span data-i18n="qf.count5">Not sure yet</span></label>
-      </div>
-    </fieldset>
-    <fieldset class="qf__field">
-      <legend data-i18n="qf.needs">What do you need?</legend>
-      <div class="qf__chips">
-        <label class="qf__chip"><input type="checkbox" name="needs" value="Studio images"><span data-i18n="qf.need1">Studio images</span></label>
-        <label class="qf__chip"><input type="checkbox" name="needs" value="Lifestyle images"><span data-i18n="qf.need2">Lifestyle images</span></label>
-        <label class="qf__chip"><input type="checkbox" name="needs" value="Social media images and video"><span data-i18n="qf.need3">Social images and video</span></label>
-        <label class="qf__chip"><input type="checkbox" name="needs" value="360° video"><span data-i18n="qf.need4">360° video</span></label>
-        <label class="qf__chip"><input type="checkbox" name="needs" value="AR and 3D viewer"><span data-i18n="qf.need5">AR and 3D viewer</span></label>
-        <label class="qf__chip"><input type="checkbox" name="needs" value="Colour options"><span data-i18n="qf.need6">Colour options</span></label>
-      </div>
-    </fieldset>
-    <div class="qf__field">
-      <span data-i18n="qf.photos">Product photos, sketches or packaging files (optional)</span>
-      <label class="qf__upload">
-        <input type="file" id="qf-photos" accept="image/*,application/pdf,.pdf" multiple>
-        <span data-i18n="qf.photosButton">Choose files</span>
-      </label>
-      <p class="qf__files" id="qf-files" aria-live="polite"></p>
-      <p class="qf__hint" data-i18n="qf.uploadHint">Up to 5 files. We make photos smaller before sending. PDFs are sent as they are, up to 7.5 MB in total.</p>
-    </div>
-    <label class="qf__field">
-      <span data-i18n="qf.company">Company name</span>
-      <input type="text" name="business-name" autocomplete="organization" required>
-    </label>
-    <label class="qf__field">
-      <span data-i18n="qf.email">Email</span>
-      <input type="email" name="email" autocomplete="email" required>
-    </label>
-    <label class="qf__field">
-      <span data-i18n="qf.about">One line about your brand</span>
-      <input type="text" name="description" autocomplete="off">
-    </label>
-    <p class="qf__error" id="qf-error" role="alert" hidden></p>
-    <button type="submit" class="btn primary" id="qf-submit" data-i18n="qf.submit">Send request</button>
-    <p class="qf__hint" data-i18n="qf.promise">If you're not happy with the 3D model, you don't pay.</p>
-    <p class="qf__hint" data-i18n="qf.reply">We reply within 2 business days.</p>
-    <p class="qf__hint" data-i18n="quiz.recommendation.consent">By submitting, you agree to our <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
-    <button type="button" class="qf__link js-book-call" data-i18n="qf.talkFirst">Prefer to talk first? Book a free call</button>
-  </form>
-
-  <div class="qf__done" id="qf-done" hidden tabindex="-1">
-    <h3 data-i18n="qf.done">Thanks, we have your request.</h3>
-    <p data-i18n="quiz.followUp">If you have not heard back within 2 business days, write to us at <a href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a>.</p>
-    <button type="button" class="btn js-book-call" data-i18n="qf.bookCall">Book a discovery call (optional)</button>
-  </div>
-  <div class="qf__cal" id="qf-cal" hidden></div>
-</section>
-
-<section class="v3-section v3-websites">
-  <h2 class="display" data-i18n="v3d.websitesHeading">Need somewhere to show it?</h2>
-  <p class="v3-intro" data-i18n="v3d.websitesBody">We also design and build websites.</p>
-  <a class="btn" href="/websites" data-i18n="v3d.websitesCta">See our website work</a>
-</section>
-
-<section class="faq" id="faq">
-  <div class="faq-head">
-    <h2 class="display" data-i18n="faq.heading">Questions, answered</h2>
-  </div>
-  <div class="faq-list">
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q1">Do I need to send the product?</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a1">No, 4 to 5 clear photos are often enough. For complex shapes we may ask for the product.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q2">How long does it take?</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a2">Usually 5 to 10 business days per product.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q3">Can I use the images anywhere?</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a3">Yes, on your website, online shops, social media and print.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q4">Can I add the 3D view to a website you didn't build?</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a4">Yes, we provide the files and the code snippet.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q5">What if the 3D shape isn't right?</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a5">You approve the shape before we create the final images.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q6">How much does it cost?</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a6">It depends on how many products you have.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span data-i18n="v3d.faq.q7">Can you work from a product that doesn't exist yet?</span>
-        <span class="faq-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="faq-answer"><p data-i18n="v3d.faq.a7">Yes. Send a packaging file, sketch or CAD drawing. You approve the 3D shape before we make the final images.</p></div>
-    </div>
+    <a class="duo__side duo__side--ar" href="/ar-experience">
+      <span class="duo__pic field">
+        <img class="field__place" src="/assets/3d/ar/field-1400.webp" width="1400" height="1400" alt="" decoding="async">
+        <img class="field__phone" src="/assets/3d/ar/phone-en.webp" width="600" height="1318" alt="" data-i18n-alt="duo.arAlt" decoding="async">
+      </span>
+      <span class="duo__text">
+        <strong class="display" data-i18n="duo.arTitle">AR</strong>
+        <span data-i18n="duo.arBody">Customers see it at real size, at home, before they buy.</span>
+        <span class="duo__go"><span data-i18n="duo.arGo">Step inside a sauna</span> <span aria-hidden="true">&rarr;</span></span>
+      </span>
+    </a>
   </div>
 </section>
 
-<!--__JSONLD_VISUALS_FAQ__-->
-
-<section class="v3-section v3-cta offer">
-  <h2 class="display" data-i18n="v3d.ctaHeading">Start with one product.</h2>
-  <p class="offer__promise" data-i18n="v3d.ctaPromise">If you're not happy with the 3D model, you don't pay.</p>
-  <ul class="offer__points">
-    <li data-i18n="v3d.ctaPoint1">4–5 photos are enough</li>
-    <li data-i18n="v3d.ctaPoint2">Ready in 5–10 business days</li>
-    <li data-i18n="v3d.ctaPoint3">Reply within 2 business days</li>
-  </ul>
-  <a class="btn primary" href="#quote" data-quote-count="1" data-i18n="v3d.ctaButton">Let's talk about your product</a>
-  <p class="v3-updated" data-i18n="v3d.lastUpdated">Last updated: December 24, 2026</p>
-</section>
+<!--__QUOTE__-->
 
 </main>
 
 <footer id="site-footer">
   <div class="footer-top">
     <div class="footer-brand">
-      <a href="#" class="aura-logo aura-logo--horizontal footer-logo" aria-label="Aura Sites, home">
+      <a href="/" class="aura-logo aura-logo--horizontal footer-logo" aria-label="Aura Sites, home">
         <img src="/assets/logo/aura-sites-icon.svg" alt="" width="32" height="32" class="aura-logo__mark">
         <span class="aura-logo__word aura-font-display">AURA <span class="aura-logo__word--dim">SITES</span></span>
       </a>
       <p class="footer-tagline" data-i18n="footer.tagline">Websites that feel handcrafted. At a pace that isn't.</p>
     </div>
     <div class="footer-links">
-      <a href="#examples" data-i18n="nav.examples">Samples</a>
-      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="/product-images" data-i18n="nav.images">Product images</a>
+      <a href="/ar-experience" data-i18n="nav.ar">AR at home</a>
+      <a href="/questions" data-i18n="nav.qa">Q&amp;A</a>
       <a href="/websites" data-i18n="nav.websites">Websites</a>
       <a href="/about" data-i18n="nav.about">About</a>
-      <a href="#quote" data-i18n="nav.contact">Let's talk about your product</a>
+      <a href="#quote" data-i18n="nav.contact">Contact</a>
     </div>
     <a class="footer-email" href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a>
   </div>
@@ -767,38 +127,23 @@
   </div>
 </footer>
 
-<script>
-  // the orb, on every screen. The bowl that builds itself inside it only where there is room for it, not on phones
-  (function () {
-    var phone = window.__auraPhoneHero;
-    function add(src) {
-      var script = document.createElement('script');
-      script.src = src;
-      script.async = false;              // in this order
-      document.body.appendChild(script);
-    }
-    add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');
-    add('/js/scene.js');
-    var built = false;
-    function build() {
-      if (built || phone.matches) return;
-      built = true;
-      add('/js/hero-product.js');
-    }
-    build();
-    if (phone.addEventListener) phone.addEventListener('change', build);
-  })();
-</script>
 <script src="/js/i18n-strings.js"></script>
 <script src="/js/i18n.js"></script>
 <script src="/js/main.js"></script>
-<script src="/js/visuals.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js" integrity="sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/MotionPathPlugin.min.js" integrity="sha512-UY+C2Ml/WmSOCNGlHkf8Lxir2mqkiwsOOOw5p3Wnl6nXSiZZBDqu+xgWvCbhTn5wC7m3YIU9mXhWt9lYDV/EDA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="/js/puku-showcase.js"></script>
+<script>
+  // links and QR codes made before the home page was split still land in the right place
+  (function () {
+    var base = document.documentElement.lang === 'en' ? '/en' : '', h = location.hash;
+    if (/^#(sample-\w+|examples|one-model|ai-scene|from-photos|what-3d-ar|faq)$/.test(h)) location.replace(base + '/product-images' + h.replace(/^#sample-\w+/, '#examples'));
+    if (h === '#step-inside') location.replace(base + '/ar-experience');
+  })();
+</script>
+<script>
+  // the bottle film stands still when less motion is asked for
+  (function () { var v = document.querySelector('.film__video'); if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); } })();
+</script>
 <script src="/js/form-send.js"></script>
 <script src="/js/quote.js"></script>
-<script src="/js/home-compare.js"></script>
 <script src="/js/reveal.js"></script>
 
 </body>
