@@ -213,10 +213,7 @@
   <div class="duo__sides">
     <a class="duo__side duo__side--images" href="/en/product-images">
       <span class="duo__pic film" aria-hidden="true">
-        <video class="film__video" poster="/assets/3d/puku/home/home-wide-en.webp" width="1920" height="1280" autoplay muted loop playsinline disablepictureinpicture preload="auto">
-          <source src="/assets/3d/puku/home/home-tall-en.mp4" type="video/mp4" media="(max-width: 759px)">
-          <source src="/assets/3d/puku/home/home-wide-en.mp4" type="video/mp4">
-        </video>
+        <video class="film__video" poster="/assets/3d/puku/home/home-wide-en.webp" data-wide="/assets/3d/puku/home/home-wide-en.mp4" data-tall="/assets/3d/puku/home/home-tall-en.mp4" width="1920" height="1280" autoplay muted loop playsinline disablepictureinpicture preload="auto"></video>
         <script>if (matchMedia('(max-width: 759px)').matches) document.querySelector('.film__video').poster = '/assets/3d/puku/home/home-tall-en.webp';</script>
       </span>
       <span class="duo__text">
@@ -391,8 +388,18 @@
   })();
 </script>
 <script>
-  // the bottle film stands still when less motion is asked for
-  (function () { var v = document.querySelector('.film__video'); if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); } })();
+  // the bottle film is fetched whole before it starts, so a slow connection never stalls it: until then its first frame stands there.
+  // It stays on that frame when less motion or less data is asked for.
+  (function () {
+    var v = document.querySelector('.film__video');
+    if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData)) return;
+    var url = v.getAttribute(matchMedia('(max-width: 759px)').matches ? 'data-tall' : 'data-wide');
+    var play = function (src) { v.src = src; var start = v.play(); if (start) start.catch(function () {}); };
+    if (!window.fetch) { play(url); return; }
+    fetch(url).then(function (answer) { return answer.ok ? answer.blob() : Promise.reject(); })
+      .then(function (blob) { play(URL.createObjectURL(blob)); })
+      .catch(function () { play(url); });
+  })();
 </script>
 <script src="/js/form-send.js"></script>
 <script src="/js/quote.js"></script>

@@ -11,8 +11,8 @@
   const FLAVOURS = ['yuzu', 'ume', 'kyoho', 'muscat'];
   // the two cuts of the film: their size, where the bottle stands in the first frame (the middle of its foot, foot to cap), and the
   // cards floating behind it (middle x, middle y, width, height) that open large when they are clicked
-  const WIDE = { w: 2560, h: 1280, x: 1280, y: 1111, tall: 888, cards: { story: [850, 486, 420, 764], poster: [1712, 398, 366, 558], life: [436, 850, 408, 526], shop: [2024, 944, 680, 440] } };
-  const TALL = { w: 1080, h: 1350, x: 546, y: 1177, tall: 791, cards: { story: [252, 392, 310, 562], poster: [840, 356, 260, 394], life: [176, 930, 266, 342], shop: [900, 978, 330, 262] } };
+  const WIDE = { w: 2560, h: 1280, x: 1280, y: 1087, tall: 888, cards: { story: [850, 486, 420, 764], poster: [1712, 398, 366, 558], life: [436, 850, 408, 526], shop: [2024, 944, 680, 440] } };
+  const TALL = { w: 1080, h: 1350, x: 546, y: 1156, tall: 791, cards: { story: [252, 392, 310, 562], poster: [840, 356, 260, 394], life: [176, 930, 266, 342], shop: [900, 978, 330, 262] } };
   const CUT = { w: 430, h: 1016, x: 0.3879, y: 0.9508, tall: 954 };             // the line-up picture: its foot, and foot to cap
   const $ = (selector, scope) => (scope || root).querySelector(selector);
   const all = (selector) => Array.from(root.querySelectorAll(selector));
