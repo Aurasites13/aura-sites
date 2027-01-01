@@ -68,7 +68,8 @@
     picture[flavour] = { box, img, ready: decoded(img), film: null };
     return picture[flavour];
   }
-  // the film lies over its own first frame and only shows once it is really running, so nothing jumps
+  // the film lies over its own first frame and only shows once it is really running, so nothing jumps. It is fetched whole before it
+  // starts, so a slow connection never stalls it half way round: until it has arrived, the first frame simply stands there.
   function filmOf(flavour) {
     const pic = pictureOf(flavour);
     if (pic.film || still.matches || saveData) return pic.film;
@@ -77,16 +78,37 @@
     ['muted', 'playsinline', 'loop'].forEach((name) => film.setAttribute(name, ''));
     film.setAttribute('aria-hidden', 'true');
     film.tabIndex = -1;
-    film.src = `/assets/3d/puku/film/${flavour}-${phone.matches ? 'tall' : 'wide'}-${lang}.mp4`;
+    film.dataset.file = `${flavour}-${phone.matches ? 'tall' : 'wide'}-${lang}.mp4`;
     pic.box.appendChild(film);
     pic.film = film;
+    fetchFilm(pic, `/assets/3d/puku/film/${film.dataset.file}`);
     return film;
   }
+  function fetchFilm(pic, url) {
+    const film = pic.film;
+    const use = (src) => { pic.loading = null; film.src = src; roll(); };
+    if (!window.fetch || !window.AbortController) { use(url); return; }
+    const loading = new AbortController();
+    pic.loading = loading;
+    fetch(url, { signal: loading.signal })
+      .then((answer) => (answer.ok ? answer.blob() : Promise.reject(new Error(answer.status))))
+      .then((blob) => { if (!loading.signal.aborted) use(URL.createObjectURL(blob)); })
+      .catch(() => { if (!loading.signal.aborted) use(url); });                 // the browser can still stream it
+  }
+  function dropFilm(pic) {
+    if (!pic || !pic.film) return;
+    if (pic.loading) pic.loading.abort();
+    if (pic.film.src.startsWith('blob:')) URL.revokeObjectURL(pic.film.src);
+    pic.film.remove();
+    pic.film = null; pic.loading = null;
+  }
+  // a flavour has been chosen: films still on their way for the others give up their share of the connection
+  const first = (flavour) => FLAVOURS.forEach((f) => { if (f !== flavour && picture[f] && picture[f].loading) dropFilm(picture[f]); });
   let seen = false;
   function roll() {
     FLAVOURS.forEach((f, n) => {
       const film = picture[f] && picture[f].film;
-      if (!film) return;
+      if (!film || !film.getAttribute('src')) return;
       if (n === index && mode === 'splash' && seen && !document.hidden) {
         const start = film.play();
         if (start && start.then) start.then(() => film.classList.add('is-live')).catch(() => {});
@@ -304,6 +326,7 @@
     if (mode !== 'lineup') return;
     const flavour = FLAVOURS[i];
     index = i;
+    first(flavour);
     if (!lively()) {
       setMode('splash'); root.dataset.flavour = flavour; describe(flavour); pictureOf(flavour); showOnly(flavour); pics.style.visibility = 'visible';
       if (viaKey) back.focus({ preventScroll: true });
@@ -376,6 +399,7 @@
     root.dataset.flavour = flavour;
     describe(flavour);
     const pic = pictureOf(flavour);
+    first(flavour);
     filmOf(flavour);
     Promise.race([pic.ready, wait(1500)]).then(() => {
       if (token !== turn || mode !== 'splash') return;
@@ -414,7 +438,7 @@
   document.addEventListener('visibilitychange', roll);
   window.addEventListener('resize', layCards);
   // from phone to computer width or back: the other cut of the film
-  phone.addEventListener('change', () => { FLAVOURS.forEach((f) => { if (picture[f] && picture[f].film) { picture[f].film.remove(); picture[f].film = null; } }); if (mode === 'splash') { filmOf(FLAVOURS[index]); roll(); } });
+  phone.addEventListener('change', () => { FLAVOURS.forEach((f) => dropFilm(picture[f])); if (mode === 'splash') { filmOf(FLAVOURS[index]); roll(); } });
 
   // --- wiring ---
   const disarm = () => picks.forEach((p) => p.classList.remove('is-armed'));
