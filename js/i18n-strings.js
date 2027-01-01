@@ -235,7 +235,7 @@ window.AURA_I18N = {
     footer: {
       websitesLink: "Website design",
       tagline: "Your product, in 3D. Made in Tokyo.",
-      copyright: "© 2026 Aura Sites. All rights reserved.",
+      copyright: "© 2027 Aura Sites. All rights reserved.",
       privacyLink: "Privacy policy",
       aboutLink: "About",
       restaurantPageLink: "Restaurant websites in Tokyo",
@@ -266,10 +266,7 @@ window.AURA_I18N = {
     },
     aboutPage: {
       pageTitle: "About | Aura Sites",
-      backLink: "&larr; Back to home",
-      breadcrumbHome: "Home",
       breadcrumbCurrent: "About",
-      lastUpdated: "Last updated: December 16, 2026",
       title: "About Aura Sites",
       intro: "Aura Sites is a 3D product and web studio run by Maximilien in Tokyo, working in English, Japanese and French.",
       whyHeading: "Why Aura Sites exists",
@@ -277,7 +274,21 @@ window.AURA_I18N = {
       approachHeading: "How we work",
       approachBody: "We start from photos of your real product, or the product itself. We build the 3D model, you approve the shape, and we compare the colours with the original before making any final images. We also design and build websites, with translation by Asiatis, a translation agency with over 25 years of experience.",
       basedHeading: "Based in Tokyo",
-      basedBody: "Aura Sites is based in Tokyo and works with makers and brands across Japan, in person where useful and remotely everywhere else."
+      basedBody: "Aura Sites is based in Tokyo and works with makers and brands across Japan, in person where useful and remotely everywhere else.",
+      detailsHeading: "Studio details",
+      nameLabel: "Name",
+      nameValue: "Aura Sites",
+      runByLabel: "Run by",
+      runByValue: "Maximilien Cat",
+      startedLabel: "Started",
+      startedValue: "August 2026",
+      locationLabel: "Location",
+      locationValue: "Tokyo, Japan",
+      servicesLabel: "Services",
+      servicesValue: "3D product models, product images and video, AR, website design",
+      languagesLabel: "Languages",
+      languagesValue: "English, Japanese, French",
+      contactLabel: "Contact"
     },
     caseStudyAsiatis: {
       pageTitle: "Case study: Asiatis | Aura Sites",
@@ -561,6 +572,7 @@ window.AURA_I18N = {
       tooLarge: "These files are {size} MB together, and we can receive up to 7.5 MB. Please choose fewer or smaller files, or email them to <a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a>.",
       unmade: "My product isn't made yet",
       company: "Company name",
+      name: "Your name",
       email: "Email",
       about: "One line about your brand (optional)",
       submit: "Send request",
@@ -569,7 +581,7 @@ window.AURA_I18N = {
       talkFirst: "Prefer to talk first? Book a free call",
       done: "Thanks, we have your request.",
       bookCall: "Book a discovery call (optional)",
-      required: "Please add your company name and a valid email address."
+      required: "Please add your company name, your name and a valid email address."
     },
     unmade: {
       heading: "Not made yet? We can still show it.",
@@ -983,7 +995,7 @@ window.AURA_I18N = {
     footer: {
       websitesLink: "ホームページ制作",
       tagline: "商品を、3Dで。東京から。",
-      copyright: "© 2026 Aura Sites. 無断複写・転載を禁じます。",
+      copyright: "© 2027 Aura Sites. 無断複写・転載を禁じます。",
       privacyLink: "プライバシーポリシー",
       aboutLink: "Aura Sitesについて",
       restaurantPageLink: "東京の飲食店向け英語ホームページ制作",
@@ -1014,18 +1026,29 @@ window.AURA_I18N = {
     },
     aboutPage: {
       pageTitle: "Aura Sitesについて | Aura Sites",
-      backLink: "&larr; ホームに戻る",
-      breadcrumbHome: "ホーム",
       breadcrumbCurrent: "Aura Sitesについて",
-      lastUpdated: "最終更新日：2026年12月16日",
       title: "Aura Sitesについて",
-      intro: "Aura Sitesは、東京を拠点に、Maximilienが運営する商品3D・ウェブ制作のスタジオです。英語・日本語・フランス語で対応します。",
+      intro: "Aura Sitesは、<wbr>東京を<wbr>拠点に、<wbr>Maximilienが<wbr>運営する<wbr>商品3D・<wbr>ウェブ制作の<wbr>スタジオです。<wbr>英語・<wbr>日本語・<wbr>フランス語で<wbr>対応します。",
       whyHeading: "Aura Sitesが生まれた理由",
       whyBody: "良い商品画像には、たいてい撮影が必要です。季節や色、販売する国が変わるたびに、また撮影が必要になります。商品の精密な3Dモデルなら、一度作るだけで済みます。Aura Sitesは、それを大企業だけでなく、小さなメーカーやブランドにも届けるために生まれました。",
       approachHeading: "制作の進め方",
       approachBody: "実際の商品の写真、または商品そのものからスタートします。3Dモデルを作り、形をご確認いただき、色を実物と見比べてから、最終的な画像を制作します。ホームページの制作も行っており、翻訳は25年以上の実績を持つ翻訳会社Asiatisが担当します。",
       basedHeading: "拠点は東京",
-      basedBody: "Aura Sitesは東京を拠点に、日本各地のメーカーやブランドとお仕事をしています。可能な場合は対面で、それ以外はリモートで対応します。"
+      basedBody: "Aura Sitesは東京を拠点に、日本各地のメーカーやブランドとお仕事をしています。可能な場合は対面で、それ以外はリモートで対応します。",
+      detailsHeading: "事業概要",
+      nameLabel: "名称",
+      nameValue: "Aura Sites",
+      runByLabel: "代表",
+      runByValue: "Maximilien Cat（マクシミリアン カート）",
+      startedLabel: "開始",
+      startedValue: "2026年8月",
+      locationLabel: "所在地",
+      locationValue: "東京都",
+      servicesLabel: "事業内容",
+      servicesValue: "商品の3Dモデル、商品画像・動画、AR、ホームページ制作",
+      languagesLabel: "対応言語",
+      languagesValue: "英語・日本語・フランス語",
+      contactLabel: "連絡先"
     },
     caseStudyAsiatis: {
       pageTitle: "制作事例：Asiatis | Aura Sites",
@@ -1308,6 +1331,7 @@ window.AURA_I18N = {
       tooLarge: "ファイルの<wbr>合計が<wbr>{size}MBです。<wbr>受け取れるのは<wbr>7.5MBまでです。<wbr>数かサイズを<wbr>減らすか、<wbr><a href=\"mailto:aurasitesstudio@gmail.com\">aurasitesstudio@gmail.com</a>へ<wbr>お送りください。",
       unmade: "まだ<wbr>商品が<wbr>完成していない",
       company: "会社名・ブランド名",
+      name: "お名前",
       email: "メールアドレス",
       about: "ブランドをひとことで（任意）",
       submit: "依頼を送る",
@@ -1316,7 +1340,7 @@ window.AURA_I18N = {
       talkFirst: "先に話したい方は、無料の打ち合わせを予約",
       done: "ありがとうございます。依頼を受け付けました。",
       bookCall: "打ち合わせを予約する（任意）",
-      required: "会社名と正しいメールアドレスを入力してください。"
+      required: "会社名、お名前、正しいメールアドレスを入力してください。"
     },
     unmade: {
       heading: "発売前の<wbr>商品も、<wbr>画像にできます。",

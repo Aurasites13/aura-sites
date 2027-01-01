@@ -55,13 +55,15 @@
     if (submit.disabled) return;
     const fields = form.elements;
     const company = fields['business-name'].value.trim();
+    const contact = fields['contact-name'].value.trim();
     const email = fields.email.value.trim();
     const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     fields['business-name'].setAttribute('aria-invalid', String(!company));
+    fields['contact-name'].setAttribute('aria-invalid', String(!contact));
     fields.email.setAttribute('aria-invalid', String(!emailValid));
-    if (!company || !emailValid) {
+    if (!company || !contact || !emailValid) {
       showError(t('qf.required'));
-      (company ? fields.email : fields['business-name']).focus();
+      (!company ? fields['business-name'] : !contact ? fields['contact-name'] : fields.email).focus();
       return;
     }
     const problem = photoProblem(photos.length);
@@ -76,7 +78,7 @@
       'recommended-tier': '3d-visuals',
       'bot-field': fields['bot-field'].value,
       'business-name': company,
-      'name': company,
+      'name': contact,
       'email': email,
       'description': fields.description.value.trim(),
       'product-category': fields['product-category'].value,
@@ -132,7 +134,7 @@
         loadCal();
         Cal.ns['discovery-call']('inline', {
           elementOrSelector: '#qf-cal',
-          config: { layout: 'month_view', theme: 'dark', name: form.elements['business-name'].value, email: form.elements.email.value },
+          config: { layout: 'month_view', theme: 'dark', name: form.elements['contact-name'].value.trim(), email: form.elements.email.value },
           calLink: 'maximilien-cat-ljsq1g/discovery-call'
         });
       }
