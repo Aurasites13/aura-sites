@@ -786,7 +786,7 @@ window.AURA_I18N = {
       qa: "よくあるご質問",
       examples: "サンプル",
       how: "ご依頼の流れ",
-      websites: "ホームページ制作",
+      websites: "Web制作",
       about: "私たちについて",
       contact: "お問い合わせ",
       langToggleAriaLabel: "言語"
