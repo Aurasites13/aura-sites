@@ -355,8 +355,10 @@ function buildPage(page, lang) {
   // privacy-policy consent line) -- everything else was already prefixed
   // in step 2, but this text only exists from this point on, once step 6
   // has pulled it in from js/i18n-strings.js.
+  // Not the JP button of the language toggle: on the privacy page it points
+  // to /privacy too, and has to stay there.
   if (lang === 'en') {
-    html = html.split('href="/privacy"').join('href="/en/privacy"');
+    html = html.replace(/href="\/privacy"(?! class="lang-btn")/g, 'href="/en/privacy"');
   }
 
   const outPath = outputPath(page.slug, lang);
