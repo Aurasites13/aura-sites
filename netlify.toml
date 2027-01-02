@@ -28,6 +28,11 @@
   [headers.values]
     Content-Type = "model/vnd.usdz+zip"
 
+[[headers]]
+  for = "/ar/*.usdz"
+  [headers.values]
+    Content-Type = "model/vnd.usdz+zip"
+
 # --- Redirects ---
 
 # Safety net only: English pages live under /en/, but Japanese lives at

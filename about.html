@@ -8,6 +8,11 @@
 <link rel="alternate" hreflang="ja" href="https://aurasites.studio/about.html">
 <link rel="alternate" hreflang="en" href="https://aurasites.studio/en/about.html">
 <link rel="alternate" hreflang="x-default" href="https://aurasites.studio/about.html">
+
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-180.png" sizes="180x180" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
@@ -34,47 +39,116 @@
 }
 </script>
 </head>
-<body class="legal-body">
+<body class="v3-page page-about">
 
-<header class="legal-header">
+<nav class="site-nav">
   <a href="/" class="aura-logo aura-logo--horizontal" aria-label="Aura Sites, home">
-    <img src="/assets/logo/aura-sites-icon.svg" alt="" width="34" height="34" class="aura-logo__mark">
+    <img src="/assets/logo/aura-sites-icon.svg" alt="" width="40" height="40" class="aura-logo__mark">
     <span class="aura-logo__word aura-font-display">AURA <span class="aura-logo__word--dim">SITES</span></span>
   </a>
-  <div class="lang-toggle" role="group" aria-label="言語" data-i18n-aria-label="nav.langToggleAriaLabel">
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="nav-links">
+    <a href="/product-images" data-i18n="nav.images">商品画像</a>
+    <a href="/ar-experience" data-i18n="nav.ar">AR試し置き</a>
+    <a href="/questions" data-i18n="nav.qa">よくあるご質問</a>
+    <a href="/about" class="nav-about" aria-current="page" data-i18n="nav.about">私たちについて</a>
+    <a href="/product-images#quote" data-i18n="nav.contact">お問い合わせ</a>
+    <div class="lang-toggle" role="group" aria-label="言語" data-i18n-aria-label="nav.langToggleAriaLabel">
     <a href="/en/about" class="lang-btn">EN</a>
     <span class="lang-sep">/</span>
     <span class="lang-btn active" aria-current="page">JP</span>
   </div>
-</header>
+  </div>
+</nav>
 
-<main class="legal-doc">
-  <nav class="legal-breadcrumb" aria-label="Breadcrumb">
-    <a href="/" data-i18n="aboutPage.breadcrumbHome">ホーム</a> / <span data-i18n="aboutPage.breadcrumbCurrent">Aura Sitesについて</span>
-  </nav>
-  <a href="/" class="legal-back" data-i18n="aboutPage.backLink">&larr; ホームに戻る</a>
-  <h1 class="legal-title" data-i18n="aboutPage.title">Aura Sitesについて</h1>
-  <p class="legal-effective" data-i18n="aboutPage.lastUpdated">最終更新日：2026年12月16日</p>
+<main>
 
-  <p class="legal-todo" data-i18n="aboutPage.photoTodo">TODO：創業者の写真をここに追加</p>
+<section class="v3-section subhead">
+  <h1 class="display" data-i18n="aboutPage.title">Aura Sitesについて</h1>
+  <p class="v3-intro" data-i18n="aboutPage.intro">Aura Sitesは、<wbr>東京を<wbr>拠点に、<wbr>Maximilienが<wbr>運営する<wbr>商品3D・<wbr>ウェブ制作の<wbr>スタジオです。<wbr>英語・<wbr>日本語・<wbr>フランス語で<wbr>対応します。</p>
+</section>
 
-  <p data-i18n="aboutPage.intro">Aura Sitesは、東京を拠点に、Maximilienが運営する商品3D・ウェブ制作のスタジオです。英語・日本語・フランス語で対応します。</p>
+<section class="v3-section about-texts">
+  <div class="about-card">
+    <h2 data-i18n="aboutPage.whyHeading">Aura Sitesが生まれた理由</h2>
+    <p data-i18n="aboutPage.whyBody">良い商品画像には、たいてい撮影が必要です。季節や色、販売する国が変わるたびに、また撮影が必要になります。商品の精密な3Dモデルなら、一度作るだけで済みます。Aura Sitesは、それを大企業だけでなく、小さなメーカーやブランドにも届けるために生まれました。</p>
+  </div>
+  <div class="about-card">
+    <h2 data-i18n="aboutPage.approachHeading">制作の進め方</h2>
+    <p data-i18n="aboutPage.approachBody">実際の商品の写真、または商品そのものからスタートします。3Dモデルを作り、形をご確認いただき、色を実物と見比べてから、最終的な画像を制作します。ホームページの制作も行っており、翻訳は25年以上の実績を持つ翻訳会社Asiatisが担当します。</p>
+  </div>
+  <div class="about-card">
+    <h2 data-i18n="aboutPage.basedHeading">拠点は東京</h2>
+    <p data-i18n="aboutPage.basedBody">Aura Sitesは東京を拠点に、日本各地のメーカーやブランドとお仕事をしています。可能な場合は対面で、それ以外はリモートで対応します。</p>
+  </div>
+</section>
 
-  <h2 data-i18n="aboutPage.whyHeading">Aura Sitesが生まれた理由</h2>
-  <p data-i18n="aboutPage.whyBody">良い商品画像には、たいてい撮影が必要です。季節や色、販売する国が変わるたびに、また撮影が必要になります。商品の精密な3Dモデルなら、一度作るだけで済みます。Aura Sitesは、それを大企業だけでなく、小さなメーカーやブランドにも届けるために生まれました。</p>
+<section class="v3-section about-details" aria-labelledby="details-h">
+  <h2 class="display" id="details-h" data-i18n="aboutPage.detailsHeading">事業概要</h2>
+  <dl class="about-list">
+    <dt data-i18n="aboutPage.nameLabel">名称</dt>
+    <dd data-i18n="aboutPage.nameValue">Aura Sites</dd>
+    <dt data-i18n="aboutPage.runByLabel">代表</dt>
+    <dd data-i18n="aboutPage.runByValue">Maximilien Cat（マクシミリアン カート）</dd>
+    <dt data-i18n="aboutPage.startedLabel">開始</dt>
+    <dd data-i18n="aboutPage.startedValue">2026年8月</dd>
+    <dt data-i18n="aboutPage.locationLabel">所在地</dt>
+    <dd data-i18n="aboutPage.locationValue">東京都</dd>
+    <dt data-i18n="aboutPage.servicesLabel">事業内容</dt>
+    <dd data-i18n="aboutPage.servicesValue">商品の3Dモデル、商品画像・動画、AR、ホームページ制作</dd>
+    <dt data-i18n="aboutPage.languagesLabel">対応言語</dt>
+    <dd data-i18n="aboutPage.languagesValue">英語・日本語・フランス語</dd>
+    <dt data-i18n="aboutPage.contactLabel">連絡先</dt>
+    <dd><a href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a></dd>
+  </dl>
+</section>
 
-  <h2 data-i18n="aboutPage.approachHeading">制作の進め方</h2>
-  <p data-i18n="aboutPage.approachBody">実際の商品の写真、または商品そのものからスタートします。3Dモデルを作り、形をご確認いただき、色を実物と見比べてから、最終的な画像を制作します。ホームページの制作も行っており、翻訳は25年以上の実績を持つ翻訳会社Asiatisが担当します。</p>
+<section class="v3-section about-ask">
+  <a class="btn primary" href="/product-images#quote" data-i18n="hero.ctaPrimary">商品について相談する</a>
+</section>
 
-  <h2 data-i18n="aboutPage.basedHeading">拠点は東京</h2>
-  <p data-i18n="aboutPage.basedBody">Aura Sitesは東京を拠点に、日本各地のメーカーやブランドとお仕事をしています。可能な場合は対面で、それ以外はリモートで対応します。</p>
 </main>
 
-<footer class="legal-footer">
-  <span data-i18n="footer.copyright">© 2026 Aura Sites. 無断複写・転載を禁じます。</span>
+<footer id="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="/" class="aura-logo aura-logo--horizontal footer-logo" aria-label="Aura Sites, home">
+        <img src="/assets/logo/aura-sites-icon.svg" alt="" width="32" height="32" class="aura-logo__mark">
+        <span class="aura-logo__word aura-font-display">AURA <span class="aura-logo__word--dim">SITES</span></span>
+      </a>
+      <p class="footer-tagline" data-i18n="footer.tagline">商品を、3Dで。東京から。</p>
+    </div>
+    <div class="footer-links">
+      <a href="/product-images" data-i18n="nav.images">商品画像</a>
+      <a href="/ar-experience" data-i18n="nav.ar">AR試し置き</a>
+      <a href="/questions" data-i18n="nav.qa">よくあるご質問</a>
+      <a href="/websites" data-i18n="nav.websites">ホームページ制作</a>
+      <a href="/about" data-i18n="nav.about">私たちについて</a>
+      <a href="/product-images#quote" data-i18n="nav.contact">お問い合わせ</a>
+    </div>
+    <a class="footer-email" href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer.copyright">© 2027 Aura Sites. 無断複写・転載を禁じます。</span>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/about" data-i18n="footer.aboutLink">Aura Sitesについて</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/websites" data-i18n="footer.websitesLink">ホームページ制作</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/restaurant-websites-tokyo" data-i18n="footer.restaurantPageLink">東京の飲食店向け英語ホームページ制作</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/case-study-asiatis" data-i18n="footer.caseStudyLink">制作事例：Asiatis</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/privacy" data-i18n="footer.privacyLink">プライバシーポリシー</a>
+  </div>
 </footer>
 
 <script src="/js/i18n-strings.js"></script>
 <script src="/js/i18n.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/reveal.js"></script>
+
 </body>
 </html>

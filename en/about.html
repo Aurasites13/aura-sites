@@ -8,6 +8,11 @@
 <link rel="alternate" hreflang="ja" href="https://aurasites.studio/about.html">
 <link rel="alternate" hreflang="en" href="https://aurasites.studio/en/about.html">
 <link rel="alternate" hreflang="x-default" href="https://aurasites.studio/about.html">
+
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-180.png" sizes="180x180" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
@@ -34,47 +39,116 @@
 }
 </script>
 </head>
-<body class="legal-body">
+<body class="v3-page page-about">
 
-<header class="legal-header">
+<nav class="site-nav">
   <a href="/en/" class="aura-logo aura-logo--horizontal" aria-label="Aura Sites, home">
-    <img src="/assets/logo/aura-sites-icon.svg" alt="" width="34" height="34" class="aura-logo__mark">
+    <img src="/assets/logo/aura-sites-icon.svg" alt="" width="40" height="40" class="aura-logo__mark">
     <span class="aura-logo__word aura-font-display">AURA <span class="aura-logo__word--dim">SITES</span></span>
   </a>
-  <div class="lang-toggle" role="group" aria-label="Language" data-i18n-aria-label="nav.langToggleAriaLabel">
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="nav-links">
+    <a href="/en/product-images" data-i18n="nav.images">Product images</a>
+    <a href="/en/ar-experience" data-i18n="nav.ar">AR at home</a>
+    <a href="/en/questions" data-i18n="nav.qa">Q&amp;A</a>
+    <a href="/en/about" class="nav-about" aria-current="page" data-i18n="nav.about">About</a>
+    <a href="/en/product-images#quote" data-i18n="nav.contact">Contact</a>
+    <div class="lang-toggle" role="group" aria-label="Language" data-i18n-aria-label="nav.langToggleAriaLabel">
     <span class="lang-btn active" aria-current="page">EN</span>
     <span class="lang-sep">/</span>
     <a href="/about" class="lang-btn">JP</a>
   </div>
-</header>
+  </div>
+</nav>
 
-<main class="legal-doc">
-  <nav class="legal-breadcrumb" aria-label="Breadcrumb">
-    <a href="/en/" data-i18n="aboutPage.breadcrumbHome">Home</a> / <span data-i18n="aboutPage.breadcrumbCurrent">About</span>
-  </nav>
-  <a href="/en/" class="legal-back" data-i18n="aboutPage.backLink">&larr; Back to home</a>
-  <h1 class="legal-title" data-i18n="aboutPage.title">About Aura Sites</h1>
-  <p class="legal-effective" data-i18n="aboutPage.lastUpdated">Last updated: December 16, 2026</p>
+<main>
 
-  <p class="legal-todo" data-i18n="aboutPage.photoTodo">TODO: add a founder photo here</p>
+<section class="v3-section subhead">
+  <h1 class="display" data-i18n="aboutPage.title">About Aura Sites</h1>
+  <p class="v3-intro" data-i18n="aboutPage.intro">Aura Sites is a 3D product and web studio run by Maximilien in Tokyo, working in English, Japanese and French.</p>
+</section>
 
-  <p data-i18n="aboutPage.intro">Aura Sites is a 3D product and web studio run by Maximilien in Tokyo, working in English, Japanese and French.</p>
+<section class="v3-section about-texts">
+  <div class="about-card">
+    <h2 data-i18n="aboutPage.whyHeading">Why Aura Sites exists</h2>
+    <p data-i18n="aboutPage.whyBody">Good product images usually mean a photo shoot, and a new shoot for every season, colour or market. An exact 3D copy of the product only has to be made once. Aura Sites exists to bring that to smaller makers and brands, not only to companies with a global marketing team.</p>
+  </div>
+  <div class="about-card">
+    <h2 data-i18n="aboutPage.approachHeading">How we work</h2>
+    <p data-i18n="aboutPage.approachBody">We start from photos of your real product, or the product itself. We build the 3D model, you approve the shape, and we compare the colours with the original before making any final images. We also design and build websites, with translation by Asiatis, a translation agency with over 25 years of experience.</p>
+  </div>
+  <div class="about-card">
+    <h2 data-i18n="aboutPage.basedHeading">Based in Tokyo</h2>
+    <p data-i18n="aboutPage.basedBody">Aura Sites is based in Tokyo and works with makers and brands across Japan, in person where useful and remotely everywhere else.</p>
+  </div>
+</section>
 
-  <h2 data-i18n="aboutPage.whyHeading">Why Aura Sites exists</h2>
-  <p data-i18n="aboutPage.whyBody">Good product images usually mean a photo shoot, and a new shoot for every season, colour or market. An exact 3D copy of the product only has to be made once. Aura Sites exists to bring that to smaller makers and brands, not only to companies with a global marketing team.</p>
+<section class="v3-section about-details" aria-labelledby="details-h">
+  <h2 class="display" id="details-h" data-i18n="aboutPage.detailsHeading">Studio details</h2>
+  <dl class="about-list">
+    <dt data-i18n="aboutPage.nameLabel">Name</dt>
+    <dd data-i18n="aboutPage.nameValue">Aura Sites</dd>
+    <dt data-i18n="aboutPage.runByLabel">Run by</dt>
+    <dd data-i18n="aboutPage.runByValue">Maximilien Cat</dd>
+    <dt data-i18n="aboutPage.startedLabel">Started</dt>
+    <dd data-i18n="aboutPage.startedValue">August 2026</dd>
+    <dt data-i18n="aboutPage.locationLabel">Location</dt>
+    <dd data-i18n="aboutPage.locationValue">Tokyo, Japan</dd>
+    <dt data-i18n="aboutPage.servicesLabel">Services</dt>
+    <dd data-i18n="aboutPage.servicesValue">3D product models, product images and video, AR, website design</dd>
+    <dt data-i18n="aboutPage.languagesLabel">Languages</dt>
+    <dd data-i18n="aboutPage.languagesValue">English, Japanese, French</dd>
+    <dt data-i18n="aboutPage.contactLabel">Contact</dt>
+    <dd><a href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a></dd>
+  </dl>
+</section>
 
-  <h2 data-i18n="aboutPage.approachHeading">How we work</h2>
-  <p data-i18n="aboutPage.approachBody">We start from photos of your real product, or the product itself. We build the 3D model, you approve the shape, and we compare the colours with the original before making any final images. We also design and build websites, with translation by Asiatis, a translation agency with over 25 years of experience.</p>
+<section class="v3-section about-ask">
+  <a class="btn primary" href="/en/product-images#quote" data-i18n="hero.ctaPrimary">Let's talk about your product</a>
+</section>
 
-  <h2 data-i18n="aboutPage.basedHeading">Based in Tokyo</h2>
-  <p data-i18n="aboutPage.basedBody">Aura Sites is based in Tokyo and works with makers and brands across Japan, in person where useful and remotely everywhere else.</p>
 </main>
 
-<footer class="legal-footer">
-  <span data-i18n="footer.copyright">© 2026 Aura Sites. All rights reserved.</span>
+<footer id="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="/en/" class="aura-logo aura-logo--horizontal footer-logo" aria-label="Aura Sites, home">
+        <img src="/assets/logo/aura-sites-icon.svg" alt="" width="32" height="32" class="aura-logo__mark">
+        <span class="aura-logo__word aura-font-display">AURA <span class="aura-logo__word--dim">SITES</span></span>
+      </a>
+      <p class="footer-tagline" data-i18n="footer.tagline">Your product, in 3D. Made in Tokyo.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/en/product-images" data-i18n="nav.images">Product images</a>
+      <a href="/en/ar-experience" data-i18n="nav.ar">AR at home</a>
+      <a href="/en/questions" data-i18n="nav.qa">Q&amp;A</a>
+      <a href="/en/websites" data-i18n="nav.websites">Websites</a>
+      <a href="/en/about" data-i18n="nav.about">About</a>
+      <a href="/en/product-images#quote" data-i18n="nav.contact">Contact</a>
+    </div>
+    <a class="footer-email" href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer.copyright">© 2027 Aura Sites. All rights reserved.</span>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/en/about" data-i18n="footer.aboutLink">About</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/en/websites" data-i18n="footer.websitesLink">Website design</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/en/restaurant-websites-tokyo" data-i18n="footer.restaurantPageLink">Restaurant websites in Tokyo</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/en/case-study-asiatis" data-i18n="footer.caseStudyLink">Case study: Asiatis</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/en/privacy" data-i18n="footer.privacyLink">Privacy policy</a>
+  </div>
 </footer>
 
 <script src="/js/i18n-strings.js"></script>
 <script src="/js/i18n.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/reveal.js"></script>
+
 </body>
 </html>

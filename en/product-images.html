@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="imgPage.title">Product images from a 3D model, without a photoshoot | Aura Sites</title>
+<meta name="description" content="Send 4 to 5 photos of your product. We build an exact 3D model and make your shop, social, ad and print images from it." data-i18n-content="imgPage.description">
+<link rel="canonical" href="https://aurasites.studio/en/product-images.html">
+<link rel="alternate" hreflang="ja" href="https://aurasites.studio/product-images.html">
+<link rel="alternate" hreflang="en" href="https://aurasites.studio/en/product-images.html">
+<link rel="alternate" hreflang="x-default" href="https://aurasites.studio/product-images.html">
+
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-180.png" sizes="180x180" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+
+<meta property="og:title" content="Product images from a 3D model, without a photoshoot | Aura Sites" data-i18n-content="imgPage.title">
+<meta property="og:description" content="Send 4 to 5 photos of your product. We build an exact 3D model and make your shop, social, ad and print images from it." data-i18n-content="imgPage.description">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aurasites.studio/assets/3d/og-product.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four PUKU kombucha bottles in a row" data-i18n-content="imgPage.shareAlt">
+<meta property="og:url" content="https://aurasites.studio/en/product-images.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Product images from a 3D model, without a photoshoot | Aura Sites" data-i18n-content="imgPage.title">
+<meta name="twitter:description" content="Send 4 to 5 photos of your product. We build an exact 3D model and make your shop, social, ad and print images from it." data-i18n-content="imgPage.description">
+<meta name="twitter:image" content="https://aurasites.studio/assets/3d/og-product.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "inLanguage": "en",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://aurasites.studio/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Product images",
+      "item": "https://aurasites.studio/en/product-images.html"
+    }
+  ]
+}
+</script>
+</head>
+<body class="v3-page page-images" data-service="3d">
+
+<!--
+  Static forms for Netlify Forms detection. Netlify's build step parses this
+  file's raw HTML (not the JS-driven modal below) to learn each form's name
+  and field list, so every field the questionnaire can ever submit must be
+  listed here even though neither form is ever shown or submitted directly.
+  The actual submissions are JS fetch() POSTs from quiz.js.
+
+  Split across two form names on purpose: "project-inquiry" only ever
+  receives the one submission that fires when the visitor hits Submit on a
+  completed questionnaire, so email notifications for it (configured in the
+  Netlify dashboard) mean one email per completed inquiry. The earlier
+  "partial" (sent right after the email step) and later "extras" (sent from
+  the optional post-submit step) submissions are an abandonment safety net,
+  not a new inquiry, so they go to "project-inquiry-lead" instead -- leave
+  notifications off for that form in the Netlify dashboard, and check its
+  submissions there directly if you want to see partial/abandoned leads.
+-->
+<form name="project-inquiry" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="project-inquiry">
+  <input type="hidden" name="submission-stage">
+  <p hidden><label>Don't fill this out if you're human: <input name="bot-field"></label></p>
+  <input type="text" name="business-name">
+  <input type="text" name="program">
+  <input type="text" name="description">
+  <input type="text" name="has-logo">
+  <input type="text" name="product-count">
+  <input type="text" name="not-made-yet">
+  <input type="text" name="product-category">
+  <input type="text" name="needs">
+  <input type="text" name="size">
+  <input type="text" name="pages">
+  <input type="text" name="complexity">
+  <input type="text" name="complexity-detail">
+  <input type="text" name="vibe">
+  <input type="text" name="vibe-other">
+  <input type="text" name="recommended-tier">
+  <input type="text" name="name">
+  <input type="email" name="email">
+  <input type="text" name="logo-design-request">
+  <input type="file" name="logo-1">
+  <input type="file" name="logo-2">
+  <input type="file" name="logo-3">
+  <input type="file" name="logo-4">
+  <input type="file" name="logo-5">
+  <input type="text" name="photo-choice">
+  <input type="file" name="photo-1">
+  <input type="file" name="photo-2">
+  <input type="file" name="photo-3">
+  <input type="file" name="photo-4">
+  <input type="file" name="photo-5">
+  <input type="text" name="file-count">
+  <input type="text" name="domain">
+  <input type="text" name="hosting-interest">
+</form>
+
+<form name="project-inquiry-lead" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="project-inquiry-lead">
+  <input type="hidden" name="submission-stage">
+  <p hidden><label>Don't fill this out if you're human: <input name="bot-field"></label></p>
+  <input type="text" name="business-name">
+  <input type="text" name="program">
+  <input type="text" name="description">
+  <input type="text" name="has-logo">
+  <input type="text" name="product-count">
+  <input type="text" name="not-made-yet">
+  <input type="text" name="product-category">
+  <input type="text" name="needs">
+  <input type="text" name="size">
+  <input type="text" name="pages">
+  <input type="text" name="complexity">
+  <input type="text" name="complexity-detail">
+  <input type="text" name="vibe">
+  <input type="text" name="vibe-other">
+  <input type="text" name="recommended-tier">
+  <input type="text" name="name">
+  <input type="email" name="email">
+  <input type="text" name="logo-design-request">
+  <input type="file" name="logo-1">
+  <input type="file" name="logo-2">
+  <input type="file" name="logo-3">
+  <input type="file" name="logo-4">
+  <input type="file" name="logo-5">
+  <input type="text" name="photo-choice">
+  <input type="file" name="photo-1">
+  <input type="file" name="photo-2">
+  <input type="file" name="photo-3">
+  <input type="file" name="photo-4">
+  <input type="file" name="photo-5">
+  <input type="text" name="file-count">
+  <input type="text" name="domain">
+  <input type="text" name="hosting-interest">
+</form>
+
+<nav class="site-nav">
+  <a href="/en/" class="aura-logo aura-logo--horizontal" aria-label="Aura Sites, home">
+    <img src="/assets/logo/aura-sites-icon.svg" alt="" width="40" height="40" class="aura-logo__mark">
+    <span class="aura-logo__word aura-font-display">AURA <span class="aura-logo__word--dim">SITES</span></span>
+  </a>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="nav-links">
+    <a href="/en/product-images" aria-current="page" data-i18n="nav.images">Product images</a>
+    <a href="/en/ar-experience" data-i18n="nav.ar">AR at home</a>
+    <a href="/en/questions" data-i18n="nav.qa">Q&amp;A</a>
+    <a href="/en/about" class="nav-about" data-i18n="nav.about">About</a>
+    <a href="#quote" data-i18n="nav.contact">Contact</a>
+    <div class="lang-toggle" role="group" aria-label="Language" data-i18n-aria-label="nav.langToggleAriaLabel">
+    <span class="lang-btn active" aria-current="page">EN</span>
+    <span class="lang-sep">/</span>
+    <a href="/product-images" class="lang-btn">JP</a>
+  </div>
+  </div>
+</nav>
+
+<main>
+
+<section class="v3-section subhead">
+  <h1 class="display" data-i18n="hero.h1">Every product image,<br>without another <em>photoshoot</em>.</h1>
+  <p class="v3-intro" data-i18n="hero.sub">We turn your product photos into an exact 3D model, then make your shop, social, ad and print images from it.</p>
+  <a class="btn primary" href="#quote" data-i18n="hero.ctaPrimary">Let's talk about your product</a>
+  <p class="subhead__promise" data-i18n="qf.promise">If you're not happy with the 3D model, you don't pay.</p>
+</section>
+
+<section class="v3-section pk" id="one-model" data-flavour="yuzu" data-mode="lineup" aria-labelledby="pk-heading">
+  <div class="pk__stage" id="pk-stage" role="group" aria-label="PUKU flavours. Use the arrows or the left and right keys to switch." data-i18n-aria-label="om.stageLabel">
+  <div class="pk__wall" aria-hidden="true"><picture><source type="image/webp" data-srcset="/assets/3d/puku/puku_wall-1344.webp 1344w, /assets/3d/puku/puku_wall-2016.webp 2016w, /assets/3d/puku/puku_wall-2688.webp 2688w" sizes="(max-width: 699px) 1240px, 100vw"><img data-src="/assets/3d/puku/puku_wall-1344.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1344" height="756" alt="" decoding="async"></picture></div>
+  <div class="pk__head">
+    <h2 class="display" id="pk-heading" data-i18n="om.heading">One 3D model, every image you need.</h2>
+    <p class="v3-intro" data-i18n="om.sub">No photoshoot. Colour options and seasonal ads all come from the same model.</p>
+  </div>
+    <div class="pk__lineup" role="group" aria-label="Choose a flavour" data-i18n-aria-label="om.pillsLabel">
+      <button type="button" class="pk__pick" data-flavour="yuzu" aria-label="Yuzu" data-i18n-aria-label="om.yuzu">
+        <span class="pk__wash" aria-hidden="true"></span>
+        <img class="pk__shade" src="/assets/3d/puku/puku_shade_yuzu.webp" width="450" height="210" alt="" loading="lazy" decoding="async">
+        <span class="pk__contact" aria-hidden="true"></span>
+        <picture><source media="(max-width: 900px)" srcset="/assets/3d/puku/puku_line_yuzu-ph.webp"><img class="pk__pimg" src="/assets/3d/puku/puku_line_yuzu-1x.webp" srcset="/assets/3d/puku/puku_line_yuzu-1x.webp 1x, /assets/3d/puku/puku_line_yuzu-2x.webp 2x" width="430" height="1016" alt="" loading="lazy" decoding="async"></picture>
+      </button>
+      <button type="button" class="pk__pick" data-flavour="ume" aria-label="Ume" data-i18n-aria-label="om.ume">
+        <span class="pk__wash" aria-hidden="true"></span>
+        <img class="pk__shade" src="/assets/3d/puku/puku_shade_ume.webp" width="450" height="210" alt="" loading="lazy" decoding="async">
+        <span class="pk__contact" aria-hidden="true"></span>
+        <picture><source media="(max-width: 900px)" srcset="/assets/3d/puku/puku_line_ume-ph.webp"><img class="pk__pimg" src="/assets/3d/puku/puku_line_ume-1x.webp" srcset="/assets/3d/puku/puku_line_ume-1x.webp 1x, /assets/3d/puku/puku_line_ume-2x.webp 2x" width="430" height="1016" alt="" loading="lazy" decoding="async"></picture>
+      </button>
+      <button type="button" class="pk__pick" data-flavour="kyoho" aria-label="Kyoho" data-i18n-aria-label="om.kyoho">
+        <span class="pk__wash" aria-hidden="true"></span>
+        <img class="pk__shade" src="/assets/3d/puku/puku_shade_kyoho.webp" width="450" height="210" alt="" loading="lazy" decoding="async">
+        <span class="pk__contact" aria-hidden="true"></span>
+        <picture><source media="(max-width: 900px)" srcset="/assets/3d/puku/puku_line_kyoho-ph.webp"><img class="pk__pimg" src="/assets/3d/puku/puku_line_kyoho-1x.webp" srcset="/assets/3d/puku/puku_line_kyoho-1x.webp 1x, /assets/3d/puku/puku_line_kyoho-2x.webp 2x" width="430" height="1016" alt="" loading="lazy" decoding="async"></picture>
+      </button>
+      <button type="button" class="pk__pick" data-flavour="muscat" aria-label="Muscat" data-i18n-aria-label="om.muscat">
+        <span class="pk__wash" aria-hidden="true"></span>
+        <img class="pk__shade" src="/assets/3d/puku/puku_shade_muscat.webp" width="450" height="210" alt="" loading="lazy" decoding="async">
+        <span class="pk__contact" aria-hidden="true"></span>
+        <picture><source media="(max-width: 900px)" srcset="/assets/3d/puku/puku_line_muscat-ph.webp"><img class="pk__pimg" src="/assets/3d/puku/puku_line_muscat-1x.webp" srcset="/assets/3d/puku/puku_line_muscat-1x.webp 1x, /assets/3d/puku/puku_line_muscat-2x.webp 2x" width="430" height="1016" alt="" loading="lazy" decoding="async"></picture>
+      </button>
+    </div>
+    <div class="pk__pics" id="pk-pics"><noscript><img src="/assets/3d/puku/film/yuzu-wide-en-1280.webp" width="1280" height="640" alt="A PUKU kombucha bottle turning in front of its story, poster and shop page, all made from one 3D model. Flavour: Yuzu" data-i18n-alt="om.altBottleYuzu"></noscript></div>
+    <div class="pk__cards">
+      <button type="button" class="pk__shot" data-kind="life" aria-haspopup="dialog"></button>
+      <button type="button" class="pk__shot" data-kind="shop" aria-haspopup="dialog"></button>
+      <button type="button" class="pk__shot" data-kind="story" aria-haspopup="dialog"></button>
+      <button type="button" class="pk__shot" data-kind="poster" aria-haspopup="dialog"></button>
+    </div>
+    <button type="button" class="pk__arrow pk__arrow--prev" aria-label="Previous flavour" data-i18n-aria-label="om.prev"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="pk__arrow pk__arrow--next" aria-label="Next flavour" data-i18n-aria-label="om.next"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <p class="pk__hint" aria-hidden="true" data-i18n="om.pillsLabel">Choose a flavour</p>
+  </div>
+  <div class="pk__bar">
+  <div class="pk__meta" id="pk-meta">
+    <button type="button" class="pk__back" id="pk-back"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-i18n="om.back">All flavours</span></button>
+    <div class="pk__count">
+      <span class="pk__num" id="pk-num" aria-hidden="true">01 / 04</span>
+      <div class="pk__track" role="group" aria-label="Choose a flavour" data-i18n-aria-label="om.pillsLabel"><i class="pk__line" aria-hidden="true"><b class="pk__fill" id="pk-fill"></b></i><button type="button" class="pk__seg" data-flavour="yuzu" aria-label="Yuzu" data-i18n-aria-label="om.yuzu" aria-pressed="true"></button><button type="button" class="pk__seg" data-flavour="ume" aria-label="Ume" data-i18n-aria-label="om.ume" aria-pressed="false"></button><button type="button" class="pk__seg" data-flavour="kyoho" aria-label="Kyoho" data-i18n-aria-label="om.kyoho" aria-pressed="false"></button><button type="button" class="pk__seg" data-flavour="muscat" aria-label="Muscat" data-i18n-aria-label="om.muscat" aria-pressed="false"></button></div>
+    </div>
+    <div class="pk__text" id="pk-text" aria-live="polite">
+      <p class="pk__name" id="pk-name"><span aria-hidden="true" data-i18n="om.en_yuzu">Yuzu</span><span class="pk__sr" data-i18n="om.yuzu">Yuzu</span></p>
+      <p class="pk__ja" id="pk-ja" lang="ja" aria-hidden="true" data-i18n="om.ja_yuzu">柚子</p>
+      <p class="pk__taste" id="pk-taste" data-i18n="om.taste_yuzu">Bright, zesty, softly sparkling</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="v3-section look" id="from-photos" aria-labelledby="look-heading">
+  <h2 class="display" id="look-heading" data-i18n="look.heading">From 3D model to finished ad.</h2>
+  <p class="v3-intro" data-i18n="look.intro">Every picture here comes from one 3D model of this cream jar.</p>
+  <div class="look__stage">
+    <div class="look__view" id="look-1" role="tabpanel" aria-labelledby="look-t1">
+      <video id="look-film" muted loop playsinline preload="none" width="1600" height="932" poster="/assets/3d/mizuha/studio-1600.webp" aria-label="A cream jar in green glass with a satin gold lid, turning slowly in a bright studio" data-i18n-aria-label="look.a1"><source src="/assets/3d/mizuha/turn.mp4" type="video/mp4"></video>
+    </div>
+    <div class="look__view" id="look-2" role="tabpanel" aria-labelledby="look-t2" hidden>
+      <img src="/assets/3d/mizuha/water-1600.webp" srcset="/assets/3d/mizuha/water-1000.webp 1000w, /assets/3d/mizuha/water-1600.webp 1600w, /assets/3d/mizuha/water-2400.webp 2400w" sizes="(min-width: 1120px) 1072px, 170vw" width="2400" height="1400" loading="lazy" decoding="async" alt="The same jar standing on a wet stone in still water, with misty hills behind it" data-i18n-alt="look.a2">
+    </div>
+    <div class="look__view" id="look-3" role="tabpanel" aria-labelledby="look-t3" hidden>
+      <picture><source media="(max-width: 699px)" srcset="/assets/3d/mizuha/ads-tall-en-1000.webp" width="1000" height="1250"><img src="/assets/3d/mizuha/ads-en-2000.webp" data-i18n-src="look.ads" width="2000" height="1167" loading="lazy" decoding="async" alt="The same jar in a phone story, an email and a shop page" data-i18n-alt="look.a3"></picture>
+    </div>
+  </div>
+  <div class="look__tabs" role="tablist" aria-label="Choose what to see" data-i18n-aria-label="look.tabs">
+    <button type="button" role="tab" id="look-t1" aria-controls="look-1" aria-selected="true" data-i18n="look.t1">3D model</button>
+    <button type="button" role="tab" id="look-t2" aria-controls="look-2" aria-selected="false" tabindex="-1" data-i18n="look.t2">Images</button>
+    <button type="button" role="tab" id="look-t3" aria-controls="look-3" aria-selected="false" tabindex="-1" data-i18n="look.t3">Ads</button>
+  </div>
+  <p class="look__note" data-i18n="look.note">The jar is our own design, made as an example.</p>
+</section>
+
+<section class="v3-section turn" id="examples" aria-labelledby="turn-heading">
+  <h2 class="display" id="turn-heading" data-i18n="turn.heading">Turn it yourself.</h2>
+  <p class="v3-intro" data-i18n="turn.intro">This is a real 3D model. Your customers can turn it on your shop page, and your ads are made from it too.</p>
+  <div class="turn__pair">
+    <figure class="turn__half">
+      <div class="turn__stage" id="turn-stage">
+        <div class="turn__view" id="turn-view"></div>
+        <p class="turn__status" id="turn-status" role="status"></p>
+        <p class="turn__hint" id="turn-hint" data-i18n="turn.hint">Drag to turn</p>
+      </div>
+      <figcaption data-i18n="turn.model">The 3D model</figcaption>
+    </figure>
+    <figure class="turn__half">
+      <div class="turn__ad" id="turn-ad"><img src="/assets/3d/turn/ad-ichigo.webp" width="1350" height="900" loading="lazy" decoding="async" alt="The protein bag bursting out of a cloud of powder in the colour of its flavour" data-i18n-alt="turn.altAd"></div>
+      <figcaption data-i18n="turn.ad">The ad made from it</figcaption>
+    </figure>
+  </div>
+  <div class="turn__pick">
+    <div class="turn__set" role="group" aria-label="Choose a flavour" data-i18n-aria-label="turn.pick">
+          <button type="button" data-flavour="ichigo" style="--dot:#F4495F" aria-pressed="true" aria-label="Strawberry" data-i18n-aria-label="turn.f_ichigo"></button>
+          <button type="button" data-flavour="vanilla" style="--dot:#F4ECDB" aria-pressed="false" aria-label="Vanilla" data-i18n-aria-label="turn.f_vanilla"></button>
+          <button type="button" data-flavour="matcha" style="--dot:#6B962B" aria-pressed="false" aria-label="Matcha" data-i18n-aria-label="turn.f_matcha"></button>
+          <button type="button" data-flavour="cacao" style="--dot:#8F3A1B" aria-pressed="false" aria-label="Cacao" data-i18n-aria-label="turn.f_cacao"></button>
+    </div>
+    <p class="turn__name" id="turn-name" aria-live="polite" data-i18n="turn.f_ichigo">Strawberry</p>
+  </div>
+</section>
+
+<section class="v3-section v3-how" id="how">
+  <h2 class="display" data-i18n="v3d.howHeading">How it works</h2>
+  <ol class="v3-steps">
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">1</span>
+      <h3 class="step-label" data-i18n="v3d.step1Title">Send 4 to 5 photos</h3>
+      <p data-i18n="v3d.step1">Or send us the product itself.</p>
+    </li>
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">2</span>
+      <h3 class="step-label" data-i18n="v3d.step2Title">Approve the 3D shape</h3>
+      <p data-i18n="v3d.step2">We build the model and you check the shape.</p>
+    </li>
+    <li class="timeline-step">
+      <span class="step-num" aria-hidden="true">3</span>
+      <h3 class="step-label"><span data-i18n="v3d.step3Title">Receive images, video and the 3D viewer</span><button class="info-tap" type="button" aria-label="What's a 3D viewer?" data-i18n-aria-label="v3d.viewerAria" data-tooltip="It lets visitors turn your product on your site. With AR, they can see it on their own table through their phone camera." data-i18n-tooltip="v3d.viewerTooltip"><span class="info-tap-icon" aria-hidden="true">ⓘ</span></button></h3>
+      <p data-i18n="v3d.step3">Ready for your shop, social media and print.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="v3-section qf" id="quote">
+  <h2 class="display" data-i18n="qf.heading">Let's talk about your product</h2>
+  <p class="v3-intro" data-i18n="qf.intro">Tell us about your product. You see the full price before any work starts.</p>
+
+  <form class="qf__form" id="quote-form" novalidate>
+    <p hidden><label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <label class="qf__field">
+      <span data-i18n="qf.category">What is your product?</span>
+      <select name="product-category">
+        <option value="" data-i18n="qf.choose">Choose one</option>
+        <option value="cosmetics" data-i18n="qf.cat_cosmetics">Cosmetics and fragrance</option>
+        <option value="drinks" data-i18n="qf.cat_drinks">Drinks</option>
+        <option value="food" data-i18n="qf.cat_food">Food</option>
+        <option value="sauna-furniture" data-i18n="qf.cat_sauna">Saunas and furniture</option>
+        <option value="homeware" data-i18n="qf.cat_homeware">Ceramics and interiors</option>
+        <option value="jewellery" data-i18n="qf.cat_jewellery">Jewellery</option>
+        <option value="other" data-i18n="qf.cat_other">Other</option>
+      </select>
+    </label>
+    <div class="qf__field">
+      <div class="qf__chips">
+        <label class="qf__chip"><input type="checkbox" name="not-made-yet" value="yes"><span data-i18n="qf.unmade">My product isn't made yet</span></label>
+      </div>
+    </div>
+    <fieldset class="qf__field">
+      <legend data-i18n="qf.count">How many products?</legend>
+      <div class="qf__chips">
+        <label class="qf__chip"><input type="radio" name="product-count" value="1"><span data-i18n="qf.count1">1</span></label>
+        <label class="qf__chip"><input type="radio" name="product-count" value="2-5"><span data-i18n="qf.count2">2 to 5</span></label>
+        <label class="qf__chip"><input type="radio" name="product-count" value="6-20"><span data-i18n="qf.count3">6 to 20</span></label>
+        <label class="qf__chip"><input type="radio" name="product-count" value="21+"><span data-i18n="qf.count4">21 or more</span></label>
+        <label class="qf__chip"><input type="radio" name="product-count" value="notsure"><span data-i18n="qf.count5">Not sure yet</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="qf__field">
+      <legend data-i18n="qf.needs">What do you need?</legend>
+      <div class="qf__chips">
+        <label class="qf__chip"><input type="checkbox" name="needs" value="Studio images"><span data-i18n="qf.need1">Studio images</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="Lifestyle images"><span data-i18n="qf.need2">Lifestyle images</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="Social media images and video"><span data-i18n="qf.need3">Social images and video</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="360° video"><span data-i18n="qf.need4">360° video</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="AR and 3D viewer"><span data-i18n="qf.need5">AR and 3D viewer</span></label>
+        <label class="qf__chip"><input type="checkbox" name="needs" value="Colour options"><span data-i18n="qf.need6">Colour options</span></label>
+      </div>
+    </fieldset>
+    <div class="qf__field">
+      <span data-i18n="qf.photos">Product photos, sketches or packaging files (optional)</span>
+      <label class="qf__upload">
+        <input type="file" id="qf-photos" accept="image/*,application/pdf,.pdf" multiple>
+        <span data-i18n="qf.photosButton">Choose files</span>
+      </label>
+      <p class="qf__files" id="qf-files" aria-live="polite"></p>
+      <p class="qf__hint" data-i18n="qf.uploadHint">Up to 5 files. We make photos smaller before sending. PDFs are sent as they are, up to 7.5 MB in total.</p>
+    </div>
+    <label class="qf__field">
+      <span data-i18n="qf.company">Company name</span>
+      <input type="text" name="business-name" autocomplete="organization" required>
+    </label>
+    <label class="qf__field">
+      <span data-i18n="qf.name">Your name</span>
+      <input type="text" name="contact-name" autocomplete="name" required>
+    </label>
+    <label class="qf__field">
+      <span data-i18n="qf.email">Email</span>
+      <input type="email" name="email" autocomplete="email" required>
+    </label>
+    <label class="qf__field">
+      <span data-i18n="qf.about">One line about your brand (optional)</span>
+      <input type="text" name="description" autocomplete="off">
+    </label>
+    <p class="qf__error" id="qf-error" role="alert" hidden></p>
+    <button type="submit" class="btn primary" id="qf-submit" data-i18n="qf.submit">Send request</button>
+    <p class="qf__hint" data-i18n="qf.promise">If you're not happy with the 3D model, you don't pay.</p>
+    <p class="qf__hint" data-i18n="qf.reply">We reply within 2 business days.</p>
+    <p class="qf__hint" data-i18n="quiz.recommendation.consent">By submitting, you agree to our <a href="/en/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
+    <button type="button" class="qf__link js-book-call" data-i18n="qf.talkFirst">Prefer to talk first? Book a free call</button>
+  </form>
+
+  <div class="qf__done" id="qf-done" hidden tabindex="-1">
+    <h3 data-i18n="qf.done">Thanks, we have your request.</h3>
+    <p data-i18n="quiz.followUp">If you have not heard back within 2 business days, write to us at <a href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a>.</p>
+    <button type="button" class="btn js-book-call" data-i18n="qf.bookCall">Book a discovery call (optional)</button>
+  </div>
+  <div class="qf__cal" id="qf-cal" hidden></div>
+  <p class="qf__faq"><a href="/en/questions" data-i18n="qa.more">Questions? See the Q&amp;A</a></p>
+</section>
+
+</main>
+
+<footer id="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="/en/" class="aura-logo aura-logo--horizontal footer-logo" aria-label="Aura Sites, home">
+        <img src="/assets/logo/aura-sites-icon.svg" alt="" width="32" height="32" class="aura-logo__mark">
+        <span class="aura-logo__word aura-font-display">AURA <span class="aura-logo__word--dim">SITES</span></span>
+      </a>
+      <p class="footer-tagline" data-i18n="footer.tagline">Your product, in 3D. Made in Tokyo.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/en/product-images" data-i18n="nav.images">Product images</a>
+      <a href="/en/ar-experience" data-i18n="nav.ar">AR at home</a>
+      <a href="/en/questions" data-i18n="nav.qa">Q&amp;A</a>
+      <a href="/en/websites" data-i18n="nav.websites">Websites</a>
+      <a href="/en/about" data-i18n="nav.about">About</a>
+      <a href="#quote" data-i18n="nav.contact">Contact</a>
+    </div>
+    <a class="footer-email" href="mailto:aurasitesstudio@gmail.com">aurasitesstudio@gmail.com</a>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer.copyright">© 2027 Aura Sites. All rights reserved.</span>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/en/about" data-i18n="footer.aboutLink">About</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/en/websites" data-i18n="footer.websitesLink">Website design</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/en/restaurant-websites-tokyo" data-i18n="footer.restaurantPageLink">Restaurant websites in Tokyo</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/en/case-study-asiatis" data-i18n="footer.caseStudyLink">Case study: Asiatis</a>
+    <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
+    <a class="footer-bottom-link" href="/en/privacy" data-i18n="footer.privacyLink">Privacy policy</a>
+  </div>
+</footer>
+
+<script src="/js/i18n-strings.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/turn.js"></script>
+<script src="/js/puku-showcase.js"></script>
+<script src="/js/look-tabs.js"></script>
+<script src="/js/form-send.js"></script>
+<script src="/js/quote.js"></script>
+<script src="/js/reveal.js"></script>
+
+</body>
+</html>
