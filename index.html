@@ -222,17 +222,24 @@
         <span class="duo__go"><span data-i18n="duo.imgGo">画像を見る</span> <span aria-hidden="true">&rarr;</span></span>
       </span>
     </a>
-    <a class="duo__side duo__side--ar" href="/ar-experience">
-      <span class="duo__pic field">
-        <img class="field__place" src="/assets/3d/ar/field-1400.webp" width="1400" height="1400" alt="" decoding="async">
-        <img class="field__phone" src="/assets/3d/ar/phone-ja.webp" width="600" height="1318" alt="朝の何もない草地の前にあるスマートフォン。画面の中では、芝生の上に丸いサウナが建っている" data-i18n-alt="duo.arAlt" decoding="async">
+    <div class="duo__side duo__side--ar">
+      <span class="duo__pic field" id="ar-scenes">
+        <span class="field__places"><img class="field__place" src="/assets/3d/ar/field-1400.webp" width="1400" height="1400" alt="" decoding="async"></span>
+        <span class="field__phones"><img class="field__phone" src="/assets/3d/ar/phone-ja.webp" width="600" height="1318" alt="実際には何もない場所に、スマートフォンの画面の中だけで商品が現れる。草地の丸いサウナ、和紙のランプ、額入りの絵、部屋のソファが順に映る" data-i18n-alt="duo.arAlt" decoding="async"></span>
       </span>
-      <span class="duo__text">
+      <a class="duo__all" href="/ar-experience" tabindex="-1" aria-hidden="true"></a>
+      <a class="duo__text" href="/ar-experience">
         <strong class="display" data-i18n="duo.arTitle">AR試し置き</strong>
         <span data-i18n="duo.arBody">お客様が<wbr>スマホを<wbr>かざすと、<wbr>ご自宅や<wbr>お庭に<wbr>商品が<wbr>実物大で<wbr>現れます。</span>
         <span class="duo__go"><span data-i18n="duo.arGo">ARの仕組みを見る</span> <span aria-hidden="true">&rarr;</span></span>
-      </span>
-    </a>
+      </a>
+      <div class="duo__dots" id="ar-dots" role="group" aria-label="スマートフォンに映す商品を選ぶ" data-i18n-aria-label="duo.dots">
+        <button type="button" aria-pressed="true" aria-label="サウナ" data-i18n-aria-label="duo.dot1"></button>
+        <button type="button" aria-pressed="false" aria-label="ランプ" data-i18n-aria-label="duo.dot2" data-scene="lamp"></button>
+        <button type="button" aria-pressed="false" aria-label="アート" data-i18n-aria-label="duo.dot3" data-scene="art"></button>
+        <button type="button" aria-pressed="false" aria-label="ソファ" data-i18n-aria-label="duo.dot4" data-scene="sofa"></button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -405,6 +412,7 @@
       .catch(function () { play(url); });
   })();
 </script>
+<script src="/js/ar-scenes.js"></script>
 <script src="/js/form-send.js"></script>
 <script src="/js/quote.js"></script>
 <script src="/js/reveal.js"></script>

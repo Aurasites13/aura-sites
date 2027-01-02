@@ -1496,6 +1496,7 @@ footer{
   transition: color 0.3s ease, border-color 0.3s ease;
 }
 .footer-bottom-link{ white-space:nowrap; } /* Japanese link names wrap as a whole */
+html[lang="ja"] [data-i18n="footer.copyright"]{ word-break:keep-all; } /* breaks at spaces and marks only, never leaving 「す。」 alone */
 .footer-bottom-link:hover{ color: var(--cyan); border-color: rgba(77,232,255,0.4); }
 
 @media (max-width: 640px){
@@ -2241,6 +2242,7 @@ html[lang="ja"] .web-3d-link h2{ word-break:keep-all; }
 
 /* ---- home: the 3D quote form ---- */
 .qf__form{ display:grid; gap:22px; max-width:560px; margin:28px auto 0; text-align:left; }
+.qf__form[hidden]{ display:none; } /* gone once it is sent */
 .qf__field{ display:grid; gap:10px; min-width:0; border:0; padding:0; margin:0; }
 .qf__field > span, .qf__field legend{ font-size:14px; font-weight:500; }
 .qf__field legend{ margin-bottom:10px; }
@@ -2346,7 +2348,7 @@ html[lang="ja"] .mkt h2, html[lang="ja"] .v3-cta h2, html[lang="ja"] .offer__pro
 .duo__side--ar .duo__text .duo__go{ background:var(--ink); color:#06090D; }
 .duo__side:focus-visible{ outline:3px solid var(--cyan); outline-offset:-6px; }
 @media (hover: hover) and (min-width: 760px){
-  .duo__side:hover, .duo__side:focus-visible{ flex-grow:1.22; }
+  .duo__side:hover, .duo__side:focus-visible, .duo__side:has(:focus-visible){ flex-grow:1.22; }
 }
 @media (max-width: 759px){
   .duo__head{ padding:92px 24px 22px; }
@@ -2454,16 +2456,31 @@ html[lang="ja"] .mkt h2, html[lang="ja"] .v3-cta h2, html[lang="ja"] .offer__pro
 }
 
 /* --- home, right side: an empty field, and a phone that shows the sauna standing in it --- */
-.duo__side--ar{ background:#10160c; }
+.duo__side--ar{ background:#101210; }
 .duo__side--ar .duo__pic.field{ position:absolute; inset:0; }
-.duo__sides .duo__side--ar::after{ inset:auto 0 0 0; height:56%; background:linear-gradient(rgba(14,20,9,0), rgba(14,20,9,.78) 52%, rgba(14,20,9,.93)); }
+.duo__sides .duo__side--ar::after{ inset:auto 0 0 0; height:56%; background:linear-gradient(rgba(16,17,13,0), rgba(16,17,13,.78) 52%, rgba(16,17,13,.93)); }
 .field__place{ position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:50% 60%; }
-.field__phone{ position:absolute; z-index:1; left:50%; top:4%; display:block; width:auto; height:62%; transform:translateX(-50%); filter:drop-shadow(0 18px 26px rgba(18,26,14,.34)); animation:phone-float 5.13s ease-in-out infinite alternate; }
-.duo__side--ar .duo__text{ z-index:2; }
+.field__places{ position:absolute; inset:0; isolation:isolate; }
+.field__phones{ position:absolute; z-index:1; left:50%; top:4%; height:57.5%; aspect-ratio:600/1318; transform:translateX(-50%); animation:phone-float 5.13s ease-in-out infinite alternate; }
+.field__phone{ position:absolute; inset:0; display:block; width:100%; height:100%; filter:drop-shadow(0 18px 26px rgba(18,20,14,.34)); }
+.field [hidden]{ display:none; }
+.duo__all{ position:absolute; z-index:2; inset:0; }
+.duo__side--ar{ touch-action:pan-y; }
+.duo__side--ar .duo__text{ z-index:3; color:inherit; text-decoration:none; }
+.duo__side--ar .duo__text:focus-visible{ outline:3px solid var(--cyan); outline-offset:-4px; }
+/* the four dots under the button: press one to see that product */
+.duo__dots{ position:absolute; z-index:4; left:0; right:0; bottom:8px; display:flex; justify-content:center; pointer-events:none; }
+.duo__dots button{ display:grid; place-items:center; width:36px; height:44px; padding:0; border:0; background:none; cursor:pointer; pointer-events:auto; -webkit-tap-highlight-color:transparent; }
+.duo__dots button::before{ content:""; width:9px; height:9px; border-radius:9px; background:rgba(255,255,255,.46); transition:width .35s ease, background .35s ease; }
+.duo__dots button:hover::before{ background:rgba(255,255,255,.8); }
+.duo__dots button[aria-pressed="true"]::before{ width:26px; background:#fff; }
+.duo__dots button:focus-visible{ outline:2px solid var(--cyan); outline-offset:-4px; border-radius:12px; }
+@media (min-width: 760px){ .duo__sides .duo__side .duo__text{ padding-bottom:60px; } }
+@media (max-width: 759px){ .duo__sides .duo__side--ar .duo__text{ padding-bottom:62px; } }
 .duo__side--ar .duo__text > span:not(.duo__go){ color:rgba(255,255,255,.88); }
 @keyframes phone-float{ from{ transform:translate(-50%, 5px) rotate(-.5deg); } to{ transform:translate(-50%, -7px) rotate(.6deg); } }
-@media (max-width: 759px){ .duo__side--ar{ height:auto; min-height:640px; } .field__phone{ top:5%; height:62%; } }
-@media (prefers-reduced-motion: reduce){ .field__phone{ animation:none; } }
+@media (max-width: 759px){ .duo__side--ar{ height:auto; min-height:680px; } .field__phones{ top:5%; height:60%; } }
+@media (prefers-reduced-motion: reduce){ .field__phones{ animation:none; } }
 
 /* --- AR page, top: an empty forest at night, and a phone that shows the sauna standing in it --- */
 .night{ position:relative; overflow:hidden; background:#070d14; }

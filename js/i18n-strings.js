@@ -411,6 +411,11 @@ window.AURA_I18N = {
       note: "Tomoshi is a sauna we designed ourselves as a sample."
     },
     duo: {
+      dots: "Choose what the phone shows",
+      dot1: "Sauna",
+      dot2: "Lamp",
+      dot3: "Art",
+      dot4: "Sofa",
       h1: "We make a 3D model of your product.",
       sub: "You can use it in two ways. Which one do you need?",
       imgTitle: "Product images",
@@ -419,7 +424,7 @@ window.AURA_I18N = {
       arTitle: "AR at home",
       arBody: "Customers point their phone at their own room or garden and see your product there, at real size.",
       arGo: "See how AR works",
-      arAlt: "A phone in front of an empty field in the morning. On its screen, a round sauna stands on the grass."
+      arAlt: "A phone shows products in places that are really empty: a round sauna in a field, then a paper lamp, a framed print and a sofa in rooms."
     },
     imgPage: {
       shareAlt: "Four PUKU kombucha bottles in a row",
@@ -1170,6 +1175,11 @@ window.AURA_I18N = {
       note: "Tomoshiは、<wbr>サンプルとして<wbr>私たちが<wbr>デザインした<wbr>サウナです。"
     },
     duo: {
+      dots: "スマートフォンに映す商品を選ぶ",
+      dot1: "サウナ",
+      dot2: "ランプ",
+      dot3: "アート",
+      dot4: "ソファ",
       h1: "商品の<wbr>3Dモデルを<wbr>作ります。",
       sub: "使い方は<wbr>2つ。<wbr>必要な<wbr>ほうを<wbr>お選びください。",
       imgTitle: "商品画像",
@@ -1178,7 +1188,7 @@ window.AURA_I18N = {
       arTitle: "AR試し置き",
       arBody: "お客様が<wbr>スマホを<wbr>かざすと、<wbr>ご自宅や<wbr>お庭に<wbr>商品が<wbr>実物大で<wbr>現れます。",
       arGo: "ARの仕組みを見る",
-      arAlt: "朝の何もない草地の前にあるスマートフォン。画面の中では、芝生の上に丸いサウナが建っている"
+      arAlt: "実際には何もない場所に、スマートフォンの画面の中だけで商品が現れる。草地の丸いサウナ、和紙のランプ、額入りの絵、部屋のソファが順に映る"
     },
     imgPage: {
       shareAlt: "PUKUコンブチャのボトル4本",
