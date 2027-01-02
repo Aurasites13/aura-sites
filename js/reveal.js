@@ -31,7 +31,7 @@
     { id: 'process-tabs', container: document.querySelector('.tier-toggle'), items: document.querySelectorAll('.tier-toggle > .tier-tab') },
     { id: 'process-timeline', container: document.querySelector('.timeline'), items: document.querySelectorAll('.timeline > .timeline-step') },
     { id: 'work-head', container: document.querySelector('.work-head'), items: document.querySelectorAll('.work-head > *') },
-    { id: 'work-cards', container: document.querySelector('.work-grid'), items: document.querySelectorAll('.work-grid > .work-card') },
+    { id: 'work-cards', container: document.querySelector('.work-grid'), items: [document.querySelector('.work-show')] },
     { id: 'why-not-template', container: document.querySelector('.why-not-template'), items: document.querySelectorAll('.why-not-template > *') },
     { id: 'social-stats', container: document.querySelector('.social-stats'), items: document.querySelectorAll('.social-stats > .stat-item') },
     { id: 'pricing-head', container: document.querySelector('.pricing-head'), items: document.querySelectorAll('.pricing-head > *') },

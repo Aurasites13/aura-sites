@@ -192,7 +192,24 @@
     <h2 class="display" data-i18n="work.heading">Recent work</h2>
     <p data-i18n="work.body">A few examples of how far the same process can stretch, from editorial and warm to clean and functional.</p>
   </div>
+  <div class="work-show" id="work-show">
   <div class="work-grid">
+
+    <div class="work-card">
+      <div class="mock">
+        <div class="mock-chrome"><span></span><span></span><span></span></div>
+        <picture class="mock-shot">
+          <source srcset="/assets/work/menya-nishikawa.webp" type="image/webp">
+          <img src="/assets/work/menya-nishikawa.jpg" alt="Aura Sites custom website design example for Menya Nishikawa, a ramen bowl split between beef and pork under the question: beef or pork?" data-i18n-alt="work.menyaAlt" loading="lazy">
+        </picture>
+      </div>
+      <div class="work-meta">
+        <h3 data-i18n="work.menyaTitle">Menya Nishikawa</h3>
+        <p data-i18n="work.menyaDesc">Ramen shop in Akebonobashi, Tokyo. Visitors choose the beef or the pork bowl, in English or Japanese.</p>
+        <div class="tags"><span data-i18n="work.menyaTag1">Restaurant</span><span data-i18n="work.menyaTag2">Bilingual</span></div>
+        <a class="work-link" href="https://menya-nishikawa.netlify.app/" target="_blank" rel="noopener" data-i18n="work.menyaLinkText">menya-nishikawa.netlify.app ↗</a>
+      </div>
+    </div>
 
     <div class="work-card">
       <div class="mock">
@@ -222,7 +239,7 @@
         <h3 data-i18n="work.pecTitle">PEC</h3>
         <p data-i18n="work.pecDesc">Private education concierge for tutoring, IELTS/EIKEN, study abroad.</p>
         <div class="tags"><span data-i18n="work.pecTag1">Education</span><span data-i18n="work.pecTag2">Concierge</span></div>
-        <a class="work-link" href="https://pec-website.netlify.app/" target="_blank" rel="noopener" data-i18n="work.pecLinkText">View site ↗</a>
+        <span class="work-status" data-i18n="work.pecStatus">In progress</span>
       </div>
     </div>
 
@@ -258,6 +275,12 @@
       </div>
     </div>
 
+  </div>
+  <div class="work-nav" hidden>
+    <button type="button" class="work-nav__arrow" data-step="-1" aria-label="Previous site" data-i18n-aria-label="work.prev">&larr;</button>
+    <div class="work-nav__dots" role="group" aria-label="Choose a site" data-i18n-aria-label="work.choose"></div>
+    <button type="button" class="work-nav__arrow" data-step="1" aria-label="Next site" data-i18n-aria-label="work.next">&rarr;</button>
+  </div>
   </div>
 </section>
 
@@ -873,6 +896,7 @@
 <script src="/js/i18n-strings.js"></script>
 <script src="/js/i18n.js"></script>
 <script src="/js/main.js"></script>
+<script src="/js/work-show.js"></script>
 <script src="/js/duo-orb.js"></script>
 <script src="/js/reveal.js"></script>
 

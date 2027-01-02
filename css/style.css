@@ -838,6 +838,39 @@ h1 em{
   border-radius:100px;
 }
 
+/* Recent work as a turning row (js/work-show.js): one site in the middle, the others behind it on both sides.
+   Each card is dimmed by a veil rather than made see-through, so the ones behind never show through. */
+.work-show{ width:100%; display:flex; flex-direction:column; align-items:center; }
+.work-show.is-show{ width:calc(100% + 48px); overflow-x:clip; }
+.is-show .work-grid{ grid-template-columns:100%; max-width:none; gap:0; padding:12px 0 28px; touch-action:pan-y; }
+.is-show .work-card{ grid-area:1 / 1; justify-self:center; position:relative; width:min(540px, 80vw); background:#0b131a; transform:translateX(var(--x, 0)) scale(var(--s, 1)); z-index:var(--z, 3); cursor:pointer; }
+.is-show .work-card::after{ content:""; position:absolute; inset:0; background:#06090d; opacity:var(--veil, 0); pointer-events:none; }
+.is-show .work-card[data-at="0"]{ cursor:auto; }
+.is-show .work-card[data-at="1"]{ --x:56%; --s:.84; --veil:.5; --z:2; }
+.is-show .work-card[data-at="-1"]{ --x:-56%; --s:.84; --veil:.5; --z:2; }
+.is-show .work-card[data-at="2"]{ --x:98%; --s:.7; --veil:.72; --z:1; }
+.is-show .work-card[data-at="-2"]{ --x:-98%; --s:.7; --veil:.72; --z:1; }
+.is-show .work-card:not([data-at="0"]) a{ pointer-events:none; }
+.is-show .work-card:not([data-at="0"]):hover{ translate:none; box-shadow:none; }
+.is-show.is-moving .work-card{ transition:transform .8s cubic-bezier(0.19,1,0.22,1), translate .4s cubic-bezier(0.19,1,0.22,1), border-color .4s ease, box-shadow .4s ease; }
+.is-show.is-moving .work-card::after{ transition:opacity .6s ease; }
+.is-show.is-moving .work-card.is-jump{ transition:none; }
+.work-nav{ display:flex; align-items:center; gap:10px; }
+.work-nav[hidden]{ display:none; }
+.work-nav__arrow{ width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--ink); font-size:17px; cursor:pointer; transition:border-color .3s ease; }
+.work-nav__arrow:hover{ border-color:rgba(77,232,255,0.6); }
+.work-nav__dots{ display:flex; }
+.work-nav__dots button{ display:grid; place-items:center; width:32px; height:44px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.work-nav__dots button::before{ content:""; width:9px; height:9px; border-radius:9px; background:rgba(255,255,255,.4); transition:width .35s ease, background .35s ease; }
+.work-nav__dots button[aria-pressed="true"]::before{ width:24px; background:var(--cyan); }
+.work-nav button:focus-visible{ outline:2px solid var(--cyan); outline-offset:-2px; }
+@media (max-width:760px){
+  .is-show .work-card[data-at="1"]{ --x:88%; --s:.86; }
+  .is-show .work-card[data-at="-1"]{ --x:-88%; --s:.86; }
+  .is-show .work-card[data-at="2"], .is-show .work-card[data-at="-2"]{ opacity:0; pointer-events:none; }
+}
+@media (prefers-reduced-motion: reduce){ .is-show .work-card, .is-show .work-card::after{ transition:none !important; } }
+
 /* ---- pricing ---- */
 .pricing{
   position:relative;

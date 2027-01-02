@@ -192,7 +192,24 @@
     <h2 class="display" data-i18n="work.heading">最近の実績</h2>
     <p data-i18n="work.body">同じプロセスがどれほど幅広い表現に対応できるか、いくつかの実例でご紹介します。編集的で温かみのあるものから、クリーンで機能的なものまで。</p>
   </div>
+  <div class="work-show" id="work-show">
   <div class="work-grid">
+
+    <div class="work-card">
+      <div class="mock">
+        <div class="mock-chrome"><span></span><span></span><span></span></div>
+        <picture class="mock-shot">
+          <source srcset="/assets/work/menya-nishikawa.webp" type="image/webp">
+          <img src="/assets/work/menya-nishikawa.jpg" alt="オーラサイトによるホームページ制作事例、麺屋西川。牛と豚に半分ずつ分かれたラーメンのトップページ。" data-i18n-alt="work.menyaAlt" loading="lazy">
+        </picture>
+      </div>
+      <div class="work-meta">
+        <h3 data-i18n="work.menyaTitle">麺屋西川</h3>
+        <p data-i18n="work.menyaDesc">東京・曙橋のラーメン店。牛と豚、どちらの一杯かを選べる、日本語と英語のサイトです。</p>
+        <div class="tags"><span data-i18n="work.menyaTag1">飲食店</span><span data-i18n="work.menyaTag2">2言語</span></div>
+        <a class="work-link" href="https://menya-nishikawa.netlify.app/" target="_blank" rel="noopener" data-i18n="work.menyaLinkText">menya-nishikawa.netlify.app ↗</a>
+      </div>
+    </div>
 
     <div class="work-card">
       <div class="mock">
@@ -222,7 +239,7 @@
         <h3 data-i18n="work.pecTitle">PEC</h3>
         <p data-i18n="work.pecDesc">家庭教師、IELTS・英検対策、留学まで対応する、プライベート教育コンシェルジュ。</p>
         <div class="tags"><span data-i18n="work.pecTag1">教育</span><span data-i18n="work.pecTag2">コンシェルジュ</span></div>
-        <a class="work-link" href="https://pec-website.netlify.app/" target="_blank" rel="noopener" data-i18n="work.pecLinkText">サイトを見る ↗</a>
+        <span class="work-status" data-i18n="work.pecStatus">制作中</span>
       </div>
     </div>
 
@@ -258,6 +275,12 @@
       </div>
     </div>
 
+  </div>
+  <div class="work-nav" hidden>
+    <button type="button" class="work-nav__arrow" data-step="-1" aria-label="前のサイト" data-i18n-aria-label="work.prev">&larr;</button>
+    <div class="work-nav__dots" role="group" aria-label="サイトを選ぶ" data-i18n-aria-label="work.choose"></div>
+    <button type="button" class="work-nav__arrow" data-step="1" aria-label="次のサイト" data-i18n-aria-label="work.next">&rarr;</button>
+  </div>
   </div>
 </section>
 
@@ -873,6 +896,7 @@
 <script src="/js/i18n-strings.js"></script>
 <script src="/js/i18n.js"></script>
 <script src="/js/main.js"></script>
+<script src="/js/work-show.js"></script>
 <script src="/js/duo-orb.js"></script>
 <script src="/js/reveal.js"></script>
 

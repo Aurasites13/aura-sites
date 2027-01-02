@@ -11,7 +11,7 @@ Aura Sites is a 3D product studio in Tokyo: exact 3D models of real products, an
 - `/ar-experience` explains AR: the sauna in the evening forest, three "how it works" phones, the 360 view inside the sauna (js/step-inside.js), four examples (sauna, sofa, lamp, print), each with a button (js/ar-open.js): a phone opens it in AR, a computer opens a window with the 3D model to turn and a QR code for the phone, and the quote form.
 - `/ar/tomoshi` is the stand-alone AR page of the sauna, opened by the QR code. `/ar/try?item=sofa|lamp|print` does the same for the other three.
 - `/questions` holds every question and answer, grouped by service. The texts are `v3d.faq` and `arPage.q1` to `a5`.
-- `/websites` opens with the orb and holds the website service, portfolio, packages and business cards. It is in the main menu, after AR at home, and in the footers. The homepage does not promote it.
+- `/websites` opens with the orb and holds the website service, portfolio, packages and business cards. Its "Recent work" is a turning row of the sites (js/work-show.js). It is in the main menu, after AR at home, and in the footers. The homepage does not promote it.
 - `/restaurant-websites-tokyo` stays live for search and direct outreach, linked from /websites and the footers, never from the main menu.
 - `/3d` redirects to `/`.
 
@@ -39,4 +39,4 @@ Aura Sites is a 3D product studio in Tokyo: exact 3D models of real products, an
 - Ergonomics first: minimize taps/friction, prefer smart defaults and skippable steps over mandatory ones.
 - Everything has to look premium and real: real 3D models, real light, no flat or toy-like illustrations. Say plainly what we offer.
 - One signature "wow" moment is memorable; several competing ones feel like showing off. Don't stack multiple big scroll-hijacked moments on one page.
-- Portfolio only features real or in-progress work (JINGU, Luxury Japan, PEC) with honest status labels (e.g. "In progress" instead of a live link when not yet launched).
+- Portfolio only features real or in-progress work (Menya Nishikawa, JINGU, PEC, Luxury Japan, Asiatis; PEC is marked "In progress" with no link) with honest status labels (e.g. "In progress" instead of a live link when not yet launched).
