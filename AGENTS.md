@@ -11,7 +11,7 @@ Aura Sites is a 3D product studio in Tokyo: exact 3D models of real products, an
 - `/ar-experience` explains AR: the sauna in the evening forest, three "how it works" phones, the 360 view inside the sauna (js/step-inside.js), four examples (sauna, sofa, lamp, print), each with a button (js/ar-open.js): a phone opens it in AR, a computer opens a window with the 3D model to turn and a QR code for the phone, and the quote form.
 - `/ar/tomoshi` is the stand-alone AR page of the sauna, opened by the QR code. `/ar/try?item=sofa|lamp|print` does the same for the other three.
 - `/questions` holds every question and answer, grouped by service. The texts are `v3d.faq` and `arPage.q1` to `a5`.
-- `/websites` opens with the orb and holds the website service, portfolio, packages and business cards. It is linked from the footers, not from the main menu.
+- `/websites` opens with the orb and holds the website service, portfolio, packages and business cards. It is in the main menu, after AR at home, and in the footers. The homepage does not promote it.
 - `/restaurant-websites-tokyo` stays live for search and direct outreach, linked from /websites and the footers, never from the main menu.
 - `/3d` redirects to `/`.
 
