@@ -140,9 +140,8 @@ function trapFocus(e) {
 // `tier` is set when opened from a specific pricing card's button (Launch,
 // Grow, or Studio), rather than a generic entry point like the nav link,
 // which doesn't know a tier yet. `program` marks the entry point itself
-// (currently only "founding", from the founding-clients button) so the
-// inquiry email can show who applied through it; every other entry point
-// leaves it unset.
+// so the inquiry email can show it (a button's data-program, or the 3D
+// studio); every other entry point leaves it unset.
 function openQuiz(tier, program) {
   lastFocusedBeforeOpen = document.activeElement;
   setBackgroundInert(true);

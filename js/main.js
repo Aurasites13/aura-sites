@@ -43,26 +43,6 @@ tierTabs.forEach(tab => {
 // keep the currently displayed tier's day labels in sync with the active language
 if (tierTabs.length) window.AuraI18n.onChange(() => setTier(activeTier, { instant: true }));
 
-// --- Founding clients: optional "what they say" row, only once real quotes
-// exist in js/i18n-strings.js (founding.quotes). Empty for now by design.
-const foundingQuotesRow = document.getElementById('founding-quotes');
-const foundingQuotesGrid = document.getElementById('founding-quotes-grid');
-
-if (foundingQuotesRow && foundingQuotesGrid) {
-  function renderFoundingQuotes() {
-    const dict = window.AURA_I18N[window.AuraI18n.lang] || window.AURA_I18N.en;
-    const quotes = (dict.founding && dict.founding.quotes) || [];
-    foundingQuotesRow.hidden = quotes.length === 0;
-    foundingQuotesGrid.innerHTML = quotes.map(q => `
-      <div class="founding-quote-card">
-        <p class="founding-quote-text">${q.text}</p>
-        <div class="founding-quote-attr">${q.attr}</div>
-      </div>
-    `).join('');
-  }
-  window.AuraI18n.onChange(renderFoundingQuotes);
-}
-
 // --- Info-tap tooltips ---
 let activeTooltip = null;
 let activeTrigger = null;

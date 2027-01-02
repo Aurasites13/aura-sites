@@ -103,25 +103,6 @@ window.AURA_I18N = {
       stat3Number: "2",
       stat3Label: "languages on every site, translated by professionals"
     },
-    founding: {
-      eyebrow: "Founding clients",
-      heading: "Be one of our first five.",
-      body: "Aura Sites is new, and we're building our portfolio with a small number of founding clients. In return for a short testimonial and permission to feature your project once it's live, you get a special founding rate and direct access to the person building your site.",
-      point1Label: "Founding rate",
-      point1Body: "A special rate for our first five website projects, set out clearly in your quote.",
-      point2Label: "Direct access",
-      point2Body: "You work with the founder from first call to launch, with no hand-offs.",
-      point3Label: "Featured project",
-      point3Body: "With your permission, we showcase your business in our portfolio and on social media.",
-      button: "Claim a founding spot",
-      note: "Limited to five projects.",
-      meishiLine: "First five clients: card design included free",
-      quotesHeading: "What founding clients say",
-      // Empty until real founding-client testimonials exist. See the
-      // comment above #founding-quotes in index.html -- add {text, attr}
-      // objects here and the row reveals itself, no other changes needed.
-      quotes: []
-    },
     pricing: {
       heading: "Packages",
       body: "Three ways to work together. Tell us what you need and we send a clear quote before anything starts.",
@@ -870,22 +851,6 @@ window.AURA_I18N = {
       stat2Label: "テンプレートを使わない完全オーダーメイド",
       stat3Number: "2",
       stat3Label: "言語に対応。翻訳はプロが担当"
-    },
-    founding: {
-      eyebrow: "モニター募集",
-      heading: "最初の5件、<wbr>モニターの<wbr>お客様を<wbr>募集しています。",
-      body: "Aura Sitesは立ち上げ間もないスタジオです。実績づくりのため、少数のモニターのお客様を募集しています。モニター価格でのご提供に加え、制作を担当する代表が最初から最後まで直接対応します。その代わりに、公開後の短い感想（お客様の声）と、制作事例としての掲載許可をお願いしています。",
-      point1Label: "モニター価格",
-      point1Body: "先着5件のホームページ制作を特別価格でお受けします。金額はお見積もりで明確にお伝えします。",
-      point2Label: "代表が直接対応",
-      point2Body: "最初のご相談から公開まで、担当者の引き継ぎはありません。",
-      point3Label: "制作事例として掲載",
-      point3Body: "ご了承いただければ、ポートフォリオやSNSで貴店・貴社をご紹介します。",
-      button: "モニターに申し込む",
-      note: "募集は先着5件までです。",
-      meishiLine: "先着5社限定：名刺デザイン無料",
-      quotesHeading: "モニターのお客様の声",
-      quotes: []
     },
     pricing: {
       heading: "パッケージ",
